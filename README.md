@@ -21,17 +21,17 @@ but please add needed packages for other distributions or otherwise needed packa
 ### Known needed latex packages
 #### arch
 
-texlive-core
-texlive-pictures
-latex-science
-minted
+- texlive-core
+- texlive-pictures
+- latex-science
+- minted
 
 
 ### Known needed other packages
 Compiler: [gcc](https://gcc.gnu.org/) or [clang++](https://clang.llvm.org/) are recommended here
 #### arch
-gcc
-clang
+- gcc
+- clang
 
 
 ## TODO:
