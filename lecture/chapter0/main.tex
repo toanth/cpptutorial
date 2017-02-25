@@ -137,12 +137,12 @@ We learned that this output object has the name \afz{\cppcode{cout}},
 but in the real code it is always prefixed by \afz{\cppcode{std::}}.
 This is because of a \cpp-feature called namespaces,
 which is in depth described in chapter \ref{subsec:structure:namespace}.
-For the moment just write it in front of the names that need it.
+For the moment we just write it in front of the names that need it.
 
 To get our program to compile, a last step is needed.
-We need to \cppcode{#include} the iostream file.
-We therefore write \cppcode{#include <iostream>} at the beginning of our code.
-Again, inclusion will be described later (chapter \ref{subsec:structure:include}).
+We need to \mintinline{C++}{#include} the iostream file.
+We therefore write \mintinline{C++}{#include <iostream>} at the beginning of our code.
+Again, inclusion will be described in greater detail later (chapter \ref{subsec:structure:include}).
 
 Now for your exercise in this section:
 Create a programm that prints \afz{4.2 times 10 is 42!}.
