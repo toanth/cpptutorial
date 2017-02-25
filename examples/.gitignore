@@ -4,6 +4,8 @@
 *
 # actively enable all files with . again
 !*.*
+# allow subdirectories
+!*/
 
 # and remove the gitignore again
 # TeX Stuff
