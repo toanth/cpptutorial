@@ -1,5 +1,5 @@
 #! /bin/sh
 
 
-latexmk -pdflatex=pdflatex -shell-escape -pdf All.tex -f
+latexmk -pdflatex=pdflatex -shell-escape -pdf main.tex -f
 
