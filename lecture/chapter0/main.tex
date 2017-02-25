@@ -72,10 +72,10 @@ In this chapter, we will write programs that only consist of this one main funct
 
 We yet have to figure out what the command \mintinline{console}{$ clang++} and \mintinline{console}{$ ./a.out} do.
 
-First about the clang++ command:
-This calls the compiler, that translates your code into an executable binary,
-unlike java, that just compiles into an intermediate language\footnote{the so-called bytecode},
-that is interpreted later.
+First about the clang++ command,
+which calls the compiler.
+Unlike java, it translates your code into an executable binary,
+not just into an intermediate language\footnote{the so-called java bytecode}.
 Because we did not say the compiler how to call our program,
 it tried to figure is out itself,
 and it is a simple compiler, it sees an \cpp-file, it calls it \texttt{a.out}. Very creative.
