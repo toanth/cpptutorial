@@ -121,6 +121,16 @@ As suggested by the variable name EVERYTHING,
 you can indeed shift basically everything into cout,
 variables, strings, constants,
 and even your own classes and structures, as described in chapter \ref{subsec:streams:outputShift}.
+You don't even need to always write cout in front of every shift operator,
+instead you can cascade them like this: \\
+\cppcode{std::cout << a << two << 3 << "four";}
+
+As you might know from programming languages like java,
+there is a need for platform independent newline characters.
+\cpp offers two alternatives for that purpose:
+you can either output the character \cppcode{'\n'}, which is defined as a newline,
+or you can shift yet another object into cout,
+the \afz{endl}-object: \cppcode{std::cout << std::endl;}
 
 You might have also noted a mismatch between the sample code and the text:
 We learned that this output object has the name \afz{\cppcode{cout}},
