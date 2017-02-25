@@ -85,3 +85,40 @@ $ rm a.out # remove this artefact
 
 For your convenience, a makefile will be provided later on,
 but for now we will use the command line.
+
+To recap, we have now learned how to sucessfully compile and run a programm.
+Programmers that have already experience in C or similar languages
+might also have an idea on how to output strings, but we will discuss this in the next section.
+
+\subsection{Simple IO}
+\label{subsec:intro:io}
+
+The exercise for this chapter is a simple programm that inputs numbers and does some arithmetics on them.
+
+To implement these features,
+we need some basic understanding on how to get variables into our programm,
+print them out again and how to do basic arithmetics.
+
+\subsubsection{cout}
+\label{subsubsec:intro:io:cout}
+
+As you might have guessed from what we learned in chapter \ref{subsec:intro:work},
+we can do outputs by using the cout object.
+To output something, we can shift it into the cout object:
+\cppcode{std::cout << EVERYTHING; // prints value of the variable EVERYTHING}
+As suggested by the variable name EVERYTHING,
+you can indeed shift basically everything into cout,
+variables, strings, constants,
+and even your own classes and structures, as described in chapter \ref{subsec:streams:outputShift}.
+
+You might have also noted a mismatch between the sample code and the text:
+We learned that this output object has the name \afz{\cppcode{cout}},
+but in the real code it is always prefixed by \afz{\cppcode{std::}}.
+This is because of a \cpp-feature called namespaces,
+which is in depth described in chapter \ref{subsec:structure:namespace}.
+For the moment just write it in front of the names that need it.
+
+To get our program to compile, a last step is needed.
+We need to \cppcode{#include} the iostream file.
+We therefore write \cppcode{#include <iostream>} at the beginning of our code.
+Again, inclusion will be described later (chapter \ref{subsec:structure:include}).
