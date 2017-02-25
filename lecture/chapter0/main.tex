@@ -1,0 +1,86 @@
+\setcounter{section}{-1} % fancy chapter 0
+\section{Introduction}
+\label{sec:Introduction}
+
+
+In this introductionary chapter,
+the main purpose is to setup the working environment and have your first working \cpp-program, that \dots\\
+prints \afz{Hello World!}.
+
+\subsection{Working Environment}
+\label{subsec:intro:work}
+
+The first step will now be to install all required tools,
+namely a compiler and an editor.
+This will be shown with the authors preferences,
+arch linux \url{https://www.archlinux.org/} and Vim \url{http://www.vim.org/},
+because it is better than emacs(\url{https://www.gnu.org/s/emacs})\dots\\
+\url{http://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim}.
+As a compiler clang \url{https://clang.llvm.org/} will be used,
+as it currently has better error messages.
+This choice is somewhat arbitrary,
+as GCC \url{https://gcc.gnu.org/} has greatly improved in this over the last years.
+\begin{consolecode}
+$ pacman -Ss vim
+...
+$ pacman -Ss clang
+...
+$ sudo pacman -S vim clang
+\end{consolecode}
+
+After this step is completed, and all editor wars are lost,
+we can now begin to do what you came for:\\
+Writing \cpp:
+
+The exercises try to let you try out first,
+before spoiling the answer.
+Therefore, before looking at the code printed below,
+open your editor and edit!
+
+\begin{consolecode}
+$ vim hello.cc # edit the file
+$ clang++ hello.cc # compile (note the ++)
+$ ./a.out # and execute
+Hello World!
+$
+\end{consolecode}
+
+Great, you successfully wrote your first \footnote{If not, then your $n\in\mathbb{N}_+$.th}
+\cpp-program.
+If this did not compile, worry not,
+correct code is printed below.
+
+\begin{c++code}
+#include <iostream>
+
+int main() {
+    std::cout << "Hello World!" << std::endl;
+    return 0;
+}
+
+\end{c++code}
+
+Now we yet have to figure out what the command \mintinline{console}{$ clang++} and \mintinline{console}{$ ./a.out} do.
+
+First about the clang++ command:
+This calls the compiler, that translates your code into an executable binary,
+unlike java, that just compiles into an intermediate language\footnote{the so-called bytecode},
+that is interpreted later.
+Because we did not say the compiler how to call our program,
+it tried to figure is out itself,
+and it is a simple compiler, it sees an \cpp-file, it calls it \texttt{a.out}. Very creative.
+(It also overrides your old \texttt{a.out} without asking)
+
+To avoid this in the future, we will now specify some options that help us with the compilation.
+These are \texttt{-Wall -Wextra} some warnings, \texttt{-std=c++14} modern \cpp and \texttt{-o PROGRAMMPREFIX}\footnote{Applies to gcc, too}.
+This makes our compiler call \\\mintinline{console}{$ clang++ -Wall -Wextra -std=c++11 -o hello hello.cc}.
+We now have three files in our folder
+\begin{consolecode}
+$ clang++ -Wall -Wextra -std=c++11 -o hello hello.cc
+$ ls
+a.out  hello  hello.cc
+$ rm a.out # remove this artefact
+\end{consolecode}
+
+For your convenience, a makefile will be provided later on,
+but for now we will use the command line.
