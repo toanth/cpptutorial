@@ -1,13 +1,35 @@
 \ProvidesPackage{Settings}
 
+
+
+%% General imports
+%\usepackage{graphicx}			% Import von Bildern
+%\usepackage{import}			% Fancy include command
+\usepackage{caption}			% Titel für Bilder
+\usepackage{subcaption}			% untertitel für bilder
+\usepackage[fleqn]{amsmath}		% mathematik
+\usepackage{pdfpages}			% PDF einfügen (deckblatt)
+\usepackage{hyperref}			% links (z.b. vom inhaltsvz zu section)
+%\usepackage{afterpage}			% Leerseiten
+%\usepackage[parfill]{parskip}	%vspace anstatt indent nach paragraph
+%\usepackage{listings}			% Echte Programmzitate
+\usepackage{tcolorbox}			% code highlighting Boxing
+\usepackage{etoolbox}			% code highlighting Boxing
+\usepackage{gensymb}			% symbole
+\usepackage{enumitem}			% Enumerate customization
+%\usepackage[ic,digital]{includes/circdia}	% schaltpläne
+\usepackage{mathtools}
+
+
+
 %Deutsch-Spezifische Einstellungen
-\usepackage[ngerman]{babel}
-\nonfrenchspacing %für besseres Aussehen wider dem Duden
-\addto{\captionsngerman}{\renewcommand{\abstractname}{\large Kurzfassung \normalsize}}
+%\usepackage[ngerman]{babel}
+%\nonfrenchspacing %für besseres Aussehen wider dem Duden
+%\addto{\captionsngerman}{\renewcommand{\abstractname}{\large Kurzfassung \normalsize}}
 
 %nur bis subsubsection indizieren
-%\setcounter{secnumdepth}{3}
-%\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
 
 %mehr bilder
 %\setcounter{totalnumber}{2}
@@ -17,33 +39,15 @@
 \usepackage[utf8]{inputenc}
 \usepackage[babel,style=german]{csquotes}
 
-%kommando für anführungszeichen
-\newcommand{\afz}[1]{\enquote{#1}}
-
-\usepackage[hang,bottom]{footmisc} % Fußnoten-Tools
-\usepackage{pgfplots}       %
-%\usepackage{graphicx}       % Import von Bildern
-%\usepackage{import}
-\usepackage{caption}        % Titel für Bilder
-\usepackage{subcaption}     % untertitel für bilder
-%\usepackage[fleqn]{amsmath} % mathematik
-\usepackage{pdfpages}       % PDF einfügen (deckblatt)
-%\usepackage{geometry}       % seitenränder
-%\usepackage{hyperref}       % links (z.b. vom inhaltsvz zu section)
-%\usepackage{fancyhdr}       % kopf- und fußzeilen
-%\usepackage{afterpage}      % Leerseiten
-%\usepackage[parfill]{parskip} %vspace anstatt indent nach paragraph
-\usepackage{algpseudocode}  % pseudocode
-\usepackage{listings}       % Echte Programmzitate
-\usepackage{minted}         % code highlighting
-\usepackage{tcolorbox}      % code highlighting Boxing
-\usepackage{etoolbox}       % code highlighting Boxing
-\usepackage{gensymb}        % symbole
-%\usepackage{enumitem}       % Enumerate customization
-%\usepackage[ic,digital]{includes/circdia}        % schaltpläne
-\usepackage{mathtools}
+% Plots
+%\usepackage{pgfplots}
+%\pgfplotsset{compat=1.14}
 
 
+
+
+% code highlighting
+\usepackage{minted}
 % Box um minted blocks
 %\BeforeBeginEnvironment{minted}{
 %    \begin{tcolorbox}
@@ -51,45 +55,47 @@
 %\AfterEndEnvironment{minted}{
 %    \end{tcolorbox}
 %}
-
 \newminted{java}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize}
 \newminted{console}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize}
 \newminted{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize}
 
 
 %pseudocode
+\usepackage{algpseudocode}		% pseudocode
 \algnewcommand\algorithmicon{\textbf{on}}
 \algdef{SE}[ON]{On}{Endon}[1]{\algorithmicon\ #1\ \algorithmicdo}{\algorithmicend}%
 
-%Seitenlayout
-%\geometry{
-%    a4paper,
-%    width=150.5mm, %% lol - length fix :D
-%    top=25mm,
-%    bottom=25mm,
-%    bindingoffset=12mm
-%}
-
-%Header,Footer
-%\pagestyle{fancy}
-%\fancyhf{}
-%\fancyhead[CE,CO]{\@title}
-%\fancyfoot[LE,RO]{\thepage}
-%\fancyfoot[RE,LO]{\leftmark}
-%\renewcommand{\headrulewidth}{0.4pt}
-%\renewcommand{\footrulewidth}{0.4pt}
+% Seitenlayout
+% Seitenränder
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    width=150.5mm, %% lol - length fix :D
+    top=25mm,
+    bottom=25mm,
+    bindingoffset=12mm
+}
 
 
-%% Gegen Hurenkinder, Schusterjungen
-\clubpenalty = 10000
-\widowpenalty = 10000
-\displaywidowpenalty = 10000
+% Kopf- und Fußzeilen
+% Header,Footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE,CO]{\@title}
+\fancyfoot[LE,RO]{\thepage}
+\fancyfoot[RE,LO]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+
 
 
 %Fußnoten
 
-% keine einrückung 
-% \setlength\footnotemargin{0pt}
+% keine Einrückung
+\usepackage[hang,bottom]{footmisc}	% Fußnoten-Tools
+\setlength\footnotemargin{0pt}
 
 % immer unten
 
@@ -103,19 +109,7 @@
 %    \color{darkgray}
 %}
 
-%%MAKROS%%
 
-%makro für \cdot zu \* @paul: siehe methode.tex
-\def\*{\cdot}
-
-%% Makro für das I2C-Zeichen für einen allgemein gültigen Satz
-\def\ItwoC{I$^2$C}
-%makro für \noindent zu \/
-%% Das brauchen wir doch nicht mehr oder? Auskommentiert von Peter
-%\def\/{\noindent}
-
-%% Bessere Gleichungen
-\renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
 
 %leerseiten
 %\newcommand\blankpage{
@@ -125,7 +119,9 @@
 %    \newpage
 %}
 
-%diagramme
+
+
+% Diagramme
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows}
 \usetikzlibrary{shapes,snakes}
@@ -153,3 +149,28 @@
     \tikz\draw[black] (0,0) circle (.5ex);
 }
 
+
+
+
+%%MAKROS%%
+
+%makro für \cdot zu \* @paul: siehe methode.tex
+\def\*{\cdot}
+
+%% Makro für das I2C-Zeichen für einen allgemein gültigen Satz
+\def\ItwoC{I$^2$C}
+%makro für \noindent zu \/
+%% Das brauchen wir doch nicht mehr oder? Auskommentiert von Peter
+%\def\/{\noindent}
+
+% Kommando für Anführungszeichen
+\newcommand{\afz}[1]{\enquote{#1}}
+
+
+%% Einstellungen
+%% Bessere Gleichungen
+\renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
+%% Gegen Hurenkinder, Schusterjungen
+\clubpenalty = 10000
+\widowpenalty = 10000
+\displaywidowpenalty = 10000
