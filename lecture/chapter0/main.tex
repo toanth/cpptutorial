@@ -60,7 +60,17 @@ int main() {
 
 \end{c++code}
 
-Now we yet have to figure out what the command \mintinline{console}{$ clang++} and \mintinline{console}{$ ./a.out} do.
+We can see that this programm consists of two blocks of indention,
+the \\
+\cppcode{#include <iostream>} and \cppcode{int main() {...}}.
+
+The include is necessary for the output, but will be described in detail later,
+the main-Block is more important at the moment.
+The execution of every \cpp-programm starts here.
+In this chapter, we will write programs that only consist of this one main function.
+
+
+We yet have to figure out what the command \mintinline{console}{$ clang++} and \mintinline{console}{$ ./a.out} do.
 
 First about the clang++ command:
 This calls the compiler, that translates your code into an executable binary,
@@ -87,6 +97,7 @@ For your convenience, a makefile will be provided later on,
 but for now we will use the command line.
 
 To recap, we have now learned how to sucessfully compile and run a programm.
+We also learned that we need a main function to start our program.
 Programmers that have already experience in C or similar languages
 might also have an idea on how to output strings, but we will discuss this in the next section.
 
