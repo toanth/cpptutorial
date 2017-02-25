@@ -1,0 +1,26 @@
+# do some dirty hacking to remove files without dots
+
+# remove everything
+*
+# actively enable all files with . again
+!*.*
+
+# and remove the gitignore again
+# TeX Stuff
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.pdf
+*.snm
+*.toc
+_minted-*/
+
+# C++ stuff
+*.o
+a.out
+
+# Markdown stuff
+*.html
