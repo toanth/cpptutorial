@@ -151,7 +151,41 @@ Again, inclusion will be described in greater detail later (chapter \ref{subsec:
 Now for your exercise in this section:
 Create a programm that prints \afz{4.2 times 10 is 42!}.
 
-If you are unsure about variables in C++,
+If you are unsure about variables in \cpp,
 you can look into \ref{subsec:memory:variables}.
 
 A sample implementation is given in \texttt{examples/chapter0/output.cc}.
+
+
+\subsubsection{cin}
+\label{subsubsec:intro:io:cin}
+
+Loading variables into a program in \cpp is as easy and extensible as printing them out.
+To load variables, we can use the \cppcode{cin} object.
+To use it, we can initialise variables in a function,
+and then shift the values from cin into the variables.
+This might seem very irritating at first,
+but can improve code readability very .
+An example is given here:
+
+\begin{c++code}
+int a, b;
+std::cin >> a >> b;
+\end{c++code}
+
+As you can already see in this example, we again are able to cascade \cppcode{cin}.
+\cpp is pretty clever and splits the input in such a way
+that a and b are reasonably filled.
+
+In your exercise for this short section,
+we will extend the program form section \ref{subsubsec:intro:io:cout}.
+Load a double and an int value and multiply them.
+Your program output should look something like this
+( << at the beginning of a line symbolises an input and must not be entered into your little, simple program):
+\begin{consolecode}
+$ ./input
+What variables do you want to multiply? enter a double and an int.
+<< 3.5 4
+3.5 times 4 is 14!
+$
+\end{consolecode}
