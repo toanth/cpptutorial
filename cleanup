@@ -16,4 +16,5 @@ find . -type f -name '*.synctex.gz(busy)' -exec rm -f {} ';'
 find . -type f -name '*.toc' -exec rm -f {} ';'
 find . -type f -name '*.vrb' -exec rm -f {} ';'
 find . -type d -name '_minted-*' -exec rm -rf {} ';'
-find . -type f -name '*.o' -exec rm -rf {} \;
+find . -type f -name '*.o' -exec rm -f {} \;
+find . -type f -name '*.html' -exec rm -f {} \;
