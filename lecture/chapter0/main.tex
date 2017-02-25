@@ -161,11 +161,13 @@ A sample implementation is given in \texttt{examples/chapter0/output.cc}.
 \label{subsubsec:intro:io:cin}
 
 Loading variables into a program in \cpp is as easy and extensible as printing them out.
-To load variables, we can use the \cppcode{cin} object.
-To use it, we can initialise variables in a function,
+To load variables, we can use the \cppcode{cin} object:
+We initialise variables,
 and then shift the values from cin into the variables.
-This might seem very irritating at first,
-but can improve code readability very .
+This might seem irritating at first,
+but can improve code readability, while providing extensibility.
+For a more technical description, of this process,
+refer to chapter \ref{sec:References}
 An example is given here:
 
 \begin{c++code}
