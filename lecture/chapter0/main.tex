@@ -193,3 +193,51 @@ $
 \end{consolecode}
 
 As before, a demonstration can be found in \texttt{examples/chapter0/input.cc}
+
+
+\subsubsection{Arithmetics}
+\label{subsubsec:intro:io:arithmetics}
+
+To enable you to write simple, but complete \cpp-programs,
+we will close this chapter with a little arithmetics and control options.
+First, we need arithmetic operators, where \cpp\ offers four,
+\cppcode{+}, \cppcode{-}, \cppcode{*} and \cppcode{/}.
+We will also need some logical operators,
+comparison on equality \cppcode{==} and \cppcode{!=}
+as well as on an order \cppcode{<} and \cppcode{>}.
+The language actually offers a lot more operators,
+but they will be discussed in a later chapter \ref{subsubsec:op_control:ops}
+
+The more important thing are control structures.
+We will discuss the basic three here,
+but advanced constructs like \cppcode{for}each-loops \ref{subsubsec:op_control:foreach} and
+\cppcode{goto}s\footnote{yes, they will be featured here, because sometime you will find they come in handy} \ref{subsubsec:op_control:goto}
+will be discussed later.
+
+These basic three are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
+To understand them, we need an important feature of as well \clang as \cpp:
+\cppcode{int}-to-\cppcode{bool}-conversion.
+Both languages assume that an \cppcode{int} indicates \cppcode{false} exactly if it equals 0 (\cppcode{== 0}).
+\clang, for that reason, does not even have a boolean type.
+Our first simple programs will not need \cppcode{bool}s either,
+we will stick to \cppcode{int} and \cppcode{double}.
+
+\paragraph{\cppcode{if} clauses}
+
+In \cpp, \cppcode{if}s have the following syntax:
+\begin{c++code}
+if(clause) {
+    // what happens if clause is true
+} else {
+    // and what happens if not
+}
+\end{c++code}
+As you might know from other languages,
+your can strip the if clause of everything behind the else,
+and you can also leave out the curly brackets if you write only one statement.
+A statement is a block of code terminated by a semicolon \cppcode{;}.
+
+As we learned above, the clause can be everything that can be
+\afz{contextually converted to bool}\footnote{sometimes \cpp is full of definitions, that have an easy and a hard description, like maths},
+therefore everything, that is an int.
+
