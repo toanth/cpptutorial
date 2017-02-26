@@ -18,4 +18,6 @@ int main() {
         if(operation == '/')
             std::cout << first_operand / second_operand  << "\n";
     }
+
+    return 0;
 }
