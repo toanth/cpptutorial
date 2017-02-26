@@ -220,7 +220,11 @@ To understand them, we need an important feature of as well \clang as \cpp:
 Both languages assume that an \cppcode{int} indicates \cppcode{false} exactly if it equals 0 (\cppcode{== 0}).
 \clang, for that reason, does not even have a boolean type.
 Our first simple programs will not need \cppcode{bool}s either,
-we will stick to \cppcode{int} and \cppcode{double}.
+we will stick to \cppcode{int}, \cppcode{char} and \cppcode{double}.
+\cppcode{char}s are very versatile data types,
+but we will use them in their classical form,
+to represent letters respectively characters.
+
 
 \paragraph{\cppcode{if} clauses}
 
