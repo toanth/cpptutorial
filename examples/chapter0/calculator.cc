@@ -16,11 +16,11 @@ int main() {
         // then we execute the respective operation
         if(operation == '+')
             std::cout << first_operand + second_operand  << "\n";
-        if(operation == '-')
+        else if(operation == '-') // we can put an if directly after an else , to shorten our code
             std::cout << first_operand - second_operand  << "\n";
-        if(operation == '*')
+        else if(operation == '*')
             std::cout << first_operand * second_operand  << "\n";
-        if(operation == '/')
+        else if(operation == '/')
             std::cout << first_operand / second_operand  << "\n";
     }
 
