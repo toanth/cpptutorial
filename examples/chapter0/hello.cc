@@ -1,3 +1,7 @@
+/*! \file hello.cc
+ * prints out "Hello World!"
+ */
+
 #include <iostream>
 
 int main() {

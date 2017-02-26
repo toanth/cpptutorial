@@ -1,3 +1,7 @@
+/*! \file output.cc
+ * prints out "4.2 times 10 is 42!"
+ */
+
 #include <iostream>
 
 int main() {

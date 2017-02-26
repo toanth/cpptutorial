@@ -1,3 +1,7 @@
+/*! \file calculator.cc
+ * implements a simple calculator
+ */
+
 #include <iostream>
 
 

@@ -1,3 +1,7 @@
+/*! \file input.cc
+ * reads to variables, multiplies them and prints the result
+ */
+
 #include <iostream>
 
 int main() {
