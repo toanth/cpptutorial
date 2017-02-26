@@ -230,8 +230,8 @@ to represent letters respectively characters.
 
 In \cpp, \cppcode{if}s have the following syntax:
 \begin{c++code}
-if(clause) {
-    // what happens if clause is true
+if(condition) {
+    // what happens if condition is true
 } else {
     // and what happens if not
 }
@@ -241,7 +241,7 @@ your can strip the if clause of everything behind the else,
 and you can also leave out the curly brackets if you write only one statement.
 A statement is a block of code terminated by a semicolon \cppcode{;}.
 
-As we learned above, the clause can be everything that can be
+As we learned above, the condition can be everything that can be
 \afz{contextually converted to bool}\footnote{sometimes \cpp is full of definitions, that have an easy and a hard description, like maths},
 therefore everything, that is an int.
 
