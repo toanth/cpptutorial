@@ -144,7 +144,8 @@ which is in depth described in chapter \ref{subsec:structure:namespace}.
 For the moment we just write it in front of the names that need it.
 
 To get our program to compile, a last step is needed.
-We need to \mintinline{C++}{#include} the iostream file.
+We need to \mintinline{C++}{#include} the iostream file,
+which contains everything we need for IO, like the \cppcode{cout} object.
 We therefore write \mintinline{C++}{#include <iostream>} at the beginning of our code.
 Again, inclusion will be described in greater detail later (chapter \ref{subsec:structure:include}).
 
@@ -167,7 +168,9 @@ and then shift the values from \cppcode{cin} into the variables.
 This might seem irritating at first,
 but can improve code readability, while providing extensibility.
 For a more technical description, of this process,
-refer to chapter \ref{sec:References}
+refer to chapter \ref{sec:References}.
+Right now, it is important to know that \cppcode{cin} reads user input until it
+encounters a newline (i.e. until the user presses the \afz{enter} key).
 An example is given here:
 
 \begin{c++code}
@@ -175,6 +178,8 @@ int a, b;
 std::cin >> a >> b;
 \end{c++code}
 
+Note that the direction of the shift goes from \cppcode{cin} into the variables,
+the reverse direction of the shift used to output something to \cppcode{cout}.
 As you can already see in this example, we again are able to cascade \cppcode{cin}.
 \cpp{} is pretty clever and splits the input in such a way
 that a and b are reasonably filled.
@@ -183,7 +188,7 @@ In your exercise for this short section,
 we will extend the program form section \ref{subsubsec:intro:io:cout}.
 Load a double and an int value and multiply them.
 Your program output should look something like this
-( \cppcode{<<} at the beginning of a line symbolises an input and must not be entered into your little, simple program):
+( \cppcode{<<} at the beginning of a line symbolises an input and should not be entered into your simple program):
 \begin{consolecode}
 $ ./input
 What variables do you want to multiply? enter a double and an int.
@@ -208,14 +213,15 @@ as well as on an order \cppcode{<} and \cppcode{>}.
 The language actually offers a lot more operators,
 but they will be discussed in a later chapter \ref{subsubsec:op_control:ops}
 
-The more important thing are control structures.
+The more important things are control structures.
 We will discuss the basic three here,
 but advanced constructs like \cppcode{for}each-loops \ref{subsubsec:op_control:foreach} and
-\cppcode{goto}s\footnote{yes, they will be featured here, because sometime you will find they come in handy} \ref{subsubsec:op_control:goto}
+\cppcode{goto}s\footnote{yes, they will be featured here, because sometimes you might find they could come in handy} \ref{subsubsec:op_control:goto}
 will be discussed later.
 
 These basic three are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
-To understand them, we need an important feature of as well \clang{} as \cpp:
+Although they largely work as in other C-like languages such as C or Java, 
+to understand them, we need to understand an important\footnote{but not uncontroversial} feature of \clang{} as well as \cpp:
 \cppcode{int}-to-\cppcode{bool}-conversion.
 Both languages assume that an \cppcode{int} indicates \cppcode{false} exactly if it equals 0 (\cppcode{== 0}).
 \clang, for that reason, does not even have a boolean type.
@@ -241,13 +247,13 @@ if(condition) {
 }
 \end{c++code}
 As you might know from other languages,
-your can strip the if clause of everything behind the curly brackets in front of the else,
+you can strip the if clause of everything behind the curly brackets in front of the else, \textcolor{red}{was soll das heißen?}
 and you can also leave out the curly brackets if you write only one statement.
 A statement is a block of code terminated by a semicolon \cppcode{;}.
 
 As we learned above, the condition can be everything that can be
-\afz{contextually converted to bool}\footnote{sometimes \cpp is full of definitions, that have an easy and a hard description, like maths},
-therefore everything, that is an int.
+\afz{contextually converted to bool}\footnote{sometimes \cpp is full of definitions that have an easy and a hard description, like maths},
+therefore everything that is an int.
 
 \paragraph{\cppcode{while} loop}
 
@@ -261,10 +267,10 @@ It is pretty self-explanatory how this loop works.
 As you might have guessed,
 it is also possible to leave away the curly brackets if you do not need them.
 
-Obviously, as we learned that \cppcode{1} means \cppcode{true}
-(actually, it even holds that \cppcode{1 == true} when (implicitely) casted to int).
-Therefore, we can write a pretty short infinite loop:\\
-\cppcode{while(1);}. But, as will learn shortly, this is not even the shortest way to write an infinite loop.
+Since we learned that \cppcode{1} gets converted to \cppcode{true}
+(actually, it even holds that \cppcode{1 == true}, beacuse \cppcode{true} gets (implicitely) casted to the int value 1), 
+we can write a pretty short infinite loop:\\
+\cppcode{while(1);}.\footnote{But, as will learn shortly, this is not even the shortest way to write an infinite loop.}
 If you should ever be stuck in such a loop,
 you can terminate your programm using the \console{Ctrl+c}\footnote{\console{Strg+c} on german keyboards} key combination.
 
@@ -282,7 +288,7 @@ We will now discuss these tree sections in detail:
 \texttt{initialization}: you can declare and define variables here and/or assign them.\\
 Examples: \cppcode{int i;}, \cppcode{int i = 0, j = 5;} or \cppcode{k = 0.5;} (assume k is of type \cppcode{double})
 
-\texttt{loop\_end\_statement}: Code that is executed at the end of every loop,
+\texttt{loop\_end\_statement}: Code that is executed at the end of every loop iteration,
 usually \cppcode{++i} or \cppcode{i += n}, but can be practically everything;
 
 \texttt{condition}: contains an expression that can be converted to bool.
@@ -293,9 +299,10 @@ Examples (uses operators we will discuss later, but therefore the examples will 
 
 Use a loop to handle all least significant zero bits of a register in a particular way:
 (The first section of the condition terminates the loop at the maximum reachable size of the bit)
+\textcolor{red}{zu kompliziert und falsch, für i = 0 wird um einen negativen Betrag geshifted}
 \begin{c++code}
 for(i = 0, j = register_value();
-        (1 << (i-1)) == (1<< ((sizeof(int)<<3) -1)) || (1 << i) & j; ++i) {
+        (1 << (i-1)) == (1 << ((sizeof(int)<<3) -1)) || (1 << i) & j; ++i) {
     // do something with the registers bits
 }
 \end{c++code}
@@ -347,5 +354,5 @@ This first (or correcter zeroth) chapter will be no exception:
     \item improve output formatting
     \item add more operators (for example the power)
     \item use other types
-    \item notify if the input was not recognized
+    \item notify if the input was not recognized \textcolor{red}{wurde hier gar nicht behandelt}
 \end{itemize}
