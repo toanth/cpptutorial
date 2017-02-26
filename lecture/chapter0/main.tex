@@ -245,3 +245,92 @@ As we learned above, the condition can be everything that can be
 \afz{contextually converted to bool}\footnote{sometimes \cpp is full of definitions, that have an easy and a hard description, like maths},
 therefore everything, that is an int.
 
+\paragraph{\cppcode{while} loop}
+
+The next control structure we will need to learn is the simple loop:
+\begin{c++code}
+while(condition) {
+    // what is done when condition is true
+}
+\end{c++code}
+It is pretty self-explanatory how this loop works.
+As you might have guessed,
+it is also possible to leave away the curly brackets if you do not need them.
+
+Obviously, as we learned that \cppcode{1} means \cppcode{true}
+(actually, it even holds that \cppcode{1 == true} when (implicitely) casted to int).
+Therefore, we can write a pretty short infinite loop:\\
+\cppcode{while(1);}. As will learn shortly, this is not the shortest way to write an infinite loop.
+If you should ever be stuck in such a loop,
+you can terminate your programm using the \mintinline{console}{Ctrl+c}\footnote{\mintinline{console}{Strg+c} on german keyboards} key combination.
+
+\paragraph{\cppcode{for} loop}
+
+This leads us to the last control structure, the \cppcode{for} loop.
+It consists of four different blocks, that look like this:
+\begin{c++code}
+for(initialization; condition; loop\_end\_statement) {
+    // what is done when condition is true
+}
+\end{c++code}
+We will now discuss these tree sections in detail:
+
+\texttt{initialization}: you can declare and define variables here and/or assign them.\\
+Examples: \cppcode{int i;}, \cppcode{int i = 0, j = 5;} or \cppcode{k = 0.5;} (assume k is of type \cppcode{double})
+
+\texttt{loop\_end\_statement}: Code that is executed at the end of every loop,
+usually \cppcode{++i} or \cppcode{i += n}, but can be practically everything;
+
+\texttt{condition}: contains an expression that can be converted to bool.
+There is an usual programming style,
+that uses \cppcode{i < n;} (n is some expression that tells when the loop shall end) here,
+but you can get creative\dots
+Examples (uses operators we will discuss later, but therefore the examples will be explained):
+
+Use a loop to handle all least significant zero bits of a register in a particular way:
+(The first section of the condition terminates the loop at the maximum reachable size of the bit)
+\begin{c++code}
+for(i = 0, j = register_value();
+        (1 << (i-1)) == (1<< ((sizeof(int)<<3) -1)) || (1 << i) & j; ++i) {
+    // do something with the registers bits
+}
+\end{c++code}
+Use a for loop to count steps until some action has finished 
+\begin{c++code}
+for(count = 0; check_condition(); ++count)
+    ;
+\end{c++code}
+
+And now for the promised short loop:
+
+As usual, it is possible to get rid of the curly brackets and switch them out with a semicolon;
+but we can also leave \texttt{initialization}, \texttt{condition} and \texttt{loop\_end\_statement} empty,
+and with an empty condition, \cpp just assumed you meant \cppcode{true}, and the loop is continued.
+
+This makes us count: \afz{\cppcode{while(1);}}: 9 characters; \afz{\cppcode{for(;;);}}\footnote{even works in java}: 8 characters.
+
+After we have completed these steps, we can now get to our exercise for this section:
+A basic calculator. you will read an int, a char and a double,
+where the char can either be \cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} or a character to quit the program.
+For this purpose, the demo implementation uses the \afz{q} character.
+The program will then calculate $op1\otimes{}op2$, with $\otimes\in{+,-,\cdot,/}$.
+
+As usual, a demo implementation can be found at \texttt{examples/chapter0/calculator.cc}
+
+The author of this document is a huge fan of learning by doing and therefore encourages you
+to experiment with the language features you have just learned.
+For this reason, at the end of each chapter a few hints and suggestions will be made
+on how to extend the programming project of the respective chapter.
+Obviously, those exercises will not have solutions, but you will hopefully figure it out,
+or continue with the next chapter.
+This first (or correcter zeroth) chapter will be no exception:
+
+
+\textbf{Possible extensions}:
+\begin{itemize}
+    \item give the program a memory, in a way that you can access the result of the last calculation by special commands
+    \item make your programm count and output the number of steps
+    \item improve output formatting
+    \item add more operators (for example the power)
+    \item use other types
+\end{itemize}
