@@ -220,7 +220,7 @@ but advanced constructs like \cppcode{for}each-loops \ref{subsubsec:op_control:f
 will be discussed later.
 
 These basic three are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
-Although they largely work as in other C-like languages such as C or Java, 
+Although they largely work as in other C-like languages such as C or Java,
 to understand them, we need to understand an important\footnote{but not uncontroversial} feature of \clang{} as well as \cpp:
 \cppcode{int}-to-\cppcode{bool}-conversion.
 Both languages assume that an \cppcode{int} indicates \cppcode{false} exactly if it equals 0 (\cppcode{== 0}).
@@ -247,8 +247,8 @@ if(condition) {
 }
 \end{c++code}
 As you might know from other languages,
-you can strip the if clause of everything behind the curly brackets in front of the else, \textcolor{red}{was soll das heißen?}
-and you can also leave out the curly brackets if you write only one statement.
+you can leave aside the block beginning with the else,
+as well as the curly brackets framing the block if you only write one statement.
 A statement is a block of code terminated by a semicolon \cppcode{;}.
 
 As we learned above, the condition can be everything that can be
@@ -268,7 +268,7 @@ As you might have guessed,
 it is also possible to leave away the curly brackets if you do not need them.
 
 Since we learned that \cppcode{1} gets converted to \cppcode{true}
-(actually, it even holds that \cppcode{1 == true}, beacuse \cppcode{true} gets (implicitely) casted to the int value 1), 
+(actually, it even holds that \cppcode{1 == true}, because \cppcode{true} gets (implicitely) casted to the int value 1),
 we can write a pretty short infinite loop:\\
 \cppcode{while(1);}.\footnote{But, as will learn shortly, this is not even the shortest way to write an infinite loop.}
 If you should ever be stuck in such a loop,
@@ -295,17 +295,8 @@ usually \cppcode{++i} or \cppcode{i += n}, but can be practically everything;
 There is an usual programming style,
 that uses \cppcode{i < n;} (n is some expression that tells when the loop shall end) here,
 but you can get creative\dots
-Examples (uses operators we will discuss later, but therefore the examples will be explained):
+A liitle example, that has no body:
 
-Use a loop to handle all least significant zero bits of a register in a particular way:
-(The first section of the condition terminates the loop at the maximum reachable size of the bit)
-\textcolor{red}{zu kompliziert und falsch, für i = 0 wird um einen negativen Betrag geshifted}
-\begin{c++code}
-for(i = 0, j = register_value();
-        (1 << (i-1)) == (1 << ((sizeof(int)<<3) -1)) || (1 << i) & j; ++i) {
-    // do something with the registers bits
-}
-\end{c++code}
 Use a for loop to count steps until some action has finished 
 \begin{c++code}
 for(count = 0; check_condition(); ++count)
@@ -354,5 +345,5 @@ This first (or correcter zeroth) chapter will be no exception:
     \item improve output formatting
     \item add more operators (for example the power)
     \item use other types
-    \item notify if the input was not recognized \textcolor{red}{wurde hier gar nicht behandelt}
+    \item notify if the input was not recognized, \footnote{Hint: What happens in the last else?}
 \end{itemize}
