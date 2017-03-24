@@ -26,6 +26,16 @@ but please add needed packages for other distributions or otherwise needed packa
 - latex-science
 - minted
 
+#### ubuntu
+
+- texlive-base
+- texlive-extra-utils
+- texlive-lang-english
+- texlive-math-extra
+- latexmk
+- texlive-science
+- pygmentize
+
 
 ### Known needed other packages
 Compiler: [gcc](https://gcc.gnu.org/) or [clang++](https://clang.llvm.org/) are recommended here
