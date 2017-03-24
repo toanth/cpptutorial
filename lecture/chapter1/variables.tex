@@ -1,2 +1,101 @@
 \subsection{Variables}
 \label{subsec:mem:vars}
+
+Variables are a fundamental part of most commonly used programming languages.
+They can be used to store data in them,
+for example numbers like \cppcode{1} or \cppcode{42},
+names like \cppcode{"C++"}, or conditions\footnote{that is absolutely \cppcode{true}}.
+These variables must be stored in an area, usually called the memory of your computer.
+One of the greatest pitfalls when learning \cpp{} is not understanding how this is implemented,
+as this may lead to very hard to find bugs in your software.
+
+Therefore, we will introduce two mayor concepts of modern day programming,
+the \textit{type of a variable} and the so-called \textit{stack}.
+
+As you can imagine, when we want to store a variable,
+we need some space in your memory,
+but that is not sufficient.
+When we store something in our memory,
+we also need to tell the compiler on how to interpret the value,
+and how to do calculations on it.
+Look at the following example, of some data:\\
+\cppcode{0x6578'616D'706C'650A}\footnote{the \cppcode{0x} makes it hexadecimal,
+	and the \cppcode{'} are just markers to improve readability,
+	without altering the data}
+
+This hexadecimal number can now be interpreted in several ways,
+obviously as a hexadecimal number, as a \afz{big} decimal number representing $7311701117701481738$,
+as two \afz{smaller} numbers representing $1702388077$ and $1886151946$ or as a set of
+ASCII\footnote{\url{https://en.wikipedia.org/wiki/ASCII}} characters,
+representing \textit{example}, ended with a newline.
+
+To allow the computer, and also yourself, to understand what the code should do,
+a concept, called \textit{types} is introduced.
+Types themselves are not used,
+but instead variables of a type are created.
+The distinction between a type and a variable is very important:
+A type describes what can be done with a certain variable of that type,
+how the variable looks like in your memory and how big it is,
+and the variable is an instance of a type
+that is used to do some actual behaviour of your program.
+
+As \cpp{} is an object-oriented language,
+types are very important,
+and much time of this tutorial will be spent on describing
+how much can be done with them and how their behaviour can be altered.
+
+We have now learned how we can tell the computer
+how some space in memory shall be interpreted,
+we left another important question:
+Where are the variables stored in memory?
+
+In the introductory chapter,
+the sample implementations showed that
+we can just write a variable somewhere in our code,
+and the compiler will recognize it and lets us use it.
+These variables are stored in a memory section called the \textit{stack}.
+For now, you can imagine it as an area where you can write the variables,
+and the computer manages it for you.
+Actually, that is pretty much what happens,
+the only mayor extension to this model will be discussed in chapter \ref{subsec:funct:stack},
+where the function stack will be introduced.
+
+Now that we learned what a stack is,
+we will want to use it.
+This is pretty easy, we write a type,
+followed by a name we want to give our newly created variable:
+\cppcode{NAME_OF_TYPE VARIABLE_NAME;}.
+The names in this example are written in capital letters,
+to mark a naming template you can fill your own names, types etc into.
+
+This is a convention that will be used throughout this tutorial.
+Talking about convention,
+we will stick to the one introduced by the \cpp-standard library,
+in writing pretty much everything in lower case\footnote{this
+	is pretty conversial in the community,
+	so be prepared to adapt to other conventions when working with other groups}.
+As usual, exceptions are introduced when needed,
+but will be described,
+and the sample solutions will stick to the convention described here.
+
+Additional to defining a variable as shown above,
+we can also initialize it when we define it,
+by assigning a value like this
+\\\cppcode{NAME_OF_TYPE VARIABLE_NAME = INITIAL_VALUE;},
+but also by writing it in parenthesis or curly brackets,
+\\\cppcode{NAME_OF_TYPE VARIABLE_NAME(INITIAL_VALUE);} and
+\\\cppcode{NAME_OF_TYPE VARIABLE_NAME{INITIAL_VALUE};}.
+Actually, since \cpp-11, curly brackets are the preferred way,
+as described in chapter \ref{subsec:basic_OOP:construct},
+but the other two ways are commonly used and not bad.
+
+
+As this is more an introductory chapter,
+the exercise for this chapter will be relatively small:
+Create three integer variables of type \cppcode{int}{} on the stack,
+initialize them with values using the three ways you have learned,
+and print them out using the \cppcode{std::cout}
+object that was discussed in chapter \ref{subsubsec:intro:io:cout}.
+\footnote{The solution can be found at the respective folder in examples, but from now on,
+	the note referencing it will be left out except if something unusual happens,
+	e.g. a solution spanning multiple files.}
