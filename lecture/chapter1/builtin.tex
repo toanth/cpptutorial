@@ -25,7 +25,7 @@ As you can see in the example code, you can (in theory) not know sizeof (int), a
 
 \subsubsection{Integer}
 
-\subsubsubsection{Signed vs Unsigned}
+\paragraph{Signed vs Unsigned}
 
 Integer types represent either natural or whole numbers. To distinguish between them, there is a special keyword: \cppcode{unsigned}.
 Writing \cppcode {unsigned} in front of an integer type means that it can now only represent numbers that are non-negative, i.e. 0 or greater.
@@ -34,7 +34,7 @@ Writing both \cppcode{signed} and \cppcode{unsigned} is an error; not writing an
 Both \cppcode{signed} and \cppcode{unsigned} do not change the size of the type they are referring to, only the range of numbers it can represent.
 To help you understand the difference, here is an example:
 
-\subsubsubsection{bit representation example}
+\paragraph{bit representation example}
 Imagine that \cppcode{unsigned char} does indeed consist of 8 bits. in this case, the number of possible combinations are 2 to the power of bits in an unsigned char, which is $2^8$, which is 256.
 So can we express 256 in an unsigned char?
 Sadly, the answer is no, because we also have to be able to represent the 0. Of the 256 different combinations, one combination (the case where all bits are zero \footnote{this is not actually mandated by the standard, but unless you are paranoid you can safely assume this to be the case on every real architecture}) represents zero, and the remaining 255 combinations represent the numbers 1 to 255.
@@ -43,7 +43,7 @@ This explains the range of valid numbers: because we use one bit to represent th
 
 More generally, an integer type with n bits can represent the numbers from 0 to $2^n-1$ if it unsigned, or from $-2^(n-1)$ to $2^(n-1)-1$ if it is signed.
 
-\subsubsubsection{Different sized integer types}
+\paragraph{Different sized integer types}
 As you already know, the smallest integer types are \cppcode{char}, \cppcode{unsigned char}, and \cppcode{signed char}. They are required to be at least 8 bits in size, so they can store at least 256 different values.
 Although \cppcode{char}s are mostly used to represent ASCII characters (hence the name), they are only integer types from the compiler's point of view; you will learn more about character representation in \chapter???.
 
@@ -57,15 +57,17 @@ If you assign a number to a variable of unsigned type that is out of the range o
 Assigning a value that is out of bounds to a signed type is undefined behaviour.
 
 
-\subsubsection{Floatin Point}
-Because it often necessary to represent rational numbers as well as integers, \cpp (like almost every other successfull language) offers floating point types, known as \cppcode{float} and \cppcode{double}. Explaining exactly how floating point numbers work is beyond the scope of this tutorial, but you should be aware of the general problems with floating points: 
+\subsubsection{Floating Point}
+Because it often necessary to represent rational numbers as well as integers, \cpp (like almost every other successful language) offers floating point types, known as \cppcode{float} and \cppcode{double}. Explaining exactly how floating point numbers work is beyond the scope of this tutorial, but you should be aware of the general problems with floating points:
+
 \begin{enumerate}
 \item They are imprecise. Not every number can be represented, in that case the number will be rounded to the nearest representable number. If two numbers are too close together (relative to their distance from zero), they will be represented as the same number.
-\item They should not be compared using == and !=. Due to the precission deficit, equations that are mathematically identical can lead to close but defferent results, so comparison shold be done by comparing the difference of two floating point values against a small epsilon.
+\item They should not be compared using == and !=. Due to the precision deficit, equations that are mathematically identical can lead to close but different results, so comparison should be done by comparing the difference of two floating point values against h small epsilon.
+\item The precision deficit  tends to grow: the more the value of the variable is used in calculations that reassign the variable, the greater the error.
 \item They do not fulfill the rule of associativity. This means, that given floating point numbers a, b, c, $a * (b * c)$ may be different from $(a * b) * c$. (The same holds true for $+$ instead of $*$.)
 \item For the same reasons, they do not fulfill the rule of transitivity.
-
 \end{enumerate}
-TODO: Expand
+
+\cppcode{float} 
 
 TODO: bool, numeric_limits, c++17 std::byte
