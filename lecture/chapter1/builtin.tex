@@ -15,11 +15,12 @@ writing \cppcode{sizeof} in front of a type gives you the size of this type, in 
 You should enclose the argument of \cppcode{sizeof} in parenthesis, although for some reason this is only necessary for types, not variables. \footnote{It is also possible to apply \cppcode{sizeof} to expressions such as \cppcode{6 * 9}, but we will not discuss this further here, see chapter \ref{irgendwo in Kuriositäten: sizeof zur TMP in C++98.}}
 \cppcode{sizeof} will return 1 for the smallest expressable type of the computer's architecture, which is always the type \cppcode{char}. On most architectures, this is a \textit{byte}, or 8 \textit{bit}s. More about this type later in the chapter. Example:
 
-\begin{c++code*}{texcomments}
-	char c = sizeof (char); // sizeof(char) returns 1
-	int i = sizeof (c); // sizeof(c) is the same as sizeof(char), or sizeof c (which you should probably avoid writing)
-	int j = sizeof (i); // not defined by the \cpp{} standard
-\end{c++code*}
+\begin{c++code}
+    char c = sizeof (char); // sizeof(char) returns 1
+    int i = sizeof (c); // sizeof(c) is the same as sizeof(char),
+        // or sizeof c (which you should probably avoid writing)
+    int j = sizeof (i); // not defined by the C++ standard
+\end{c++code}
 
 As you can see in the example code, you can (in theory) not know sizeof (int), although the standard makes some guarantees, which will be listed for each type when it is explained in greater detail below. Now to the most important family of types:
 
