@@ -11,7 +11,7 @@ All built-in types have implementation-defined size, meaning that you can not be
 
 \subsubsection{sizeof}
 To help fix this problem, there is one important keyword that you should know about \footnote{even though its use in idiomatic \cpp is farely rare}: \cppcode{sizeof}.
-writing \cppcode{sizeof} in front of a type gives you the size of this type, in front of a variable it gives you the size of the variable's type (which is, of course, the size that this variable takes in memory).
+Writing \cppcode{sizeof} in front of a type gives you the size of this type, in front of a variable it gives you the size of the variable's type (which is, of course, the size that this variable takes in memory).
 You should enclose the argument of \cppcode{sizeof} in paranteses, although for some reason this is only necessary for types, not variables. \footnote{It is also possible to apply \cppcode{sizeof} to expressions such as \cppcode{6 * 9}, but we will not discuss this further here, see \chapter irgendwo in Kuriositäten: sizeof zur TMP in C++98.}
 \cppcode{sizeof} will return 1 for the smallest expressable type of the computer's architecture, which is always the type cppcode{char}. On most architectures, this is a \italic{byte}, or 8 \italic{bit}s. More about this type later in the chapter. Example:
 
@@ -68,6 +68,23 @@ Because it often necessary to represent rational numbers as well as integers, \c
 \item For the same reasons, they do not fulfill the rule of transitivity.
 \end{enumerate}
 
-\cppcode{float} 
+\cppcode{float} usually implements the IEEE standard for 32 bit floating points, \cppcode{double} usually implements the IEEE standard for 64 bit numbers.
+Because most of the extra bits in \cppcode{double} are used to increase precision, you should almost always use double instead of float to help minimize the problems listed above.
+
+\subsubsection{bool}
+Boolean values (represented by the type \cppcode{bool}) are used in conditions and can represent two different values, \cppcode{true} and \cppcode{false}.
+They are usually used in conditions.
+Example:
+\cppcode{
+	bool b = true;
+	if (b) {
+		// this will get executed
+	} else {
+		// this will not
+	}
+}
+You will learn more about conditions later, in chapter \ref{retake on ifs}.
+Note that although one single bit would be sufficient to represent a \cppcode{bool}, they are as least as great as a char, i.e. 8 bits.
+In general, every built-in numeric type can be implicitly converted to \cppcode{bool}: A value equal to zero becomes \cppcode{false}, every other value becomes \cppcode{true}.
 
 TODO: bool, numeric_limits, c++17 std::byte
