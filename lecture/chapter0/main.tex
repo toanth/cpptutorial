@@ -86,10 +86,10 @@ and it is a simple compiler, it sees an \cpp-file, it calls it \texttt{a.out}. V
 To avoid this in the future, we will now specify some options that help us with the compilation.
 These are \texttt{-Wall -Wextra} (some warnings), \texttt{-std=c++14} (modern \cpp) and \texttt{-o PROGRAMMPREFIX}\footnote{Applies to g++, too} (output name).
 This makes our compiler call \\
-\console{$ clang++ -Wall -Wextra -std=c++11 -o hello hello.cc}.
+\console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cc}.
 We now have three files in our folder
 \begin{consolecode}
-$ clang++ -Wall -Wextra -std=c++11 -o hello hello.cc
+$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cc
 $ ls
 a.out  hello  hello.cc
 $ rm a.out # remove this artefact
