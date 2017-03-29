@@ -1,0 +1,1423 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"by",
+				"by_assignment"
+			],
+			[
+				"in",
+				"initial"
+			],
+			[
+				"e",
+				"else"
+			],
+			[
+				"ma",
+				"matr"
+			],
+			[
+				"c",
+				"cout"
+			],
+			[
+				"a",
+				"argc"
+			],
+			[
+				"re",
+				"recursive"
+			],
+			[
+				"s",
+				"std"
+			],
+			[
+				"i",
+				"initialized_by_parenthesis"
+			],
+			[
+				"v",
+				"variable"
+			],
+			[
+				"ca",
+				"cache"
+			],
+			[
+				"p",
+				"public"
+			],
+			[
+				"m",
+				"main\tmain()"
+			],
+			[
+				"g",
+				"getInstance"
+			],
+			[
+				"F",
+				"Fünftsemester"
+			],
+			[
+				"fS",
+				"fifthSemesterBonus"
+			],
+			[
+				"fs",
+				"fifthSemesterBonus"
+			],
+			[
+				"fi",
+				"fifthSemesterBonus"
+			],
+			[
+				"Fif",
+				"useFifthSemesterRatio"
+			],
+			[
+				"par",
+				"Pair"
+			],
+			[
+				"ge",
+				"getRight"
+			],
+			[
+				"get",
+				"getRight"
+			],
+			[
+				"pa",
+				"pair"
+			],
+			[
+				"as",
+				"assertNameIsUnique"
+			],
+			[
+				"th",
+				"throw"
+			],
+			[
+				"va",
+				"variables"
+			],
+			[
+				"w",
+				"write"
+			],
+			[
+				"en",
+				"enableLogging"
+			],
+			[
+				"add",
+				"addVar"
+			],
+			[
+				"G",
+				"GRBLinExpr"
+			],
+			[
+				"GRB",
+				"GRBLinExpr"
+			],
+			[
+				"for",
+				"fore\tfor (each)"
+			],
+			[
+				"t",
+				"throw"
+			],
+			[
+				"o",
+				"objective"
+			],
+			[
+				"stu",
+				"students"
+			],
+			[
+				"Gur",
+				"GurobiVariable"
+			],
+			[
+				"A",
+				"After"
+			],
+			[
+				"st",
+				"students"
+			],
+			[
+				"S",
+				"Student"
+			],
+			[
+				"H",
+				"HashMap"
+			],
+			[
+				"St",
+				"Student"
+			],
+			[
+				"f",
+				"function"
+			],
+			[
+				"L",
+				"LOWER"
+			],
+			[
+				"E",
+				"EXP_SCALING"
+			],
+			[
+				"stM",
+				"studentTeamMatrix"
+			],
+			[
+				"sTM",
+				"studentTeamMatrix"
+			],
+			[
+				"pr",
+				"private"
+			],
+			[
+				"mi",
+				"multiplyWith"
+			],
+			[
+				"ass",
+				"assertNotNull"
+			],
+			[
+				"Stud",
+				"students"
+			],
+			[
+				"T",
+				"Team"
+			],
+			[
+				"j",
+				"j.u\tjava.util."
+			],
+			[
+				"Te",
+				"TeamPreparation"
+			],
+			[
+				"tF",
+				"thirdFiveSemesterMap"
+			],
+			[
+				"V",
+				"VariableNamingFactory"
+			],
+			[
+				"gS",
+				"getSemesterNumber"
+			],
+			[
+				"d",
+				"dispose"
+			],
+			[
+				"B",
+				"Before"
+			],
+			[
+				"Gurob",
+				"gurobi"
+			],
+			[
+				"pse",
+				"pse"
+			],
+			[
+				"fo",
+				"for\tfor"
+			],
+			[
+				"n",
+				"null"
+			],
+			[
+				"r",
+				"ratio"
+			],
+			[
+				"tes",
+				"testAllFifth"
+			],
+			[
+				"thi",
+				"thirdSemester"
+			],
+			[
+				"gro",
+				"group-student"
+			],
+			[
+				"co",
+				"collect"
+			],
+			[
+				"Grou",
+				"GroupPrepTest"
+			],
+			[
+				"Pr",
+				"Project"
+			],
+			[
+				"tl",
+				"teamList"
+			],
+			[
+				"so",
+				"sortedList"
+			],
+			[
+				"Co",
+				"Collections"
+			],
+			[
+				"ex",
+				"exams"
+			],
+			[
+				"stud",
+				"student"
+			],
+			[
+				"u",
+				"useNoSemesterMix"
+			],
+			[
+				"uSP",
+				"useFifthSemesterPriority"
+			],
+			[
+				"us",
+				"useStudentRatings"
+			],
+			[
+				"can",
+				"cancelled"
+			],
+			[
+				"pu",
+				"public"
+			],
+			[
+				"I",
+				"IlpDistributionSolver"
+			],
+			[
+				"useS",
+				"useStudentRatings"
+			],
+			[
+				"Ilp",
+				"IlpDistributionSolver"
+			],
+			[
+				"lone",
+				"useLonelyStudentCriteria"
+			],
+			[
+				"exa",
+				"useExamPriority"
+			],
+			[
+				"studentTo",
+				"studentToTeamVarNaming"
+			],
+			[
+				"l",
+				"lonelyWeight"
+			],
+			[
+				"te",
+				"teamMinus"
+			],
+			[
+				"fu",
+				"fullTeam"
+			],
+			[
+				"cr",
+				"constantTerm"
+			],
+			[
+				"Im",
+				"ImmutablePair"
+			],
+			[
+				"sX",
+				"studentXOR"
+			],
+			[
+				"Ha",
+				"HashMap"
+			],
+			[
+				"b",
+				"bonus"
+			],
+			[
+				"ilp",
+				"ilpRemoval"
+			],
+			[
+				"getM",
+				"getMinTeamSize"
+			],
+			[
+				"eq",
+				"equalTo"
+			],
+			[
+				"de",
+				"delta"
+			],
+			[
+				"il",
+				"ilpRemoval"
+			],
+			[
+				"ps",
+				"pse"
+			],
+			[
+				"IL",
+				"IntegerLinearProgram"
+			],
+			[
+				"fin",
+				"final"
+			],
+			[
+				"Bi",
+				"BiConsumer"
+			],
+			[
+				"getMn",
+				"getMinMemberCount"
+			],
+			[
+				"se",
+				"Set"
+			],
+			[
+				"Tran",
+				"TransformationStep"
+			],
+			[
+				"Pa",
+				"Pair"
+			],
+			[
+				"to",
+				"toList"
+			],
+			[
+				"thir",
+				"thirdFifth"
+			],
+			[
+				"X",
+				"studentXORConstraint"
+			],
+			[
+				"tC",
+				"teamConstraintNaming"
+			],
+			[
+				"Va",
+				"Variable"
+			],
+			[
+				"Ar",
+				"Arrays"
+			],
+			[
+				"TS",
+				"TransformationStep"
+			],
+			[
+				"im",
+				"import"
+			],
+			[
+				"ne",
+				"neededSize"
+			],
+			[
+				"Pro",
+				"PriorityQueue"
+			],
+			[
+				"Gu",
+				"GurobiSolver"
+			],
+			[
+				"Il",
+				"IlpDistributionSolver"
+			],
+			[
+				"sol",
+				"Solver"
+			],
+			[
+				"Arr",
+				"ArrayList"
+			],
+			[
+				"PS",
+				"PSEInstance"
+			],
+			[
+				"cl",
+				"clone"
+			],
+			[
+				"gr",
+				"groupParameter"
+			],
+			[
+				"Di",
+				"DistributionSolver"
+			],
+			[
+				"po",
+				"pos"
+			]
+		]
+	},
+	"buffers":
+	[
+		{
+			"file": "lecture/chapter1/main.tex",
+			"settings":
+			{
+				"buffer_size": 461,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "lecture/chapter1/cvqualifiers.tex",
+			"settings":
+			{
+				"buffer_size": 6417,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"contents": "",
+			"file": "examples/chapter1/const_not_compiling.cc",
+			"file_size": -1,
+			"file_write_time": -1,
+			"settings":
+			{
+				"buffer_size": 0,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "examples/chapter1/const_compiling.cc",
+			"settings":
+			{
+				"buffer_size": 234,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		}
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 784.0,
+		"last_filter": "con",
+		"selected_items":
+		[
+			[
+				"con",
+				"Indentation: Convert to Spaces"
+			],
+			[
+				":W",
+				":w - Save"
+			],
+			[
+				":w",
+				":w - Save"
+			],
+			[
+				"insp",
+				"Indentation: Convert to Spaces"
+			],
+			[
+				"rot",
+				"Rot13 Selection"
+			],
+			[
+				"ssc",
+				"Set Syntax: C"
+			],
+			[
+				"conv",
+				"Indentation: Convert to Spaces"
+			],
+			[
+				":",
+				":w - Save"
+			],
+			[
+				"pci",
+				"Package Control: Install Package"
+			],
+			[
+				"subl",
+				"SublimeLinter: Enable Linter"
+			],
+			[
+				"e",
+				"Package Control: Enable Package"
+			],
+			[
+				"enabl",
+				"Package Control: Enable Package"
+			],
+			[
+				"diabl",
+				"Package Control: Disable Package"
+			],
+			[
+				"sublimeLinter",
+				"SublimeLinter: Disable Linter"
+			],
+			[
+				"disale",
+				"SublimeLinter: Disable Linter"
+			],
+			[
+				"inst",
+				"Package Control: Install Package"
+			],
+			[
+				"insta",
+				"Package Control: Install Package"
+			],
+			[
+				"pa",
+				"Package Control: Install Package"
+			],
+			[
+				"pca",
+				"Package Control: Enable Package"
+			],
+			[
+				"sssh",
+				"Set Syntax: Shell Script (Bash)"
+			],
+			[
+				"pctrl",
+				"Package Control: List Packages"
+			],
+			[
+				"packctrip",
+				"Package Control: Install Package"
+			],
+			[
+				"packctrl",
+				"Package Control: List Packages"
+			],
+			[
+				"install",
+				"Package Control: Install Package"
+			]
+		],
+		"width": 1042.0
+	},
+	"console":
+	{
+		"height": 246.0,
+		"history":
+		[
+			"import urllib.request,os,hashlib; h = 'df21e130d211cfc94d9b0905775a7c0f' + '1e3d39e33b79698005270310898eea76'; pf = 'Package Control.sublime-package'; ipp = sublime.installed_packages_path(); urllib.request.install_opener( urllib.request.build_opener( urllib.request.ProxyHandler()) ); by = urllib.request.urlopen( 'http://packagecontrol.io/' + pf.replace(' ', '%20')).read(); dh = hashlib.sha256(by).hexdigest(); print('Error validating download (got %s instead of %s), please try manual install' % (dh, h)) if dh != h else open(os.path.join( ipp, pf), 'wb' ).write(by)"
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"expanded_folders":
+	[
+		"/home/peter/Develop/cpptutorial",
+		"/home/peter/Develop/cpptutorial/examples",
+		"/home/peter/Develop/cpptutorial/examples/chapter0",
+		"/home/peter/Develop/cpptutorial/examples/chapter1",
+		"/home/peter/Develop/cpptutorial/lecture",
+		"/home/peter/Develop/cpptutorial/lecture/chapter0",
+		"/home/peter/Develop/cpptutorial/lecture/chapter1"
+	],
+	"file_history":
+	[
+		"/home/peter/Develop/cpptutorial/examples/chapter1/variables.cc",
+		"/home/peter/Develop/cpptutorial/examples/chapter1/loop.cc",
+		"/home/peter/Develop/cpptutorial/examples/chapter1/volatile_loop.cc",
+		"/home/peter/Develop/cpptutorial/examples/chapter0/calculator.cc",
+		"/home/peter/Develop/mathengine/matrix/cont/src/matrix/matrix_def.hdr",
+		"/home/peter/Develop/cpptutorial/examples/chapter1/volatile_loop.S",
+		"/home/peter/Develop/cpptutorial/diff.txt",
+		"/home/peter/Develop/cpptutorial/lecture/chapter1/cvqualifiers.tex",
+		"/home/peter/Develop/cpptutorial/lecture/introduction/chapterlist.tex",
+		"/home/peter/Develop/mathengine/matrix/UtilityInclude.def",
+		"/home/peter/Develop/mathengine/matrix/cont/src/Makefile.def",
+		"/home/peter/.local/share/feral-interactive/Life Is Strange/VFS/Local/My Games/Life Is Strange/LifeIsStrangeGame/Config/LifeIsStrangeEngine.ini",
+		"/home/peter/Downloads/wtf.magnet",
+		"/home/peter/Develop/mathengine/matrix/cont/impltest/matrix_equal_1.cc",
+		"/home/peter/Develop/mathengine/matrix/cont/src/Makefile.cont",
+		"/tmp/test.cc",
+		"/tmp/test.c",
+		"/tmp/test2.cc",
+		"/tmp/test3.c",
+		"/tmp/test2.c",
+		"/home/peter/Develop/cpptutorial/lecture/chapter1/tf",
+		"/home/peter/Develop/cpptutorial/lecture/chapter0/main.tex",
+		"/home/peter/Develop/cpptutorial/lecture/introduction/overview.tex",
+		"/home/peter/Develop/cpptutorial/main.tex",
+		"/home/peter/Develop/cpptutorial/lecture/introduction/chapterlist",
+		"/home/peter/Develop/cpptutorial/lecture/introduction/descr_of_document",
+		"/home/peter/Develop/cpptutorial/lecture/overview.tex",
+		"/home/peter/Develop/cpptutorial/lecture/chapter1/variables.tex",
+		"/home/peter/Develop/cpptutorial/lecture/chapter1/builtin.tex",
+		"/home/peter/Develop/cpptutorial/Settings.sty",
+		"/home/peter/Develop/cpptutorial/lecture/chapter2/main.tex",
+		"/home/peter/Develop/cpptutorial/hello",
+		"/home/peter/Develop/cpptutorial/README.md",
+		"/home/peter/Develop/cpptutorial/lecture/chapter1/main.tex",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/solver/Distribution.java",
+		"/tmp/wtf.cc",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/LonelyStudentStep.java",
+		"/tmp/help.c",
+		"/home/peter/Develop/PSE/odyssee_parent/pom.xml",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/resources/edu/kit/ipd/odyssee/solver/ilp/IlpDistributionSolver_de.properties",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/resources/edu/kit/ipd/odyssee/solver/ilp/IlpDistributionSolver_en.properties",
+		"/home/peter/Develop/PSE/odyssee_parent/generated_solution.sol",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiSolver.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiIlp.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/VariableNamingFactory.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/ThirdFifeStep.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/test/java/edu/kit/ipd/odyssee/solver/ilp/ThirdFifeTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/convert_input_csv.py",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/IlpSolverTask.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/TransformationStep.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/ilp/IntegerLinearProgram.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/test/resources/data.sql",
+		"/home/peter/Develop/PSE/odyssee_parent/GurobiSolver/gurobi/GRBModel.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/GroupPreparationStep.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/AdvantageStep.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiVariable.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiLinearTerm.java",
+		"/tmp/help.s",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/test/java/edu/kit/ipd/odyssee/solver/ilp/AdvantageTest.java",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/AuthHandlerTest.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/Fixtures.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/GhostDriverFactory.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/HttpContext.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/PrivateConstructorTest.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/RegisseurTest.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/StudentEndpointTest.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/StudentIntegrationTest.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/StudentTemplatesTest.scala",
+		"/home/peter/Develop/PSE/odyssee_test/odyssee-play/test/student/UtilTest.scala",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/test/java/edu/kit/ipd/odyssee/solver/ilp/TeamPrepTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/odyssee.sublime-project",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/pom.xml",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/pse/Project.java",
+		"/home/peter/Develop/PSE/odyssee_test/tests.txt",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/test/resources/data.sql",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/test/java/edu/kit/ipd/odyssee/solver/ilp/GreedyRMTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/TeamPreparation.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/user/Student.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/IlpDistributionSolver.java",
+		"/tmp/nadine.c.preproc",
+		"/tmp/nadine.s",
+		"/tmp/nadine.c.asm",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/GreedyRemoveStep.java",
+		"/home/peter/Develop/PSE/odyssee_test/gurobi-solver/pom.xml",
+		"/home/peter/Develop/PSE/odyssee_test/pom.xml",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiCallback.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiLinearConstraint.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/SimpleIlpSolution.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/test/java/edu/kit/ipd/odyssee/solver/ilp/TeamPrepTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/odyssee-play/build.sbt",
+		"/home/peter/Develop/PSE/odyssee_parent/model/pom.xml",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/pom.xml",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/test/java/edu/kit/ipd/odyssee/test/exam/ExamTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/test/java/edu/kit/ipd/odyssee/test/BaseModelTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/test/java/edu/kit/ipd/odyssee/test/solver/DistributionTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/test/java/edu/kit/ipd/odyssee/solver/ilp/GroupPrepTest.java",
+		"/tmp/en.wikibooks.org/wiki/X86_Assembly",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/test/java/edu/kit/ipd/odyssee/solver/ilp/GreedyRMTest.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/ilp/IlpSolution.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/test/java/edu/kit/ipd/odyssee/test/solver/ilp/GreedyRMTest.java",
+		"/home/peter/Downloads/Telegram Desktop/All.tex",
+		"/home/peter/Develop/PSE/odyssee_parent/pkgs.txt",
+		"/home/peter/Develop/PSE/odyssee_parent/local-maven-repo/README.txt",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiCallback.",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/solver/parameter/SelectableParameter.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/resources/edu/kit/ipd/odyssee/solver/greedy/GreedySolver_de.properties",
+		"/home/peter/Develop/PSE/odyssee_parent/model/resources/edu/kit/ipd/odyssee/solver/ilp/IlpDistributionSolver_de.properties",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/solver/greedy/GreedySolver.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/pse/PSEInstance.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/student/Group.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/exam/ActualExam.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/exam/ExamState.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiGenConstraint.java",
+		"/home/peter/Develop/PSE/odyssee_parent/gurobi-solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/gurobi/GurobiSOSConstraint.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/ilp/Variable.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/GroupPreparationStep.",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/NonDistributedStudentPenaltyStep.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/BasicStudentToTeamStep.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/solver/ilp/StudentRatingStep.java",
+		"/home/peter/Develop/PSE/odyssee_parent/ilp_solver/src/main/java/edu/kit/ipd/odyssee/ilp/LinearTerm.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/student/ProjectEvaluations.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/solver/parameter/BooleanParameter.java",
+		"/home/peter/convert.out",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/solver/parameter/Parameter.java",
+		"/home/peter/Downloads/Telegram Desktop/doc_2017-02-09_12-19-40.zshrc",
+		"/home/peter/browseragent.html",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/student/Semester.java",
+		"/home/peter/Develop/PSE/odyssee_parent/model/src/main/java/edu/kit/ipd/odyssee/pse/Team.java"
+	],
+	"find":
+	{
+		"height": 64.0
+	},
+	"find_in_files":
+	{
+		"height": 0.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": true,
+		"find_history":
+		[
+			"cppcode",
+			"abo.?t",
+			"abo.t",
+			"esolution",
+			"dentry",
+			"\n",
+			"abcdefghijklmnopqrstuvwyz",
+			"abcdefghijklmnopqrstuvwyz\nabcdefghijklmnopqrstuvwyz",
+			"\n",
+			"rein",
+			"*",
+			"* ",
+			"*",
+			" h ",
+			"ot",
+			"rec",
+			"c++",
+			"chapter",
+			"italic",
+			"\\cpp",
+			"\\clang",
+			"\\c",
+			"c",
+			"\\c",
+			"just",
+			"german",
+			"\\lT",
+			"lT",
+			",",
+			"{!=},\\",
+			",",
+			"lt",
+			"fifthSemesterBonus",
+			"useFifthSemesterPriority",
+			"studentDistributionBonus",
+			"useFifthSemesterRatio",
+			"andConstraint",
+			"Fifth",
+			"useFifthSemesterRatio",
+			"useFifthSemesterPriority",
+			"thirdFifthValue",
+			"thirdFifeSemesterRatio",
+			"p",
+			"name",
+			"getLeft",
+			"createConstraint",
+			"createChangeCandidateNaming",
+			"createConstraint",
+			"s_contains_",
+			"_contains_",
+			"ariable",
+			"createBinaryVariable",
+			"castToBool",
+			"_Team_-685",
+			" ",
+			"LC0",
+			"expr",
+			"multip",
+			"accumu",
+			"generateDistribution",
+			"objective",
+			".//",
+			"${project}",
+			"\"",
+			"m",
+			"ilp",
+			"java.util.Set",
+			"DoubleOperator",
+			"2006",
+			"ilpRemoval",
+			"Before",
+			"i",
+			"studentXOR",
+			"pse.getTeams()",
+			"Map",
+			"Variable",
+			"V",
+			"v",
+			"V",
+			"offset",
+			"ilpRemoval",
+			"teamConstraints",
+			"thirdVars",
+			"studentXOR",
+			"Student",
+			"Team",
+			"thirdFifth",
+			"thirdFive",
+			"thirdFifth",
+			"greedy",
+			"advanced x86",
+			"removedList",
+			"projectMap",
+			"teamlist",
+			"program",
+			"main",
+			"studentXOR",
+			"gurob",
+			"todo",
+			"t",
+			"programSupplier",
+			"DistributionSolver",
+			"edu",
+			"studentXOR",
+			"studentVariables",
+			"useStudentGroups",
+			"createConstraint",
+			"studentVars",
+			"useExamPriority",
+			"Map",
+			"studentDis",
+			"rangedParameter",
+			"rangedPara",
+			"rangedParameter",
+			"new",
+			"TransformationStep",
+			"studentVarNaming",
+			"studentVars",
+			"createILPConstraint",
+			"teamNaming",
+			"createConstraint",
+			"studentTeamList",
+			"Bonus",
+			"bonus",
+			"ilpRemoval",
+			"teamVar",
+			"teamSumVariables",
+			"i"
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": true,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"show_context": true,
+		"use_buffer2": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"selected": 3,
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "lecture/chapter1/main.tex",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 461,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								221,
+								221
+							]
+						],
+						"settings":
+						{
+							"bracket_highlighter.busy": false,
+							"bracket_highlighter.locations":
+							{
+								"close":
+								{
+								},
+								"icon":
+								{
+								},
+								"open":
+								{
+								},
+								"unmatched":
+								{
+								}
+							},
+							"bracket_highlighter.regions":
+							[
+								"bh_angle",
+								"bh_angle_center",
+								"bh_angle_open",
+								"bh_angle_close",
+								"bh_angle_content",
+								"bh_single_quote",
+								"bh_single_quote_center",
+								"bh_single_quote_open",
+								"bh_single_quote_close",
+								"bh_single_quote_content",
+								"bh_c_define",
+								"bh_c_define_center",
+								"bh_c_define_open",
+								"bh_c_define_close",
+								"bh_c_define_content",
+								"bh_default",
+								"bh_default_center",
+								"bh_default_open",
+								"bh_default_close",
+								"bh_default_content",
+								"bh_unmatched",
+								"bh_unmatched_center",
+								"bh_unmatched_open",
+								"bh_unmatched_close",
+								"bh_unmatched_content",
+								"bh_double_quote",
+								"bh_double_quote_center",
+								"bh_double_quote_open",
+								"bh_double_quote_close",
+								"bh_double_quote_content",
+								"bh_regex",
+								"bh_regex_center",
+								"bh_regex_open",
+								"bh_regex_close",
+								"bh_regex_content",
+								"bh_square",
+								"bh_square_center",
+								"bh_square_open",
+								"bh_square_close",
+								"bh_square_content",
+								"bh_round",
+								"bh_round_center",
+								"bh_round_open",
+								"bh_round_close",
+								"bh_round_content",
+								"bh_curly",
+								"bh_curly_center",
+								"bh_curly_open",
+								"bh_curly_close",
+								"bh_curly_content",
+								"bh_tag",
+								"bh_tag_center",
+								"bh_tag_open",
+								"bh_tag_close",
+								"bh_tag_content"
+							],
+							"git_gutter_enabled": true,
+							"syntax": "Packages/LaTeX/LaTeX.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "lecture/chapter1/cvqualifiers.tex",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 6417,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								5269,
+								5269
+							]
+						],
+						"settings":
+						{
+							"bracket_highlighter.busy": false,
+							"bracket_highlighter.locations":
+							{
+								"close":
+								{
+								},
+								"icon":
+								{
+								},
+								"open":
+								{
+								},
+								"unmatched":
+								{
+								}
+							},
+							"bracket_highlighter.regions":
+							[
+								"bh_angle",
+								"bh_angle_center",
+								"bh_angle_open",
+								"bh_angle_close",
+								"bh_angle_content",
+								"bh_single_quote",
+								"bh_single_quote_center",
+								"bh_single_quote_open",
+								"bh_single_quote_close",
+								"bh_single_quote_content",
+								"bh_c_define",
+								"bh_c_define_center",
+								"bh_c_define_open",
+								"bh_c_define_close",
+								"bh_c_define_content",
+								"bh_default",
+								"bh_default_center",
+								"bh_default_open",
+								"bh_default_close",
+								"bh_default_content",
+								"bh_unmatched",
+								"bh_unmatched_center",
+								"bh_unmatched_open",
+								"bh_unmatched_close",
+								"bh_unmatched_content",
+								"bh_double_quote",
+								"bh_double_quote_center",
+								"bh_double_quote_open",
+								"bh_double_quote_close",
+								"bh_double_quote_content",
+								"bh_regex",
+								"bh_regex_center",
+								"bh_regex_open",
+								"bh_regex_close",
+								"bh_regex_content",
+								"bh_square",
+								"bh_square_center",
+								"bh_square_open",
+								"bh_square_close",
+								"bh_square_content",
+								"bh_round",
+								"bh_round_center",
+								"bh_round_open",
+								"bh_round_close",
+								"bh_round_content",
+								"bh_curly",
+								"bh_curly_center",
+								"bh_curly_open",
+								"bh_curly_close",
+								"bh_curly_content",
+								"bh_tag",
+								"bh_tag_center",
+								"bh_tag_open",
+								"bh_tag_close",
+								"bh_tag_content"
+							],
+							"git_gutter_enabled": true,
+							"syntax": "Packages/LaTeX/LaTeX.sublime-syntax",
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 4200.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "examples/chapter1/const_not_compiling.cc",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 0,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "examples/chapter1/const_compiling.cc",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 234,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								221,
+								221
+							]
+						],
+						"settings":
+						{
+							"bracket_highlighter.busy": false,
+							"bracket_highlighter.locations":
+							{
+								"close":
+								{
+									"1":
+									[
+										233,
+										234
+									]
+								},
+								"icon":
+								{
+									"1":
+									[
+										"Packages/BracketHighlighter/icons/curly_bracket.png",
+										"brackethighlighter.default"
+									]
+								},
+								"open":
+								{
+									"1":
+									[
+										98,
+										99
+									]
+								},
+								"unmatched":
+								{
+								}
+							},
+							"bracket_highlighter.regions":
+							[
+								"bh_angle",
+								"bh_angle_center",
+								"bh_angle_open",
+								"bh_angle_close",
+								"bh_angle_content",
+								"bh_single_quote",
+								"bh_single_quote_center",
+								"bh_single_quote_open",
+								"bh_single_quote_close",
+								"bh_single_quote_content",
+								"bh_c_define",
+								"bh_c_define_center",
+								"bh_c_define_open",
+								"bh_c_define_close",
+								"bh_c_define_content",
+								"bh_default",
+								"bh_default_center",
+								"bh_default_open",
+								"bh_default_close",
+								"bh_default_content",
+								"bh_unmatched",
+								"bh_unmatched_center",
+								"bh_unmatched_open",
+								"bh_unmatched_close",
+								"bh_unmatched_content",
+								"bh_double_quote",
+								"bh_double_quote_center",
+								"bh_double_quote_open",
+								"bh_double_quote_close",
+								"bh_double_quote_content",
+								"bh_regex",
+								"bh_regex_center",
+								"bh_regex_open",
+								"bh_regex_close",
+								"bh_regex_content",
+								"bh_square",
+								"bh_square_center",
+								"bh_square_open",
+								"bh_square_close",
+								"bh_square_content",
+								"bh_round",
+								"bh_round_center",
+								"bh_round_open",
+								"bh_round_close",
+								"bh_round_content",
+								"bh_curly",
+								"bh_curly_center",
+								"bh_curly_open",
+								"bh_curly_close",
+								"bh_curly_content",
+								"bh_tag",
+								"bh_tag_center",
+								"bh_tag_open",
+								"bh_tag_close",
+								"bh_tag_content"
+							],
+							"git_gutter_enabled": true,
+							"syntax": "Packages/C++/C++.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 64.0
+	},
+	"input":
+	{
+		"height": 64.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.find_results":
+	{
+		"height": 0.0
+	},
+	"output.unsaved_changes":
+	{
+		"height": 252.0
+	},
+	"pinned_build_system": "",
+	"project": "cppcourse.sublime-project",
+	"replace":
+	{
+		"height": 92.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 604.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}
