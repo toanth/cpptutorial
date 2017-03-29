@@ -90,15 +90,16 @@ Example:
 You will learn more about conditions later, in chapter \ref{retake on ifs}.
 Note that although one single bit would be sufficient to represent a \cppcode{bool}, they are as least as great as a char, i.e. 8 bits.
 
-\paragraph{Literals}
+\subsubsection{Literals}
 A literal is a constant (usually a number) that you write in your program, such as \cppcode{int i = 42;}, where 42 is a literal.
 Every integer literal has type \cppcode{int} unless it is too big to fit in \cppcode{int}, in which case it is \cppcode{long}, or \cppcode{long long} if \cppcode{long} is also too short.
 If even \cppcode{long long} is not long enough, the literal's type could be an implementation-defined type that is large enough, or if there is no such type, this should result in a compile error.
 If you prefix your integer literal with \quote{0x}, it will be treated as a hexadecimal value; prefix it with a zero to treat it as an octal value, or \quote{0b} for a binary value.
-If you append a \quote{L}, the type will be at least \cppode{long} (it may be \cppcode{long long} if \cppcode{long} is too short), if you instead append a \quote{LL}, the type will be \cppcode{long long}.
-Appending an \quote{U} makes the type \cppcode{unsigned} instead of the normal (\cppcode{unsigned}) version.
+If you append a \quote{L}, the type will be at least \cppcode{long} (it may be \cppcode{long long} if \cppcode{long} is too short), if you instead append a \quote{LL}, the type will be \cppcode{long long}.
+Appending an \quote{U} makes the type \cppcode{unsigned} instead of the normal \cppcode{signed} version.
 
-Floating point literals contain a point (\quote{.}) or an \quote{e} (for \quote{exponent}), they are of type \cppcode{double} by default, but if a floating point literal ends with a \quote{f}, it will be of type \cppcode{float}, if it ends with a \quote{l},  it will be of type \cppcode{long double}.
+Floating point literals contain a point or an \quote{e} (for exponent), they are of type \cppcode{double} by default,
+but if a floating point literal ends with a F, it will be of type \cppcode{float}, if it ends with a L,  it will be of type \cppcode{long double}.
 Since \cpp17, you can start the literal with \quote{0x} so the compiler treats the part before the exponent as a hexadecimal value.
 In that case, you have to write the exponent, but you must use a \quote{p} instead of an \quote{e} \footnote{obviously, \quote{e} can not mark the start of the exponent since it is a valid hexadecimal digit} to start the exponent.
 
@@ -195,7 +196,7 @@ Although this feature is often used, it can lead to subtle  and hard to find bug
     }                 //this will  never get executed
 \end{c++code}
 
-\subsection{Pre-defined aliases}
+\subsubsection{Pre-defined aliases}
 Not knowing how many bits there are in a \cppcode{char} can make programming a lot harder or even impossible.
 Luckily, you can easily get the number of bits in a char that your target architecture has:
 Write \cppcode{#include<climits>} at the start of your program.
