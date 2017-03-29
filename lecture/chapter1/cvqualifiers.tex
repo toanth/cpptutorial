@@ -65,7 +65,7 @@ Consider the following examples\footnote{
     for the variant without and with the \cppcode{volatile} qualifier.
 }:\\
 As indicated in the example,
-this loop can be optimized away
+this loop can be optimized away,
 \begin{c++code}
 #include <iostream>
 int main() {
@@ -89,7 +89,7 @@ int main() {
 \end{c++code}
 On the authors computer,
 compiled with the flag \texttt{-O1}\footnote{
-    The problem with higher optimization steps is
+    The problem with higher optimization levels is
     that the compiler detects that you do not reference the variable later,
     hence implicitely removing the volatile qualifier.
 } for g++ 6.3.1 on an
