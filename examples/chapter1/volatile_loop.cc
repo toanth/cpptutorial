@@ -1,3 +1,8 @@
+/*! \file loop.cc
+ * contains a loop over a counter,
+ * where the counter is volatile
+ */
+
 #include <iostream>
 
 int main() {

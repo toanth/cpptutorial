@@ -1,3 +1,7 @@
+/*! \file loop.cc
+ * contains a loop over a counter
+ */
+
 #include <iostream>
 
 int main() {
