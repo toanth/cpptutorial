@@ -1,24 +1,23 @@
 \subsection{Built-In}
 \label{subsec:mem:builtin}
+\cpp, like most other languages, provides several already built-in arithmetic types. Because \cpp{} is dereived from \clang, every built-in \clang{} type is also a built-in type in \cpp; however, there is one type new in \cpp: \cppcode{bool}.
 
-
-\cpp, like most other languages, provides several already built-in arithmetic types. Because \cpp is dereived from \c, every built-in \c type is also a built-in type in \cpp; however, there is one type new in \cpp: \cppcode{bool}.
-
-\subsubsecton{Size}
+\subsubsection{Size}
 
 All built-in types have implementation-defined size, meaning that you can not be sure how big they actually are. Because the size of a type (i.e. the number of bits) governs how many values this type can represent (in general 2 to the power of the types' size), this also means that you cannot by itself know how what values you can store in the type. If the value is too big (or too small, if it is negative), the required number of bits to express it are greater than the number of bits in that type, and it impossible to store it in the type. What will actually happen if you try to store it anyways depends on the type; we will discuss this later.
 
 \subsubsection{sizeof}
-To help fix this problem, there is one important keyword that you should know about \footnote{even though its use in idiomatic \cpp is farely rare}: \cppcode{sizeof}.
-Writing \cppcode{sizeof} in front of a type gives you the size of this type, in front of a variable it gives you the size of the variable's type (which is, of course, the size     that this variable takes in memory).
-You should enclose the argument of \cppcode{sizeof} in paranteses, although for some reason this is only necessary for types, not variables. \footnote{It is also possible to apply \cppcode{sizeof} to expressions such as \cppcode{6 * 9}, but we will not discuss this further here, see \chapter irgendwo in Kuriositäten: sizeof zur TMP in C++98.}
-\cppcode{sizeof} will return 1 for the smallest expressable type of the computer's architecture, which is always the type cppcode{char}. On most architectures, this is a \italic{byte}, or 8 \italic{bit}s. More about this type later in the chapter. Example:
+To help fix this problem, there is one important keyword that you should know about \footnote{even though its use in idiomatic \cpp{} is farely rare}: \cppcode{sizeof}.
+Writing \cppcode{sizeof} in front of a type gives you the size of this type, in front of a variable it gives you the size of the variable's type (which is, of course, the size that this variable takes in memory).
+You should enclose the argument of \cppcode{sizeof} in parenthesis, although for some reason this is only necessary for types, not variables. \footnote{It is also possible to apply \cppcode{sizeof} to expressions such as \cppcode{6 * 9}, but we will not discuss this further here, see chapter \ref{irgendwo in Kuriositäten: sizeof zur TMP in C++98.}}
+\cppcode{sizeof} will return 1 for the smallest expressable type of the computer's architecture, which is always the type \cppcode{char}. On most architectures, this is a \textit{byte}, or 8 \textit{bit}s. More about this type later in the chapter. Example:
 
-\cppcode{
+\begin{c++code}
     char c = sizeof (char); // sizeof(char) returns 1
-    int i = sizeof (c); // sizeof(c) is the same as sizeof(char), or sizeof c (which you should probably avoid writing)
-    int j = sizeof (i); // not defined by the \cpp standard
-}
+    int i = sizeof (c); // sizeof(c) is the same as sizeof(char),
+        // or sizeof c (which you should probably avoid writing)
+    int j = sizeof (i); // not defined by the C++ standard
+\end{c++code}
 
 As you can see in the example code, you can (in theory) not know sizeof (int), although the standard makes some guarantees, which will be listed for each type when it is explained in greater detail below. Now to the most important family of types:
 
@@ -28,7 +27,7 @@ As you can see in the example code, you can (in theory) not know sizeof (int), a
 
 Integer types represent either natural or whole numbers. To distinguish between them, there is a special keyword: \cppcode{unsigned}.
 Writing \cppcode {unsigned} in front of an integer type means that it can now only represent numbers that are non-negative, i.e. 0 or greater.
-Writing \cppcode[signed} in front of an integer type means that it can represent negative and non-negative numbers.
+Writing \cppcode{signed} in front of an integer type means that it can represent negative and non-negative numbers.
 Writing both \cppcode{signed} and \cppcode{unsigned} is an error; not writing anything implies signed for all integer types except char \footnote{which is why signed very rarely occurs in real code}. In the case of char, there is some strange quirk in the language: \cppcode{char} itself may either be signed or unsigned (it is not specified, which one), but in both cases, it is a different type than both \cppcode{unsigned char} and \cppcode{signed char} \footnote{To prevent misunderstandings: \cppcode{signed int} and \cppcode{int} are exactly the same type; only \cppcode{char} behaves so weirdly}.
 Both \cppcode{signed} and \cppcode{unsigned} do not change the size of the type they are referring to, only the range of numbers it can represent.
 To help you understand the difference, here is an example:
@@ -40,28 +39,35 @@ Sadly, the answer is no, because we also have to be able to represent the 0. Of 
 If we use an \cppcode{signed char} instead, the expressable range of numbers is from -128 to 127, where negative values are usually represent in binary complementary form, which means that the number is negative exactly when the first bit is 1.
 This explains the range of valid numbers: because we use one bit to represent the sign \footnote{Don't get me wrong: A negative number is not just the corresponding positive number with the first bit flipped, but explaining binary complement lies outside the scope of this chapter}, we have seven bits left for the rest of the number, whic means we can represent $2^7 = 128$ negative numbers (from -1 to -128) and 128 non-negatives (from 0 to 127).
 
-More generally, an integer type with n bits can represent the numbers from 0 to $2^n-1$ if it unsigned, or from $-2^(n-1)$ to $2^(n-1)-1$ if it is signed.
+More generally, an integer type with n bits can represent the numbers from 0 to $2^n-1$ if it unsigned, or from $-2^{n-1}$ to $2^{n-1}-1$ if it is signed.
 
 \paragraph{Different sized integer types}
 As you already know, the smallest integer types are \cppcode{char}, \cppcode{unsigned char}, and \cppcode{signed char}. They are required to be at least 8 bits in size, so they can store at least 256 different values.
-Although \cppcode{char}s are mostly used to represent ASCII characters (hence the name), they are only integer types from the compiler's point of view; you will learn more about character representation in \chapter???.
+Although \cppcode{char}s are mostly used to represent ASCII characters (hence the name), they are only integer types from the compiler's point of view; you will learn more about character representation in chapter \ref{Arrays und strings}.
 
-To represent other integer types of different sizes, \cpp has the keywords \cppcode{short}, \cppcode{long}, and \cppcode{long long}.
-\cppcode{long int} is exactly the same type as \cppcode{long}; the same is true for \cppcode{short} and \cppcode{long long}.  The standard guarantees that the size of \cppcode{short} and of \cppcode{int} is at least 16 bits, the size of long is at least 32 bits, and the size of long long is at least 64 bits. Additionally, the following intuitive rule applies : $1 = sizeof(char) <= sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)$.
+To represent other integer types of different sizes, \cpp{} has the keywords \cppcode{short}, \cppcode{long}, and \cppcode{long long}.
+\cppcode{long int} is exactly the same type as \cppcode{long}; the same is true for \cppcode{short} and \cppcode{long long}.  The standard guarantees that the size of \cppcode{short} and of \cppcode{int} is at least 16 bits, the size of long is at least 32 bits, and the size of long long is at least 64 bits. Additionally, the following intuitive rule apllies :
+$1 =$ \cppcode{sizeof(char)} $\leq$
+\cppcode{sizeof(short)} $\leq$
+\cppcode{sizeof(int)} $\leq$
+\cppcode{sizeof(long)} $\leq$
+\cppcode{sizeof(long long)}.
 
 Note that is usually considered unnecessary to write the longer forms; there is not really a reason to write \cppcode{signed long long int} instead of the shorter \cppcode{long long}; also note that this order of keywords is not actually required, it is possible (but very unusual) to write e.g. \cppcode{long int long signed} instead.
-Regarding usage of this types, it usually recommendet not to use short, but to stick with int unless this is likely to be too short.
+Regarding usage of this types, it usually recommended not to use short, but to stick with int unless this is likely to be too short.
 Also, it is usually a good idea not to mix signed and unsigned types, and to prefer signed if in doubt \footnote{In fact, most experts agree that unsigned types should only be used for bitwise operations, and signed for all arithmetic use cases.}.
-The subsection about conversions explains the reason for this.
+If you assign a number to a variable of unsigned type that is out of the range of the values representable by the type of the variable, it will be made to fit by cutting off the bits that are too high; negative values in binary complement are just reinterpreted as if their bitpattern would belong to a unsigned variable, so negative values usually get translated to huge positive values.
+Assigning a value that is out of bounds to a signed type is undefined behaviour.
+
 
 \subsubsection{Floating Point}
-Because it often necessary to represent rational numbers as well as integers, \cpp (like almost every other successful language) offers floating point types, known as \cppcode{float}, \cppcode{double}, and \cppcode{long double}. Explaining exactly how floating point numbers work is beyond the scope of this tutorial, but you should be aware of the general problems with floating points:
+Because it often necessary to represent rational numbers as well as integers, \cpp{} (like almost every other successful language) offers floating point types, known as \cppcode{float}, \cppcode{double}, and \cppcode{long double}. Explaining exactly how floating point numbers work is beyond the scope of this tutorial, but you should be aware of the general problems with floating points:
 
 \begin{enumerate}
 \item They are imprecise. Not every number can be represented, in that case the number will be rounded to the nearest representable number. If two numbers are too close together (relative to their distance from zero), they will be represented as the same number.
-\item They should not be compared using == and !=. Due to the precision deficit, equations that are mathematically identical can lead to close but different results, so comparison should be done by comparing the difference of two floating point values against a small epsilon.
+\item They should not be compared using \cppcode{==} and \cppcode{!=}. Due to the precision deficit, equations that are mathematically identical can lead to close but different results, so comparison should be done by comparing the difference of two floating point values against a small epsilon.
 \item The precision deficit  tends to grow: the more the value of the variable is used in calculations that reassign the variable, the greater the error.
-\item They do not fulfill the rule of associativity. This means, that given floating point numbers a, b, c, $a * (b * c)$ may be different from $(a * b) * c$. (The same holds true for $+$ instead of $*$.)
+\item They do not fulfill the rule of associativity. This means, that given floating point numbers a, b, c, $a \cdot (b \cdot c)$ may be different from $(a \cdot b) \cdot c$. (The same holds true for $+$ instead of $\cdot$.)
 \item For the same reasons, they do not fulfill the rule of transitivity.
 \end{enumerate}
 
