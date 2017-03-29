@@ -14,3 +14,26 @@ CV-Qualifier is a term coined by the \cpp-language standard,
 and stands for \cppcode{const}-\cppcode{volatile}-qualifier.
 These qualifier are modifiers,
 telling the compiler to treat these variables different than those without the modifier.
+
+The first,
+more often used and much more important modifierer is the \cppcode{const} keyword.
+As indicated by its name, it makes an object constant,
+therefore telling the compiler to forbid modifications.
+In \cpp, you can make every object \cppcode{const}ant,
+and you are highly encouraged to do so,
+because the compiler can tell when you accidentally
+modify a variable you did not mean to.
+This is especially important when taking objects from someone else,
+as described in chapter \ref{subsec:parameter_const}.
+
+In the last chapter, you learned about casts.
+With the addition of \cppcode{const},
+another language behavior is added:
+The language will treat an object
+which is not \cppcode{const}-qualified
+as const if appropriate,
+you can always use a non-\cppcode{const}
+object where a const object would be needed
+\footnote{this is especcially important at function overloading, see \ref{subsec:funct:overload}}.
+
+
