@@ -38,3 +38,62 @@ object where a const object would be needed
 \footnote{this is especcially important at function overloading, see \ref{subsec:funct:overload}}.
 
 
+\paragraph{\cppcode{volatile}}
+The \cppcode{volatile} qualifier,
+as its name indicates,
+tells the compiler that a variable could change
+without being altered by the current path of execution.
+Obviously a multithreaded environment is a candidate for such behaviour,
+but there are other examples,
+for example an ISR\footnote{Interrupt service routine} altering a counter
+or a graphics card writing its results to main memory.
+
+The usage of this keyword has some delicate effects.
+First and foremost,
+it forbids mostly all optimizations regarding that special object,
+for example caching, loop unrolling or result precomputation:
+Consider the following examples:
+As indicated in the example,
+this loop can be optimized away
+\begin{c++code}
+#include <iostream>
+int main() {
+    int counter = 0;                     // can be optimized to
+    for(int i = 0; i < 1000000000; ++i)  // int counter = 10000;
+        ++counter;
+    std::cout << counter << std::endl;
+}
+\end{c++code}
+but in this example,
+every iteration of the loop must be executed,
+to always set counter to the correct value;
+\begin{c++code}
+#include <iostream>
+int main() {
+    volatile int counter = 0;
+    for(int i = 0; i < 1000000000; ++i)
+        ++counter;
+    std::cout << counter << std::endl;
+}
+\end{c++code}
+On the authors computer,
+compiled with the flag \texttt{-O1}\footnote{
+    The problem with higher optimization steps is
+    that the compiler detects that you do not reference the variable later,
+    hence implicitely removing the volatile qualifier.
+} for g++ 6.3.1 on an
+Intel Core i5-6200U CPU with a maximum frequency of 2.3 GHz,
+the upper code needed $0.3$ seconds,
+the other example $2$ seconds.
+The high values are needed because modern computers are especially good at calculating,
+and even more so at simple additions of a constant.
+It is pretty cool that your computer can do a billion things in just under one second.
+
+Also, you can rely on the fact that if you reference the variable
+and it will contain a very much up to date value.
+
+As \cpp{} contains an own multi threading library\footnote{see chapter \ref{sec:std_threads}}
+offering some better ways to enforce updating,
+some of the relevance of \cppcode{volatile} has been voided,
+but it still comes in handy to disable optimizations\footnote{eg. for benchmarks} and
+for other use cases as describe above.
