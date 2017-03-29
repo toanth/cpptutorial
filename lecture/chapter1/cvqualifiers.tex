@@ -59,7 +59,11 @@ The usage of this keyword has some delicate effects.
 First and foremost,
 it forbids mostly all optimizations regarding that special object,
 for example caching, loop unrolling or result precomputation:
-Consider the following examples:
+Consider the following examples\footnote{
+    They can be found in the example folder designated to this chapter,
+    called \texttt{loop.cc} and \texttt{volatile\_loop.cc},
+    for the variant without and with the \cppcode{volatile} qualifier.
+}:\\
 As indicated in the example,
 this loop can be optimized away
 \begin{c++code}
