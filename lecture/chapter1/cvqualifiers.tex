@@ -37,6 +37,13 @@ you can always use a non-\cppcode{const}
 object where a const object would be needed
 \footnote{this is especcially important at function overloading, see \ref{subsec:funct:overload}}.
 
+As \cppcode{const} variables are immutable,
+they can not be altered after they were created,
+hence they must be initialized at creation time.
+In the introduction to this chapter, see \ref{subsec:mem:vars},
+we learned about initialization of variables.
+All of these can be used to initialize a constant variable.
+
 
 \paragraph{\cppcode{volatile}}
 The \cppcode{volatile} qualifier,
