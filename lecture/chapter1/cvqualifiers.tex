@@ -108,3 +108,46 @@ offering some better ways to enforce updating,
 some of the relevance of \cppcode{volatile} has been voided,
 but it still comes in handy to disable optimizations\footnote{eg. for benchmarks} and
 for other use cases as describe above.
+
+
+
+The exercise for this chapter will be to write two programs:
+
+One that do not compile,
+to make yourself more familiar with compiler error messages regarding \cppcode{const}.
+There are a lot of common errors that occur when using \cppcode{const},
+so you should make yourself familiar with them.
+
+The second program should compile.
+In it your task is to see how \cppcode{const} behaves when being assigned,
+when \cppcode{const} variables are assigned
+and when calculations are made that include \cppcode{const} and non-\cppcode{const} objects.
+
+The solutions for these exercises can be found with the names
+\texttt{const\_not\_compiling.cc} and \texttt{const\_compiling.cc}.
+
+Your programs should contain the following cases:
+\begin{enumerate}
+\item at the program that does not compile:
+\begin{enumerate}
+    \item what happens if you forget to initialize a \cppcode{const} variable
+        at the moment of your creation?
+    \item what happens if you try to alter a \cppcode{const} variable
+        after you created it?
+\end{enumerate}
+\item and at the program that compiles and runs:
+\begin{enumerate}
+    \item create three constant variables initalized the ways you learned in \ref{subsec:mem:vars}
+    \item to create them, you should use
+    \begin{itemize}
+        \item a constant variable
+        \item a mutable variable
+        \item a number you typed into the program code\footnote{called a literal}
+    \end{itemize}
+    \item create a mutable variable, initializing it with a constant variable
+    \item assign the value of a constant variable to a mutable variable
+    \item create or assign variables (either \cppcode{const} or non-\cppcode{const})
+        so that they have the value of a calculation involving constant variables,
+        normal variables and literals
+\end{enumerate}
+\end{enumerate}
