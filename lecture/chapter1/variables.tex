@@ -16,7 +16,7 @@ As you can imagine, when we want to store a variable,
 we need some space in your memory,
 but that is not sufficient.
 When we store something in our memory,
-we also need to tell the compiler on how to interpret the value,
+we also need to tell the compiler how to interpret the value,
 and how to do calculations on it.
 Look at the following example, of some data:\\
 \cppcode{0x6578'616D'706C'650A}\footnote{the \cppcode{0x} makes it hexadecimal,
@@ -46,7 +46,7 @@ how much can be done with them and how their behaviour can be altered.
 
 We have now learned how we can tell the computer
 how some space in memory shall be interpreted,
-we left another important question:
+but we left another important question:
 Where are the variables stored in memory?
 
 In the introductory chapter,
@@ -62,18 +62,18 @@ where the function stack will be introduced.
 
 Now that we learned what a stack is,
 we will want to use it.
-This is pretty easy, we write a type,
-followed by a name we want to give our newly created variable:
+This is pretty easy: We write a type,
+followed by the name we want to give our newly created variable:
 \cppcode{NAME_OF_TYPE VARIABLE_NAME;}.
 The names in this example are written in capital letters,
-to mark a naming template you can fill your own names, types etc into.
+to mark a naming template you can fill with your own names, types etc.
 
 This is a convention that will be used throughout this tutorial.
 Talking about convention,
 we will stick to the one introduced by the \cpp-standard library,
-in writing pretty much everything in lower case\footnote{this
-    is pretty conversial in the community,
-    so be prepared to adapt to other conventions when working with other groups}.
+in writing pretty much everything in lower case\footnote{there
+	are other popular style guides,
+	so be prepared to adapt to other conventions when working with other groups}.
 As usual, exceptions are introduced when needed,
 but will be described,
 and the sample solutions will stick to the convention described here.
@@ -88,7 +88,10 @@ but also by writing it in parenthesis or curly brackets,
 Actually, since \cpp-11, curly brackets are the preferred way,
 as described in chapter \ref{subsec:basic_OOP:construct},
 but the other two ways are commonly used and not bad.
-
+It is often considered good style to initiaize a variable
+directly at the point of creation, because this is both
+more eficient and reduces the possibility of bugs due to unassigned
+variables, whose values are in general completely unpredictable.
 
 As this is more an introductory chapter,
 the exercise for this chapter will be relatively small:
