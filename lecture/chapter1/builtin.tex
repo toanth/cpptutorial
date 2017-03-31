@@ -188,10 +188,17 @@ Converting \cppcode{bool} to any other other type treats \cppcode{false} like th
 If you convert any built-in numeric type to \cppcode{bool}, zero gets converted to \cppcode{false}, and every other value gets converted to \cppcode{true}.
 
 So far, we have only seen conversion when assigning variables, but it happens in other cases:
-If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{ a == b}, etc, where a is e.g. a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result is of this type, too.
-There is one special case:
-In the context of \cppcode{if} statements\footnote{and everywhere else where a \cppcode{bool} is required by the language, such as in while statements (see chapter \ref{if statements})}.
+If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{ a == b}, etc, where a is e.g. a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result of an arithmetic operation is of this type, too.
+\begin{c++code}
+int an_int = 42 / 9;
+double a_double = 42.0 / 9; // 42 gets implicitly converted to double
+    // (which is considered the greater type)
+bool incorrect = (an_int == a_double); // the int gets implicitly converted to double
+bool correct = (an_int == static_cast<int>(a_double)); // the double gets explicitly casted to int
+\end{c++code}
 
+There is another special case:
+In the context of \cppcode{if} statements\footnote{and everywhere else where a \cppcode{bool} is required by the language, such as in while statements (see chapter \ref{if statements})}.
 Every built-in numeric type can in special contexts be implicitly converted to \cppcode{bool}: A value equal to zero becomes \cppcode{false}, every other value becomes \cppcode{true}.
 Although this feature is often used, it can lead to subtle bugs:
 \begin{c++code}
