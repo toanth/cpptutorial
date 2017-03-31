@@ -1,0 +1,70 @@
+\subsection{\cppcode{struct}ures}
+\label{subsec:mem:struct}
+
+In the introduction to this chapter, see \ref{subsec:mem:vars},
+we learned that the variables or objects in \cpp{} are just memory areas
+that have a type and therefore the compiler knows how to handle them.
+You also learned that \cpp{} already knows some types you can create some objects from,
+for example numbers.
+
+But, the language offers even more,
+the possibility to create new types,
+so-called \cppcode{structs}.
+These \cppcode{structs} allow you tow define the memory layout for an object yourself.
+You can use every type you want inside your \cppcode{struct},
+even other structures.
+
+
+\paragraph{One-Definition Rule}
+But now for the interesting parts:
+How does one tell the compiler of the existence and the layout of a new structure?
+This is an actually pretty important question,
+because there are several differences between telling the compiler that something exists
+(the so-called declaration)
+and telling it how it actually looks like
+(the definition).
+One example is, that you can declare everything you want as othen as you wish,
+but you can only provide one definition,
+the so-called one-definition-rule\footnote{
+    a very important rule once again
+}
+This has a pretty easy to understand reason:
+Telling the compiler that something exists is ok,
+because it can safely ignore later declarations
+(they are the same after all).
+The compiler on the other hand can not decide which of your definitions it should use,
+should you provide two or more.
+Therefore, it is forbidden to define things twice in your code\footnote{
+    unless stated otherwise,
+    you can assume this rule to be true everywhere a difference
+    between declaration and definition exists
+}.
+
+\paragraph{implementation}
+So for the practical applications:
+How do you declare and define a structure?
+
+The declaration is pretty straightforward:\\
+\cppcode{struct YOUR_STRUCT_NAME;} \\
+You see that the struct keyword tells that it got a new structure,
+the name needs to be given so the compiler can recognize it,
+and the semicolon marks the end of your declaration.
+
+The definition looks similar,
+but uses curly brackets to show that it is a definition\footnote{
+    this also is pretty common: declaration is terminated by a semicolon,
+    the definition uses curly brackets
+}:
+\begin{c++code}
+struct YOUR_STRUCT_NAME {
+    TYPE       MEMBER_NAME;
+    OTHER_TYPE OTHER_MEMBER_NAME = VALUE; // C++11 again, mind your compiler flags
+    // ... you can add more types here
+}; // common pitfall: this semicolon is needed
+\end{c++code}
+As you might have figured, \cppcode{TYPE} and \cppcode{OTHER_TYPE} may be similar,
+but our names must be different (how else should the compiler know which member you meant).
+
+
+
+
