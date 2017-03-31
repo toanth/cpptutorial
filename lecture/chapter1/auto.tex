@@ -1,0 +1,42 @@
+\subsection{\cppcode{auto}}
+\label{subsec:mem:auto}
+
+\cppcode{auto} is a \cpp11 keyword that has a different meaning in \clang{} and \cpp{98}, so if you know anything about the old meaning \footnote{there is actually not much to know about it}, you can forget everything about that now.
+Prior to \cpp{}11, \cppcode{auto} was a keyword that had absolutely no effect everywhere it could have legally been written, so almost no one ever used it.
+This is why the meaning of the keyword could be changed without breaking too much non-ancient code.
+Now to the new meaning:
+
+Until now, whenever you initialize a variable, such as \cppcode{int i = 42;}, you have to explicitly write down its type, even though that type could have been inferred from the type of the expression that you use for the assignment. (In this case, \cppcode{int}, because we already know that this is the type of the integer literal 42.)
+This gets even more unnecessary when we assign from another variable: \cppcode{int ultimate_answer = i}.
+Here, we do not only already know the type of \cppcode{i} to be \cppcode{int}, but we have also introduced a source of potential bugs:
+Imagine that at some point in the future, we decide that i should really be a \cppcode{int32_t}, but forget to change the type of \cppcode{purpose_of_life}.
+Now, it is possible that one one architecture, an \cppcode{int32_t} is the same type as an \cppcode{int}, but on others it may be a \cppcode{long}*, or possibly even a \cppcode{short}.
+If it is a \cppcode{short}, the above code will now involve a probably unwanted, but implicit conversion that your compiler will not warn you about. (Because assigning a \cppcode{short} to an \cppcode{int} is always OK).
+If you \cppcode{uint23_t} is an alias for \cppcode{long}, it gets even worse:
+You are now performing an unwanted, implicit, and \italic{dangerous}
+\footnote{remember, the value stored in the \cppcode{long} could be too big to fit into the \cppcode{int}, which would result in \italic{undefined behaviour}.} conversion,
+and with the wrong settings your compiler may not even warn you about it.
+
+Clearly, performing implicit conversions in variable initialization is an easy but potentially dangerous mistake, and there is no real reason why we would have to put up with this in the first place.
+Luckily, a new \cpp{}11 feature comes to the rescue:
+Writing \cppcode{auto} instead of the type will make the compiler choose (or \italic{infer}) the correct type.
+The type that gets chosen is the type of the expression on the right side of the \cppcode{=} sign.
+\cppcode{auto} is \italic{not} the name of a new type, and it definitely not a type that can represent anything at runtime.
+It just means that you do not have to write down the type explicitly.
+
+It is important to know that only the type is inferred, not its modifiers like \cppcode{const} or \cppcode{volatile},
+you still have to write \cppcode{const} before the \cppcode{auto} keyword if you want it.
+If you declare a variable, but do not initialize it \footnote{you shouldn't do this, anyways}, you cannot use the \cppcode{auto}-feature:
+The compiler has no way of knowing what type it should infer, based on this expression.
+Here is an example of how to use it:
+\begin{c++}{
+auto i = 42; // auto gets deduced to int
+const auto five = 42 / 9; // const int
+auto a_double = 42.0 / five; // double
+//this way, you can use auto even if you want to provide the type yourself
+auto forty_two = static_cast<int>(a_double * five);
+auto error; // the compiler cannot deduce the type of error
+error = '!'; //auto error = '!' would be correct and result in char
+\end{c++}
+
+Many \cpp{} experts follow the rule to \enquote{almost always use auto}.
