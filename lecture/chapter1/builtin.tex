@@ -1,16 +1,16 @@
 \subsection{Built-In}
 \label{subsec:mem:builtin}
-\cpp, like most other languages, provides several already built-in arithmetic types. Because \cpp{} is dereived from \clang, every built-in \clang{} type is also a built-in type in \cpp; however, there is one type new in \cpp: \cppcode{bool}.
+\cpp, like most other languages, provides several already built-in arithmetic types. Because \cpp{} is derived from \clang, every built-in \clang{} type is also a built-in type in \cpp; however, there is one type new in \cpp: \cppcode{bool}.
 
 \subsubsection{Size}
 
-All built-in types have implementation-defined size, meaning that you can not be sure how big they actually are. Because the size of a type (i.e. the number of bits) governs how many values this type can represent (in general 2 to the power of the types' size), this also means that you cannot by itself know how what values you can store in the type. If the value is too big (or too small, if it is negative), the required number of bits to express it are greater than the number of bits in that type, and it impossible to store it in the type. What will actually happen if you try to store it anyways depends on the type; we will discuss this later.
+All built-in types have implementation-defined size, meaning that you can not be sure how big they actually are. Because the size of a type (i.e. the number of bits) governs how many values this type can represent (in general 2 to the power of the types' size), this also means that you cannot by itself know how what values you can store in the type. If the value is too big (or too small, if it is negative), the required number of bits to express it are greater than the number of bits in that type, and it is impossible to store it in the type. What will actually happen if you try to store it anyways depends on the type; we will discuss this later.
 
 \subsubsection{sizeof}
-To help fix this problem, there is one important keyword that you should know about \footnote{even though its use in idiomatic \cpp{} is farely rare}: \cppcode{sizeof}.
+To help fix this problem, there is one important keyword that you should know about \footnote{even though its use in idiomatic \cpp{} is fairly rare}: \cppcode{sizeof}.
 Writing \cppcode{sizeof} in front of a type gives you the size of this type, in front of a variable it gives you the size of the variable's type (which is, of course, the size that this variable takes in memory).
 You should enclose the argument of \cppcode{sizeof} in parenthesis, although for some reason this is only necessary for types, not variables. \footnote{It is also possible to apply \cppcode{sizeof} to expressions such as \cppcode{6 * 9}, but we will not discuss this further here, see chapter \ref{irgendwo in Kuriositäten: sizeof zur TMP in C++98.}}
-\cppcode{sizeof} will return 1 for the smallest expressable type of the computer's architecture, which is always the type \cppcode{char}. On most architectures, this is a \textit{byte}, or 8 \textit{bit}s. More about this type later in the chapter. Example:
+\cppcode{sizeof} will return 1 for the smallest expressible type of the computer's architecture, which is always the type \cppcode{char}. On most architectures, this is a \textit{byte}, or 8 \textit{bit}s. More about this type later in the chapter. Example:
 
 \begin{c++code}
     char c = sizeof (char); // sizeof(char) returns 1
@@ -28,22 +28,22 @@ As you can see in the example code, you can (in theory) not know sizeof (int), a
 Integer types represent either natural or whole numbers. To distinguish between them, there is a special keyword: \cppcode{unsigned}.
 Writing \cppcode {unsigned} in front of an integer type means that it can now only represent numbers that are non-negative, i.e. 0 or greater.
 Writing \cppcode{signed} in front of an integer type means that it can represent negative and non-negative numbers.
-Writing both \cppcode{signed} and \cppcode{unsigned} is an error; not writing anything implies signed for all integer types except char \footnote{which is why signed very rarely occurs in real code}. In the case of char, there is some strange quirk in the language: \cppcode{char} itself may either be signed or unsigned (it is not specified, which one), but in both cases, it is a different type than both \cppcode{unsigned char} and \cppcode{signed char} \footnote{To prevent misunderstandings: \cppcode{signed int} and \cppcode{int} are exactly the same type; only \cppcode{char} behaves so weirdly}.
+Writing both \cppcode{signed} and \cppcode{unsigned} is an error; not writing anything implies \cppcode{signed} for all integer types except char \footnote{which is why signed very rarely occurs in real code}. In the case of char, there is some strange quirk in the language: \cppcode{char} itself may either be signed or unsigned (it is not specified, which one), but in both cases, it is a different type than both \cppcode{unsigned char} and \cppcode{signed char} \footnote{To prevent misunderstandings: \cppcode{signed int} and \cppcode{int} are exactly the same type; only \cppcode{char} behaves so weirdly}.
 Both \cppcode{signed} and \cppcode{unsigned} do not change the size of the type they are referring to, only the range of numbers it can represent.
 To help you understand the difference, here is an example:
 
 \paragraph{bit representation example}
-Imagine that \cppcode{unsigned char} does indeed consist of 8 bits. in this case, the number of possible combinations are 2 to the power of bits in an unsigned char, which is $2^8$, which is 256.
+Imagine that \cppcode{unsigned char} does indeed consist of 8 bits. In this case, the number of possible combinations are 2 to the power of bits in an unsigned char, which is $2^8$, which is 256.
 So can we express 256 in an unsigned char?
-Sadly, the answer is no, because we also have to be able to represent the 0. Of the 256 different combinations, one combination (the case where all bits are zero \footnote{this is not actually mandated by the standard, but unless you are paranoid you can safely assume this to be the case on every real architecture}) represents zero, and the remaining 255 combinations represent the numbers 1 to 255.
-If we use an \cppcode{signed char} instead, the expressable range of numbers is from -128 to 127, where negative values are usually represent in binary complementary form, which means that the number is negative exactly when the first bit is 1.
-This explains the range of valid numbers: because we use one bit to represent the sign \footnote{Don't get me wrong: A negative number is not just the corresponding positive number with the first bit flipped, but explaining binary complement lies outside the scope of this chapter}, we have seven bits left for the rest of the number, whic means we can represent $2^7 = 128$ negative numbers (from -1 to -128) and 128 non-negatives (from 0 to 127).
+The answer is no, because we also have to be able to represent the 0. Of the 256 different combinations, one combination (the case where all bits are zero \footnote{this is not actually mandated by the standard, but unless you are paranoid you can safely assume this to be the case on every real architecture}) represents zero, and the remaining 255 combinations represent the numbers 1 to 255.
+If we use an \cppcode{signed char} instead, the expressible range of numbers is from -128 to 127, where negative values are usually represent in binary complementary form, which means that the number is negative exactly when the first bit is 1.
+This explains the range of valid numbers: Because we use one bit to represent the sign \footnote{Don't get me wrong: A negative number is not just the corresponding positive number with the first bit flipped, but explaining binary complement lies outside the scope of this chapter}, we have seven bits left for the rest of the number, which means we can represent $2^7 = 128$ negative numbers (from -1 to -128) and 128 non-negatives (from 0 to 127).
 
 More generally, an integer type with n bits can represent the numbers from 0 to $2^n-1$ if it unsigned, or from $-2^{n-1}$ to $2^{n-1}-1$ if it is signed.
 
 \paragraph{Different sized integer types}
 As you already know, the smallest integer types are \cppcode{char}, \cppcode{unsigned char}, and \cppcode{signed char}. They are required to be at least 8 bits in size, so they can store at least 256 different values.
-Although \cppcode{char}s are mostly used to represent ASCII characters (hence the name), they are only integer types from the compiler's point of view; you will learn more about character representation in chapter \ref{Arrays und strings}.
+Although \cppcode{char}s are mostly used to represent ASCII characters (hence the name), they are only integer types from the compiler's point of view; you will learn more about character representation shortly in the literal section.
 
 To represent other integer types of different sizes, \cpp{} has the keywords \cppcode{short}, \cppcode{long}, and \cppcode{long long}.
 \cppcode{long int} is exactly the same type as \cppcode{long}; the same is true for \cppcode{short} and \cppcode{long long}.  The standard guarantees that the size of \cppcode{short} and of \cppcode{int} is at least 16 bits, the size of long is at least 32 bits, and the size of long long is at least 64 bits. Additionally, the following intuitive rule apllies :
@@ -64,16 +64,16 @@ Assigning a value that is out of bounds to a signed type is undefined behaviour.
 Because it often necessary to represent rational numbers as well as integers, \cpp{} (like almost every other successful language) offers floating point types, known as \cppcode{float}, \cppcode{double}, and \cppcode{long double}. Explaining exactly how floating point numbers work is beyond the scope of this tutorial, but you should be aware of the general problems with floating points:
 
 \begin{enumerate}
-\item They are imprecise. Not every number can be represented, in that case the number will be rounded to the nearest representable number. If two numbers are too close together (relative to their distance from zero), they will be represented as the same number.
-\item They should not be compared using \cppcode{==} and \cppcode{!=}. Due to the precision deficit, equations that are mathematically identical can lead to close but different results, so comparison should be done by comparing the difference of two floating point values against a small epsilon.
+\item They are imprecise. Not every number can be represented; in that case the number will be rounded to the nearest representable number. If two numbers are too close together (relative to their distance from zero), they will be represented as the same number.
+\item They should not be compared using \cppcode{==} and \cppcode{!=}. Due to the precision deficit, equations that are mathematically identical can lead to close but different results, so comparison should be done by comparing the absolute value of the difference of two floating point values against a small epsilon.
 \item The precision deficit  tends to grow: the more the value of the variable is used in calculations that reassign the variable, the greater the error.
 \item They do not fulfill the rule of associativity. This means, that given floating point numbers a, b, c, $a \cdot (b \cdot c)$ may be different from $(a \cdot b) \cdot c$. (The same holds true for $+$ instead of $\cdot$.)
 \item For the same reasons, they do not fulfill the rule of transitivity.
 \end{enumerate}
 
-\cppcode{float} usually implements the IEEE standard for 32 bit floating points, \cppcode{double} usually implements the IEEE standard for 64 bit numbers, \cppcode{long double} usually implements the IEEE standard for 80 bit floating points.
+\cppcode{float} usually implements the IEEE standard for 32 bit floating points, \cppcode{double} usually implements the IEEE standard for 64 bit numbers, \cppcode{long double} usually (but not always) implements the IEEE standard for 80 bit floating points.
 Because most of the extra bits in \cppcode{double} are used to increase precision, you should almost always use double instead of float to help minimize the problems listed above.
-\cppcode{long double} is not used that often, for some reason.
+\cppcode{long double} is not used that often in many projects, for some reason.
 
 \subsubsection{bool}
 Boolean values (represented by the type \cppcode{bool}) are used in conditions and can represent two different values, \cppcode{true} and \cppcode{false}.
@@ -94,24 +94,24 @@ Note that although one single bit would be sufficient to represent a \cppcode{bo
 A literal is a constant (usually a number) that you write in your program, such as \cppcode{int i = 42;}, where 42 is a literal.
 Every integer literal has type \cppcode{int} unless it is too big to fit in \cppcode{int}, in which case it is \cppcode{long}, or \cppcode{long long} if \cppcode{long} is also too short.
 If even \cppcode{long long} is not long enough, the literal's type could be an implementation-defined type that is large enough, or if there is no such type, this should result in a compile error.
-If you prefix your integer literal with \quote{0x}, it will be treated as a hexadecimal value; prefix it with a zero to treat it as an octal value, or \quote{0b} for a binary value.
-If you append a \quote{L}, the type will be at least \cppcode{long} (it may be \cppcode{long long} if \cppcode{long} is too short), if you instead append a \quote{LL}, the type will be \cppcode{long long}.
-Appending an \quote{U} makes the type \cppcode{unsigned} instead of the normal \cppcode{signed} version.
+If you prefix your integer literal with \enquote{0x}, it will be treated as a hexadecimal value; prefix it with a zero to treat it as an octal value, or \enquote{0b} for a binary value.
+If you append a \enquote{L}, the type will be at least \cppcode{long} (it may be \cppcode{long long} if \cppcode{long} is too short), if you instead append a \enquote{LL}, the type will be \cppcode{long long}.
+Appending an \enquote{U} makes the type \cppcode{unsigned} instead of the normal \cppcode{signed} version.
 
-Floating point literals contain a point or an \quote{e} (for exponent), they are of type \cppcode{double} by default,
-but if a floating point literal ends with a F, it will be of type \cppcode{float}, if it ends with a L,  it will be of type \cppcode{long double}.
-Since \cpp17, you can start the literal with \quote{0x} so the compiler treats the part before the exponent as a hexadecimal value.
-In that case, you have to write the exponent, but you must use a \quote{p} instead of an \quote{e} \footnote{obviously, \quote{e} can not mark the start of the exponent since it is a valid hexadecimal digit} to start the exponent.
+Floating point literals contain a point or an \enquote{e} (for exponent), they are of type \cppcode{double} by default,
+but if a floating point literal ends with a \enquote{F}, it will be of type \cppcode{float}, if it ends with a \enquote{L},  it will be of type \cppcode{long double}.
+Since \cpp17, you can start the literal with \enquote{0x} so the compiler treats the part before the exponent as a hexadecimal value.
+In that case, you have to write the exponent, but you must use a \enquote{p} instead of an \enquote{e} \footnote{obviously, \enquote{e} can not mark the start of the exponent since it is a valid hexadecimal digit} to start the exponent.
 
 You can always insert a single quote (') in a number literal to help group digits, this has no effect on the resulting number.
 \cpp{} is case insensitive with number literals, meaning that e.g. \cppcode{0x42UL} and \cppcode{0X42uL} are exactly the same.
 
 Obviously, there are only two boolean literals, \cppcode{true} and \cppcode{false}.
 
-If you write an ASCII \footnote{\quote{normal} english character} character enclosed in single quotes, this is a literal of type \cppcode{char}, and printing it will result in the assigned character being printed.
+If you write an ASCII \footnote{\enquote{normal} english character} character enclosed in single quotes, this is a literal of type \cppcode{char}, and printing it will result in the assigned character being printed.
 Behind the scenes, however, a char is still only an integer type, and assigning an ASCII character only assigns it the number used to represent this ASCII character \footnote{This is usually the number specified in the ASCII code, but it doesn't need to be}.
 The real reason handling \cppcode{char}s feels like handling characters is that \cpp{} just handles every ASCII character like its integer representation, but shows you the character version if you print a \cppcode{char}.
-You can have character literals of different encoding and therefore different types by prefixing them with \quote{u} (16 bit UTF-16 characters), \quote{U} (32 bit unicode characters), \quote{L}{\quote{wide character}s, largely implementation dependent), or \quote{u8} (UTF-8 character literals, of type \cppcode{char}, but only since \cpp17).
+You can have character literals of different encoding and therefore different types by prefixing them with \enquote{u} (16 bit UTF-16 characters), \enquote{U} (32 bit unicode characters), \enquote{L}{\enquote{wide character}s, largely implementation dependent), or \enquote{u8} (UTF-8 character literals, of type \cppcode{char}, but only since \cpp17).
 Because these character encodings are not that often used in \cpp{} and have some issues, we will not go into more detail about them here, but advise you to stick with simple \cppcode{char}s and perhaps UTF-8 encoded literals.
 
 To help prevent any misunderstandings, here is another example:
@@ -137,11 +137,11 @@ If you are \texttt{really} interested, see \url{http://en.cppreference.com/w/cpp
 from type T to U.
 Generally, it makes sense that T can be automatically converted to U if every value of T can be represented by U.
 Although \cpp{} allows conversions from bigger to smaller built-in types, these conversions are unsafe and should be avoided.
-To make matters worse, these conversions can happen automatically (this is often called an \quote{implicit conversion}, without the need of extra syntax, but any reasonable compiler settings will give you warnings if you try to do this.
+To make matters worse, these conversions can happen automatically (this is often called an \enquote{implicit conversion}), without the need of extra syntax, but any reasonable compiler settings will give you warnings if you try to do this.
 So whenever you do need
-\footnote{even the need for it is often considered a \quote{code smell}}
+\footnote{even the need for it is often considered a \enquote{code smell}}
  to perform such a dangerous conversion 
-(or \quote{cast}), you should tell the compiler (and everyone who might read your code) that this is intentional by using the keyword \cppcode{static_cast}.
+(or \enquote{cast}), you should tell the compiler (and everyone who might read your code) that this is intentional by using the keyword \cppcode{static_cast}.
 
 Here is an example of how to use it:
 \begin{c++code}
@@ -150,23 +150,23 @@ Here is an example of how to use it:
     signed char better_style = static_cast<char>(variable_with_big_type); // will not generate a warning
     int perfectly_fine = better_style; // ok because an int can hold all values a signed char can hold
 \end{c++code}
-As you can see, we have to put the type we want to convert (or \quote{cast}) to inside the angle brackets, and the argument we want to cast inside the parentheses.
-These conversions are also called \quote{explicit conversions} or \quote{explicit casts}.
+As you can see, we have to put the type we want to cast to inside the angle brackets, and the argument we want to cast inside the parentheses.
+These conversions are also called \enquote{explicit conversions} or \enquote{explicit casts}.
 Sometimes, there are there is no point in allowing conversions between two types, so even an explicit cast will not work, but result in a compile error.
 You can read more about casts later in chapter \ref{irgendwo}.
 
-Because \cpp{} has inherited its built-in types from \clang, and strives for \clang compatibility, it has the same conversion rules for built-in types:
+Because \cpp{} has inherited its built-in types from \clang, and strives for \clang{} compatibility, it has the same conversion rules for built-in types:
 Every built-in type can be explicitly converted to every other built-in type, even if this type is not big enough to hold all possible values of T.
 If a is indeed too big to fit in U, the behaviour is undefined, unless U is \cppcode{bool}, or T is an integer type and U an unsigned integer type:
-In that case, the value will be made to fit by \quote{cutting off} the bits that are too high
-\footnote{actually, this means calculating modulo $2^{number of bits in U}}$, which what the standard defines.
+In that case, the value will be made to fit by \enquote{cutting off} the bits that are too high
+\footnote{actually, this means calculating modulo $2^{(number of bits in U)}$ }, which what the standard defines.
 Cutting off higher bits is just the usual implementation.}
 ; negative values in binary complement are just reinterpreted as if their bitpattern would belong to a unsigned variable, so negative values usually
 \footnote{assuming binary complement representation}
 get translated to huge positive values.
-For example, assuming a char consists of 8 bits, \cppcode{unsigned char c = 256;} will result in c having the value 0 (because $256 mod 2^8 = 256 mod 256 = 0$); you can visualize this by the bitpattern:
+For example, assuming a char consists of 8 bits, \cppcode{unsigned char c = 256;} will result in c having the value 0 (because $256 \mod 2^8 = 256 \mod 256 = 0$); you can visualize this by the bitpattern:
 255 is represented as 1111 1111, adding 1 would result in 1 0000 000, which gets truncated to 0000 0000, or the number zero.
-Assigning a value that is too huge is called an \quote{overflow}.
+Assigning a value that is too huge is called an \enquote{overflow}.
 Again, an overflow is only valid if U is an unsigned integer type; for signed integers, this is undefined behaviour.
 
 Converting float to double is fine and does not change the value; converting double to float results in rounding
@@ -183,17 +183,15 @@ If you convert any built-in numeric type to \cppcode{bool}, zero gets converted 
 
 So far, we have only seen conversion when assigning variables, but it happens in other cases:
 If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{ a == b}, etc, where a is e.g. a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result is of this type, too.
-But there is one special case:
-In the context of \cppcode{if} statements \footnote {and everywhere else where a \cppcode{bool} is required by the language, such as in while statements (see chapter \ref{...}) }.
+There is one special case:
+In the context of \cppcode{if} statements \footnote {and everywhere else where a \cppcode{bool} is required by the language, such as in while statements (see chapter \ref{if statements}) }.
 
 Every built-in numeric type can in special contexts be implicitly converted to \cppcode{bool}: A value equal to zero becomes \cppcode{false}, every other value becomes \cppcode{true}.
-Although this feature is often used, it can lead to subtle  and hard to find bugs:
+Although this feature is often used, it can lead to subtle bugs:
 \begin{c++code}
     int i = 2;
-    if (i) { // because of the context, 2 gets implicitly converted to true, so this gets executed
-    }
-    if (i == true) { // true gets implicitly converted to the int value 1 (normal conversion rules)
-    }                 //this will  never get executed
+    if (i) {} // i gets implicitly converted to true
+    if (i == true) {} // true gets implicitly converted to 1, so this never gets executed (but the compiler should generate a warning)
 \end{c++code}
 
 \subsubsection{Pre-defined aliases}
@@ -207,8 +205,14 @@ To fix it, \cppcode{#include<cstdint>} at the start of your program.
 Now, you can use \cppcode{int8_t}, \cppcode{int16_t}, \cppcode{int32_t}, and \cppcode{int64_t} for signed integer types of the specified width, as well as \cppcode{uint8_t} etc. for their unsigned versions.
 You should note that these types only exist if the architecture supports them, otherwise your code will not compile.
 However, since almost all architectures use 8 bit bytes, it is fairly reasonable to assume that these types exist.
+
 It is important to understand that these are not actually new types, but just new names for existing ones such as \cppcode{int}.
-The only difference is that their size is guaranteed, so uint64_t may be the same as \cppcode{unsigned int} on one platform and the same as \cppcode{unsigned long} on another.
-Because e.g. uint8_t is just another name for \cppcode{unsigned char} \footnote{this is always the case because a char cannot be smaller than 8 bits, and if it larger, uint8_t does not exist}, code like \cppcode{unsigned char c = 42; uin8_t u8t = c;} is perfectly valid and does not involve any conversions.
+The only difference is that their size is guaranteed, so \cppcode{uint64_t} may be the same as \cppcode{unsigned int} on one platform and the same as \cppcode{unsigned long} on another.
+Because e.g. \cppcode{uint8_t} is just another name for \cppcode{unsigned char} \footnote{this is always the case because a char cannot be smaller than 8 bits, and if it larger, \cppcode{uint8_t} does not exist}, code like
+\begin{c++code}
+    unsigned char c = 42;
+    uint8_t u8 = c;
+\end{c++code}
+is perfectly valid and does not involve any conversions.
 
 
