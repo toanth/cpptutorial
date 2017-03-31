@@ -74,8 +74,8 @@ this loop can be optimized away,
 \begin{c++code}
 #include <iostream>
 int main() {
-    long counter = 0;                     // can be optimized to
-    for(long i = 0; i < 1'000'000'000; ++i)  { // int counter = 1'000'000'000;
+    long counter = 0;                          // can be optimized to
+    for(long i = 0; i < 1'000'000'000; ++i)  { // long counter = 1'000'000'000;
         ++counter;
     }
     std::cout << counter << std::endl;
