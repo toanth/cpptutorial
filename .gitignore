@@ -16,3 +16,6 @@ a.out
 
 # Markdown stuff
 *.html
+
+# sublime stuff
+*.sublime-workspace
