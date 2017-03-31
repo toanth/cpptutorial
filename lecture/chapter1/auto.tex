@@ -34,8 +34,8 @@ Here is an example of how to use it:
 auto i = 42; // auto gets deduced to int
 const auto five = 42 / 9; // const int
 auto a_double = 42.0 / five; // double
-//this way, you can use auto even if you want to provide the type yourself
 auto forty_two = static_cast<int>(a_double * five);
+//this way, you can use auto even if you want to provide the type yourself
 auto error; // the compiler cannot deduce the type of error
 error = '!'; //auto error = '!' would be correct and result in char
 \end{c++code}
