@@ -10,7 +10,7 @@ Until now, whenever you initialize a variable, such as \cppcode{int i = 42;}, yo
 This gets even more unnecessary when we assign from another variable: \cppcode{int ultimate_answer = i}.
 Here, we do not only already know the type of \cppcode{i} to be \cppcode{int}, but we have also introduced a source of potential bugs:
 Imagine that at some point in the future, we decide that i should really be a \cppcode{int32_t}, but forget to change the type of \cppcode{purpose_of_life}.
-Now, it is possible that one one architecture, an \cppcode{int32_t} is the same type as an \cppcode{int}, but on others it may be a \cppcode{long}*, or possibly even a \cppcode{short}.
+Now, it is possible that on one architecture, an \cppcode{int32_t} is the same type as an \cppcode{int}, but on others it may be a \cppcode{long}, or possibly even a \cppcode{short}.
 If it is a \cppcode{short}, the above code will now involve a probably unwanted, but implicit conversion that your compiler will not warn you about. (Because assigning a \cppcode{short} to an \cppcode{int} is always OK).
 If you \cppcode{uint23_t} is an alias for \cppcode{long}, it gets even worse:
 You are now performing an unwanted, implicit, and \italic{dangerous}
