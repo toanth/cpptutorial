@@ -1,182 +1,182 @@
 \begin{enumerate}
-	\item introduction
-	\item memory model
-	\begin{enumerate}
-		\item variables: what is an object in C++ (an area of memory)
-		\item built-in types: which types does the language know, which can be \mintinline{c++}{#include}d?
-		\item cv-qualifier: const and volatile
-		\item structs: only as a collection of variables (integral types)
-		\item enum classes: (and non-typesafe enums)
-		\item an introduction into the \cppcode{auto} feature
-	\end{enumerate}
-	\item control structures and built-in operators
-	\begin{enumerate}
-		\item control structures
-		\begin{enumerate}
-			\item retake on if
-			\item retake on loops
-			\item more loops
-			\item switch
-		\end{enumerate}
-		\item built-in operators
-		\begin{enumerate}
-			\item arithmetical \cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/}, \cppcode{mod}
-			\item logical \cppcode{==}, \cppcode{!=}, \cppcode{&&}, \cppcode{||}, \cppcode{!}
-			\item bitwise \cppcode{<<}, \cppcode{>>}, \cppcode{^}, \cppcode{&}, \cppcode{|}, \cppcode{~}
-			\item unary\cppcode{+}, unary\cppcode{-}, \cppcode{++}, \cppcode{--}
-			\item assignment
-		\end{enumerate}
-	\end{enumerate}
-	\item functions
-	\begin{enumerate}
-		\item normal \clang-style-functions
-		\item function overloading
-		\item default parameters
-		\item operator overloading
-	\end{enumerate}
-	\item introduction into references and pointer
-	\begin{enumerate}
-		\item basic references
-		\item basic pointers
-	\end{enumerate}
-	\item advanced memory management with references and pointers
-	\begin{enumerate}
-		\item advanced pointer arithmetics
-		\item static arrays
-		\item advanced references (const references, references to arrays)
-		\item heap allocation (using operator new) \textcolor{red}{RAII!!}
-	\end{enumerate}
-	\item introduction into object orientation in \cpp:
-	\begin{enumerate}
-		\item member functions
-		\item constructors
-		\item destructors
-		\item RAII
-		\item access modifiers (private, protected, public) \lT{} introducing the \cppcode{class} keyword
-		\item friends
-		\item namespaces
-		\item usings and typedefs (after namespace because namespaces are using-able)
-	\end{enumerate}
-	\item
-	\begin{enumerate}
-		\item (public) inheritance
-		\item (private) implementation inheritance
-		\item virtual methods \lT{} virtual destructors
-		\item abstract methods
-		\item multiple inheritance
-	\end{enumerate}
-	\item templates
-	\begin{enumerate}
-		\item simple type templates
-		\item extensive auto features
-		\item decltype
-		\item other templates (e.g using \cppcode{std::size_t} in templates)
-		\item template overloading (trivial cases)
-	\end{enumerate}
-	\item exceptions
-	\begin{enumerate}
-		\item \dots (\lT{} STL)
-	\end{enumerate}
-	\item move semantics
-	\begin{enumerate}
-		\item (\lT{} STL, relevance, \dots)
-	\end{enumerate}
-	\item containers: STL1
-	\begin{enumerate}
-		\item vector
-		\item queue
-		\item \dots
-		\item library container requirements for own classes (as far as they dont need iterators)
-	\end{enumerate}
-	\item iterators and algorithms: STL2
-	\begin{enumerate}
-		\item iterators
-		\item foreach loop
-		\item iterator requirements
-		\item algorithms
-		\item \dots
-		\item algorithm requirements
-	\end{enumerate}
-	\item constexpr: STL3
-	\begin{enumerate}
-		\item introduction into constexpr
-		\item constexpr compile time methods
-		\item C++11 vs C++14 features
-		\item STL features:
-		\item \cppcode{std::tuple}
-		\item \cppcode{std::pair}
-	\end{enumerate}
-	\item lambdas
-	\begin{enumerate}
-		\item lambdas
-		\item retake on \cppcode{operator()();}
-		\item catching variables
-		\item return types
-	\end{enumerate}
-	\item threads and atomic
-	\begin{enumerate}
-		\item \dots
-	\end{enumerate}
-	\item \cppcode{std::variant} \cppcode{&&} \cppcode{union}s
-	\begin{enumerate}
-		\item unions
-		\item why they might be bad (error source)
-		\item \cppcode{std::variant}
-	\end{enumerate}
-	\item \cppcode{template} magic
-	\begin{enumerate}
-		\item SFINAE
-		\item \cppcode{std::enable_if}
-		\item concepts in C++14
-		\item \dots
-	\end{enumerate}
-	\item C++11/17 miscellaneous
-	\begin{enumerate}
-		\item initializer lists
-		\item other C++11 stuff
-		\item decomposing declarations
-		\item compile time \cppcode{if}s
-		\item compiler template deduction
-	\end{enumerate}
-	\item C++17 File System: STL4
-	\begin{enumerate}
-		\item \dots
-	\end{enumerate}
-	\item preprocessor
-	\begin{enumerate}
-		\item header guards
-		\item macros
-		\item undeffing things
-		\item \dots
-		\item ERRORS
-	\end{enumerate}
-	\item tipps \& tricks
-	\begin{enumerate}
-		\item writing fast code
-		\item writing nice code
-		\item writing correct code
-		\item finding errors
-		\item \dots
-	\end{enumerate}
-	\item non-\cpp-libraries
-	\begin{enumerate}
-		\item stroustrup CCG: \url{https://github.com/isocpp/CppCoreGuidelines}
-		\item boost
-		\item ranges
-		\item \dots
-	\end{enumerate}
-	\item crazy language \afz{features}
-	\begin{enumerate}
-		\item function pointer (und member fkt pointer)
-		\item gotos
-		\item C++98-workarounds
-		\item usual errors, \afz{slightly incorrect} code, code smells when using libraries
-		\item undefined/implementation defined behaviour
-		\item Digraphs and Trigraphs
-		\item \clang-library (malloc, free, atoi, \dots)
-		\item \clang-ellipsis
-		\item having fun with inheritance (protected inheritance, private method shadowing, \dots)
-		\item \dots
-	\end{enumerate}
-	\item \dots
+    \item introduction
+    \item memory model
+    \begin{enumerate}
+        \item variables: what is an object in C++ (an area of memory)
+        \item built-in types: which types does the language know, which can be \mintinline{c++}{#include}d?
+        \item cv-qualifier: const and volatile
+        \item structs: only as a collection of variables (integral types)
+        \item enum classes: (and non-typesafe enums)
+        \item an introduction into the \cppcode{auto} feature
+    \end{enumerate}
+    \item control structures and built-in operators
+    \begin{enumerate}
+        \item control structures
+        \begin{enumerate}
+            \item retake on if
+            \item retake on loops
+            \item more loops
+            \item switch
+        \end{enumerate}
+        \item built-in operators
+        \begin{enumerate}
+            \item arithmetical \cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/}, \cppcode{mod}
+            \item logical \cppcode{==}, \cppcode{!=}, \cppcode{&&}, \cppcode{||}, \cppcode{!}
+            \item bitwise \cppcode{<<}, \cppcode{>>}, \cppcode{^}, \cppcode{&}, \cppcode{|}, \cppcode{~}
+            \item unary\cppcode{+}, unary\cppcode{-}, \cppcode{++}, \cppcode{--}
+            \item assignment
+        \end{enumerate}
+    \end{enumerate}
+    \item functions
+    \begin{enumerate}
+        \item normal \clang-style-functions
+        \item function overloading
+        \item default parameters
+        \item operator overloading
+    \end{enumerate}
+    \item introduction into references and pointer
+    \begin{enumerate}
+        \item basic references
+        \item basic pointers
+    \end{enumerate}
+    \item advanced memory management with references and pointers
+    \begin{enumerate}
+        \item advanced pointer arithmetics
+        \item static arrays
+        \item advanced references (const references, references to arrays)
+        \item heap allocation (using operator new) \textcolor{red}{RAII!!}
+    \end{enumerate}
+    \item introduction into object orientation in \cpp:
+    \begin{enumerate}
+        \item member functions
+        \item constructors
+        \item destructors
+        \item RAII
+        \item access modifiers (private, protected, public) \lT{} introducing the \cppcode{class} keyword
+        \item friends
+        \item namespaces
+        \item usings and typedefs (after namespace because namespaces are using-able)
+    \end{enumerate}
+    \item
+    \begin{enumerate}
+        \item (public) inheritance
+        \item (private) implementation inheritance
+        \item virtual methods \lT{} virtual destructors
+        \item abstract methods
+        \item multiple inheritance
+    \end{enumerate}
+    \item templates
+    \begin{enumerate}
+        \item simple type templates
+        \item extensive auto features
+        \item decltype
+        \item other templates (e.g using \cppcode{std::size_t} in templates)
+        \item template overloading (trivial cases)
+    \end{enumerate}
+    \item exceptions
+    \begin{enumerate}
+        \item \dots (\lT{} STL)
+    \end{enumerate}
+    \item move semantics
+    \begin{enumerate}
+        \item (\lT{} STL, relevance, \dots)
+    \end{enumerate}
+    \item containers: STL1
+    \begin{enumerate}
+        \item vector
+        \item queue
+        \item \dots
+        \item library container requirements for own classes (as far as they dont need iterators)
+    \end{enumerate}
+    \item iterators and algorithms: STL2
+    \begin{enumerate}
+        \item iterators
+        \item foreach loop
+        \item iterator requirements
+        \item algorithms
+        \item \dots
+        \item algorithm requirements
+    \end{enumerate}
+    \item constexpr: STL3
+    \begin{enumerate}
+        \item introduction into constexpr
+        \item constexpr compile time methods
+        \item C++11 vs C++14 features
+        \item STL features:
+        \item \cppcode{std::tuple}
+        \item \cppcode{std::pair}
+    \end{enumerate}
+    \item lambdas
+    \begin{enumerate}
+        \item lambdas
+        \item retake on \cppcode{operator()();}
+        \item catching variables
+        \item return types
+    \end{enumerate}
+    \item threads and atomic
+    \begin{enumerate}
+        \item \dots
+    \end{enumerate}
+    \item \cppcode{std::variant} \cppcode{&&} \cppcode{union}s
+    \begin{enumerate}
+        \item unions
+        \item why they might be bad (error source)
+        \item \cppcode{std::variant}
+    \end{enumerate}
+    \item \cppcode{template} magic
+    \begin{enumerate}
+        \item SFINAE
+        \item \cppcode{std::enable_if}
+        \item concepts in C++14
+        \item \dots
+    \end{enumerate}
+    \item C++11/17 miscellaneous
+    \begin{enumerate}
+        \item initializer lists
+        \item other C++11 stuff
+        \item decomposing declarations
+        \item compile time \cppcode{if}s
+        \item compiler template deduction
+    \end{enumerate}
+    \item C++17 File System: STL4
+    \begin{enumerate}
+        \item \dots
+    \end{enumerate}
+    \item preprocessor
+    \begin{enumerate}
+        \item header guards
+        \item macros
+        \item undeffing things
+        \item \dots
+        \item ERRORS
+    \end{enumerate}
+    \item tipps \& tricks
+    \begin{enumerate}
+        \item writing fast code
+        \item writing nice code
+        \item writing correct code
+        \item finding errors
+        \item \dots
+    \end{enumerate}
+    \item non-\cpp-libraries
+    \begin{enumerate}
+        \item stroustrup CCG: \url{https://github.com/isocpp/CppCoreGuidelines}
+        \item boost
+        \item ranges
+        \item \dots
+    \end{enumerate}
+    \item crazy language \afz{features}
+    \begin{enumerate}
+        \item function pointer (und member fkt pointer)
+        \item gotos
+        \item C++98-workarounds
+        \item usual errors, \afz{slightly incorrect} code, code smells when using libraries
+        \item undefined/implementation defined behaviour
+        \item Digraphs and Trigraphs
+        \item \clang-library (malloc, free, atoi, \dots)
+        \item \clang-ellipsis
+        \item having fun with inheritance (protected inheritance, private method shadowing, \dots)
+        \item \dots
+    \end{enumerate}
+    \item \dots
 \end{enumerate}
