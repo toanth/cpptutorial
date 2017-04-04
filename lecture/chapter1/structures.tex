@@ -65,6 +65,51 @@ struct YOUR_STRUCT_NAME {
 As you might have figured, \cppcode{TYPE} and \cppcode{OTHER_TYPE} may be similar,
 but our names must be different (how else should the compiler know which member you meant).
 
+At this point,
+we have figured out how to declare a struct (\cppcode{struct STRUCT_NAME;}),
+how to define it (\cppcode{struct STRUCT_NAME {/*contents*/};}) and
+how the struct is represented in memory
+(just some bytes that the compiler interprets as a tuple of types)
+but we have yet to learn how to use it.
 
+\paragraph{Using \cppcode{struct}s}
+First of all,
+we need an instance of our structure.
+This can be achived in the same way as for built-in types,
+by writing the type (the name of the struct)\footnote{
+    other than in \clang{}
+    it is unneeded to prefix any occurrence of a structure name with the \cppcode{struct}
+    keyword except the initial declaration(s) and definition,
+    and it is also extremely uncommon to do so
+} and then the name of the variable.
+\begin{c++code}
+struct MY_STRUCT{...}; // the struct must be fully defined
+// let this be a scope where variable instanciation is allowed
+MY_STRUCT MY_STRUCT_VARIABLE;
+\end{c++code}
+In the example above,
+you see that your structure must be fully defined before initializing a variable.
+This is because the compiler reserves some space
+(and potentially other resources)
+for the variable
+and can not know how much without knowing what layout the struct will have.
 
+After the variable was initialized,
+you can access the variables nested into the struct (called members)
+using the \cppcode{operator.} by writing
+\cppcode{VARIABLE_NAME.MEMBER_NAME} and using them as any \afz{normal} variable.
+However, some more things can be done with structures:
+\begin{itemize}
+    \item intialize all members in one go\\
+    You remember the three different ways to initalize a variable
+    (\cppcode{=}, \cppcode{()} and \cppcode{{}}),
+    with structures a fourth possibility is added (from now on referenced as \cppcode{={}})
+    \item initialize structures with other variables of the same structure \\
+    pretty straightforward:
+\begin{c++code}
+MY_STRUCT MY_VARIABLE = {0};
+// the ={} initialization that will be discussed below
+MY_STRUCT MY_OTHER_VARIABLE = MY_VARIABLE;
+\end{c++code}
+\end{itemize}
 
