@@ -9,8 +9,8 @@ for example numbers.
 
 But, the language offers even more,
 the possibility to create new types,
-so-called \cppcode{structs}.
-These \cppcode{structs} allow you tow define the memory layout for an object yourself.
+so-called \cppcode{struct}s.
+These \cppcode{struct}s allow you tow define the memory layout for an object yourself.
 You can use every type you want inside your \cppcode{struct},
 even other structures.
 
@@ -123,10 +123,10 @@ features we will discuss out of the \afz{\cpp{} unusual language feature}-chapte
 Consider this a warning\footnote{
     This might be exaggerated,
     but this feature is somewhat dangerous because it depends on the order of the elements in the struct,
-    which might lead to hard-to-find bugs if someone changes the order of the statements.
+    which might lead to hard-to-find bugs if someone changes the order of the declaration.
     For that reason,
     this feature is not used very widely in \cpp{} with the exception of the zero initialization.
-}
+}.
 
 Because there are no constructors in \clang,
 another way of initialization needed to be found,
@@ -147,22 +147,22 @@ This is perfectly valid \cpp,
 and the remaining elements are implicitely set to zero.
 Therefore, an empty initialization list implicitely sets all your struct to zero\footnote{
     although \texttt{clang++} will warn you if you do this, and for good reason.
-    You can silence this warning by explicitely \cppcode{... = {0}};
+    You can silence this warning by explicitely initializing all members.
 },
 and is equivalent to writing \cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
 
 And what happens if the types do not match?\\
 Well, \clang{} tries to cast as much as possible to make your statement compile\footnote{
     Altough, again \texttt{clang++} will warn you.
-}
+}.
 This makes the following valid \cpp:
 \begin{c++code}
 struct first  {int fst;};
 struct second {int scn;};
 struct combined {first first_mem; second second_mem;};
 int main() {
-    combined bad = {0}; // initializes everything to zero,
-    //implicitely casting 0 to {0}, {0};
+    combined bad = {}; // initializes everything to zero,
+    //implicitely casting {} to 0 and 0 to {0}, {0};
     combined better = {{0}, {0}};
 }
 \end{c++code}
@@ -172,4 +172,21 @@ only the initalization = {0} is used to initialize structures
 that do not have constructors\footnote{
     This time, it is not that great that \texttt{clang++} issues a warning,
     but on the other hand you mostly shouldn't use those structs anyway.
-}
+}.
+
+\paragraph{vector mathematics}
+The exercise for this chapter will be to implement
+a simple vector struct and add some functionality to them.
+One of your exercises will be to figure out a reasonable underlying type
+for the vector elements, as discussed in chapter \ref{subsec:mem:builtin}.
+
+As we have not talked about functions yet,
+you will implement these features in the \cppcode{main()} function.
+The dimensionality of these vectors should be something reasonable small
+(the example solution uses three), to avoid typing to much.
+
+Read those vectors in,
+add them, print that result,
+and then calculate and print the dot product of the vectors.
+As usual, you can definitely extend your program to do even more exciting stuff,
+like calculation the cross product.
