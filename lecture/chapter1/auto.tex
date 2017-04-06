@@ -41,3 +41,29 @@ error = '!'; //auto error = '!' would be correct and result in char
 \end{c++code}
 
 Many \cpp{} experts follow the rule to \textbf{almost always use auto}.
+
+
+An exercise again:
+Learning to find out about types:
+Exceptionally, you will not write code yourself.
+Instead, it is your task to figure out what the types of the variables are
+in the following excerpt:
+\begin{c++code}
+    auto first;
+    auto second  = 1;
+    auto third   = 'a';
+    auto fourth  = 4.5;
+    auto fifth   = 6l;
+    auto sixth   = 6.L;
+    auto seventh = 6.F;
+    auto eigth   = 6ULL;
+    auto ninth   = eight;
+\end{c++code}
+The solution will be in \texttt{examples/chapter1/auto.txt},
+together with an implementation printing out the types\footnote{
+    uses the not yet introduced \cppcode{typeid} keyword,
+    which uses implementation defined behaviour.
+    To properly print the types,
+    pipe the output through the \texttt{c++filt -t} command.
+    The keyword will be explained in more detail in \ref{typeid}.
+}.
