@@ -1,3 +1,7 @@
+/*! \file variables.cc
+ * demonstrates initialization
+ */
+
 #include <iostream>
 
 int main() {

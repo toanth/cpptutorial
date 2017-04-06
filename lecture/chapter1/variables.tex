@@ -20,8 +20,8 @@ we also need to tell the compiler how to interpret the value,
 and how to do calculations on it.
 Look at the following example, of some data:\\
 \cppcode{0x6578'616D'706C'650A}\footnote{the \cppcode{0x} makes it hexadecimal,
-	and the \cppcode{'} are just markers to improve readability,
-	without altering the data}
+    and the \cppcode{'} are just markers to improve readability,
+    without altering the data}
 
 This hexadecimal number can now be interpreted in several ways,
 obviously as a hexadecimal number, as a \afz{big} decimal number representing $7311701117701481738$,
@@ -54,8 +54,42 @@ the sample implementations showed that
 we can just write a variable somewhere in our code,
 and the compiler will recognize it and lets us use it.
 These variables are stored in a memory section called the \textit{stack}.
-For now, you can imagine it as an area where you can write the variables,
-and the computer manages it for you.
+
+As you will learn in much more detail later in chapter \ref{subsec:basic_OOP:RAII},
+the stack is one of the most important language concepts in \cpp\footnote{
+    partly contrary to popular belief
+}.
+This is because the language makes some pretty heavy guarantees about its stack,
+and the so-called \textit{scope of variables}.
+A scope is the area where a variable exists and can be referenced,
+hence must be made available by the compiler.
+When we create a variable as described below,
+the compiler registers it for automatic cleanup later.
+This might sound not to exciting and different from other languages like \texttt{Java},
+which kind of offer a similar,
+but much less powerful feature called something along the lines of a \textit{Garbage Collector}.
+The main difference and the reason which makes \cpp{} more powerful is that
+there also is a guarantee to when the variable is cleared up:
+After the end of the scope, in the opposite order of creation of the variables\footnote{
+    This rule is very important, hence you can expect to hear this several times during this tutorial.
+}\footnote{
+    Obviously, the language can not at all guarantee that any cleanup will be performed,
+    for reasons like your operating system removing the process using \texttt{SIGTERM},
+    but if the program has any chance to do it, it will be this way.
+}
+
+Now, we still need to figure out how to see scopes,
+but luckily, there is a pretty easy rule:
+every time, you write an open curly bracket \texttt{\{},
+a new scope starts, and you can end the respective scope closes by \texttt{\}}.
+As we learned that variables are tidied away after the end of the scope in which they were created,
+we can see that we can not use them outside of their respective scopes.
+Another cool feature is that scopes can be nested,
+and variables declared outside of a given scope are still visible inside the current scope
+provided that the scope was opened after the variable was created and before it was destroyed.
+
+For now, you can imagine the stack as an area where you can write the variables,
+and the computer manages it for you the way described above.
 Actually, that is pretty much what happens,
 the only mayor extension to this model will be discussed in chapter \ref{subsec:funct:stack},
 where the function stack will be introduced.
@@ -71,9 +105,16 @@ to mark a naming template you can fill with your own names, types etc.
 This is a convention that will be used throughout this tutorial.
 Talking about convention,
 we will stick to the one introduced by the \cpp-standard library,
-in writing pretty much everything in lower case\footnote{there
-	are other popular style guides,
-	so be prepared to adapt to other conventions when working with other groups}.
+in writing pretty much everything in lower case,
+using underscores when we create words from other sequences,
+like this \cppcode{this_is_a_typical_name}\footnote{this
+    is pretty conversial in the community,
+    so be prepared to adapt to other conventions when working with other groups
+}.
+There are several possibilities for a \cpp-compilation file ending,
+eg. \texttt{.cc}, \texttt{.cpp}, \texttt{.cxx} or \texttt{.c++}.
+For several reasons, including readability and using alphanumeric characters in names,
+we will stick to either \texttt{.cc} or \texttt{.cpp} in this tutorial.
 As usual, exceptions are introduced when needed,
 but will be described,
 and the sample solutions will stick to the convention described here.
@@ -100,9 +141,9 @@ initialize them with values using the three ways you have learned,
 and print them out using the \cppcode{std::cout}
 object that was discussed in chapter \ref{subsubsec:intro:io:cout}.
 \footnote{The solution can be found at the respective folder in examples, but from now on,
-	the note referencing it will be left out except if something unusual happens,
-	e.g. a solution spanning multiple files.
-	The filename will be like the chapter name.}
+    the note referencing it will be left out except if something unusual happens,
+    e.g. a solution spanning multiple files.
+    The filename will be like the chapter name.}
 If an error arrises in the line where you used initialization using curly brackets,
 try to compile with \cpp-11 or \cpp-14 support.
 The respective compiler flags at g++ or clang++ are
