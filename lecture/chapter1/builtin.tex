@@ -230,3 +230,81 @@ uint8_t u8 = c;
 is perfectly valid and does not involve any conversions.
 
 
+\subsubsection{Exercise: getting to know your machine}
+The exercise for this chapter is getting to know the machine you are working on.
+Therefore, we will figure out the sizes of some types that are used on your computer.
+There are some important observations to be made,
+that will show you that is indeed important to only rely on the guarantees by the standard,
+not assuming anything on the type.
+These will be listed behind the respective types whose size it is your exercise to print.
+These types are:
+\begin{itemize}
+    \item \cppcode{char}:\\
+    Print the number of bits in the char,
+    and, to check whether your compiler is \cpp-compliant, the number of bytes in a \cppcode{char}.
+    On pretty much every machine you will ever work on in the future,
+    a \cppcode{char} will consist of 8 bits.
+
+    From now on, only print the number of bytes.
+    \item \cppcode{short}:\\
+    Although it is not very widely used,
+    this is important to show the $\leq$ relation between the size of types.
+    Will be 2 bytes big.
+    \item \cppcode{int}:\\
+    Used everywhere, it is very important to know about its size.
+    Will be 32 bit/4 bytes in size on a \afz{normal} modern computer.
+    But there is a pitfall:
+    on old CPUs as they are still used in e.g. microcontrollers,
+    it might only consist of 16 bits/2 byte.
+    \item \cppcode{long}:\\
+    Is also used very often, but has a common pitfall:
+    Its size is very dependent on your platform,
+    being either 32 bit/4 byte or 64 bit/8 byte in size.
+    Look at this handy chart (only for x86 though)\footnote{
+        and it is still not complete.
+        Always assume your \cppcode{long} to be 32 bit wide,
+        and use \cppcode{long long} or a \cppcode{uintXX_t} if needed.
+    }
+    \begin{itemize}
+        \item is it a 32 bit CPU?
+            \lT\ your long is 32 bit in size.
+        \item is your CPU 64 bit?
+        \begin{itemize}
+            \item are you under Windows?
+            \begin{itemize}
+                \item do you use the MSVC++-Compiler\footnote{
+                    Microsoft Visual Studio C++
+                }?
+                \lT\ your long is 32 bit in size.
+                \item do you use any other common compiler? \lT\ 64 bit
+            \end{itemize}
+            \item Unix? \lT\ 64 bit
+        \end{itemize}
+    \end{itemize}
+    \item \cppcode{long long}:
+    Will be 64 bit except if you manage to find a 128 bit CPU\footnote{
+        although the author knows only one.
+    }
+
+    And now for the floating point types
+    \item \cppcode{float}:\\
+    Usually encoded as the IEEE 754 \texttt{single} number,
+    hence a 32 bit/4 byte number. As you can not know about endianess\footnote{
+        The order of bytes in your memory.
+    }
+    or other implementation details, do not attemt to tamper with them
+    except with the ways provided by the language.
+    \item \cppcode{double}:\\
+    Usually encoded as a IEEE 754 \texttt{double} with 64 bit/8 bytes.
+    \item \cppcode{long double}:\\
+    Very unspecified. You can safely assume\footnote{
+        although not specified
+    },
+    that \cppcode{sizeof(long double)} $\geq$ \cppcode{sizeof(double)},
+    but depending on CPU and compiler,
+    they are 64 bit (x86 with MSVC++),
+    80  bit implementing IEEE 754 \texttt{double extended} (x86) or
+    128 bit implementing IEEE 754 \texttt{double extended}
+    (common at RISC platforms like RISCV, ARM, or SPARC,
+    because they favor aligned accesses)
+\end{itemize}
