@@ -12,9 +12,9 @@ Here, we do not only already know the type of \cppcode{i} to be \cppcode{int}, b
 Imagine that at some point in the future, we decide that i should really be a \cppcode{int32_t}, but forget to change the type of \cppcode{purpose_of_life}.
 Now, it is possible that on one architecture, an \cppcode{int32_t} is the same type as an \cppcode{int}, but on others it may be a \cppcode{long}, or possibly even a \cppcode{short}.
 If it is a \cppcode{short}, the above code will now involve a probably unwanted, but implicit conversion that your compiler will not warn you about. (Because assigning a \cppcode{short} to an \cppcode{int} is always OK).
-If you \cppcode{uint23_t} is an alias for \cppcode{long}, it gets even worse:
+If on your machine, \cppcode{uint32_t} is an alias for \cppcode{long}, it gets even worse:
 You are now performing an unwanted, implicit, and \textbf{dangerous}\footnote{
-    remember, the value stored in the \cppcode{long}could be too big to fit into the \cppcode{int}, which would result in \textit{undefined behaviour}.
+    remember, the value stored in the \cppcode{long} could be too big to fit into the \cppcode{int}, which would result in \textit{undefined behaviour}.
 } conversion,
 and with the wrong settings your compiler may not even warn you about it.
 
@@ -41,3 +41,29 @@ error = '!'; //auto error = '!' would be correct and result in char
 \end{c++code}
 
 Many \cpp{} experts follow the rule to \textbf{almost always use auto}.
+
+
+An exercise again:
+Learning to find out about types:
+Exceptionally, you will not write code yourself.
+Instead, it is your task to figure out what the types of the variables are
+in the following excerpt:
+\begin{c++code}
+    auto first;
+    auto second  = 1;
+    auto third   = 'a';
+    auto fourth  = 4.5;
+    auto fifth   = 6l;
+    auto sixth   = 6.L;
+    auto seventh = 6.F;
+    auto eigth   = 6ULL;
+    auto ninth   = eight;
+\end{c++code}
+The solution will be in \texttt{examples/chapter1/auto.txt},
+together with an implementation printing out the types\footnote{
+    uses the not yet introduced \cppcode{typeid} keyword,
+    which uses implementation defined behaviour.
+    To properly print the types,
+    pipe the output through the \texttt{c++filt -t} command.
+    The keyword will be explained in more detail in \ref{typeid}.
+}.
