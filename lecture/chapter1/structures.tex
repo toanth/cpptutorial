@@ -1,4 +1,192 @@
 \subsection{\cppcode{struct}ures}
 \label{subsec:mem:struct}
 
+In the introduction to this chapter, see \ref{subsec:mem:vars},
+we learned that the variables or objects in \cpp{} are just memory areas
+that have a type and therefore the compiler knows how to handle them.
+You also learned that \cpp{} already knows some types you can create some objects from,
+for example numbers.
 
+But, the language offers even more,
+the possibility to create new types,
+so-called \cppcode{struct}s.
+These \cppcode{struct}s allow you tow define the memory layout for an object yourself.
+You can use every type you want inside your \cppcode{struct},
+even other structures.
+
+
+\paragraph{One-Definition Rule}
+But now for the interesting parts:
+How does one tell the compiler of the existence and the layout of a new structure?
+This is an actually pretty important question,
+because there are several differences between telling the compiler that something exists
+(the so-called declaration)
+and telling it how it actually looks like
+(the definition).
+One example is, that you can declare everything you want as othen as you wish,
+but you can only provide one definition,
+the so-called one-definition-rule\footnote{
+    a very important rule once again
+}
+This has a pretty easy to understand reason:
+Telling the compiler that something exists is ok,
+because it can safely ignore later declarations
+(they are the same after all).
+The compiler on the other hand can not decide which of your definitions it should use,
+should you provide two or more.
+Therefore, it is forbidden to define things twice in your code\footnote{
+    unless stated otherwise,
+    you can assume this rule to be true everywhere a difference
+    between declaration and definition exists
+}.
+Luckily, if you did not provide an explicit declaration,
+but only a definition,
+the compiler will deduce that the respective structure is thereby declared.
+
+\paragraph{Declaration and Definition}
+So for the practical applications:
+How do you declare and define a structure?
+
+The declaration is pretty straightforward:\\
+\cppcode{struct YOUR_STRUCT_NAME;} \\
+You see that the struct keyword tells that it got a new structure,
+the name needs to be given so the compiler can recognize it,
+and the semicolon marks the end of your declaration.
+
+The definition looks similar,
+but uses curly brackets to show that it is a definition\footnote{
+    this also is pretty common: declaration is terminated by a semicolon,
+    the definition uses curly brackets
+}:
+\begin{c++code}
+struct YOUR_STRUCT_NAME {
+    TYPE       MEMBER_NAME;
+    OTHER_TYPE OTHER_MEMBER_NAME = VALUE; // C++11 again, mind your compiler flags
+    // ... you can add more types here
+}; // common pitfall: this semicolon is needed
+\end{c++code}
+As you might have figured, \cppcode{TYPE} and \cppcode{OTHER_TYPE} may be similar,
+but our names must be different (how else should the compiler know which member you meant).
+
+At this point,
+we have figured out how to declare a struct (\cppcode{struct STRUCT_NAME;}),
+how to define it (\cppcode{struct STRUCT_NAME {/*contents*/};}) and
+how the struct is represented in memory
+(just some bytes that the compiler interprets as a tuple of types)
+but we have yet to learn how to use it.
+
+\paragraph{Using \cppcode{struct}s}
+First of all,
+we need an instance of our structure.
+This can be achived in the same way as for built-in types,
+by writing the type (the name of the struct)\footnote{
+    other than in \clang{}
+    it is unneeded to prefix any occurrence of a structure name with the \cppcode{struct}
+    keyword except the initial declaration(s) and definition,
+    and it is also extremely uncommon to do so
+} and then the name of the variable.
+\begin{c++code}
+struct MY_STRUCT{...}; // the struct must be fully defined
+// let this be a scope where variable instanciation is allowed
+MY_STRUCT MY_STRUCT_VARIABLE;
+\end{c++code}
+In the example above,
+you see that your structure must be fully defined before initializing a variable.
+This is because the compiler reserves some space
+(and potentially other resources)
+for the variable
+and can not know how much without knowing what layout the struct will have.
+
+After the variable was initialized,
+you can access the variables nested into the struct (called members)
+using the \cppcode{operator.} by writing
+\cppcode{VARIABLE_NAME.MEMBER_NAME} and using them as any \afz{normal} variable.
+However, some more things can be done with structures:
+\begin{itemize}
+    \item intialize all members in one go\\
+    You remember the three different ways to initalize a variable
+    (\cppcode{=}, \cppcode{()} and \cppcode{{}}),
+    with structures a fourth possibility is added (from now on referenced as \cppcode{={}})
+    \item initialize structures with other variables of the same structure \\
+    pretty straightforward:
+\begin{c++code}
+MY_STRUCT MY_VARIABLE = {0};
+// the ={} initialization that will be discussed below
+MY_STRUCT MY_OTHER_VARIABLE = MY_VARIABLE;
+\end{c++code}
+\end{itemize}
+
+
+\paragraph{The \afz{\cppcode{={}}} initialization}
+This technique is one of the most \clang{}-ly
+features we will discuss out of the \afz{\cpp{} unusual language feature}-chapter \ref{crazy-lang-feature}.
+Consider this a warning\footnote{
+    This might be exaggerated,
+    but this feature is somewhat dangerous because it depends on the order of the elements in the struct,
+    which might lead to hard-to-find bugs if someone changes the order of the declaration.
+    For that reason,
+    this feature is not used very widely in \cpp{} with the exception of the zero initialization.
+}.
+
+Because there are no constructors in \clang,
+another way of initialization needed to be found,
+and the following was the result,
+called the initializer list.
+
+You can initialize a struct by writing the values you need
+\textbf{in the order of their occurrence in the struct}\footnote{dangerous}.
+But there are some edge cases:
+
+What, for example happens,
+if you give to many elements in your initializer list?\\
+Correct, an error occurs.
+
+And what if you have to few elements?\\
+No, not what you are thinking:
+This is perfectly valid \cpp,
+and the remaining elements are implicitely set to zero.
+Therefore, an empty initialization list implicitely sets all your struct to zero\footnote{
+    although \texttt{clang++} will warn you if you do this, and for good reason.
+    You can silence this warning by explicitely initializing all members.
+},
+and is equivalent to writing \cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
+
+And what happens if the types do not match?\\
+Well, \clang{} tries to cast as much as possible to make your statement compile\footnote{
+    Altough, again \texttt{clang++} will warn you.
+}.
+This makes the following valid \cpp:
+\begin{c++code}
+struct first  {int fst;};
+struct second {int scn;};
+struct combined {first first_mem; second second_mem;};
+int main() {
+    combined bad = {}; // initializes everything to zero,
+    //implicitely casting {} to 0 and 0 to {0}, {0};
+    combined better = {{0}, {0}};
+}
+\end{c++code}
+
+In modern day \cpp{},
+only the initalization = {0} is used to initialize structures
+that do not have constructors\footnote{
+    This time, it is not that great that \texttt{clang++} issues a warning,
+    but on the other hand you mostly shouldn't use those structs anyway.
+}.
+
+\paragraph{vector mathematics}
+The exercise for this chapter will be to implement
+a simple vector struct and add some functionality to them.
+One of your exercises will be to figure out a reasonable underlying type
+for the vector elements, as discussed in chapter \ref{subsec:mem:builtin}.
+
+As we have not talked about functions yet,
+you will implement these features in the \cppcode{main()} function.
+The dimensionality of these vectors should be something reasonable small
+(the example solution uses three), to avoid typing to much.
+
+Read those vectors in,
+add them, print that result,
+and then calculate and print the dot product of the vectors.
+As usual, you can definitely extend your program to do even more exciting stuff,
+like calculation the cross product.
