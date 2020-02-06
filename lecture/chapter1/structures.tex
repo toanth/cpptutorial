@@ -80,7 +80,7 @@ First of all,
 we need an instance of our structure.
 This can be achived in the same way as for built-in types,
 by writing the type (the name of the struct)\footnote{
-    other than in \clang{}
+    other than in \cLang{}
     it is unneeded to prefix any occurrence of a structure name with the \cppcode{struct}
     keyword except the initial declaration(s) and definition,
     and it is also extremely uncommon to do so
@@ -118,7 +118,7 @@ MY_STRUCT MY_OTHER_VARIABLE = MY_VARIABLE;
 
 
 \paragraph{The \afz{\cppcode{={}}} initialization}
-This technique is one of the most \clang{}-ly
+This technique is one of the most \cLang{}-ly
 features we will discuss out of the \afz{\cpp{} unusual language feature}-chapter \ref{crazy-lang-feature}.
 Consider this a warning\footnote{
     This might be exaggerated,
@@ -128,7 +128,7 @@ Consider this a warning\footnote{
     this feature is not used very widely in \cpp{} with the exception of the zero initialization.
 }.
 
-Because there are no constructors in \clang,
+Because there are no constructors in \cLang,
 another way of initialization needed to be found,
 and the following was the result,
 called the initializer list.
@@ -146,14 +146,14 @@ No, not what you are thinking:
 This is perfectly valid \cpp,
 and the remaining elements are implicitely set to zero.
 Therefore, an empty initialization list implicitely sets all your struct to zero\footnote{
-    although \texttt{clang++} will warn you if you do this, and for good reason.
+    although \texttt{cLang++} will warn you if you do this, and for good reason.
     You can silence this warning by explicitely initializing all members.
 },
 and is equivalent to writing \cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
 
 And what happens if the types do not match?\\
-Well, \clang{} tries to cast as much as possible to make your statement compile\footnote{
-    Altough, again \texttt{clang++} will warn you.
+Well, \cLang{} tries to cast as much as possible to make your statement compile\footnote{
+    Altough, again \texttt{cLang++} will warn you.
 }.
 This makes the following valid \cpp:
 \begin{c++code}
@@ -170,7 +170,7 @@ int main() {
 In modern day \cpp{},
 only the initalization = {0} is used to initialize structures
 that do not have constructors\footnote{
-    This time, it is not that great that \texttt{clang++} issues a warning,
+    This time, it is not that great that \texttt{cLang++} issues a warning,
     but on the other hand you mostly shouldn't use those structs anyway.
 }.
 

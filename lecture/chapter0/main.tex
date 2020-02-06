@@ -4,17 +4,17 @@
 
 
 In this introductionary chapter,
-the main purpose is to setup the working environment and have your first working \cpp-program, that \dots\\
-prints \afz{Hello World!}.\\
-To create something a little more exciting,
-at the end of the chapter you will have written a little calculator.
+you will learn to set up your working environment and write your first \cpp-program, which \dots\\
+prints \texttt{Hello World!}.\\
+Even if you don't find that too exciting, just read on:
+At the end of the chapter you will have created your own little calculator.
 
 \subsection{Working Environment}
 \label{subsec:intro:work}
 
-The first step will now be to install all required tools,
+The first step will be to install all required tools,
 namely a compiler and an editor.
-This will be shown with the authors preferences,
+This will be shown with the authors' preferences,
 arch linux \url{https://www.archlinux.org/} and Vim \url{http://www.vim.org/},
 because it is better than emacs(\url{https://www.gnu.org/s/emacs})\dots\\
 \url{http://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim}.
@@ -157,7 +157,7 @@ Create a programm that prints \afz{4.2 times 10 is 42!}.
 If you are unsure about variables in \cpp,
 you can look into \ref{subsec:memory:variables},
 but you are encouraged to just guess from what you know from other languages,
-as it is not that different from e.g. \clang{} or \cppcode{Java}.
+as it is not that different from e.g. \cLang{} or \cppcode{Java}.
 
 A sample implementation is given in \texttt{examples/chapter0/output.cc}.
 
@@ -225,10 +225,10 @@ will be discussed later.
 
 These basic three are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
 Although they largely work as in other C-like languages such as C or Java,
-to understand them, we need to understand an important\footnote{but not uncontroversial} feature of \clang{} as well as \cpp:
+to understand them, we need to understand an important\footnote{but not uncontroversial} feature of \cLang{} as well as \cpp:
 \cppcode{int}-to-\cppcode{bool}-conversion.
 Both languages assume that an \cppcode{int} indicates \cppcode{false} exactly if it equals 0 (\cppcode{== 0}).
-\clang, for that reason, does not even have a boolean type.
+\cLang, for that reason, does not even have a boolean type.
 Our first simple programs will not need \cppcode{bool}s either,
 we will stick to \cppcode{int}, \cppcode{char} and \cppcode{double}.
 
@@ -301,7 +301,7 @@ that uses \cppcode{i < n;} (n is some expression that tells when the loop shall 
 but you can get creative\dots
 A liitle example, that has no body:
 
-Use a for loop to count steps until some action has finished 
+Use a for loop to count steps until some action has finished
 \begin{c++code}
 for(count = 0; check_condition(); ++count)
     ;
