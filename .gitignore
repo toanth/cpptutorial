@@ -8,6 +8,8 @@
 *.pdf
 *.snm
 *.toc
+*.glo
+*.ist
 _minted-*/
 
 # C++ stuff
