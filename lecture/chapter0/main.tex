@@ -103,7 +103,7 @@ We will also unquestioningly write \cppcode{return 0;} in the last line of our \
 
 As you might have guessed, the line starting with \cppcode{std::cout} is the one responsible
 for actually printing anything.
-In the next section, we will look a little bit closer at that line and also learn how to take input from the user
+In the next chapter, we will look a little bit closer at that line and also learn how to take input from the user
 so we can finally build the promised calculator!
 
 
@@ -113,21 +113,19 @@ so we can finally build the promised calculator!
 \subsection{Simple IO}
 \label{subsec:intro:io}
 
-The exercise for this chapter is a simple programm that inputs numbers and does some arithmetics on them.
+The exercise for this chapter is to write a simple programm that takes numbers as input and does some arithmetic on them.
 
 To implement these features,
 we need some basic understanding of how to get variables into our programm,
-print them out again and how to do basic arithmetic.
+do basic arithmetic and print them out again.
 
 \subsubsection{cout}
 \label{subsubsec:intro:io:cout}
 
-As you might have guessed from what we learned in chapter \ref{subsec:intro:work},
-we can do output by using the \texttt{cout} object.
-To output something, we can shift it into the cout object:
+If you don't remember the last chapter: We used \texttt{std::cout} to output our greetings to the world like this:
 \cppcode{std::cout << EVERYTHING; // prints value of the variable EVERYTHING}
-As suggested by the variable name EVERYTHING,
-you can indeed shift basically everything into cout,
+As suggested by the name EVERYTHING,
+you can indeed shift basically everything into \texttt{std::cout},
 variables, strings, constants,
 and even your own classes and structures, as described in chapter \ref{subsec:streams:outputShift}.
 You don't even need to always write cout in front of every shift operator,
