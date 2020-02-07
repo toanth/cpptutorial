@@ -2,22 +2,25 @@
 
 \begin{gistblock}{Chapter Spotlight}
 \paragraph{About this Block}
-You probably already know a thing or two, or you later only need a refresher,
-so we offer a short recap at the beginning of each chapter.
+Because you might already know a thing or two,
+we offer a short recap of what's to come at the beginning of each chapter.
+It's also great if you come back to this chapter later and only need a refresher.
 
-If you feel you already know everything in this box, it's probably fine to skip it,
-though these blocks offer few to none explanations as its all in the actual text.
+If you feel like you already know everything in this box,
+it's probably fine to skip the actual text,
+although these blocks offer few to none explanations.
+You'll have to look for them below.
 
 So to the actual content:
 \paragraph{Setting up the environment}
-You'll need a compiler (\texttt{clang++} (recommended) or \texttt{g++}),
+You'll need a compiler, \texttt{clang++} (recommended) or \texttt{g++},
 so you can compile your code.
 You'll also need some environment to execute in,
 for which we will show a linux command line.
 The compile and execute steps are shown with a \texttt{Hello World!}-program.
 
 \paragraph{The actual program}
-You will need a function called \cppcode{main}, which contains your code,
+You will need a function called \cppcode{main} which contains your code,
 so the minimal program looks like this:
 \begin{c++code}
 int main() {
@@ -28,15 +31,15 @@ int main() {
 
 \paragraph{Input and Output}
 To add input and output, you will need to start your file with \mintinline{c++}{#include <iostream>}.
-In the code itself, you can \emph{shift} your code into \cppcode{std::cout}, like so:\\
-\cppcode{std::cout << "An example" << std::endl;}
+In the code itself, you can \emph{shift} your code into \cppcode{std::cout} like this:\\
+\cppcode{std::cout << "An example" << std::endl;}\\
 To get something into your code,
-you can shift it out of \cppcode{std::cin}: \cppcode{std::cin >> look_a_value;}
+you can shift it out of \cppcode{std::cin}:\\ \cppcode{std::cin >> look_a_value;}
 
 \paragraph{Simple Mathematics}
 At the end, you build a simple calculator, which can actually compute\footnote{which is what a computer is for in the end, really} something.
-You can just use \cppcode{+, -, *, /} for arithmetics by writing it between values:\\
-\cppcode{int i = 4 - 3; // i = 1}
+You can just use \cppcode{+, -, *, /} for arithmetic in \cpp by writing them between values:\\
+\cppcode{int i = 42 - 6 * 9; // i = -12}
 
 
 \end{gistblock}
