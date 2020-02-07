@@ -7,50 +7,38 @@ In this introductionary chapter,
 you will learn to set up your working environment and write your first \cpp-program, which \dots\\
 prints \texttt{Hello World!}.\\
 Even if you don't find that too exciting, just read on:
-At the end of the chapter you will have created your own little calculator.
+At the end of the chapter you will have created your own simple calculator.
 
 \subsection{Working Environment}
 \label{subsec:intro:work}
 
 The first step will be to install all required tools,
-namely a compiler and an editor.
-This will be shown with the authors' preferences,
-\textit{fedora} (\url{https://getfedora.org/}) and Vim (\url{http://www.vim.org/}),
+namely a compiler and a text editor.
+The compiler is a tool that takes your program as input
+and turns it into something your computer can actually execute
+while the text editor allows you to write a program in the first place.
+This will be shown with the authors' preferences, and we use
+Vim (\url{http://www.vim.org/})
 because it is better than emacs (\url{https://www.gnu.org/s/emacs})\dots\\
 \url{http://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim}.
-As a compiler clang \url{https://clang.llvm.org/} will be used,
-as it currently has better error messages.
-This choice is somewhat arbitrary,
-as GCC \url{https://gcc.gnu.org/} has greatly improved in this domain over the last years.
+Feel free to use any other IDE or text editor though,
+especially if you are new to programming.
+In this case: Don't use \textit{Word}.
+If you are on Windows, consider switching to Linux, it's way cooler!
+Alternatively, you can download the Visual Studio IDE, which comes with its own compiler.
+In our examples, we will assume you use the \texttt{clang} (\url{https://clang.llvm.org/}) compiler,
+because it is easy to use on all major operating systems,
+but you can just as easily use \texttt{GCC} (\url{https://gcc.gnu.org/}) if you are using Linux
+by typing \texttt{g++} instead of \texttt{clang++} everywhere:\\
+On the fedora linux distribution, open a shell and type this to install vim and clang (don't type the \$):
+
 \begin{consolecode}
-$ pacman -Ss vim
-...
-$ pacman -Ss clang
-...
-$ sudo pacman -S vim clang
+$ sudo dnf install vim clang++
 \end{consolecode}
 
 After this step is completed, and all editor wars are lost,
 we can now begin to do what you came for:
 Writing \cpp:
-
-The exercises try to let you try out first,
-before spoiling the answer.
-Therefore, before looking at the code printed below,
-open your editor and edit!
-
-\begin{consolecode}
-$ vim hello.cc # edit the file
-$ clang++ hello.cc # compile (note the ++)
-$ ./a.out # and execute
-Hello World!
-$
-\end{consolecode}
-
-Great, you successfully wrote your first \footnote{If not, then your $n\in\mathbb{N}_+$.th}
-\cpp-program.
-If this did not compile, worry not,
-correct code is printed below.
 
 \begin{c++code}
 #include <iostream>
@@ -62,32 +50,34 @@ int main() {
 
 \end{c++code}
 
-We can see that this programm consists of two blocks of indention,
-the \\
-\mintinline{c++}{#include <iostream>} and \cppcode{int main() {...}}.
+The next challenge is figuring out how to actually write, compile and execute your first program.
+You can try this yourself, or have a look at our solution for Linux:
 
-The include is necessary for the output, but will be described in detail later,
-the main-Block is more important at the moment.
-The execution of every \cpp-programm starts here.
-In this chapter, we will write programs that only consist of this one main function.
+\begin{consolecode}
+$ vim hello.cpp # edit the file
+$ clang++ hello.cpp # compile (note the ++)
+$ ./a.out # and execute
+Hello World!
+\end{consolecode}
 
+Assuming you didn't get trapped inside \texttt{vim} and don't have any typos,
+you too should see the message \texttt{"Hello World!"} on your screen.\\
 
-We yet have to figure out what the command \console{$ clang++} and \console{$ ./a.out} do.
+Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
+\cpp-program.
+But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:
+The \texttt{clang++} command calls the compiler.
+Unlike the \texttt{java} compiler for example, \cpp compilers translate your code into an executable binary
+that can run directly on your machine, not just into an intermediate language\footnote{the so-called java bytecode}.
+Because we did not tell the compiler how to call our program,
+it tried to come up with a name itself, and chose \texttt{a.out}. Very creative.
+(It will use this name every time you don't specify it and also override your old \texttt{a.out} without asking.)
 
-First about the \texttt{clang++} command,
-which calls the compiler.
-Unlike java, it translates your code into an executable binary,
-not just into an intermediate language\footnote{the so-called java bytecode}.
-Because we did not say the compiler how to call our program,
-it tried to figure is out itself,
-and it is a simple compiler, it sees an \cpp-file, it calls it \texttt{a.out}. Very creative.
-(It also overrides your old \texttt{a.out} without asking)
-
-To avoid this in the future, we will now specify some options that help us with the compilation.
-These are \texttt{-Wall -Wextra} (some warnings), \texttt{-std=c++14} (modern \cpp) and \texttt{-o PROGRAMMPREFIX}\footnote{Applies to g++, too} (output name).
+To avoid this in the future, we will now specify some options that help us with compiling \cpp.
+These are \texttt{-Wall -Wextra} (some warnings), \texttt{-std=c++14} (a somewhat modern \cpp version) and \texttt{-o PROGRAMMPREFIX} (output name).
 This makes our compiler call \\
-\console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cc}.
-We now have three files in our folder
+\console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp}.
+We now have three files in our folder:
 \begin{consolecode}
 $ clang++ -Wall -Wextra -std=c++14 -o hello hello.cc
 $ ls
@@ -95,13 +85,26 @@ a.out  hello  hello.cc
 $ rm a.out # remove this artefact
 \end{consolecode}
 
-For your convenience, a makefile will be provided later on,
+For larger projects, we strongly recommend a build system such as \texttt{make} or \texttt{cmake},
 but for now we will use the command line.
 
 To recap, we have now learned how to sucessfully compile and run a program.
-We also learned that we need a main function to start our program.
-Programmers that already have experience in C or similar languages
-might also have an idea on how to output strings, but we will discuss this in the next section.
+Now, let's see what have actually written:
+
+We can see that this programm consists of two blocks of indention,
+the \\
+\mintinline{c++}{#include <iostream>} and \cppcode{int main() {...}}.
+
+The include is necessary for the output, but for now, you shouldn't worry about it; we will describe it in detail later.\\
+The most important part is the block starting with \texttt{int main()}:
+The execution of every \cpp-programm starts here.
+In this chapter, all our programs will consist of only this one \texttt{main}-block.
+We will also unquestioningly write \cppcode{return 0;} in the last line of our \texttt{main}-block for now.
+
+As you might have guessed, the line starting with \cppcode{std::cout} is the one responsible
+for actually printing anything.
+In the next section, we will look a little bit closer at that line and also learn how to take input from the user
+so we can finally build the promised calculator!
 
 
 
@@ -113,14 +116,14 @@ might also have an idea on how to output strings, but we will discuss this in th
 The exercise for this chapter is a simple programm that inputs numbers and does some arithmetics on them.
 
 To implement these features,
-we need some basic understanding on how to get variables into our programm,
-print them out again and how to do basic arithmetics.
+we need some basic understanding of how to get variables into our programm,
+print them out again and how to do basic arithmetic.
 
 \subsubsection{cout}
 \label{subsubsec:intro:io:cout}
 
 As you might have guessed from what we learned in chapter \ref{subsec:intro:work},
-we can do outputs by using the cout object.
+we can do output by using the \texttt{cout} object.
 To output something, we can shift it into the cout object:
 \cppcode{std::cout << EVERYTHING; // prints value of the variable EVERYTHING}
 As suggested by the variable name EVERYTHING,
