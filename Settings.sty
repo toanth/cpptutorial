@@ -12,6 +12,7 @@
 %\usepackage{afterpage}			% Leerseiten
 %\usepackage[parfill]{parskip}	%vspace anstatt indent nach paragraph
 %\usepackage{listings}			% Echte Programmzitate
+\PassOptionsToPackage{svgnames}{xcolor}
 \usepackage{tcolorbox}			% code highlighting Boxing
 \usepackage{etoolbox}			% code highlighting Boxing
 \usepackage{gensymb}			% symbole
@@ -177,3 +178,16 @@
 \clubpenalty = 10000
 \widowpenalty = 10000
 \displaywidowpenalty = 10000
+
+
+\usepackage{lipsum}
+\tcbuselibrary{skins,breakable}
+\usetikzlibrary{shadings,shadows}
+
+\newenvironment{gistblock}[1]{%
+    \tcolorbox[beamer,%
+    noparskip,breakable,
+    colback=white,colframe=gray,%
+    colbacklower=red!75!red,%
+    title=#1]}%
+    {\endtcolorbox}
