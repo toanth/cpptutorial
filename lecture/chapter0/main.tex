@@ -71,8 +71,8 @@ Assuming you didn't get trapped inside \texttt{vim} and don't have any typos,
 you too should see the message \texttt{"Hello World!"} on your screen.\\
 
 Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
-\cpp-program.
-But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:
+\cpp-program!
+But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:\\
 The \texttt{clang++} command calls the compiler.
 Unlike the \texttt{java} compiler for example, \cpp compilers translate your code into an executable binary
 that can run directly on your machine, not just into an intermediate language\footnote{the so-called java bytecode}.
@@ -86,13 +86,13 @@ This makes our compiler call \\
 \console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp}.
 We now have three files in our folder:
 \begin{consolecode}
-$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cc
+$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp
 $ ls
 a.out  hello  hello.cc
 $ rm a.out # remove this artefact
 \end{consolecode}
 
-For larger projects, we strongly recommend a build system such as \texttt{make} or \texttt{cmake},
+For larger projects we strongly recommend a build system such as \texttt{make} or \texttt{cmake},
 but for now we will use the command line.
 
 To recap, we have now learned how to sucessfully compile and run a program.
@@ -108,7 +108,7 @@ The execution of every \cpp-programm starts here.
 In this chapter, all our programs will consist of only this one \texttt{main}-block.
 We will also unquestioningly write \cppcode{return 0;} in the last line of our \texttt{main}-block for now.
 
-As you might have guessed, the line starting with \cppcode{std::cout} is the one responsible
+As you might have guessed, the line starting with \cout is the one responsible
 for actually printing anything.
 In the next chapter, we will look a little bit closer at that line and also learn how to take input from the user
 so we can finally build the promised calculator!
@@ -129,45 +129,68 @@ do basic arithmetic and print them out again.
 \subsubsection{cout}
 \label{subsubsec:intro:io:cout}
 
-If you don't remember the last chapter: We used \texttt{std::cout} to output our greetings to the world like this:
+If you don't remember the last chapter: We used \cout to output our greetings to the world like this:\\
 \cppcode{std::cout << EVERYTHING; // prints value of the variable EVERYTHING}
-As suggested by the name EVERYTHING,
-you can indeed shift basically everything into \texttt{std::cout},
+
+As suggested by the name \textsc{EVERYTHING},
+you can indeed shift basically everything into \cout,
 variables, strings, constants,
 and even your own classes and structures, as described in chapter \ref{subsec:streams:outputShift}.
-You don't even need to always write cout in front of every shift operator,
+You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
 \cppcode{std::cout << a << two << 3 << "four";}
 
-As you might know from programming languages like java,
-there is a need for platform independent newline characters.
-\cpp offers two alternatives for that purpose:
-you can either output the character \cppcode{'\n'}, which is defined as a newline,
-or you can shift yet another object into cout,
-the \afz{endl}-object: \cppcode{std::cout << std::endl;}
+Some programming languages make a big deal out of platform independent newline characters
+\footnote{what your editor inserts when you hit the 'enter' key}:
+Windows uses CR LF (the "carriage return" and "line feed" characters)
+while almost every other OS uses only the line feed character.
+Luckily, this not a big issue in \cpp as simply typing \newlineChar
+will always output the platform-specific newline character(s).\\
+Alternatively, you can also shift \texttt{std::endl} into \cout
+as we did in the previous chapter.
+In addition to starting a newline, this will also always \textit{flush} the buffer:
+Because writing directly to the terminal (or a file, a network connection, etc.)
+can be \textit{really} slow, \cpp's \cout writes to a small \textit{buffer} in your PC's RAM,
+which then gets moved to the screen (flushed) all at once as soon as it's full.
+The practical effect of this is that your output might not (completely) appear on your screen
+until your program exits or you manually flush by using \texttt{std::flush} or \cout:\\
+\cppcode{std::cout << std::endl}
+is the same as
+\cppcode{std::cout << '\n' << std::flush}.
 
-You might have also noted a mismatch between the sample code and the text:
-We learned that this output object has the name \afz{\cppcode{cout}},
-but in the real code it is always prefixed by \afz{\cppcode{std::}}.
-This is because of a \cpp-feature called namespaces,
-which is in depth described in chapter \ref{subsec:structure:namespace}.
-For the moment we just write it in front of the names that need it.
+Because flushing all the time can cost a lot of performance,
+we recommend using \newlineChar instead of \texttt{std::endl} almost everywhere except
+when you ask the user for input immediatley afterwards.
 
-To get our program to compile, a last step is needed.
-We need to \mintinline{C++}{#include} the iostream file,
-which contains everything we need for IO, like the \cppcode{cout} object.
-We therefore write \mintinline{C++}{#include <iostream>} at the beginning of our code.
-Again, inclusion will be described in greater detail later (chapter \ref{subsec:structure:include}).
+You have probaly noticed that a lot of names in our examples start with \enquote{\texttt{std::}}.
+This is because of a \cpp feature called \textit{namespace}s
+which is described in depth in chapter \ref{subsec:structure:namespace}.
+For the moment we just remember that it marks something as coming from the \cpp
+\textit{standard library} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
-Create a programm that prints \afz{4.2 times 10 is 42!}.
+Create a programm that prints \afz{\textbf{4 times 10 plus 2 is 42!}}.
+Remember to write the \texttt{main} function and include \texttt{iostream} as shown in the previous chapter.
 
-If you are unsure about variables in \cpp,
+If you want to use variables, but are unsure how you do this in \cpp,
 you can look into \ref{subsec:memory:variables},
-but you are encouraged to just guess from what you know from other languages,
-as it is not that different from e.g. \cLang{} or \cppcode{Java}.
+but here's a sneak peek:\\
+You can create a new variable called \texttt{foo} like this:
+\begin{c++code}
+auto foo {0};
+\end{c++code}
+You can use it like this:
+\begin{c++code}
+auto equals {" = "};
+auto bar {foo + 1};
+std::cout << bar << equals << foo + 1 << " = " << 1 << std::endl;
+\end{c++code}
 
-A sample implementation is given in \texttt{examples/chapter0/output.cc}.
+You are very much encouraged to try and play around a little bit until you feel comfortable
+with the syntax.
+It's not that different from other languages like \cLang{} or \texttt{Java}!
+
+A sample implementation is given in \texttt{examples/chapter0/output.cpp}.
 
 
 \subsubsection{cin}
