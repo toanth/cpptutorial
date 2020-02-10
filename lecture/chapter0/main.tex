@@ -108,6 +108,9 @@ The execution of every \cpp-programm starts here.
 In this chapter, all our programs will consist of only this one \texttt{main}-block.
 We will also unquestioningly write \cppcode{return 0;} in the last line of our \texttt{main}-block for now.
 
+The semicolon (\texttt{;}) is necessary to let the compiler know that you have finished a \texttt{statement}.
+Just remember to write at the end of every line inside your \texttt{main}-block.
+
 As you might have guessed, the line starting with \cout is the one responsible
 for actually printing anything.
 In the next chapter, we will look a little bit closer at that line and also learn how to take input from the user
@@ -156,7 +159,7 @@ The practical effect of this is that your output might not (completely) appear o
 until your program exits or you manually flush by using \texttt{std::flush} or \cout:\\
 \cppcode{std::cout << std::endl}
 is the same as
-\cppcode{std::cout << '\n' << std::flush}.
+\cppcode{std::cout << "\n" << std::flush}.
 
 Because flushing all the time can cost a lot of performance,
 we recommend using \newlineChar instead of \texttt{std::endl} almost everywhere except
@@ -175,7 +178,7 @@ Remember to write the \texttt{main} function and include \texttt{iostream} as sh
 If you want to use variables, but are unsure how you do this in \cpp,
 you can look into \ref{subsec:memory:variables},
 but here's a sneak peek:\\
-You can create a new variable called \texttt{foo} like this:
+You can create a new \textit{variable} called \texttt{foo} like this:
 \begin{c++code}
 auto foo {0};
 \end{c++code}
@@ -208,10 +211,11 @@ Because we do not instantly assign values to the variables we create (this happe
 the compiler can't figure out what \textit{type} they should have - in short, what kinds of values we want to store in them.
 For now, we will use
 \begin{itemize}
-\item \texttt{int}s for storing whole numbers (like 42 or -1),
-\item \texttt{double}s for storing fractional numbers (like $-1/12$)
+\item \texttt{int}s for storing whole numbers a.k.a. \textit{integer}s (like 42 or -1),
+\item \texttt{double}s for storing fractional numbers (like $-1/12$),
+\item \texttt{bool}s for storing the two truth values, \texttt{true} and \texttt{false}
 \item and \texttt{std::string}s for storing text (like "Hello World!).
-You need to write \mintinline{c++}{#include <string>} at the top of out program (above or below the other include) for this to work.
+You need to write \mintinline{c++}{#include <string>} at the top of your program (above or below the other include) for this to work.
 \end{itemize}
 If you want to learn more about types, stay tuned!
 We talk about it in chapter \ref{sec:variables}.\\
@@ -228,6 +232,7 @@ int main() {
     int b;
     std::string text;
     std::cin >> a >> b >> text;
+    return 0;
 }
 \end{c++code}
 
@@ -253,40 +258,64 @@ As before, a demonstration can be found in \texttt{examples/chapter0/input.cc},
 but you also should take your time to play around with what you've learned.
 
 
-\subsubsection{Arithmetics}
+\subsubsection{Arithmetic}
 \label{subsubsec:intro:io:arithmetics}
 
-To enable you to write simple, but complete \cpp-programs,
-we will close this chapter with a little arithmetics and control structures.
-First, we need arithmetic operators, where \cpp\ offers four,
+To enable you to write simple but complete \cpp-programs,
+we will close this chapter by talking a little bit about control structures and arithmetic.
+You should already know four of the five \textit{arithmetic operators},
 \cppcode{+}, \cppcode{-}, \cppcode{*} and \cppcode{/}.
-We will also need some logical operators,
-comparison on equality \cppcode{==} and \cppcode{!=}
-as well as on an order \cppcode{<} and \cppcode{>}.
-The language actually offers a lot more operators,
-but they will be discussed in a later chapter \ref{subsubsec:op_control:ops}
+The remaining one is sometimes called the remainder operator,
+but is better known as \textit{modulo} operator.\footnote{even though this is strictly speaking incorrect}
+It is writen as a \texttt{\%} and it gives you the remainder of an integer division.
+For example, \texttt{3 \% 2} will result in 1 and \texttt{11 \% 3} will result in 2.\\
+As you might expect, applying these operators to \texttt{int}s (or \texttt{double}s) gives you back an \texttt{int} (or a \texttt{double}).\\
+Sometimes, however, we also want to compare numbers. For this, we need
+\textit{comparison operators}:
+C++ offers comparison for equality (\cppcode{==}) and inequality (\cppcode{!=})
+as well as for ordering: \cppcode{<} (less), \cppcode{<=} (less or equal), \cppcode{>=} (greater or equal) and \cppcode{>} (greater).\\
+If we want to express more complicated relationships between numbers, we need \textit{logical operators} that operate on truth values:
+For now, we only need the logical \afz{and} (\cppcode{&&}) and \afz{or} (\cppcode{||}) operators.\\
+Every now and then, it is convenient to \textit{assign} a new value to a variable (and override the existing one).
+This is pretty easy to do by using a single equals sign: \cppcode{variable = newValue;}\\
+Consider the following example:
+\begin{c++code}
+#include <iostream>
 
-The more important things are control structures.
-We will discuss the basic three here,
-but advanced constructs like \cppcode{for}each-loops \ref{subsubsec:op_control:foreach} and
+int main() {
+    std::cout << "Please enter a whole number:" << std::endl;
+    int value;
+    std::cin >> value;
+    auto result {value * value < 100 && value >= 0};
+    std::cout << result << '\n';
+    value = value % 10;
+    std::cout << value * value << "\n";
+    return 0;
+}
+\end{c++code}
+What does this program do?
+What is the type of \texttt{result} (i.e. what could you have written instead of \texttt{auto})?
+Could we have written the program without an assignment (i.e. without the single equals sign)? How?
+If you are unsure, try running it multiple times with different input and rereading the previous chapters.
+
+
+Actually, the language offers many more operators,
+but they will be discussed in a later chapter \ref{subsubsec:op_control:ops}
+The more important things for now are control structures.
+
+
+\subsubsection{Control Structures}
+\label{subsubsec:intro:io:control}
+\cpp offers surprisingly many different control structures,
+but advanced constructs like \texttt{for-each}-loops \ref{subsubsec:op_control:foreach} and
 \cppcode{goto}s\footnote{yes, they will be featured here, because sometimes you might find they could come in handy} \ref{subsubsec:op_control:goto}
 will be discussed later.
 
-These basic three are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
-Although they largely work as in other C-like languages such as C or Java,
-to understand them, we need to understand an important\footnote{but not uncontroversial} feature of \cLang{} as well as \cpp:
-\cppcode{int}-to-\cppcode{bool}-conversion.
-Both languages assume that an \cppcode{int} indicates \cppcode{false} exactly if it equals 0 (\cppcode{== 0}).
-\cLang, for that reason, does not even have a boolean type.
-Our first simple programs will not need \cppcode{bool}s either,
-we will stick to \cppcode{int}, \cppcode{char} and \cppcode{double}.
-
-\cppcode{char}s are very versatile data types,
-but we will use them in their classical form,
-to represent letters respectively characters.
-To get the \cppcode{char} equivalent of a character,
-just enclose it in single quotes, like that: \cppcode{'A'}.
-
+The basic three we will discuss here are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
+They largely work as in other C-like languages such as C or Java,
+and if you already have some experience in one of these languages,
+there shouldn't be anything surprising in this chapter.
+\footnote{Because we will safe the surprising stuff for later}
 
 
 \paragraph{\cppcode{if} clauses}
@@ -299,33 +328,93 @@ if(condition) {
     // and what happens if not
 }
 \end{c++code}
-As you might know from other languages,
-you can leave aside the block beginning with the else,
-as well as the curly brackets framing the block if you only write one statement.
-A statement is a block of code terminated by a semicolon \cppcode{;}.
+As in many similiar languages, you do not need to write the block beginning with the \texttt{else}
+if you don't need to handle that seperately.
+Notice, however, that we did not write a semicolon(\texttt{;}) anywhere:
+Whenever we use a pair of curly braces to seperate a piece of code, we don't need to write a semicolon.
+This is also the reason why we have never written a semicolon after the \texttt{main} block.
+It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.\\
+Here's a simple example:
+\begin{c++code}
+#include <iostream>
 
-As we learned above, the condition can be everything that can be
-\afz{contextually converted to bool}\footnote{sometimes \cpp is full of definitions that have an easy and a hard description, like maths},
-therefore everything that is an int.
+int main() {
+    std::cout << "Please enter two numbers, a and b:" << std::endl;
+    int a;
+    int b;
+    std::cin >> a >> b;
+    if (a == b) {
+        std::cout << "Both numbers are equal!\n";
+    } else {
+        if (a < b) {
+            std::cout << "a is smaller!\n"
+        } else {
+            std::cout << "b is smaller!\n"
+        }
+        std::cout << "The difference between a and b is " << a - b << ".\n";
+    }
+    if (false) {
+        std::cout << "No one will ever see this!\n";
+    }
+    return 0;
+}
+\end{c++code}
 
 \paragraph{\cppcode{while} loop}
 
 The next control structure we will need to learn is the simple loop:
 \begin{c++code}
 while(condition) {
-    // what is done when condition is true
+    // what to do when condition is true
 }
 \end{c++code}
-It is pretty self-explanatory how this loop works.
-As you might have guessed,
-it is also possible to leave away the curly brackets if you do not need them.
+It should be pretty self-explanatory how this loop works:
+We execute the code between the curly braces (this is called the \afz{body}) until \texttt{condition} is \texttt{false}.
 
-Since we learned that \cppcode{1} gets converted to \cppcode{true}
-(actually, it even holds that \cppcode{1 == true}, because \cppcode{true} gets (implicitely) casted to the int value 1),
-we can write a pretty short infinite loop:\\
-\cppcode{while(1);}.\footnote{But, as will learn shortly, this is not even the shortest way to write an infinite loop.}
+If \texttt{condition} will never become \texttt{false}, we have written an \textit{infinite loop}.
 If you should ever be stuck in such a loop,
 you can terminate your programm using the \console{Ctrl+c}\footnote{\console{Strg+c} on german keyboards} key combination.
+
+Here's an example:
+
+\begin{c++code}
+#include <iostream>
+
+int main() {
+    while (true) {
+        std::cout >> "Enter a whole number:" >> std::endl;
+        int value;
+        std::cin >> value;
+        auto i {0};
+        while (i < value) {
+            std::cout << i << "\n";
+            i = i + 1;
+        }
+    }
+    return 0;
+}
+\end{c++code}
+
+It prints all whole numbers from zero up to the number the user entered on a new line.
+If you enter the number $1000000$ (a million),
+you should be able to notice that it takes some time to finish.
+If you exchange the \newlineChar with \texttt{std::endl}, recompile and restart the program,
+you should also be able to see that it now takes longer to count up to a million.
+This is what we meant when recommending \newlineChar.\\
+
+Many companies allegedly pose this challenge to applicants:\\
+Write a program that outputs all the whole numbers from one to one hundred on a new line,\\
+except if the number is divisible by 3, in which case you output \afz{fizz},\\
+or if the number is divisible by 5, in which case you output \afz{buzz},\\
+but if the number is divisible by 15 you output \afz{fizzbuzz} instead.
+
+Try coming up with a solution to this task yourself.
+If you feel lost, don't give up!
+We always recommend trial and error for learning any task,
+and this is especially true for programming languages.
+You can also reread this chapter (hint: The modulo operator might come in handy)
+or, as a last resort, consult our solution to this task at \ref{TODO}.
+
 
 \paragraph{\cppcode{for} loop}
 
