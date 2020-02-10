@@ -137,8 +137,11 @@ If you don't remember the last chapter: We used \cout to output our greetings to
 
 As suggested by the name \textsc{EVERYTHING},
 you can indeed shift basically everything into \cout,
-variables, strings, constants,
-and even your own classes and structures, as described in chapter \ref{subsec:streams:outputShift}.
+but for now we will only use it for
+numbers\footnote{\texttt{1, 2, 3...}},
+strings\footnote{\cppcode{"this is a string"}}
+and variables\footnote{simply names} containing numbers.
+We will discuss the \afz{EVERYTHING}-part of EVERYTHING later in chapter \ref{subsec:streams:outputShift}.
 You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
 \cppcode{std::cout << a << two << 3 << "four";}
