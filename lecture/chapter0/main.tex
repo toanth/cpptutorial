@@ -288,8 +288,14 @@ The remaining one is sometimes called the remainder operator,
 but is better known as \textit{modulo} operator%
 \footnote{even though this is strictly speaking incorrect. Don't ever get a mathematician started here\dots}.
 It is writen as a \texttt{\%} and it gives you the remainder of an integer division.
-For example, \texttt{3 \% 2} will result in 1 and \texttt{11 \% 3} will result in 2.\\
-As you might expect, applying these operators to \texttt{int}s (or \texttt{double}s) gives you back an \texttt{int} (or a \texttt{double}).\\
+
+For example, \texttt{3 \% 2} will result in 1 and \texttt{11 \% 3} will result in 2.
+As you might expect, applying these operators to \texttt{int}s (or \texttt{double}s) gives you back an \texttt{int} (or a \texttt{double}).
+You will now also, for the first time, see another property of \cpp: exceptions of an otherwise easy rule%
+\footnote{which will then be marked by a footnote, and an explanation, hopefully}.
+Given the mathematical definition of \emph{remainder}, it does not exactly work on fractional numbers,
+so \texttt{\%} also does not work on \texttt{double}s.
+
 Sometimes, however, we also want to compare numbers. For this, we need
 \textit{comparison operators}:
 C++ offers comparison for equality (\cppcode{==}) and inequality (\cppcode{!=})
