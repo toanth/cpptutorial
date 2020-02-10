@@ -442,43 +442,6 @@ You can also reread this chapter (hint: The modulo operator might come in handy)
 or, as a last resort, consult our solution to this task at \ref{TODO}.
 
 
-\paragraph{\cppcode{for} loop}
-
-This leads us to the last control structure, the \cppcode{for} loop.
-It consists of four different blocks, that look like this:
-\begin{c++code}
-for(initialization; condition; loop_end_statement) {
-    // what is done when condition is true
-}
-\end{c++code}
-We will now discuss these tree sections in detail:
-
-\texttt{initialization}: you can declare and define variables here and/or assign them.\\
-Examples: \cppcode{int i;}, \cppcode{int i = 0, j = 5;} or \cppcode{k = 0.5;} (assume k is of type \cppcode{double})
-
-\texttt{loop\_end\_statement}: Code that is executed at the end of every loop iteration,
-usually \cppcode{++i} or \cppcode{i += n}, but can be practically everything;
-
-\texttt{condition}: contains an expression that can be converted to bool.
-There is an usual programming style,
-that uses \cppcode{i < n;} (n is some expression that tells when the loop shall end) here,
-but you can get creative\dots
-A liitle example, that has no body:
-
-Use a for loop to count steps until some action has finished
-\begin{c++code}
-for(count = 0; check_condition(); ++count)
-    ;
-\end{c++code}
-
-And now for the promised short loop:
-
-As usual, it is possible to get rid of the curly brackets and switch them out with a semicolon;
-but we can also leave \texttt{initialization}, \texttt{condition} and \texttt{loop\_end\_statement} empty,
-and with an empty condition, \cpp just assumed you meant \cppcode{true}, and the loop is continued.
-
-This makes us count: \afz{\cppcode{while(1);}}: 9 characters; \afz{\cppcode{for(;;);}}\footnote{even works in java}: 8 characters.
-
 After we have completed these steps, we can now get to our exercise for this section:
 A basic calculator. you will read an int, a char and a double,
 where the char can either be \cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} or a character to quit the program.
