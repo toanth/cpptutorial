@@ -443,12 +443,19 @@ or, as a last resort, consult our solution to this task at \ref{TODO}.
 
 
 After we have completed these steps, we can now get to our exercise for this section:
-A basic calculator. you will read an int, a char and a double,
-where the char can either be \cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} or a character to quit the program.
+\begin{exerciseblock}{Basic Calculator}
+The idea is to read a binary operation and its two parameters,
+in the correct order:
+First you will read an \texttt{int} as the first parameter,
+then a \texttt{std::string} for the operation,
+and finally a \texttt{double} for the second parameter.
+The string should either be \cppcode{"+"}, \cppcode{"-"}, \cppcode{"*"}, \cppcode{"/"},
+or a character to quit the program.
 For this purpose, the demo implementation uses the \afz{q} character.
-The program will then calculate $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
+The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
 
 As usual, a demo implementation can be found at \texttt{examples/chapter0/calculator.cpp}
+\end{exerciseblock}
 
 \paragraph{recap}
 
