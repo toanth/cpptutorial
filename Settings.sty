@@ -196,6 +196,14 @@
     title=#1]}%
     {\endtcolorbox}
 
+\newenvironment{exerciseblock}[1]{%
+    \tcolorbox[beamer,%
+    noparskip,breakable,
+    colback=white,colframe=gray,%
+    colbacklower=red!75!red,%
+    title=#1]}%
+    {\endtcolorbox}
+
 % mark as red to be reminded, with a comment as the second parameter
 \newcommand{\todo}[2]{\textcolor{red}{#1}}
 % only remind us of todos
