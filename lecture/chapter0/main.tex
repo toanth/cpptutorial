@@ -146,7 +146,12 @@ You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
 \cppcode{std::cout << a << two << 3 << "four";}
 
-\begin{todoblock}{no need to discuss flushing and newlines in depth here, just write about "\n". stdout is \n-flushed either way}
+\begin{todoblock}{
+    no need to discuss flushing and newlines in depth here, just write about "\n".
+    stdout is usually \n-flushed either way.
+    Also, flushing is good for newbies.
+    later when it comes to outstreams we will probably tell them about that,
+    but for now almost always std::endl seems the better alternative.}
 \begin{suggestionblock}{}
 Usually, text is formatted in lines,
 and usually, at the end of the line there is something called a newline%
