@@ -202,3 +202,9 @@
 \newcommand{\reminder}[1]{\textcolor{red}{#1}}
 % silent reminder
 \newcommand{\sreminder}[1]{#1}
+
+% mark a whole block of text as a todo
+\newenvironment{todoblock}[1]{\color{red}}{}
+% allow for a suggestion in a todoblock
+\newenvironment{suggestionblock}[1]{\color{blue}}{}
+
