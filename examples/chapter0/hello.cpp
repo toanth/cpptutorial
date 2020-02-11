@@ -1,4 +1,4 @@
-/*! \file hello.cc
+/*! \file hello.cpp
  * prints out "Hello World!"
  */
 
