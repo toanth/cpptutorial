@@ -146,43 +146,12 @@ You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
 \cppcode{std::cout << a << two << 3 << "four";}
 
-\begin{todoblock}{
-    no need to discuss flushing and newlines in depth here, just write about "\n".
-    stdout is usually \n-flushed either way.
-    Also, flushing is good for newbies.
-    later when it comes to outstreams we will probably tell them about that,
-    but for now almost always std::endl seems the better alternative.}
-\begin{suggestionblock}{}
 Usually, text is formatted in lines,
 and usually, at the end of the line there is something called a newline%
 \footnote{what your editor inserts when you hit the 'enter' key}.
 In \cpp, you can achieve this by shifting \texttt{std::endl} into \cout as we did in the last chapter.
 Additionally, \texttt{std::endl} will make sure your line is actually displayed%
 \footnote{everyhing else would be kind of unfortunate, really}.
-\end{suggestionblock}
-
-Some programming languages make a big deal out of platform independent newline characters
-\footnote{what your editor inserts when you hit the 'enter' key}:
-Windows uses CR LF (the "carriage return" and "line feed" characters)
-while almost every other OS uses only the line feed character.
-Luckily, this not a big issue in \cpp as simply typing \newlineChar
-will always output the platform-specific newline character(s).\\
-Alternatively, you can also shift \texttt{std::endl} into \cout
-as we did in the previous chapter.
-In addition to starting a newline, this will also always \textit{flush} the buffer:
-Because writing directly to the terminal (or a file, a network connection, etc.)
-can be \textit{really} slow, \cpp's \cout writes to a small \textit{buffer} in your PC's RAM,
-which then gets moved to the screen (flushed) all at once as soon as it's full.
-The practical effect of this is that your output might not (completely) appear on your screen
-until your program exits or you manually flush by using \texttt{std::flush} or \cout:\\
-\cppcode{std::cout << std::endl}
-is the same as
-\cppcode{std::cout << "\n" << std::flush}.
-
-Because flushing all the time can cost a lot of performance,
-we recommend using \newlineChar instead of \texttt{std::endl} almost everywhere except
-when you ask the user for input immediatley afterwards.
-\end{todoblock}
 
 You have probaly noticed that a lot of names in our examples start with \enquote{\texttt{std::}}.
 This is because of a \cpp feature called \textit{namespace}s
