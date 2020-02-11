@@ -42,7 +42,7 @@
 %umlaute richtig ausgeben
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[babel,style=german]{csquotes}
+\usepackage[babel]{csquotes}
 
 % Plots
 %\usepackage{pgfplots}
@@ -195,3 +195,32 @@
     colbacklower=red!75!red,%
     title=#1]}%
     {\endtcolorbox}
+
+\newenvironment{exerciseblock}[1]{%
+    \tcolorbox[beamer,%
+    noparskip,breakable,
+    colback=white,colframe=white!25!red,%
+    colbacklower=red!75!red,%
+    title=#1]}%
+    {\endtcolorbox}
+
+\newenvironment{additionalexerciseblock}[1]{%
+    \tcolorbox[beamer,%
+    noparskip,breakable,
+    colback=white,colframe=white!25!blue,%
+    colbacklower=red!75!red,%
+    title=#1]}%
+    {\endtcolorbox}
+
+% mark as red to be reminded, with a comment as the second parameter
+\newcommand{\todo}[2]{\textcolor{red}{#1}}
+% only remind us of todos
+\newcommand{\reminder}[1]{\textcolor{red}{#1}}
+% silent reminder
+\newcommand{\sreminder}[1]{#1}
+
+% mark a whole block of text as a todo
+\newenvironment{todoblock}[1]{\color{red}}{}
+% allow for a suggestion in a todoblock
+\newenvironment{suggestionblock}[1]{\color{blue}}{}
+
