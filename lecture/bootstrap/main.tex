@@ -68,7 +68,7 @@ Hello World!
 \end{consolecode}
 
 Assuming you didn't get trapped inside \texttt{vim} and don't have any typos,
-you too should see the message \texttt{"Hello World!"} on your screen.\\
+you too should see the message \cppcode{"Hello World!"} on your screen.\\
 
 Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
 \cpp-program!
@@ -103,13 +103,13 @@ the \\
 \mintinline{c++}{#include <iostream>} and \cppcode{int main() {...}}.
 
 The include is necessary for the output, but for now, you shouldn't worry about it; we will describe it in detail later.\\
-The most important part is the block starting with \texttt{int main()}:
+The most important part is the block starting with \cppcode{int main()}:
 The execution of every \cpp-program starts here.
-In this chapter, all our programs will consist of only this one \texttt{main}-block.
-We will also \todo{unquestioningly}{Doesn't sound right} write \cppcode{return 0;} in the last line of our \texttt{main}-block for now.
+In this chapter, all our programs will consist of only this one \cppcode{main}-block.
+We will also \todo{unquestioningly}{Doesn't sound right} write \cppcode{return 0;} in the last line of our \cppcode{main}-block for now.
 
-The semicolon (\texttt{;}) is necessary to let the compiler know that you have finished a \texttt{statement}.
-Just remember to write at the end of every line inside your \texttt{main}-block.
+The semicolon (\cppcode{;}) is necessary to let the compiler know that you have finished a \textit{statement}.
+Just remember to write at the end of every line inside your \cppcode{main}-block.
 
 As you might have guessed, the line starting with \cout is the one responsible
 for actually printing anything.
@@ -149,11 +149,11 @@ instead you can cascade them like this: \\
 Usually, text is formatted in lines,
 and usually, at the end of the line there is something called a newline%
 \footnote{what your editor inserts when you hit the 'enter' key}.
-In \cpp, you can achieve this by shifting \texttt{std::endl} into \cout as we did in the last chapter.
-Additionally, \texttt{std::endl} will make sure your line is actually displayed%
+In \cpp, you can achieve this by shifting \cppcode{std::endl} into \cout as we did in the last chapter.
+Additionally, \cppcode{std::endl} will make sure your line is actually displayed%
 \footnote{everyhing else would be kind of unfortunate, really}.
 
-You have probaly noticed that a lot of names in our examples start with \enquote{\texttt{std::}}.
+You have probaly noticed that a lot of names in our examples start with \enquote{\cppcode{std::}}.
 This is because of a \cpp feature called \textit{namespace}s
 which is described in depth in chapter \ref{subsec:structure:namespace}.
 For the moment we just remember that it marks something as coming from the \cpp
@@ -161,12 +161,12 @@ For the moment we just remember that it marks something as coming from the \cpp
 
 Now for your exercise in this section:
 Create a program that prints \afz{\textbf{4 times 10 plus 2 is 42!}}.
-Remember to write the \texttt{main} function and include \texttt{iostream} as shown in the previous chapter.
+Remember to write the \cppcode{main} function and include \cppcode{iostream} as shown in the previous chapter.
 
 If you want to use variables, but are unsure how you do this in \cpp,
 you can look into \ref{subsec:memory:variables},
 but here's a sneak peek:\\
-You can create a new \textit{variable} called \texttt{foo} like this:
+You can create a new \textit{variable} called \cppcode{foo} like this:
 \begin{c++code}
 auto foo {0};
 \end{c++code}
@@ -195,14 +195,14 @@ This might seem irritating at first
 but can improve code readability while providing a great deal of extensibility.
 
 There's one important difference though:\\
-Because we do not instantly assign values to the variables we create (this happens later, when we use \texttt{std::cin}),
+Because we do not instantly assign values to the variables we create (this happens later, when we use \cppcode{std::cin}),
 the compiler can't figure out what \textit{type} they should have - in short, what kinds of values we want to store in them.
 For now, we will use
 \begin{itemize}
-\item \texttt{int}s for storing integer numbers a.k.a. \textit{integer}s (like 42 or -1),
-\item \texttt{double}s for storing fractional numbers (like $-1/12$),
-\item \texttt{bool}s for storing the two truth values, \texttt{true} and \texttt{false}
-\item and \texttt{std::string}s for storing text (like "Hello World!).
+\item \cppcode{int}s for storing integer numbers a.k.a. \textit{integer}s (like 42 or -1),
+\item \cppcode{double}s for storing fractional numbers (like $-1/12$),
+\item \cppcode{bool}s for storing the two truth values, \cppcode{true} and \cppcode{false}
+\item and \cppcode{std::string}s for storing text (like "Hello World!).
 You need to write \mintinline{c++}{#include <string>} at the top of your program (above or below the other include) for this to work.
 \end{itemize}
 If you want to learn more about types, stay tuned!
@@ -256,16 +256,16 @@ You should already know four of the five \textit{arithmetic operators},
 The remaining one is sometimes called the remainder operator,
 but is better known as \textit{modulo} operator%
 \footnote{even though this is strictly speaking incorrect. Don't ever get a mathematician started here\dots}.
-It is writen as a \texttt{\%} and it gives you the remainder of an integer division.
+It is writen as a \cppcode{\%} and it gives you the remainder of an integer division.
 
-For example, \texttt{3 \% 2} will result in 1 and \texttt{11 \% 3} will result in 2.
+For example, \cppcode{3 \% 2} will result in 1 and \cppcode{11 \% 3} will result in 2.
 As you might expect, calculating the remainder of integer divions only makes sense for integers,
-so you can't use this operator on \texttt{double}s.
-The other four operators, however, can be applied to both \texttt{int}s and \texttt{double}s
+so you can't use this operator on \cppcode{double}s.
+The other four operators, however, can be applied to both \cppcode{int}s and \cppcode{double}s
 and will always give you back a value of the same type you used it on.
-This also means that \texttt{3 / 2} must return an \texttt{int} (because we gave it \texttt{int}s as input),
+This also means that \cppcode{3 / 2} must return an \cppcode{int} (because we gave it \cppcode{int}s as input),
 and so it rounds the result towards 0.
-The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$), \texttt{(a / b) * b + (a \% b)} will be equal to $a$.
+The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$), \cppcode{(a / b) * b + (a \% b)} will be equal to $a$.
 
 Sometimes we also want to compare numbers. For this, we need
 \textit{comparison operators}:
@@ -291,7 +291,7 @@ int main() {
 }
 \end{c++code}
 What does this program do?
-What is the type of \texttt{result} (i.e. what could you have written instead of \texttt{auto})?
+What is the type of \cppcode{result} (i.e. what could you have written instead of \cppcode{auto})?
 Could we have written the program without an assignment (i.e. without the single equals sign)? How?
 If you are unsure, try running it multiple times with different input and rereading the previous chapters.
 
@@ -325,13 +325,13 @@ if(condition) {
     // and what happens if not
 }
 \end{c++code}
-As in many similiar languages, you do not need to write the block beginning with the \texttt{else}
+As in many similiar languages, you do not need to write the block beginning with the \cppcode{else}
 if you don't need to handle that seperately.
-Notice, however, that we did not write a semicolon(\texttt{;}) anywhere:
+Notice, however, that we did not write a semicolon(\cppcode{;}) anywhere:
 Whenever we use a pair of curly braces to seperate a piece of code, we don't need to write a semicolon.
-This is also the reason why we have never written a semicolon after the \texttt{main} block.
+This is also the reason why we have never written a semicolon after the \cppcode{main} block.
 It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.
-One common \textit{idiom} is to use an \texttt{if} directly after an \texttt{else}.
+One common \textit{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
 In this case\footnote{and everywhere else you only write one statement inside the if block, but this is generally considered a bad idea}, you can leave out the curly braces.
 
 Here's a simple example:
@@ -371,9 +371,9 @@ while(condition) {
 }
 \end{c++code}
 It should be pretty self-explanatory how this loop works:
-We execute the code between the curly braces (this is called the \afz{body}) until \texttt{condition} is \texttt{false}.
+We execute the code between the curly braces (this is called the \textit{body}) until \cppcode{condition} is \cppcode{false}.
 
-If \texttt{condition} will never become \texttt{false}, we have written an \textit{infinite loop}.
+If \cppcode{condition} will never become \cppcode{false}, we have written an \textit{infinite loop}.
 If you should ever be stuck in such a loop,
 you can terminate your program using the \console{Ctrl+c}\footnote{\console{Strg+c} on german keyboards} key combination.
 
@@ -410,7 +410,7 @@ and load variables into our program (using \cppcode{cin}).
 The last part was a quick introduction into \cpp-control structures,
 namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
-\begin{exerciseblock}{\texttt{fizzbuzz}}
+\begin{exerciseblock}{\cppcode{fizzbuzz}}
 \paragraph{About this block}
 As promised, throughout this book you will find small exercises that use the stuff you just learned.
 These red blocks contain a small exercise that you can implement that also contain a solution.
@@ -435,9 +435,9 @@ or, as a last resort, consult our solution to this task at \texttt{examples/boot
 \begin{exerciseblock}{Basic Calculator}
 The idea is to read a binary operation and its two parameters,
 in the correct order:
-First you will read an \texttt{int} as the first parameter,
-then a \texttt{std::string} for the operation,
-and finally a \texttt{double} for the second parameter.
+First you will read an \cppcode{int} as the first parameter,
+then a \cppcode{std::string} for the operation,
+and finally a \cppcode{double} for the second parameter.
 The string should either be \cppcode{"+"}, \cppcode{"-"}, \cppcode{"*"}, \cppcode{"/"},
 or a character to quit the program.
 For this purpose, the demo implementation uses the \afz{q} character.
