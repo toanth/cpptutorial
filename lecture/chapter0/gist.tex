@@ -41,5 +41,22 @@ At the end, you build a simple calculator, which can actually compute\footnote{w
 You can just use \cppcode{+, -, *, /} for arithmetic in \cpp by writing them between values:\\
 \cppcode{auto i {42 - 6 * 9}; // i = -12}
 
+\paragraph{Simple Types}
+Four basic types are introduced:
+\cppcode{bool} to store conditions that are \cppcode{true} or \cppcode{false},
+\cppcode{int} to store integer numbers,
+\cppcode{double} to store fractional numbers, and
+\cppcode{std::string} to store strings of text.
+
+\paragraph{Simple Control Structures}
+For the calculator to work, the computer needs to be able to do repetition and perform decisions.
+For that, we use the \cppcode{if}-clause:
+it takes a condition and only executes some code if the condition is \cppcode{true}.
+If you append an \cppcode{else}-clause, this code is executed whenever the condition is \cppcode{false}:\\
+\cppcode{if(CONDITION){ THEN_CLAUSE; } else { OPTIONAL_ELSE_CODE; }}
+
+To be able to do repition, the \cppcode{while}-loop is used,
+it executes code as long as some condition holds:\\
+\cppcode{while(CONDITION){ SOME_CODE; }}
 
 \end{gistblock}

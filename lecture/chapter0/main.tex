@@ -230,7 +230,7 @@ Because we do not instantly assign values to the variables we create (this happe
 the compiler can't figure out what \textit{type} they should have - in short, what kinds of values we want to store in them.
 For now, we will use
 \begin{itemize}
-\item \texttt{int}s for storing whole numbers a.k.a. \textit{integer}s (like 42 or -1),
+\item \texttt{int}s for storing integer numbers a.k.a. \textit{integer}s (like 42 or -1),
 \item \texttt{double}s for storing fractional numbers (like $-1/12$),
 \item \texttt{bool}s for storing the two truth values, \texttt{true} and \texttt{false}
 \item and \texttt{std::string}s for storing text (like "Hello World!).
@@ -277,8 +277,8 @@ As before, a demonstration can be found in \texttt{examples/chapter0/input.cpp},
 but you also should take your time to play around with what you've learned.
 
 
-\subsubsection{Arithmetic}
-\label{subsubsec:intro:io:arithmetics}
+\subsection{Arithmetic}
+\label{subsec:intro:io:arithmetics}
 
 To enable you to write simple but complete \cpp-programs,
 we will close this chapter by talking a little bit about control structures and arithmetic.
@@ -311,7 +311,7 @@ Consider the following example:
 #include <iostream>
 
 int main() {
-    std::cout << "Please enter a whole number:" << std::endl;
+    std::cout << "Please enter a integer number:" << std::endl;
     int value;
     std::cin >> value;
     auto result {value * value < 100 && value >= 0};
@@ -332,8 +332,8 @@ but they will be discussed in a later chapter \ref{subsubsec:op_control:ops}
 The more important things for now are control structures.
 
 
-\subsubsection{Control Structures}
-\label{subsubsec:intro:io:control}
+\subsection{Control Structures}
+\label{subsec:intro:io:control}
 \cpp offers surprisingly many different control structures,
 but advanced constructs like \cppcode{for}(\texttt{-each})-loops \ref{subsubsec:op_control:foreach} and
 \cppcode{goto}s\footnote{yes, they will be featured here, because sometimes you might find they could come in handy} \ref{subsubsec:op_control:goto}
@@ -410,7 +410,7 @@ Here's an example:
 
 int main() {
     while (true) {
-        std::cout >> "Enter a whole number:" >> std::endl;
+        std::cout >> "Enter a integer number:" >> std::endl;
         int value;
         std::cin >> value;
         auto i {0};
@@ -423,7 +423,7 @@ int main() {
 }
 \end{c++code}
 
-It prints all whole numbers from zero up to the number the user entered on a new line.
+It prints all integer numbers from zero up to the number the user entered on a new line.
 If you enter the number $1000000$ (a million),
 you should be able to notice that it takes some time to finish.
 If you exchange the \newlineChar with \texttt{std::endl}, recompile and restart the program,
@@ -443,35 +443,48 @@ and this is especially true for programming languages.
 You can also reread this chapter (hint: The modulo operator might come in handy)
 or, as a last resort, consult our solution to this task at \ref{TODO}.
 
-
-After we have completed these steps, we can now get to our exercise for this section:
-A basic calculator. you will read an int, a char and a double,
-where the char can either be \cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} or a character to quit the program.
-For this purpose, the demo implementation uses the \afz{q} character.
-The program will then calculate $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
-
-As usual, a demo implementation can be found at \texttt{examples/chapter0/calculator.cpp}
-
 \paragraph{recap}
 
 In this chapter, we first learned how to compile and execute our program.
 After that, we learned how to print variables (using \cppcode{cout})
 and load variables into our program (using \cppcode{cin}).
 The last part was a quick introduction into \cpp-control structures,
-namely \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
+namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
-\paragraph{extra exercise}
 
-The author of this document is a huge fan of learning by doing and therefore encourages you
-to experiment with the language features you have just learned.
-For this reason, at the end of each chapter a few hints and suggestions will be made
+\begin{exerciseblock}{Basic Calculator}
+\paragraph{About this block}
+As promised, throughout this book you will find small exercises that use the stuff you just learned.
+These red blocks contain a small exercise that you can implement that also contain a solution.
+
+\paragraph{The actual exercise}
+The idea is to read a binary operation and its two parameters,
+in the correct order:
+First you will read an \texttt{int} as the first parameter,
+then a \texttt{std::string} for the operation,
+and finally a \texttt{double} for the second parameter.
+The string should either be \cppcode{"+"}, \cppcode{"-"}, \cppcode{"*"}, \cppcode{"/"},
+or a character to quit the program.
+For this purpose, the demo implementation uses the \afz{q} character.
+The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
+
+As usual, a demo implementation can be found at \texttt{examples/chapter0/calculator.cpp}
+\end{exerciseblock}
+
+\begin{additionalexerciseblock}{Additional exercises}
+\paragraph{About this block}
+The authors of this document are huge fans of learning by doing,
+and therefore encourage you to experiment with the language features you have just learned.
+For this reason, at the end of each chapter%
+\footnote{This first (or more correct zeroth) chapter will be no exception}
+a few suggestions will be given
 on how to extend the programming project of the respective chapter.
-Obviously, those exercises will not have solutions, but you will hopefully figure it out,
-or continue with the next chapter.
-This first (or correcter zeroth) chapter will be no exception:
+Mostly, these extensions will not have solutions,
+but we are sure you can figure out some solutions,
+or simply continue with the next chapter.
 
 
-\textbf{Possible extensions}:
+\paragraph{Possible extensions}
 \begin{itemize}
     \item give the program a memory, in a way that you can access the result of the last calculation by special commands
     \item make your program count and output the number of steps
@@ -480,3 +493,5 @@ This first (or correcter zeroth) chapter will be no exception:
     \item use other types
     \item notify if the input was not recognized, \footnote{Hint: What happens in the last else?}
 \end{itemize}
+\end{additionalexerciseblock}
+
