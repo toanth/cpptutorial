@@ -230,7 +230,7 @@ Because we do not instantly assign values to the variables we create (this happe
 the compiler can't figure out what \textit{type} they should have - in short, what kinds of values we want to store in them.
 For now, we will use
 \begin{itemize}
-\item \texttt{int}s for storing whole numbers a.k.a. \textit{integer}s (like 42 or -1),
+\item \texttt{int}s for storing integer numbers a.k.a. \textit{integer}s (like 42 or -1),
 \item \texttt{double}s for storing fractional numbers (like $-1/12$),
 \item \texttt{bool}s for storing the two truth values, \texttt{true} and \texttt{false}
 \item and \texttt{std::string}s for storing text (like "Hello World!).
@@ -311,7 +311,7 @@ Consider the following example:
 #include <iostream>
 
 int main() {
-    std::cout << "Please enter a whole number:" << std::endl;
+    std::cout << "Please enter a integer number:" << std::endl;
     int value;
     std::cin >> value;
     auto result {value * value < 100 && value >= 0};
@@ -410,7 +410,7 @@ Here's an example:
 
 int main() {
     while (true) {
-        std::cout >> "Enter a whole number:" >> std::endl;
+        std::cout >> "Enter a integer number:" >> std::endl;
         int value;
         std::cin >> value;
         auto i {0};
@@ -423,7 +423,7 @@ int main() {
 }
 \end{c++code}
 
-It prints all whole numbers from zero up to the number the user entered on a new line.
+It prints all integer numbers from zero up to the number the user entered on a new line.
 If you enter the number $1000000$ (a million),
 you should be able to notice that it takes some time to finish.
 If you exchange the \newlineChar with \texttt{std::endl}, recompile and restart the program,
