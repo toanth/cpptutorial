@@ -315,9 +315,9 @@ int main() {
     int value;
     std::cin >> value;
     auto result {value * value < 100 && value >= 0};
-    std::cout << result << '\n';
+    std::cout << result << std::endl;
     value = value % 10;
-    std::cout << value * value << "\n";
+    std::cout << value * value << std::endl;
     return 0;
 }
 \end{c++code}
@@ -420,7 +420,7 @@ int main() {
         std::cin >> value;
         auto i {0};
         while (i < value) {
-            std::cout << i << "\n";
+            std::cout << i << std::endl;
             i = i + 1;
         }
     }
