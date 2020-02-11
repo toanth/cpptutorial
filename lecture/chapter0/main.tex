@@ -361,7 +361,10 @@ if you don't need to handle that seperately.
 Notice, however, that we did not write a semicolon(\texttt{;}) anywhere:
 Whenever we use a pair of curly braces to seperate a piece of code, we don't need to write a semicolon.
 This is also the reason why we have never written a semicolon after the \texttt{main} block.
-It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.\\
+It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.
+One common \textit{idiom} is to use an \texttt{if} directly after an \texttt{else}.
+In this case\footnote{and everywhere else you only write one statement inside the if block, but this is generally considered a bad idea}, you can leave out the curly braces.
+
 Here's a simple example:
 \begin{c++code}
 #include <iostream>
@@ -372,17 +375,19 @@ int main() {
     int b;
     std::cin >> a >> b;
     if (a == b) {
-        std::cout << "Both numbers are equal!\n";
+        std::cout << "Both numbers are equal!" << std::endl;;
     } else {
         if (a < b) {
-            std::cout << "a is smaller!\n"
+            std::cout << "a is smaller!" << std::endl;
         } else {
-            std::cout << "b is smaller!\n"
+            std::cout << "b is smaller!" << std""endl;
         }
-        std::cout << "The difference between a and b is " << a - b << ".\n";
+        std::cout << "The difference between a and b is " << a - b << std::endl;
     }
     if (false) {
-        std::cout << "No one will ever see this!\n";
+        std::cout << "No one will ever see this!" << std::endl;
+    } else if (true) {
+        std::cout << "The numbers where " << a << " and " << b << std::endl;
     }
     return 0;
 }
