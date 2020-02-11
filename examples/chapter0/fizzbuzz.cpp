@@ -11,17 +11,15 @@ int main() {
     auto i {1}; // we start at the value one
     while (i < 100) {   // we go until 100
         // make sure you write the else-blocks, too
-        if (i % 15 == 0) {
+        if (i % 15 == 0) { // plain if
             std::cout << "fizzbuzz";
-        } else {
+        } else { // plain else
             if (i % 5 == 0) {
                 std::cout << "buzz";
-            } else {
-                if (i % 3 == 0) {
-                    std::cout << "fizz";
-                } else { // normal number
-                    std::cout << i;
-                }
+            } else if (i % 3 == 0) { // else if
+                std::cout << "fizz";
+            } else { // normal number
+                std::cout << i;
             }
         }
         std::cout << std::endl; // end line
