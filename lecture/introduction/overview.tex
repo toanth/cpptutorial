@@ -1,42 +1,51 @@
 
-\cpp is a programming language,
-that is designed to offer the user as many features as possible,
-especially when looking at the \cpp-11 language revision.
-It supports several programming idioms,
-for example:
+\cpp is a \textbf{programming language} designed to offer you as many features as possible,
+especially if you are using a recent revision like \cppver{20}.
+It supports several programming paradigms, for example:
 \begin{itemize}
-    \item procedural programming:\\
-    write your code using functions and helper functions, for example structs
-    \item object orientation:\\
-    organize your code using classes and objects
-    \item functional programming:\\
-    write code in a fashion that is similar to the languages used in mathematics
+    \item \Gls{procedural}:\\
+    Basically the \cLang subset of \cpp.
+    Structure your code using \textit{functions}
+    that execute one statement after another to do what you want them to.
+    \item \Gls{OOP}:\\
+    Represent your problem using \textit{classes} and \textit{objects}
+    which provide \textit{methods} to access and change their \textit{properties}.
+    \item \Gls{functional}:\\
+    Write code in a fashion that is similar to the language of mathematics,
+    densely expressing your intent without being bothered by \textit{low-level} details.
 \end{itemize}
 
 This design principle\footnote{some call it design flaw}
 is often considered to make the language hard to learn.
 Arguments that are often used are
 \begin{itemize}
-    \item it can lead to hard to find programming errors
     \item it makes it hard for newcomers to start
+    \item it can lead to hard to find programming errors
     \item there are so many competing features that it might seem unclear which to use
     \item the language changes faster than one is able to keep up
 \end{itemize}
-The author wants to add one more:\\
-The knowledge about the language greatly differs between its users,
-so there are a lot of tips and design patterns published
-that are irritating to newcomers because they tend to be outdated\footnote{often without the authors even knowing}.
+The authors want to add one more:\\
+The knowledge about the language differs greatly between its users,
+so there are many tips and design patterns published
+that are confusing to newcomers because they tend to be outdated\footnote{often without the authors even knowing}.
 
-This document strives to prove the opposite,
-by providing a clearly structured document,
-that focuses on the important parts of the language,
-while showing some of the pitfalls and flaws when applicable.
+With this document, we strive to prove the opposite
+by providing a clearly structured tutorial
+that focuses on the important parts of the language
+while showing some of the pitfalls and flaws when needed.
 To further support inexperienced programmers,
-a highlight will be put on recurring errors and how to avoid them.
+we will try to highlight recurring errors and how to avoid them.
 
-This documents does not require any prior knowledge of \cpp,
-but you should already have some programming knowledge,
-e.g in \mintinline{java}{Java}, \mintinline{C}{C} or \mintinline{python}{python}.
+As stated before, the \cpp community is pretty fragmented when it comes to style,
+so there are still some conflicts and strong opinions within the community.
+The authors chose one reasonable and often used convention and stuck to it,
+but throughout this book you'll find footnotes
+\footnote{like this one\dots Actually, not even the authors do completely agree on everything}
+at especially controversial topics.
+
+You do \textbf{not} need any prior knowledge of \cpp to understand this tutorial,
+but it is helpful if you've already got some programming experience,
+e.g in \mintinline{java}{Java}, \cLang or \mintinline{python}{python}.
 
 %\input{lecture/introduction/description}
 %\input{lecture/introduction/chapterlist}

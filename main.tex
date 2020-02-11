@@ -1,18 +1,23 @@
 \documentclass[12pt,twoside]{article}
 
 \title{C++ course}
-\author{Peter Maucher}
+\author{Peter Maucher \and Tobias Theuer}
 \date{\today}
 
 \usepackage{Settings}
 
 \newcommand{\cppcode}[1]{\mintinline{C++}{#1}}
-\newcommand{\cpp}{\cppcode{C++}}
-\newcommand{\clang}{\cppcode{C}}
+\newcommand{\cpp}{\texttt{C++}\xspace}
+\newcommand{\cppver}[1]{\texttt{C++}{#1}\xspace}
+\newcommand{\cLang}{\texttt {C}\xspace}
+\newcommand{\cout}{\texttt{std::cout}\xspace}
+\newcommand{\newlineChar}{\texttt{\afz{{\textbackslash}n}}\xspace} %TODO: Correct quotation marks
 
 \newcommand{\console}[1]{\mintinline{console}{#1}}
 
 \newcommand{\lT}[0]{$\Rightarrow$}
+
+\input{lecture/glossary}
 
 \begin{document}
 
@@ -23,7 +28,7 @@
 \tableofcontents
 \clearpage
 
-\input{lecture/chapter0/main}
-\input{lecture/chapter1/main}
+\input{lecture/bootstrap/main}
+\input{lecture/control_structures/main}
 
 \end{document}
