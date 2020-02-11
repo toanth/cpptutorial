@@ -53,6 +53,8 @@
 
 % code highlighting
 \usepackage{minted}
+% \usemintedstyle{emacs} %better than vim?
+\usemintedstyle{autumn}
 % Box um minted blocks
 %\BeforeBeginEnvironment{minted}{
 %    \begin{tcolorbox}
@@ -71,6 +73,11 @@
 \algdef{SE}[ON]{On}{Endon}[1]{\algorithmicon\ #1\ \algorithmicdo}{\algorithmicend}%
 
 % Seitenlayout
+
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
 % Seitenränder
 \usepackage{geometry}
 \geometry{
