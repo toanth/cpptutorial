@@ -49,9 +49,11 @@ Writing \cpp:
 
 \begin{c++code}
 #include <iostream>
+#include <string>
+using namespace std::literals;
 
 int main() {
-    std::cout << "Hello World!" << std::endl;
+    std::cout << "Hello World!"s << std::endl;
     return 0;
 }
 
@@ -68,7 +70,7 @@ Hello World!
 \end{consolecode}
 
 Assuming you didn't get trapped inside \texttt{vim} and don't have any typos,
-you too should see the message \cppcode{"Hello World!"} on your screen.\\
+you too should see the message \cppoutput{"Hello World!"} on your screen.\\
 
 Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
 \cpp-program!
@@ -99,21 +101,25 @@ To recap, we have now learned how to sucessfully compile and run a program.
 Now, let's see what have actually written:
 
 We can see that this program consists of two blocks of indention,
-the \\
-\mintinline{c++}{#include <iostream>} and \cppcode{int main() {...}}.
+the first one starting with \cppcode{#include <iostream>}
+and the second one starting with \cppcode{int main() {...}}.
 
-The include is necessary for the output, but for now, you shouldn't worry about it; we will describe it in detail later.\\
+The includes are necessary for the output, but for now, you shouldn't worry about it;
+we will describe it in detail later.
+The \cppcode{using namespace std::literals} part is also not important for now.
+Simply remember to write these lines at the start of any program.
 The most important part is the block starting with \cppcode{int main()}:
 The execution of every \cpp-program starts here.
 In this chapter, all our programs will consist of only this one \cppcode{main}-block.
-We will also \todo{unquestioningly}{Doesn't sound right} write \cppcode{return 0;} in the last line of our \cppcode{main}-block for now.
+We will also aleays write \cppcode{return 0;} in the last line of our \cppcode{main}-block for now.
+If none if this makes sense, just wait. All will become clear in the end\dots
 
 The semicolon (\cppcode{;}) is necessary to let the compiler know that you have finished a \textit{statement}.
 Just remember to write at the end of every line inside your \cppcode{main}-block.
 
 As you might have guessed, the line starting with \cout is the one responsible
 for actually printing anything.
-In the next \todo{chapter}{I like the term section better here}, we will look a little bit closer at that line and also learn how to take input from the user
+In the next section, we will take a closer look at that line and also learn how to take input from the user
 so we can finally build the promised calculator!
 
 
@@ -139,12 +145,12 @@ As suggested by the name \textsc{EVERYTHING},
 you can indeed shift basically everything into \cout,
 but for now we will only use it for
 numbers,
-strings\footnote{\cppcode{"this is a string"}}
+strings\footnote{\cppcode{"this is a string"s}}
 and variables\footnote{simply names} containing numbers.
-We will discuss the \afz{EVERYTHING}-part of EVERYTHING later in chapter \ref{subsec:streams:outputShift}.
+We will discuss the \afz{\textsc{EVERYTHING}}-part of EVERYTHING later in chapter \ref{subsec:streams:outputShift}.
 You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
-\cppcode{std::cout << a << two << 3 << "four";}
+\cppcode{std::cout << a << two << 3 << "four"s;}
 
 Usually, text is formatted in lines,
 and usually, at the end of the line there is something called a newline%
@@ -160,8 +166,8 @@ For the moment we just remember that it marks something as coming from the \cpp
 \textit{standard library} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
-Create a program that prints \afz{\textbf{4 times 10 plus 2 is 42!}}.
-Remember to write the \cppcode{main} function and include \cppcode{iostream} as shown in the previous chapter.
+Create a program that prints \cppoutput{4 times 10 plus 2 is 42!}
+Remember to write the \cppcode{main} function and the include block as shown in the previous chapter.
 
 If you want to use variables, but are unsure how you do this in \cpp,
 you can look into \ref{subsec:memory:variables},
@@ -172,9 +178,9 @@ auto foo {0};
 \end{c++code}
 You can use it like this:
 \begin{c++code}
-auto equals {" = "};
+auto equals {" = "s};
 auto bar {foo + 1};
-std::cout << bar << equals << foo + 1 << " = " << 1 << std::endl;
+std::cout << bar << equals << foo + 1 << " = "s << 1 << std::endl;
 \end{c++code}
 
 You are very much encouraged to try and play around a little bit until you feel comfortable
@@ -214,6 +220,7 @@ An example is given here:
 \begin{c++code}
 #include <iostream>
 #include <string>
+using namespace std::literals;
 
 int main() {
     int a;
@@ -278,9 +285,11 @@ This is pretty easy to do by using a single equals sign: \cppcode{variable = new
 Consider the following example:
 \begin{c++code}
 #include <iostream>
+#include <string>
+using namespace std::literals;
 
 int main() {
-    std::cout << "Please enter a integer number:" << std::endl;
+    std::cout << "Please enter a integer number:"s << std::endl;
     int value;
     std::cin >> value;
     auto result {value * value < 100 && value >= 0};
@@ -337,26 +346,28 @@ In this case\footnote{and everywhere else you only write one statement inside th
 Here's a simple example:
 \begin{c++code}
 #include <iostream>
+#include <string>
+using namespace std::literals;
 
 int main() {
-    std::cout << "Please enter two numbers, a and b:" << std::endl;
+    std::cout << "Please enter two numbers, a and b:"s << std::endl;
     int a;
     int b;
     std::cin >> a >> b;
     if (a == b) {
-        std::cout << "Both numbers are equal!" << std::endl;;
+        std::cout << "Both numbers are equal!"s << std::endl;;
     } else {
         if (a < b) {
-            std::cout << "a is smaller!" << std::endl;
+            std::cout << "a is smaller!"s << std::endl;
         } else {
-            std::cout << "b is smaller!" << std::endl;
+            std::cout << "b is smaller!"s << std::endl;
         }
-        std::cout << "The difference between a and b is " << a - b << std::endl;
+        std::cout << "The difference between a and b is "s << a - b << std::endl;
     }
     if (false) {
-        std::cout << "No one will ever see this!" << std::endl;
+        std::cout << "No one will ever see this!"s << std::endl;
     } else if (true) {
-        std::cout << "The numbers where " << a << " and " << b << std::endl;
+        std::cout << "The numbers where "s << a << " and "s << b << std::endl;
     }
     return 0;
 }
@@ -381,10 +392,12 @@ Here's an example:
 
 \begin{c++code}
 #include <iostream>
+#include <string>
+using namespace std::literals;
 
 int main() {
     while (true) {
-        std::cout >> "Enter a integer number:" >> std::endl;
+        std::cout >> "Enter a integer number:"s >> std::endl;
         int value;
         std::cin >> value;
         auto i {0};
@@ -438,9 +451,9 @@ in the correct order:
 First you will read an \cppcode{int} as the first parameter,
 then a \cppcode{std::string} for the operation,
 and finally a \cppcode{double} for the second parameter.
-The string should either be \cppcode{"+"}, \cppcode{"-"}, \cppcode{"*"}, \cppcode{"/"},
+The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cppcode{"/"s},
 or a character to quit the program.
-For this purpose, the demo implementation uses the \afz{q} character.
+For this purpose, the demo implementation uses the \afz{"q"s} character.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
 
 As usual, a demo implementation can be found at \texttt{examples/bootstrap/calculator.cpp}
