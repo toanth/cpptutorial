@@ -265,10 +265,10 @@ will result in 1 and
 \mintedstring{11mod3}{11 % 3}\cppstring{11mod3}
 will result in \cppcode{2}.
 As you might expect, calculating the remainder of integer divions only makes sense for integers,
-so you can't use this operator on \cppcode{double}s.
-The other four operators, however, can be applied to both \cppcode{int}s and \cppcode{double}s
+so you can't use this operator on fractional numbers.
+The other four operators, however, can be applied to both integer and fractional numbers
 and will always give you back a value of the same type you used it on.
-This also means that \cppcode{3 / 2} must return an \cppcode{int} (because we gave it \cppcode{int}s as input),
+This also means that \cppcode{3 / 2} must return an integer number (because we only gave it integers as input),
 and so it rounds the result towards 0.
 The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$),
 \mintedstring{someformula}{(a / b) * b + (a % b)}\cppstring{someformula}
@@ -290,7 +290,7 @@ using namespace std::literals;
 
 int main() {
     std::cout << "Please enter a integer number:"s << std::endl;
-    int value;
+    auto value {0};
     std::cin >> value;
     auto result {value * value < 100 && value >= 0};
     std::cout << result << std::endl;
@@ -351,8 +351,8 @@ using namespace std::literals;
 
 int main() {
     std::cout << "Please enter two numbers, a and b:"s << std::endl;
-    int a;
-    int b;
+    auto a {0};
+    auto b {0};
     std::cin >> a >> b;
     if (a == b) {
         std::cout << "Both numbers are equal!"s << std::endl;;
@@ -398,7 +398,7 @@ using namespace std::literals;
 int main() {
     while (true) {
         std::cout >> "Enter a integer number:"s >> std::endl;
-        int value;
+        auto value {0};
         std::cin >> value;
         auto i {0};
         while (i < value) {
@@ -448,9 +448,9 @@ or, as a last resort, consult our solution to this task at \texttt{examples/boot
 \begin{exerciseblock}{Basic Calculator}
 The idea is to read a binary operation and its two parameters,
 in the correct order:
-First you will read an \cppcode{int} as the first parameter,
+First you will read an integer number as the first parameter,
 then a \cppcode{std::string} for the operation,
-and finally a \cppcode{double} for the second parameter.
+and finally a fractional number for the second parameter.
 The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cppcode{"/"s},
 or a character to quit the program.
 For this purpose, the demo implementation uses the \afz{"q"s} character.
