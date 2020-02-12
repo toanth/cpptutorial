@@ -51,6 +51,8 @@
 
 
 
+% fix all them % and # signs in minted
+\usepackage{xparse}
 % code highlighting
 \usepackage{minted}
 % \usemintedstyle{emacs} %better than vim?
@@ -65,6 +67,29 @@
 \newminted{java}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,samepage}
 \newminted{console}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,samepage}
 \newminted{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,samepage}
+
+% https://tex.stackexchange.com/questions/331695/number-signs-in-mintinline-in-footnote
+\ExplSyntaxOn
+\NewDocumentCommand{\mintedstring}{mv}
+ {
+  \tl_clear_new:c { l_minted_string_#1_tl }
+  \tl_set:cn { l_minted_string_#1_tl } { #2 }
+ }
+\NewDocumentCommand{\mintinlinestring}{mm}
+ {
+  \minted_inline_string:nv { #1 } { l_minted_string_#2_tl }
+ }
+\cs_new_protected:Nn \minted_inline_string:nn
+ {
+  \mintinline{#1}{#2}
+ }
+\cs_generate_variant:Nn \minted_inline_string:nn { nv }
+\ExplSyntaxOff
+
+\mintedstring{modulo}{%}
+\mintedstring{sharp}{#}
+\newcommand{\cppstring}[1]{\mintinlinestring{c++}{#1}}
+\newcommand{\consolestring}[1]{\mintinlinestring{c++}{#1}}
 
 
 %pseudocode
