@@ -260,9 +260,9 @@ but is better known as \textit{modulo} operator%
 It is writen as a \cppstring{modulo} and it gives you the remainder of an integer division.
 
 For example,
-\cppcode{3 \% 2}
+\mintedstring{3mod2}{3 % 2}\cppstring{3mod2}
 will result in 1 and
-\cppcode{11 \% 3}
+\mintedstring{11mod3}{11 % 3}\cppstring{11mod3}
 will result in \cppcode{2}.
 As you might expect, calculating the remainder of integer divions only makes sense for integers,
 so you can't use this operator on \cppcode{double}s.
@@ -270,7 +270,9 @@ The other four operators, however, can be applied to both \cppcode{int}s and \cp
 and will always give you back a value of the same type you used it on.
 This also means that \cppcode{3 / 2} must return an \cppcode{int} (because we gave it \cppcode{int}s as input),
 and so it rounds the result towards 0.
-The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$), \cppcode{(a / b) * b + (a \% b)} will be equal to $a$.
+The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$),
+\mintedstring{someformula}{(a / b) * b + (a % b)}\cppstring{someformula}
+will be equal to $a$.
 
 Sometimes we also want to compare numbers. For this, we need
 \textit{comparison operators}:
