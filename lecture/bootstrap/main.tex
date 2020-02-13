@@ -202,10 +202,11 @@ but can improve code readability while providing a great deal of extensibility.
 
 There's one important point to note here:\\
 We always \textit{initialize} our variables when we create them,
-even if we change its value immediately afterwards.
+even if we change their values immediately afterwards.
 There are two reasons for this:
-First, we always know the value of a variable at any given time.
-Second, this initialization is also needed to let the compiler figure out the variable's \textit{type}
+Firstly, we always know the value of a variable at any given time.
+Secondly, this initialization is also needed to let the compiler figure out the variable's \textit{type}.
+More about this in the next chapter.
 
 Right now, it is important to know that \cppcode{std::cin} reads user input until it
 encounters a \textit{whitespace} character (i.e. until the user presses the \afz{enter}, \afz{space} or \afz{tab} key).
