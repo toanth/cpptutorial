@@ -204,8 +204,10 @@ There's one important point to note here:\\
 We always \textit{initialize} our variables when we create them,
 even if we change their values immediately afterwards.
 There are two reasons for this:
-Firstly, we always know the value of a variable at any given time.
-Secondly, this initialization is also needed to let the compiler figure out the variable's \textit{type}.
+First, we always know the value of a variable at any given time.
+Second, this initialization is also needed to let the compiler figure out the variable's \textit{type}.
+So when you want a variable to represent fractional numbers,
+initialize it with something like \cppcode{0.0} to let the compiler know.
 More about this in the next chapter.
 
 Right now, it is important to know that \cppcode{std::cin} reads user input until it
