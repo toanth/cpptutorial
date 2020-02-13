@@ -1,4 +1,6 @@
-\documentclass[12pt,twoside]{article}
+% For scrbook vs scrreprt vs book see:
+% https://www.mrunix.de/forums/showthread.php?68450-Diplomarbeit-in-scrreprt-oder-scrbook
+\documentclass[12pt,twoside]{scrreprt}
 
 \title{C++ course}
 \author{Peter Maucher \and Tobias Theuer}
@@ -18,17 +20,19 @@
 \newcommand{\lT}[0]{$\Rightarrow$}
 
 \input{lecture/glossary}
-
 \begin{document}
 
 \maketitle
 \clearpage
-\input{lecture/introduction/overview}
+\input{lecture/preface/overview}
 \clearpage
 \tableofcontents
 \clearpage
 
-\input{lecture/bootstrap/main}
+\part{For Beginners}
+\input{lecture/introduction/main}
 \input{lecture/control_structures/main}
+
+\part{For Intermediates}
 
 \end{document}

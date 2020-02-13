@@ -3,9 +3,11 @@
  */
 
 #include <iostream>
+#include <string>
+using namespace std::literals;
 
 int main() {
-    std::cout << "Hello World!" << std::endl;
+    std::cout << "Hello World!"s << std::endl;
     return 0;
 }
 
