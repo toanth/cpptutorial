@@ -200,19 +200,16 @@ and then shift the values from \cppcode{cin} into the variables.
 This might seem irritating at first
 but can improve code readability while providing a great deal of extensibility.
 
-There's one important difference though:\\
-Because we do not instantly assign values to the variables we create (this happens later, when we use \cppcode{std::cin}),
-the compiler can't figure out what \textit{type} they should have - in short, what kinds of values we want to store in them.
-For now, we will use
-\begin{itemize}
-\item \cppcode{int}s for storing integer numbers a.k.a. \textit{integer}s (like 42 or -1),
-\item \cppcode{double}s for storing fractional numbers (like $-1/12$),
-\item \cppcode{bool}s for storing the two truth values, \cppcode{true} and \cppcode{false}
-\item and \cppcode{std::string}s for storing text (like "Hello World!).
-You need to write \mintinline{c++}{#include <string>} at the top of your program (above or below the other include) for this to work.
-\end{itemize}
-If you want to learn more about types, stay tuned!
-We talk about it in chapter \ref{sec:variables}.\\
+There's one important point to note here:\\
+We always \textit{initialize} our variables when we create them,
+even if we change their values immediately afterwards.
+There are two reasons for this:
+First, we always know the value of a variable at any given time.
+Second, this initialization is also needed to let the compiler figure out the variable's \textit{type}.
+So when you want a variable to represent fractional numbers,
+initialize it with something like \cppcode{0.0} to let the compiler know.
+More about this in the next chapter.
+
 Right now, it is important to know that \cppcode{std::cin} reads user input until it
 encounters a \textit{whitespace} character (i.e. until the user presses the \afz{enter}, \afz{space} or \afz{tab} key).
 An example is given here:
@@ -223,9 +220,9 @@ An example is given here:
 using namespace std::literals;
 
 int main() {
-    int a;
-    int b;
-    std::string text;
+    auto a {0};
+    auto b {0};
+    auto text {""s};
     std::cin >> a >> b >> text;
     return 0;
 }
@@ -243,7 +240,7 @@ Your program output should look something like this
 ( \cppcode{<<} at the beginning of a line symbolises an input and should not be entered into your simple program):
 \begin{consolecode}
 $ ./input
-What variables do you want to multiply? Enter a double and an int.
+What variables do you want to multiply? Enter a fractional and an integer number.
 << 3.5 3
 3.5 times 4 is 10.5!
 $
@@ -263,16 +260,22 @@ You should already know four of the five \textit{arithmetic operators},
 The remaining one is sometimes called the remainder operator,
 but is better known as \textit{modulo} operator%
 \footnote{even though this is strictly speaking incorrect. Don't ever get a mathematician started on this\dots}.
-It is writen as a \cppcode{\%} and it gives you the remainder of an integer division.
+It is writen as a \cppstring{modulo} and it gives you the remainder of an integer division.
 
-For example, \cppcode{3 \% 2} will result in 1 and \cppcode{11 \% 3} will result in 2.
+For example,
+\mintedstring{3mod2}{3 % 2}\cppstring{3mod2}
+will result in 1 and
+\mintedstring{11mod3}{11 % 3}\cppstring{11mod3}
+will result in \cppcode{2}.
 As you might expect, calculating the remainder of integer divions only makes sense for integers,
-so you can't use this operator on \cppcode{double}s.
-The other four operators, however, can be applied to both \cppcode{int}s and \cppcode{double}s
+so you can't use this operator on fractional numbers.
+The other four operators, however, can be applied to both integer and fractional numbers
 and will always give you back a value of the same type you used it on.
-This also means that \cppcode{3 / 2} must return an \cppcode{int} (because we gave it \cppcode{int}s as input),
+This also means that \cppcode{3 / 2} must return an integer number (because we only gave it integers as input),
 and so it rounds the result towards 0.
-The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$), \cppcode{(a / b) * b + (a \% b)} will be equal to $a$.
+The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$),
+\mintedstring{someformula}{(a / b) * b + (a % b)}\cppstring{someformula}
+will be equal to $a$.
 
 Sometimes we also want to compare numbers. For this, we need
 \textit{comparison operators}:
@@ -290,7 +293,7 @@ using namespace std::literals;
 
 int main() {
     std::cout << "Please enter a integer number:"s << std::endl;
-    int value;
+    auto value {0};
     std::cin >> value;
     auto result {value * value < 100 && value >= 0};
     std::cout << result << std::endl;
@@ -351,8 +354,8 @@ using namespace std::literals;
 
 int main() {
     std::cout << "Please enter two numbers, a and b:"s << std::endl;
-    int a;
-    int b;
+    auto a {0};
+    auto b {0};
     std::cin >> a >> b;
     if (a == b) {
         std::cout << "Both numbers are equal!"s << std::endl;;
@@ -398,7 +401,7 @@ using namespace std::literals;
 int main() {
     while (true) {
         std::cout >> "Enter a integer number:"s >> std::endl;
-        int value;
+        auto value {0};
         std::cin >> value;
         auto i {0};
         while (i < value) {
@@ -448,12 +451,12 @@ or, as a last resort, consult our solution to this task at \texttt{examples/boot
 \begin{exerciseblock}{Basic Calculator}
 The idea is to read a binary operation and its two parameters,
 in the correct order:
-First you will read an \cppcode{int} as the first parameter,
-then a \cppcode{std::string} for the operation,
-and finally a \cppcode{double} for the second parameter.
+You will read an integer number as the first parameter,
+then a \cppcode{string} for the operation,
+and finally a fractional number for the second parameter.
 The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cppcode{"/"s},
 or a character to quit the program.
-For this purpose, the demo implementation uses the \afz{"q"s} character.
+For this purpose, the demo implementation uses the \afz{\cppcode{"q"s}} character.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
 
 As usual, a demo implementation can be found at \texttt{examples/bootstrap/calculator.cpp}
