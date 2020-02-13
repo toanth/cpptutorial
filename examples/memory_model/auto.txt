@@ -1,0 +1,10 @@
+the types are:
+---illformed instruction---
+second:  int
+third:   char
+fourth:  double
+fifth:   float
+sixth:   long
+seventh: long double
+eigth:   unsigned long long
+ninth:   unsigned long longW

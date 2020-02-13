@@ -1,0 +1,472 @@
+\setcounter{section}{-1} % fancy chapter 0
+\section{Introduction}
+\label{sec:Introduction}
+
+
+In this introductionary chapter,
+you will learn to set up your working environment and write your first \cpp-program, which \dots\\
+prints \texttt{Hello World!}.\\
+Even if you don't find that too exciting, just read on:
+At the end of the chapter you will have created your own simple calculator.
+
+\input{lecture/bootstrap/gist}
+
+\subsection{Working Environment}
+\label{subsec:intro:work}
+
+The first step will be to install all required tools,
+namely a compiler and a text editor.
+The compiler is a tool that takes your program as input
+and turns it into something your computer can actually execute
+while the text editor allows you to write a program in the first place.
+This will be shown with the authors' preferences, and we use
+Vim\footnote{\url{http://www.vim.org/}}
+because it is better than Emacs%
+\footnote{\url{https://www.gnu.org/s/emacs}}%
+\footnote{\url{http://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim}}%
+\dots
+Feel free to use any other IDE or text editor though,
+especially if you are new to programming.
+In this case: Don't use \textit{Word}.
+If you are on Windows, consider switching to Linux\footnote{
+There are good tutorials online, but this is out of scope here. This tutorial is about \cpp after all.
+If needed we'll use Fedora Linux (\url{https://getfedora.org/}) as an example, though.
+}, it's way cooler!
+Alternatively, you can download the Visual Studio IDE, which comes with its own compiler.
+In our examples, we will assume you use the \texttt{clang}\footnote{\url{https://clang.llvm.org/}} compiler,
+because it is easy to use on all major operating systems,
+but you can just as easily use \texttt{GCC}\footnote{\url{https://gcc.gnu.org/}} if you are using Linux
+by typing \texttt{g++} instead of \texttt{clang++} everywhere:\\
+On Fedora Linux, open a shell and type this to install vim and clang (don't type the \$):
+
+\begin{consolecode}
+$ sudo dnf install vim clang
+\end{consolecode}
+
+After this step is completed, and all editor wars are lost,
+we can now begin to do what you came for:
+Writing \cpp:
+
+\begin{c++code}
+#include <iostream>
+
+int main() {
+    std::cout << "Hello World!" << std::endl;
+    return 0;
+}
+
+\end{c++code}
+
+The next challenge is figuring out how to actually write, compile and execute your first program.
+You can try this yourself, or have a look at our solution for Linux:
+
+\begin{consolecode}
+$ vim hello.cpp # edit the file
+$ clang++ hello.cpp # compile (note the ++)
+$ ./a.out # and execute
+Hello World!
+\end{consolecode}
+
+Assuming you didn't get trapped inside \texttt{vim} and don't have any typos,
+you too should see the message \texttt{"Hello World!"} on your screen.\\
+
+Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
+\cpp-program!
+But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:\\
+The \texttt{clang++} command calls the compiler.
+Unlike the \texttt{java} compiler for example, \cpp compilers translate your code into an executable binary
+that can run directly on your machine, not just into an intermediate language\footnote{e.g. the so-called java bytecode}.
+Because we did not tell the compiler how to call our program,
+it tried to come up with a name itself, and chose \texttt{a.out}. Very creative.
+(It will use this name every time you don't specify it and also override your old \texttt{a.out} without asking.)
+
+To avoid this in the future, we will now specify some options that help us with compiling \cpp.
+These are \texttt{-Wall -Wextra} (some warnings), \texttt{-std=c++14} (a somewhat modern \cpp version) and \texttt{-o PROGRAMMPREFIX} (output name).
+This makes our compiler call \\
+\console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp}.
+We now have three files in our folder:
+\begin{consolecode}
+$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp
+$ ls
+a.out  hello  hello.cpp
+$ rm a.out # remove this artefact
+\end{consolecode}
+
+For larger projects we strongly recommend a build system such as \texttt{make} or \texttt{cmake},
+but for now we will use the command line.
+
+To recap, we have now learned how to sucessfully compile and run a program.
+Now, let's see what have actually written:
+
+We can see that this program consists of two blocks of indention,
+the \\
+\mintinline{c++}{#include <iostream>} and \cppcode{int main() {...}}.
+
+The include is necessary for the output, but for now, you shouldn't worry about it; we will describe it in detail later.\\
+The most important part is the block starting with \texttt{int main()}:
+The execution of every \cpp-program starts here.
+In this chapter, all our programs will consist of only this one \texttt{main}-block.
+We will also \todo{unquestioningly}{Doesn't sound right} write \cppcode{return 0;} in the last line of our \texttt{main}-block for now.
+
+The semicolon (\texttt{;}) is necessary to let the compiler know that you have finished a \texttt{statement}.
+Just remember to write at the end of every line inside your \texttt{main}-block.
+
+As you might have guessed, the line starting with \cout is the one responsible
+for actually printing anything.
+In the next \todo{chapter}{I like the term section better here}, we will look a little bit closer at that line and also learn how to take input from the user
+so we can finally build the promised calculator!
+
+
+
+
+
+\subsection{Simple IO}
+\label{subsec:intro:io}
+
+The exercise for this chapter is to write a simple program that takes numbers as input and does some arithmetic on them.
+
+To implement these features,
+we need some basic understanding of how to get variables into our program,
+do basic arithmetic and print them out again.
+
+\subsubsection{cout}
+\label{subsubsec:intro:io:cout}
+
+If you don't remember the last chapter: We used \cout to output our greetings to the world like this:\\
+\cppcode{std::cout << EVERYTHING; // prints value of the variable EVERYTHING}
+
+As suggested by the name \textsc{EVERYTHING},
+you can indeed shift basically everything into \cout,
+but for now we will only use it for
+numbers\footnote{\texttt{1, 2, 3...}},
+strings\footnote{\cppcode{"this is a string"}}
+and variables\footnote{simply names} containing numbers.
+We will discuss the \afz{EVERYTHING}-part of EVERYTHING later in chapter \ref{subsec:streams:outputShift}.
+You don't even need to write \cout in front of every single shift operator,
+instead you can cascade them like this: \\
+\cppcode{std::cout << a << two << 3 << "four";}
+
+Usually, text is formatted in lines,
+and usually, at the end of the line there is something called a newline%
+\footnote{what your editor inserts when you hit the 'enter' key}.
+In \cpp, you can achieve this by shifting \texttt{std::endl} into \cout as we did in the last chapter.
+Additionally, \texttt{std::endl} will make sure your line is actually displayed%
+\footnote{everyhing else would be kind of unfortunate, really}.
+
+You have probaly noticed that a lot of names in our examples start with \enquote{\texttt{std::}}.
+This is because of a \cpp feature called \textit{namespace}s
+which is described in depth in chapter \ref{subsec:structure:namespace}.
+For the moment we just remember that it marks something as coming from the \cpp
+\textit{standard library} (hence the name) and write it in front of all these names.\\
+
+Now for your exercise in this section:
+Create a program that prints \afz{\textbf{4 times 10 plus 2 is 42!}}.
+Remember to write the \texttt{main} function and include \texttt{iostream} as shown in the previous chapter.
+
+If you want to use variables, but are unsure how you do this in \cpp,
+you can look into \ref{subsec:memory:variables},
+but here's a sneak peek:\\
+You can create a new \textit{variable} called \texttt{foo} like this:
+\begin{c++code}
+auto foo {0};
+\end{c++code}
+You can use it like this:
+\begin{c++code}
+auto equals {" = "};
+auto bar {foo + 1};
+std::cout << bar << equals << foo + 1 << " = " << 1 << std::endl;
+\end{c++code}
+
+You are very much encouraged to try and play around a little bit until you feel comfortable
+with the syntax.
+It's not that different from other languages like \cLang{} or \texttt{Java}!
+
+A sample implementation is given in \texttt{examples/bootstrap/output.cpp}.
+
+
+\subsubsection{cin}
+\label{subsubsec:intro:io:cin}
+
+Loading variables into a program in \cpp{} is as easy and extensible as printing them out.
+To load variables, we can use the \cppcode{std::cin} object:
+We can create new variables,
+and then shift the values from \cppcode{cin} into the variables.
+This might seem irritating at first
+but can improve code readability while providing a great deal of extensibility.
+
+There's one important difference though:\\
+Because we do not instantly assign values to the variables we create (this happens later, when we use \texttt{std::cin}),
+the compiler can't figure out what \textit{type} they should have - in short, what kinds of values we want to store in them.
+For now, we will use
+\begin{itemize}
+\item \texttt{int}s for storing integer numbers a.k.a. \textit{integer}s (like 42 or -1),
+\item \texttt{double}s for storing fractional numbers (like $-1/12$),
+\item \texttt{bool}s for storing the two truth values, \texttt{true} and \texttt{false}
+\item and \texttt{std::string}s for storing text (like "Hello World!).
+You need to write \mintinline{c++}{#include <string>} at the top of your program (above or below the other include) for this to work.
+\end{itemize}
+If you want to learn more about types, stay tuned!
+We talk about it in chapter \ref{sec:variables}.\\
+Right now, it is important to know that \cppcode{std::cin} reads user input until it
+encounters a \textit{whitespace} character (i.e. until the user presses the \afz{enter}, \afz{space} or \afz{tab} key).
+An example is given here:
+
+\begin{c++code}
+#include <iostream>
+#include <string>
+
+int main() {
+    int a;
+    int b;
+    std::string text;
+    std::cin >> a >> b >> text;
+    return 0;
+}
+\end{c++code}
+
+Note that the direction of the shift goes from \cppcode{std::cin} \textit{into} the variables,
+the reverse direction of the shift used to output something to \cppcode{std::cout}.
+Don't mess the shift directions up or your compiler will punish you with a seemingly incomprehensible error message!
+As you can see in this example, we are again able to cascade the shifts from \cppcode{std::cin}.\\
+
+In your exercise for this short section,
+we will extend the program from section \ref{subsubsec:intro:io:cout}.
+Load a double and an int value and multiply them.
+Your program output should look something like this
+( \cppcode{<<} at the beginning of a line symbolises an input and should not be entered into your simple program):
+\begin{consolecode}
+$ ./input
+What variables do you want to multiply? Enter a double and an int.
+<< 3.5 3
+3.5 times 4 is 10.5!
+$
+\end{consolecode}
+
+As before, a demonstration can be found in \texttt{examples/bootstrap/input.cpp},
+but you also should take your time to play around with what you've learned.
+
+
+\subsection{Arithmetic}
+\label{subsec:intro:io:arithmetics}
+
+To enable you to write simple but complete \cpp-programs,
+we will close this chapter by talking a little bit about control structures and arithmetic.
+You should already know four of the five \textit{arithmetic operators},
+\cppcode{+}, \cppcode{-}, \cppcode{*} and \cppcode{/}.
+The remaining one is sometimes called the remainder operator,
+but is better known as \textit{modulo} operator%
+\footnote{even though this is strictly speaking incorrect. Don't ever get a mathematician started here\dots}.
+It is writen as a \texttt{\%} and it gives you the remainder of an integer division.
+
+For example, \texttt{3 \% 2} will result in 1 and \texttt{11 \% 3} will result in 2.
+As you might expect, calculating the remainder of integer divions only makes sense for integers,
+so you can't use this operator on \texttt{double}s.
+The other four operators, however, can be applied to both \texttt{int}s and \texttt{double}s
+and will always give you back a value of the same type you used it on.
+This also means that \texttt{3 / 2} must return an \texttt{int} (because we gave it \texttt{int}s as input),
+and so it rounds the result towards 0.
+The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$), \texttt{(a / b) * b + (a \% b)} will be equal to $a$.
+
+Sometimes we also want to compare numbers. For this, we need
+\textit{comparison operators}:
+C++ offers comparison for equality (\cppcode{==}) and inequality (\cppcode{!=})
+as well as for ordering: \cppcode{<} (less), \cppcode{<=} (less or equal), \cppcode{>=} (greater or equal) and \cppcode{>} (greater).\\
+If we want to express more complicated relationships between numbers, we need \textit{logical operators} that operate on truth values:
+For now, we only need the logical \afz{and} (\cppcode{&&}) and \afz{or} (\cppcode{||}) operators.\\
+Every now and then, it is convenient to \textit{assign} a new value to a variable (and override the existing one).
+This is pretty easy to do by using a single equals sign: \cppcode{variable = new_value;}\\
+Consider the following example:
+\begin{c++code}
+#include <iostream>
+
+int main() {
+    std::cout << "Please enter a integer number:" << std::endl;
+    int value;
+    std::cin >> value;
+    auto result {value * value < 100 && value >= 0};
+    std::cout << result << std::endl;
+    value = value % 10;
+    std::cout << value * value << std::endl;
+    return 0;
+}
+\end{c++code}
+What does this program do?
+What is the type of \texttt{result} (i.e. what could you have written instead of \texttt{auto})?
+Could we have written the program without an assignment (i.e. without the single equals sign)? How?
+If you are unsure, try running it multiple times with different input and rereading the previous chapters.
+
+
+Actually, the language offers many more operators,
+but they will be discussed in a later chapter \ref{subsubsec:op_control:ops}
+The more important things for now are control structures.
+
+
+\subsection{Control Structures}
+\label{subsec:intro:io:control}
+\cpp offers surprisingly many different control structures,
+but advanced constructs like \cppcode{for}(\texttt{-each})-loops \ref{subsubsec:op_control:foreach} and
+\cppcode{goto}s\footnote{yes, they will be featured here, because sometimes you might find they could come in handy} \ref{subsubsec:op_control:goto}
+will be discussed later.
+
+The basic three we will discuss here are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
+They largely work as in other C-like languages such as C or Java,
+and if you already have some experience in one of these languages,
+there shouldn't be anything surprising in this chapter.
+\footnote{Because we will safe the surprising stuff for later}
+
+
+\paragraph{\cppcode{if} clauses}
+
+In \cpp, \cppcode{if}s have the following syntax:
+\begin{c++code}
+if(condition) {
+    // what happens if condition is true
+} else {
+    // and what happens if not
+}
+\end{c++code}
+As in many similiar languages, you do not need to write the block beginning with the \texttt{else}
+if you don't need to handle that seperately.
+Notice, however, that we did not write a semicolon(\texttt{;}) anywhere:
+Whenever we use a pair of curly braces to seperate a piece of code, we don't need to write a semicolon.
+This is also the reason why we have never written a semicolon after the \texttt{main} block.
+It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.
+One common \textit{idiom} is to use an \texttt{if} directly after an \texttt{else}.
+In this case\footnote{and everywhere else you only write one statement inside the if block, but this is generally considered a bad idea}, you can leave out the curly braces.
+
+Here's a simple example:
+\begin{c++code}
+#include <iostream>
+
+int main() {
+    std::cout << "Please enter two numbers, a and b:" << std::endl;
+    int a;
+    int b;
+    std::cin >> a >> b;
+    if (a == b) {
+        std::cout << "Both numbers are equal!" << std::endl;;
+    } else {
+        if (a < b) {
+            std::cout << "a is smaller!" << std::endl;
+        } else {
+            std::cout << "b is smaller!" << std""endl;
+        }
+        std::cout << "The difference between a and b is " << a - b << std::endl;
+    }
+    if (false) {
+        std::cout << "No one will ever see this!" << std::endl;
+    } else if (true) {
+        std::cout << "The numbers where " << a << " and " << b << std::endl;
+    }
+    return 0;
+}
+\end{c++code}
+
+\paragraph{\cppcode{while} loop}
+
+The next control structure we will need to learn is the simple loop:
+\begin{c++code}
+while(condition) {
+    // what to do when condition is true
+}
+\end{c++code}
+It should be pretty self-explanatory how this loop works:
+We execute the code between the curly braces (this is called the \afz{body}) until \texttt{condition} is \texttt{false}.
+
+If \texttt{condition} will never become \texttt{false}, we have written an \textit{infinite loop}.
+If you should ever be stuck in such a loop,
+you can terminate your program using the \console{Ctrl+c}\footnote{\console{Strg+c} on german keyboards} key combination.
+
+Here's an example:
+
+\begin{c++code}
+#include <iostream>
+
+int main() {
+    while (true) {
+        std::cout >> "Enter a integer number:" >> std::endl;
+        int value;
+        std::cin >> value;
+        auto i {0};
+        while (i < value) {
+            std::cout << i << std::endl;
+            i = i + 1;
+        }
+    }
+    return 0;
+}
+\end{c++code}
+
+It prints all integer numbers from zero up to the number the user entered on a new line.
+If you enter the number $1000000$ (a million),
+you should be able to notice that it takes some time to finish.
+Here is one example where \console{Ctrl+c} comes in handy.
+
+\paragraph{recap}
+
+In this chapter, we first learned how to compile and execute our program.
+After that, we learned how to print variables (using \cppcode{cout})
+and load variables into our program (using \cppcode{cin}).
+The last part was a quick introduction into \cpp-control structures,
+namely \cppcode{while} loops as well as \cppcode{if} clauses.
+
+\begin{exerciseblock}{\texttt{fizzbuzz}}
+\paragraph{About this block}
+As promised, throughout this book you will find small exercises that use the stuff you just learned.
+These red blocks contain a small exercise that you can implement that also contain a solution.
+
+\paragraph{The actual exercise}
+Many companies allegedly pose this challenge to applicants:\\
+Write a program that outputs all the whole numbers from one to one hundred on a new line,\\
+except if the number is divisible by 3, in which case you output \afz{fizz},\\
+or if the number is divisible by 5, in which case you output \afz{buzz},\\
+but if the number is divisible by 15 you output \afz{fizzbuzz} instead.
+
+Try coming up with a solution to this task yourself.
+If you feel lost, don't give up!
+We always recommend trial and error for learning any task,
+and this is especially true for programming languages.
+You can also reread this chapter (hint: The modulo operator might come in handy)
+or, as a last resort, consult our solution to this task at \texttt{examples/bootstrap/fizzbuzz.cpp}.
+\end{exerciseblock}
+
+
+
+\begin{exerciseblock}{Basic Calculator}
+The idea is to read a binary operation and its two parameters,
+in the correct order:
+First you will read an \texttt{int} as the first parameter,
+then a \texttt{std::string} for the operation,
+and finally a \texttt{double} for the second parameter.
+The string should either be \cppcode{"+"}, \cppcode{"-"}, \cppcode{"*"}, \cppcode{"/"},
+or a character to quit the program.
+For this purpose, the demo implementation uses the \afz{q} character.
+The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
+
+As usual, a demo implementation can be found at \texttt{examples/bootstrap/calculator.cpp}
+\end{exerciseblock}
+
+\begin{additionalexerciseblock}{Additional exercises}
+\paragraph{About this block}
+The authors of this document are huge fans of learning by doing,
+and therefore encourage you to experiment with the language features you have just learned.
+For this reason, at the end of each chapter%
+\footnote{This first (or more correct zeroth) chapter will be no exception}
+a few suggestions will be given
+on how to extend the programming project of the respective chapter.
+Mostly, these extensions will not have solutions,
+but we are sure you can figure out some solutions,
+or simply continue with the next chapter.
+
+
+\paragraph{Possible extensions}
+\begin{itemize}
+    \item give the program a memory, in a way that you can access the result of the last calculation by special commands
+    \item make your program count and output the number of steps
+    \item improve output formatting
+    \item add more operators (for example the power)
+    \item use other types
+    \item notify if the input was not recognized, \footnote{Hint: What happens in the last else?}
+\end{itemize}
+\end{additionalexerciseblock}
+

@@ -1,6 +1,6 @@
 \subsection{Built-In}
 \label{subsec:mem:builtin}
-\cpp, like most other languages, provides several already built-in arithmetic types. Because \cpp{} is derived from \clang, every built-in \clang{} type is also a built-in type in \cpp; however, there is one type new in \cpp: \cppcode{bool}.
+\cpp, like most other languages, provides several already built-in arithmetic types. Because \cpp{} is derived from \cLang, every built-in \cLang{} type is also a built-in type in \cpp; however, there is one type new in \cpp: \cppcode{bool}.
 
 \subsubsection{Size}
 
@@ -143,7 +143,7 @@ Although \cpp{} allows conversions from bigger to smaller built-in types, these 
 To make matters worse, these conversions can happen automatically (this is often called an \textit{implicit conversion}), without the need of extra syntax, but any reasonable compiler settings will give you warnings if you try to do this.
 So whenever you do need
 \footnote{even the need for it is often considered a \enquote{code smell}}
- to perform such a dangerous conversion 
+ to perform such a dangerous conversion
 (or \enquote{cast}), you should tell the compiler (and everyone who might read your code) that this is intentional by using the keyword \cppcode{static_cast}.
 
 Here is an example of how to use it:
@@ -160,7 +160,7 @@ These conversions are also called \textit{explicit conversions} or \textit{expli
 Sometimes, there are there is no point in allowing conversions between two types, so even an explicit cast will not work, but result in a compile error.
 You can read more about casts later in chapter \ref{irgendwo}.
 
-Because \cpp{} has inherited its built-in types from \clang, and strives for \clang{} compatibility, it has the same conversion rules for built-in types:
+Because \cpp{} has inherited its built-in types from \cLang, and strives for \cLang{} compatibility, it has the same conversion rules for built-in types:
 Every built-in type can be explicitly converted to every other built-in type, even if this type is not big enough to hold all possible values of T.
 If a is indeed too big to fit in U, the behaviour is undefined, unless U is \cppcode{bool}, or T is an integer type and U an unsigned integer type:
 In that case, the value will be made to fit by \enquote{cutting off} the bits that are too high\footnote{
