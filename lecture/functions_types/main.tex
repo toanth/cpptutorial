@@ -323,7 +323,7 @@ int square(int x) {
 }
 
 int main() {
-    std::cout << square(1) << " "s << square(10) << std::endl;
+    std::cout << square(1) << std::endl << square(10) << std::endl;
     return 0;
 }
 \end{c++code}
@@ -365,6 +365,14 @@ we use the keyword \cppcode{void} as its return type.
 \cppcode{get_name} does not need any parameters,
 so we simply don't write anything inside the parentheses.
 
+Here's a challenging task:
+
+An integer greater than one is known as a prime number if it only divisible by 1 and itself.
+In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that \cppcode{b \% a == 0}.
+Write a function that takes an \cppcode{int} and returns (as a \cppcode{bool}) if
+its parameter is a prime number.
+Use this function to print out all the primes below 100.
+
 
 \subsection{Recursion}
 A function that calls itself is known as a \emph{recursive} function.
@@ -398,7 +406,7 @@ and then think about this if n is 2, 3, etc.
 
 Now, let's do a quick math exercise:
 The \emph{fibonacci} function is defined as follows:
-It takes a non-negatice integer \cppcode{n}, and
+It takes a non-negative integer \cppcode{n}, and
 \begin{itemize}
     \item if \cppcode{n} is either 0 or 1, it returns 1;
     \item else, it returns the sum of \cppcode{fibonacci(n-1)} and \cppcode{fibonacci(n-2)}.
@@ -424,5 +432,9 @@ And yet, for \cppcode{fibonacci(n)}, we reach the \emph{base case} of \cppcode{n
 a total of \cppcode{fibonacci(n)} times.
 There has to be a better way.
 Can you find it?
-\texttt{examples/functions/fibonacci2.cpp} contains two solutions,
+\todo{\texttt{examples/functions/fibonacci2.cpp}}{implement} contains two solutions,
 one recursive and one without any kind of recursion at all.
+
+
+\subsection{Function Types \& Overloading}
+
