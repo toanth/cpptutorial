@@ -292,3 +292,137 @@ More about user-defined types follows in the next chapter.
 
 For now, we will turn our attention away from types and to another invaluable feature of \cpp:
 Functions!
+
+
+\section{Functions}
+\label{sec:typefunc:func}
+
+A \emph{function} is a named piece of code that can be \emph{called} (executed) repeatedly.
+You already know one function: The \cppcode{main} function.
+Every \cpp program needs exactly one \cppcode{main} function,
+but you can write as many additional functions as you like.
+
+A function can take \emph{parameter}s.
+They are variables that are provided by the caller of the function.
+This way, if you call a function multiple times
+but with different values stored in the parameters,
+it can do different things each time.
+
+It is often a good idea to think about functions like mathematical functions:
+Just like the function $f(x) = x * x$ takes one parameter \cppcode{x} and computes a result \cppcode{f(x)},
+so can \cpp functions:
+
+\begin{c++code}
+#include <iostream>
+#include <string>
+using namespace std::literals;
+
+int square(int x) {
+    auto result {x * x};
+    return result;
+}
+
+int main() {
+    std::cout << square(1) << " "s << square(10) << std::endl;
+    return 0;
+}
+\end{c++code}
+
+Unlike in math, we need to use a type for function parameters (here, the \cppcode{int x} part)
+and the result of the function (here, the \cppcode{int} before the function name).
+We can use the \cppcode{return} keyword to end the execution of our function
+and return the computed value back to the caller.
+In this case, the caller is the \cppcode{main} function, which prints the result.
+
+Sometimes, it makes sense to write functions that do not need any parameters,
+and not all functions need to compute a result.
+Look at this example:
+
+\begin{c++code}
+#include <iostream>
+#include <string>
+using namespace std::literals;
+
+void greeting(std::string name) {
+    std::cout << "Hello, "s << name << "."s std::endl;
+}
+
+std::string get_name() {
+    std::cout << "Please enter your first name:"s << std::endl;
+    std::string name{""s};
+    std::cin >> name;
+    return name;
+}
+
+int main() {
+    greeting(get_name());
+    return 0;
+}
+\end{c++code}
+
+Because \cppcode{greeting} does not return anything,
+we use the keyword \cppcode{void} as its return type.
+\cppcode{get_name} does not need any parameters,
+so we simply don't write anything inside the parentheses.
+
+
+\subsection{Recursion}
+A function that calls itself is known as a \emph{recursive} function.
+Here's an example:
+
+\begin{c++code}
+#include <iostream>
+#include <string>
+using namespace std::literals;
+
+int f(int n) {
+    if (n <= 0) {
+        return 1;
+    } else {
+        return f(n - 1) * 2;
+    }
+}
+
+int main() {
+    std::cout << f(2) << std::endl;
+    return 0;
+}
+\end{c++code}
+
+What does \cppcode{f} compute if we give it a positive integer \cppcode{n}?
+Inside the definition of \cppcode{f} we call \cppcode{f} again,
+but it will use a different value for its parameter \cppcode{n}.
+If this makes your head hurt, think about what happens
+if you call \cppcode{f} with 0, then think about what it does if n is 1,
+and then think about this if n is 2, 3, etc.
+
+Now, let's do a quick math exercise:
+The \emph{fibonacci} function is defined as follows:
+It takes a non-negatice integer \cppcode{n}, and
+\begin{itemize}
+    \item if \cppcode{n} is either 0 or 1, it returns 1;
+    \item else, it returns the sum of \cppcode{fibonacci(n-1)} and \cppcode{fibonacci(n-2)}.
+\end{itemize}
+Try to implement this in \cpp!
+In the main function, ask the user to input a non-negative integer \cppcode{n}.
+Then, print \cppcode{fibonacci(n)}.
+Our solution can be found at \texttt{examples/functions/fibonacci.cpp}.
+Call this function first with values between 0 and 20, and then with 45.
+If you are really patient, you can try calling it with \todo{50}{overflows}.
+But why does it take such a long time to compute?
+
+If we call \cppcode{fibonacci(4)}, we need to compute \cppcode{fibonacci(3)} and \cppcode{fibonacci(2)}.
+But for \cppcode{fibonacci(3)}, we again need to compute \cppcode{fibonacci(2)} and \cppcode{fibonacci(1)}.
+So, in order to compute \cppcode{fibonacci(2)} (we have to do this 2 times),
+we compute \cppcode{fibonacci(1)} and \cppcode{fibonacci(0)}.
+All in all, we call \cppcode{fibonacci(1)} 3 times and \cppcode{fibonacci(0)} 2 times.
+If we calculate \cppcode{fibonacci(7)}, we already need to compute \cppcode{fibonacci(4)} 3 times
+and \cppcode{fibonacci(3)} 5 times.
+This is clearly \textit{a lot} of unecessary work:
+After all, the value of \cppcode{fibonacci(n)} is the same every time we compute it.
+And yet, for \cppcode{fibonacci(n)}, we reach the \emph{base case} of \cppcode{n} equals 0 or 1
+a total of \cppcode{fibonacci(n)} times.
+There has to be a better way.
+Can you find it?
+\texttt{examples/functions/fibonacci2.cpp} contains two solutions,
+one recursive and one without any kind of recursion at all.
