@@ -331,12 +331,12 @@ int main() {
 Unlike in math, we need to use a type for function parameters (here, the \cppcode{int x} part)
 and the result of the function (here, the \cppcode{int} before the function name).
 We can use the \cppcode{return} keyword to end the execution of our function
-and return the computed value back to the caller.
+and \cppcode{return} the computed value back to the caller.
 In this case, the caller is the \cppcode{main} function, which prints the result.
 
 Sometimes, it makes sense to write functions that do not need any parameters,
 and not all functions need to compute a result.
-Look at this example:
+Let's look at this example:
 
 \begin{c++code}
 #include <iostream>
@@ -360,10 +360,46 @@ int main() {
 }
 \end{c++code}
 
+We call \cppcode{get_name} and its as result as \emph{argument} for \cppcode{greeting}.
 Because \cppcode{greeting} does not return anything,
 we use the keyword \cppcode{void} as its return type.
 \cppcode{get_name} does not need any parameters,
 so we simply don't write anything inside the parentheses.
+
+In \cpp, you can only call functions that have already been declared.
+If we had written \cppcode{greeting} below \cppcode{main},
+we would have gotten an error from our compiler when we tried to call it.
+There are two workarounds for this situation:
+\begin{itemize}
+    \item Write Every function that you call before you write the function calling it.
+    \item Simply \emph{declare} the function up front and \emph{define} it afterwards.
+\end{itemize}
+You can declare a function by writing a semicolon (\cppcode{;}) instead of the function body:
+
+\begin{c++code}
+#include <string>
+#include <iostream>
+using namespace std::literals;
+
+int minimum(int a, int b);
+
+int main() {
+    int a{0};
+    it b{0};
+    std::cin >> a >> b;
+    std::cout << minimum(a, b) << std::endl;
+    return 0;
+}
+
+int minimum(int a, int b) {
+    if (a <= b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+\end{c++code}
 
 Here's a challenging task:
 
@@ -437,4 +473,92 @@ one recursive and one without any kind of recursion at all.
 
 
 \subsection{Function Types \& Overloading}
+If you try to call a function with too many or too few arguments,
+your compiler will complain with an error message.
+It will also complain if you try to call a function with an argument of the wrong type.
+Sometimes, it will not compile your code, but sometimes it will only print a warning and do something you might not expect:
 
+Earlier, we wrote a \cppcode{minimum} function that takes \cppcode{int}s and returns the smaller \cppcode{int}.
+What happens if we call this functions with the two \cppcode{double}s 0.1 and 1.2?
+The result will be 0, because both \cppcode{double}s get converted to \cppcode{int}s (by rounding towards zero),
+so \cppcode{minimum} really computes the minimum of 0 and 1.
+Don't ignore warnings the compiler is giving to you!
+
+To fix this problem, we can write another version of \cppcode{minimum} that takes doubles as input:
+
+\begin{c++code}
+#include <iostrean>
+#include <string>
+using namespace std::literals;
+
+int minimum(int x, int y) {
+    return x < y ? x : y;
+}
+
+double minimum(double x, double y) {
+    return x < y ? x : y;
+}
+
+int main() {
+    std::cout << minimum(4, 2) << std::endl << minimum(0.1, 1.2) << std::endl;
+}
+\end{c++code}
+
+The \cppcode{a?b:c} operator evaluates to \cppcode{b} if \cppcode{a} is true and to \cppcode{c} otherwise.
+It's like a shorter version of \cppcode{if}-then-\cppcode{else}.
+
+Let's look at another example for function overloading:
+We want to write a function that takes a positive \cppcode{int} as input and prints the number of digits.
+But there's a catch:
+We also want to be able to compute the number of bits we need to represent this number\footnote{this is the number of digits in base 2},
+so let's make this general and take the base as a second argument:
+
+\begin{c++code}
+int num_digits(int n, int base = 10) {
+    if (n == 0) {
+        return 0;
+    } else {
+        return 1 + num_digits(n / base, base);
+    }
+}
+\end{c++code}
+
+Because we expect the caller of our function to only care about the base 10 case,
+we used 10 as \emph{default argument} for our base.
+It's now possible to omit the \cppcode{base} and call \cppcode{num_digits} with only one argument,
+in which case the \cppcode{base} parameter will default to 10.
+It's effectively the same as writing a function \cppcode{int num_digits(int n, int base)} as before
+and another function \cppcode{int num_digits(int n) { return num_digits(n, 10); }}.
+
+With all that out of our way, let's focus on our main task:
+Beefing up the calculator from the introduction!
+Is needs to support more operations:
+In addition to addition, subtraction, multiplication and division,
+we now also want exponentiation (where the exponent is an int) by using the \cppcode{^} character.
+Also, it should take arbitrary long expressions such as \cppcode{1 + 2 * 3 ^ 4} on a single line
+and calculate the result as if there was no \emph{precedence}:
+It should first calculate \cppcode{1 + 2}, then multiply that by 3
+and raise that result to the 4th power.
+As an additional exercise, try to handle parentheses:
+If the user writes an opening parenthesis,
+call the calculator again to compute the result of the expression up to the closing parenthesis,
+then proceed calculating.
+If you're feeling up to it, handle the case of nested parentheses as well,
+e.g. \cppcode{1 * ( 2 + ( 3 / 4 ) - 5 )} should also work and result in $-3$.
+
+You are going to need a few helpful tips:
+\begin{itemize}
+    \item \cppcode{std::stoi} is a function that takes a \cppcode{std::string} representing an integer
+    and returns the integer as \cppcode{int}.
+    Don't use it on a string such as \afz{*} that does not represent a valid \cppcode{int}.
+    \item In the same way, \cppcode{std::stod} is a function that turns a \cppcode{std::string} into a \cppcode{double}.
+    \item You already know that \cppcode{std::cin >> str;} inputs the next word into a \cppcode{std::string} called \cppcode{str}.
+    Additionally, the value of this expression is \cppcode{false} if it can't read any more characters,
+    so \cppcode{while(std::cin >> str)} will read the entire line one token after another.
+    \item Make sure to use a space between different tokens:
+    \textbf{Don't} use \cppcode{(1+2)} as input, write \cppcode{( 1 + 2 )} instead.
+    \item It's okay if your calculator crashes or produces incorrect results if the user enters invalid equations
+    such as \cppcode{2 - *}.
+\end{itemize}
+
+You can find our solution at \texttt{examples/functions/calculator.cpp}.
