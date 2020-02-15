@@ -146,7 +146,7 @@ you can indeed shift basically everything into \cout,
 but for now we will only use it for
 numbers,
 strings\footnote{\cppcode{"this is a string"s}}
-and variables\footnote{simply names} containing numbers.
+and variables\footnote{simply names containing values like numbers and strings}.
 We will discuss the \afz{\textsc{EVERYTHING}}-part of EVERYTHING later in chapter \ref{subsec:streams:outputShift}.
 You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
@@ -166,6 +166,7 @@ For the moment we just remember that it marks something as coming from the \cpp
 \textit{standard library} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
+\begin{exerciseblock}{printer}
 Create a program that prints \cppoutput{4 times 10 plus 2 is 42!}
 Remember to write the \cppcode{main} function and the include block as shown in the previous chapter.
 
@@ -188,6 +189,7 @@ with the syntax.
 It's not that different from other languages like \cLang{} or \texttt{Java}!
 
 A sample implementation is given in \texttt{examples/introduction/output.cpp}.
+\end{exerciseblock}
 
 
 \subsection{cin}
@@ -236,8 +238,10 @@ As you can see in this example, we are again able to cascade the shifts from \cp
 In your exercise for this short section,
 we will extend the program from section \ref{subsec:intro:io:cout}.
 Load a double and an int value and multiply them.
+\begin{exerciseblock}{Multiplyer}
 Your program output should look something like this
 ( \cppcode{<<} at the beginning of a line symbolises an input and should not be entered into your simple program):
+\todo{}{linebreak symbol?!}
 \begin{consolecode}
 $ ./input
 What variables do you want to multiply? Enter a fractional and an integer number.
@@ -248,6 +252,7 @@ $
 
 As before, a demonstration can be found in \texttt{examples/introduction/input.cpp},
 but you also should take your time to play around with what you've learned.
+\end{exerciseblock}
 
 
 \section{Arithmetic}
@@ -323,8 +328,8 @@ will be discussed later.
 The basic three we will discuss here are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
 They largely work as in other C-like languages such as C or Java,
 and if you already have some experience in one of these languages,
-there shouldn't be anything surprising in this chapter.
-\footnote{Because we will safe the surprising stuff for later}
+there shouldn't be anything surprising in this chapter%
+\footnote{Because we will safe the surprising stuff for later}.
 
 
 \paragraph{\cppcode{if} clauses}
@@ -344,7 +349,9 @@ Whenever we use a pair of curly braces to seperate a piece of code, we don't nee
 This is also the reason why we have never written a semicolon after the \cppcode{main} block.
 It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.
 One common \textit{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
-In this case\footnote{and everywhere else you only write one statement inside the if block, but this is generally considered a bad idea}, you can leave out the curly braces.
+In this case%
+\footnote{\todo{and everywhere else you only write one statement inside the if block, but this is generally considered a bad idea}{maybe not spoil this}},
+you can leave out the curly braces.
 
 Here's a simple example:
 \begin{c++code}
@@ -427,11 +434,6 @@ The last part was a quick introduction into \cpp-control structures,
 namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
 \begin{exerciseblock}{\cppcode{fizzbuzz}}
-\paragraph{About this block}
-As promised, throughout this book you will find small exercises that use the stuff you just learned.
-These red blocks contain a small exercise that you can implement that also contain a solution.
-
-\paragraph{The actual exercise}
 Many companies allegedly pose this challenge to applicants:\\
 Write a program that outputs all the whole numbers from one to one hundred on a new line,\\
 except if the number is divisible by 3, in which case you output \afz{fizz},\\
@@ -462,27 +464,19 @@ The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{
 As usual, a demo implementation can be found at \texttt{examples/introduction/calculator.cpp}
 \end{exerciseblock}
 
-\begin{additionalexerciseblock}{Additional exercises}
-\paragraph{About this block}
-The authors of this document are huge fans of learning by doing,
-and therefore encourage you to experiment with the language features you have just learned.
-For this reason, at the end of each chapter%
-\footnote{This first (or more correct zeroth) chapter will be no exception}
-a few suggestions will be given
-on how to extend the programming project of the respective chapter.
-Mostly, these extensions will not have solutions,
-but we are sure you can figure out some solutions,
-or simply continue with the next chapter.
-
-
-\paragraph{Possible extensions}
+\begin{additionalexerciseblock}{Possible extensions}
 \begin{itemize}
-    \item give the program a memory, in a way that you can access the result of the last calculation by special commands
     \item make your program count and output the number of steps
     \item improve output formatting
+    \item notify if the input was not recognized%
+    \footnote{Hint: What happens in the last else?}
+    \item give the program a memory, in a way that you can access the result of the last calculation by special commands%
+    \footnote{Hint: what type(s) do you need to memorize}
+\end{itemize}
+the following might need additional knowledge:
+\begin{itemize}
     \item add more operators (for example the power)
     \item use other types
-    \item notify if the input was not recognized, \footnote{Hint: What happens in the last else?}
 \end{itemize}
 \end{additionalexerciseblock}
 
