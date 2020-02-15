@@ -17,6 +17,19 @@ They can be multiplied, added or substracted.
 Actually, the mathematical definition of integer numbers pretty closely matches how general types are defined,
 so we can speak of mathematical integers as a type right away.
 
+\paragraph{\cppcode{int}egers}
+You just learned that integer themselves resemble a type.
+If you think back to the last chapter,
+you might remember that \cpp has its own concept of integer numbers, called \cppcode{int}.
+With this one (\cpp-)type, we can now learn how to use types in \cpp.
+Last chapter, to get an integer variable called \texttt{foo},
+you just wrote \cppcode{auto foo{ 0 };}.
+the \cppcode{auto}-keyword just tells the compiler to figure out the type on its own,
+without it being stated by you, the programmer.
+But now we can make it explicit: instead of \cppcode{auto}, we just write \cppcode{int},
+like so: \cppcode{int foo{ 0 };}\footnote%
+{As you might imagine, we do not need the \texttt{0} any more as the compiler now knows the type.
+For the reasons given in the last chapter, it should still stay there}.
 
 It's time to talk about types.
 In \cpp, there are two kinds of types:
