@@ -241,17 +241,17 @@ Load a double and an int value and multiply them.
 \begin{exerciseblock}{Multiplyer}
 Your program output should look something like this
 ( \cppcode{<<} at the beginning of a line symbolises an input and should not be entered into your simple program):
-\todo{}{linebreak symbol?!}
 \begin{consolecode}
 $ ./input
-What variables do you want to multiply? Enter a fractional and an integer number.
+What variables do you want to multiply?
+Enter a fractional and an integer number.
 << 3.5 3
-3.5 times 4 is 10.5!
+3.5 times 3 is 10.5!
 $
 \end{consolecode}
 
 As before, a demonstration can be found in \texttt{examples/introduction/input.cpp},
-but you also should take your time to play around with what you've learned.
+but you should also take your time to play around with what you've learned.
 \end{exerciseblock}
 
 
@@ -350,7 +350,7 @@ This is also the reason why we have never written a semicolon after the \cppcode
 It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.
 One common \textit{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
 In this case%
-\footnote{\todo{and everywhere else you only write one statement inside the if block, but this is generally considered a bad idea}{maybe not spoil this}},
+\footnote{and everywhere else you only write one statement inside the if block. But this is sometimes considered bad practice.},
 you can leave out the curly braces.
 
 Here's a simple example:
@@ -451,32 +451,26 @@ or, as a last resort, consult our solution to this task at \texttt{examples/intr
 
 
 \begin{exerciseblock}{Basic Calculator}
-The idea is to read a binary operation and its two parameters,
+The idea is to read a binary operation and its two parameters
 in the correct order:
 You will read an integer number as the first parameter,
 then a \cppcode{string} for the operation,
 and finally a fractional number for the second parameter.
 The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cppcode{"/"s},
-or a character to quit the program.
-For this purpose, the demo implementation uses the \afz{\cppcode{"q"s}} character.
+or \cppcode{"q"s} to quit the program.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
+It will do this forever until the operation is \cppcode{"q"s}.
 
 As usual, a demo implementation can be found at \texttt{examples/introduction/calculator.cpp}
 \end{exerciseblock}
 
 \begin{additionalexerciseblock}{Possible extensions}
 \begin{itemize}
-    \item make your program count and output the number of steps
-    \item improve output formatting
-    \item notify if the input was not recognized%
-    \footnote{Hint: What happens in the last else?}
-    \item give the program a memory, in a way that you can access the result of the last calculation by special commands%
-    \footnote{Hint: what type(s) do you need to memorize}
-\end{itemize}
-the following might need additional knowledge:
-\begin{itemize}
-    \item add more operators (for example the power)
-    \item use other types
+    \item Improve output formatting, e.g. as in the exercise from section \ref{subsec:intro:io:cin}.
+    \item Notify if the input was not recognized%
+    \footnote{Hint: What happens in the last else?}.
+    \item Give the program a memory so that you can access the result of the last calculation by a special command%
+    \footnote{Hint: what type(s) do you need to memorize?}.
 \end{itemize}
 \end{additionalexerciseblock}
 
