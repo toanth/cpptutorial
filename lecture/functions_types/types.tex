@@ -107,6 +107,31 @@ as it is a type written in the standard library.
 So, spoiler alert: We're gonna do that to, writing types. Isn't that cool?
 
 \paragraph{\cppcode{auto} vs. explicit types}
+You will have noticed that we by now know two ways to specify variables of a certain type,
+using \cppcode{auto} instead of writing the actual type.
+So what is the better way?%
+\footnote{Warning: this again is a pretty controversial topic}
+In this book, we adopt a policy called \introduce{}{Almost Always Auto (AAA)}.
+As the name says, try to use auto as often as possible.
+There are actually quite a few reasons for doing that:
+\begin{itemize}
+    \item You can not forget to initialize variables that way
+    \item You do not state the type twice:\\
+    if you write \cppcode{double foo{ 0.1 };},
+    a \cpp-programmer can already see from the \cppcode{0.1} that the type will be double,
+    no need to repeat yourself.
+
+    If you repeat yourself, at some point somewhere something will not match up:
+    \cppcode{int does_not_match{ 0.5 };}.
+    A programmer reading this line will immediately be confused,
+    so you should not be in danger of writing this line.
+    \item it makes code more readable: all variables start at the same character:
+    \begin{c++code}
+auto int_variable = 1;
+auto double_variable = 2.5;
+auto a_string = "Hier könnte ihre Werbung stehen"s;
+    \end{c++code}
+\end{itemize}
 
 
 It's time to talk about types.
