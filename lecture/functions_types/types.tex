@@ -36,6 +36,21 @@ As you can see, types and values are closely linked.
 The most helpful explanation therefore is a cyclical definition:
 types describe what can be done with a value, and a value is one special representation of a type.
 
+So we now know that when computers compute, they transform values into new, derived values.
+For the computer to access the values it works on,
+they need to be stored somewhere.
+This storage is called a \introduce{}{variable}.
+The name is pretty self explaining:
+A variable can change the value stored in itself,
+thus being variable.
+Instead of saying a value is stored in a variable,
+we usually say a variable holds a value.
+We can now generalize types for variables:
+A variable of a certain type can only hold values of said type,
+but this allows us to generalize all operations from values to variables:
+When we do such an operation,
+we use the value currently in the variable instead of a fixed value.
+
 As you can imagine,
 types (and also values and variables) are more complex than this short introduction.
 In chapter \ref{sec:structs} there will be more explanations,
