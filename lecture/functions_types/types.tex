@@ -73,6 +73,21 @@ like so: \cppcode{int foo{ 0 };}\footnote%
 As stated last chapter, to assign a known value you should still write it.}.
 
 \paragraph{Floating Point Numbers}
+The next type we've been using were rational numbers.
+But, wait, you might think, this chapter is not about rational numbers.
+The title says \introduce{}{floating point numbers}.
+And you will be totally correct.
+Those floating point numbers are just a common approximation which can be used for many
+but by far not all use cases for fractional numbers%
+\footnote{\todo{therefore, as an exercise we will later implement actual rational numbers.}{}}.
+These numbers come in different qualities of their approximation,
+and we just use the%
+\footnote{actually, not the closest. But the best is cumbersome to use and usually not needed.}
+closest approximation the language offers out of the box.
+
+The type of this number is called \cppcode{double},
+so instead of writing \cppcode{auto rational{ 0.0 };} we can now write \cppcode{double rational{ 0.0 };}.
+
 \paragraph{Booleans}
 \paragraph{Strings}
 
