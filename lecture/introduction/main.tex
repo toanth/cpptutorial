@@ -166,6 +166,7 @@ For the moment we just remember that it marks something as coming from the \cpp
 \textit{standard library} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
+\begin{exerciseblock}{printer}
 Create a program that prints \cppoutput{4 times 10 plus 2 is 42!}
 Remember to write the \cppcode{main} function and the include block as shown in the previous chapter.
 
@@ -188,6 +189,7 @@ with the syntax.
 It's not that different from other languages like \cLang{} or \texttt{Java}!
 
 A sample implementation is given in \texttt{examples/introduction/output.cpp}.
+\end{exerciseblock}
 
 
 \subsection{cin}
@@ -236,18 +238,21 @@ As you can see in this example, we are again able to cascade the shifts from \cp
 In your exercise for this short section,
 we will extend the program from section \ref{subsec:intro:io:cout}.
 Load a double and an int value and multiply them.
+\begin{exerciseblock}{Multiplyer}
 Your program output should look something like this
 ( \cppcode{<<} at the beginning of a line symbolises an input and should not be entered into your simple program):
 \begin{consolecode}
 $ ./input
-What variables do you want to multiply? Enter a fractional and an integer number.
+What variables do you want to multiply?
+Enter a fractional and an integer number.
 << 3.5 3
-3.5 times 4 is 10.5!
+3.5 times 3 is 10.5!
 $
 \end{consolecode}
 
 As before, a demonstration can be found in \texttt{examples/introduction/input.cpp},
-but you also should take your time to play around with what you've learned.
+but you should also take your time to play around with what you've learned.
+\end{exerciseblock}
 
 
 \section{Arithmetic}
@@ -323,8 +328,8 @@ will be discussed later.
 The basic three we will discuss here are \cppcode{for} and \cppcode{while} loops as well as \cppcode{if} clauses.
 They largely work as in other C-like languages such as C or Java,
 and if you already have some experience in one of these languages,
-there shouldn't be anything surprising in this chapter.
-\footnote{Because we will safe the surprising stuff for later}
+there shouldn't be anything surprising in this chapter%
+\footnote{Because we will safe the surprising stuff for later}.
 
 
 \paragraph{\cppcode{if} clauses}
@@ -344,7 +349,9 @@ Whenever we use a pair of curly braces to seperate a piece of code, we don't nee
 This is also the reason why we have never written a semicolon after the \cppcode{main} block.
 It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.
 One common \textit{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
-In this case\footnote{and everywhere else you only write one statement inside the if block, but this is generally considered a bad idea}, you can leave out the curly braces.
+In this case%
+\footnote{and everywhere else you only write one statement inside the if block. But this is sometimes considered bad practice.},
+you can leave out the curly braces.
 
 Here's a simple example:
 \begin{c++code}
@@ -427,11 +434,6 @@ The last part was a quick introduction into \cpp-control structures,
 namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
 \begin{exerciseblock}{\cppcode{fizzbuzz}}
-\paragraph{About this block}
-As promised, throughout this book you will find small exercises that use the stuff you just learned.
-These red blocks contain a small exercise that you can implement that also contain a solution.
-
-\paragraph{The actual exercise}
 Many companies allegedly pose this challenge to applicants:\\
 Write a program that outputs all the whole numbers from one to one hundred on a new line,\\
 except if the number is divisible by 3, in which case you output \afz{fizz},\\
@@ -449,40 +451,26 @@ or, as a last resort, consult our solution to this task at \texttt{examples/intr
 
 
 \begin{exerciseblock}{Basic Calculator}
-The idea is to read a binary operation and its two parameters,
+The idea is to read a binary operation and its two parameters
 in the correct order:
 You will read an integer number as the first parameter,
 then a \cppcode{string} for the operation,
 and finally a fractional number for the second parameter.
 The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cppcode{"/"s},
-or a character to quit the program.
-For this purpose, the demo implementation uses the \afz{\cppcode{"q"s}} character.
+or \cppcode{"q"s} to quit the program.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
+It will do this forever until the operation is \cppcode{"q"s}.
 
 As usual, a demo implementation can be found at \texttt{examples/introduction/calculator.cpp}
 \end{exerciseblock}
 
-\begin{additionalexerciseblock}{Additional exercises}
-\paragraph{About this block}
-The authors of this document are huge fans of learning by doing,
-and therefore encourage you to experiment with the language features you have just learned.
-For this reason, at the end of each chapter%
-\footnote{This first (or more correct zeroth) chapter will be no exception}
-a few suggestions will be given
-on how to extend the programming project of the respective chapter.
-Mostly, these extensions will not have solutions,
-but we are sure you can figure out some solutions,
-or simply continue with the next chapter.
-
-
-\paragraph{Possible extensions}
+\begin{additionalexerciseblock}{Possible extensions}
 \begin{itemize}
-    \item give the program a memory, in a way that you can access the result of the last calculation by special commands
-    \item make your program count and output the number of steps
-    \item improve output formatting
-    \item add more operators (for example the power)
-    \item use other types
-    \item notify if the input was not recognized, \footnote{Hint: What happens in the last else?}
+    \item Improve output formatting, e.g. as in the exercise from section \ref{subsec:intro:io:cin}.
+    \item Notify if the input was not recognized%
+    \footnote{Hint: What happens in the last else?}.
+    \item Give the program a memory so that you can access the result of the last calculation by a special command%
+    \footnote{Hint: what type(s) do you need to memorize?}.
 \end{itemize}
 \end{additionalexerciseblock}
 

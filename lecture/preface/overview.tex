@@ -26,8 +26,8 @@ Arguments that are often used are
 \end{itemize}
 The authors want to add one more:\\
 The knowledge about the language differs greatly between its users,
-so there are many tips and design patterns published
-that are confusing to newcomers because they tend to be outdated\footnote{often without the authors even knowing}.
+and there are many tips and design patterns published
+that are confusing not only to newcomers because they tend to be outdated\footnote{often without the authors even knowing}.
 
 With this document, we strive to prove the opposite
 by providing a clearly structured tutorial
@@ -35,17 +35,77 @@ that focuses on the important parts of the language
 while showing some of the pitfalls and flaws when needed.
 To further support inexperienced programmers,
 we will try to highlight recurring errors and how to avoid them.
+To help the learning experience even further,
+we will also try to add small programming exercises as often as possible.
+Most of these exercises will have idiomatic \cpp solutions provided.
+\todo{As soon as we have the absolute basics done,
+we will build one larger program as an example project.}{WHAT?!}
 
 As stated before, the \cpp community is pretty fragmented when it comes to style,
 so there are still some conflicts and strong opinions within the community.
 The authors chose one reasonable and often used convention and stuck to it,
-but throughout this book you'll find footnotes
-\footnote{like this one\dots Actually, not even the authors do completely agree on everything}
-at especially controversial topics.
+but throughout this book you'll find footnotes%
+\footnote{like this one\dots}
+at especially controversial topics%
+\footnote{Actually, not even the authors of this book completely agree on everything}.
 
 You do \textbf{not} need any prior knowledge of \cpp to understand this tutorial,
 but it is helpful if you've already got some programming experience,
 e.g in \mintinline{java}{Java}, \cLang or \mintinline{python}{python}.
+You should still get along quite well without any prior knowledge, though,
+but we could not test this assumption on our friends.
 
-%\input{lecture/preface/description}
+\paragraph{Formatting Used in the Text}
+To help you reading this text,
+we will be using recurring formatting.
+This starts at the fonts:
+to introduce new words, we use \introduce{}{Small Caps},
+and to stress something, we use \stress{Italic}.
+You have also already seen the footnotes that are scattered around the text.
+They provide extra context and/or some\footnote{more or less serious} commentary by the authors.
+
+Throughout this book you will also find different colorful blocks.
+Depending on the color, they have different meanings,
+so you can easily find your way around this book.
+
+The start of each chapter will always contain the gist of it:
+\begin{gistblock}{Chapter Spotlight}
+\paragraph{About this Block}
+Because you might already know a thing or two,
+we offer a short recap of what's to come at the beginning of each chapter.
+It's also great if you come back to a chapter later and only need a refresher.
+
+If you feel like you already know everything in this box,
+it's probably fine to skip the actual text,
+although these blocks offer few to none explanations.
+You'll have to look for them in the chapter.
+\end{gistblock}
+
+Throughout the chapters,
+you will find some small exercises that use what you've just learned.
+\begin{exerciseblock}{Exercises}
+\paragraph{About this block}
+These red blocks contain smalls exercises that always come with a solution.
+Be sure to try and solve them because no one can learn a programming language
+without actually using it.
+\end{exerciseblock}
+
+At the end of a chapter,
+you will find a block giving you some extra suggestions:
+\begin{additionalexerciseblock}{Possible Extensions}
+\paragraph{About this block}
+The authors of this document are huge fans of learning by doing,
+and therefore encourage you to experiment with the language features you have just learned.
+For this reason, at the end of each chapter
+we will give you a few suggestions
+on how to extend the programming project of the respective chapter.
+Mostly, these extensions will not have solutions,
+but we are sure you can figure out something yourself
+or simply continue with the next chapter.
+
+Some of the exercises might need some knowledge of later chapters,
+but those will be marked specially.
+\end{additionalexerciseblock}
+
+\input{lecture/preface/description}
 %\input{lecture/preface/chapterlist}

@@ -1,36 +1,37 @@
-\paragraph{Description of this documents}
+\paragraph{Structure of this Document}
 
-The first (or a little more informatical: the \ref{sec:Introduction}th)
-chapter of this document will guide you through the setup of your environment,
-show you how to implement the traditional \afz{Hello World!}-program\footnote{what would this course be without?}
-and you will even write a little calculator.
+This tutorial strives to be beginner-friendly,
+but at the same time be interesting to already experienced programmers.
+This is why we have divided it into multiple parts:
 
-The \ref{sec:Basic_Types}st real chapter describes the basic type system of \cpp,
-introduces basic concepts like stack and variable lifetimes
-and empowers you to write your own basic \cppcode{class}es respectively \cppcode{struct}ures.
+\paragraph{One for Beginners:}
+Here you will learn the basic features needed to write simple but complete programs.
+You are still advised to read on through the following part for intermediate \cpp-programmers
+to then be able to write larger and more complex applications.
 
-The \ref{sec:Functions}nd chapter uses the knowledge you just gained and extends it to functions.
-The first step will be to describe functions in general,
-then advanced concepts like function overloading,
-default parameters and last but not least operator overloading\footnote{a pretty cool feature}.
-To also start with basic object orientation, member functions will be introduced.
 
-Based on this, in chapter \ref{sec:Pointer} a somewhat controversial feature of \cpp will be brought up:
-Pointer and pointer arithmetics.
-This chapter is very important to understand some of the language behaviors,
-but will not be of the greatest importance when actually using \cpp{} properly.
-We will learn about arrays, array-to-pointer conversions,
-the so called heap and its management
-and will introduce the first major library features,
-containers and iterators.
-As an additional extra,
-after this chapter you will have learned about nearly the complete
-\cLang{} programming language\footnote{not the library obviously,
-but the \cLang-library is part of \cpp, and will therefore also be a part in this tutorial}.
+\paragraph{One for Intermediate Programmers:}
+This part tries to teach you many of the handy tricks in a \cpp-programmer's toolbox.
+This includes more language constructs,
+but also an in-depth view into the standard library and into common \cpp design patterns that you should know.
+After you've finished this part,
+you can confidently call yourself a \cpp programmer.
 
-Building on this foundation,
-in chapter \ref{sec:References} references will be introduced.
-They are a pretty important language feature,
-but tend to be irritating for programmers coming from other languages,
-therefore a major part of this chapter will be to describe the differences
-between \cpp-references and e.g. the so-called \mintinline{java}{Java}-references.
+\paragraph{One About the Bigger Ecosystem:}
+\cpp is a language that gains a lot of its popularity not only from its speed and ability to access the underlying machine,
+but also from its various high-quality libraries.
+You will learn about industry-standard libraries like
+boost\footnote{\url{https://www.boost.org/}},
+Google's abseil\footnote{\url{https://abseil.io/}} or
+QT\footnote{\url{https://www.qt.io/}}.
+
+\paragraph{One for Advanced Programmers:}
+Here we will discuss all the bells and whistles the language has.
+Come with us for a deep dive into the the constructs that are at the foundation of it all!
+The goal here is to give you the tools to understand discussions about so-called \introduce{}{Standardese} and ascend into the holy halls of \introduce{}{Language-Lawyering}.
+
+\paragraph{One About Non-Standard \cpp:}
+Not every code claiming to be written in \cpp is actually conforming to the standard.
+In this last part we will discuss those non-standard extensions and features and how and when to use them\footnote{safely?}.
+This will contain a discussion about most differences to \cLang,
+as \cLang can be seen as somewhat of a subset of \cpp.
