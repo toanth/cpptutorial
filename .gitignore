@@ -9,6 +9,8 @@
 *.snm
 *.toc
 *.glo
+*.glg
+*.gls
 *.ist
 _minted-*/
 
