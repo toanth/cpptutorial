@@ -5,7 +5,7 @@
 
 In this introductory chapter,
 you will learn to set up your working environment and write your first \cpp-program, which \dots\\
-prints \texttt{Hello World!}.\\
+prints\footnote{to the screen. No printer involved.} \texttt{Hello World!}.\\
 Even if you don't find that too exciting, just read on:
 At the end of the chapter you will have created your own simple calculator.
 
@@ -114,7 +114,7 @@ In this chapter, all our programs will consist of only this one \cppcode{main}-b
 We will also aleays write \cppcode{return 0;} in the last line of our \cppcode{main}-block for now.
 If none if this makes sense, just wait. All will become clear in the end\dots
 
-The semicolon (\cppcode{;}) is necessary to let the compiler know that you have finished a \textit{statement}.
+The semicolon (\cppcode{;}) is necessary to let the compiler know that you have finished a \introduce{}{statement}.
 Just remember to write at the end of every line inside your \cppcode{main}-block.
 
 As you might have guessed, the line starting with \cout is the one responsible
@@ -160,10 +160,10 @@ Additionally, \cppcode{std::endl} will make sure your line is actually displayed
 \footnote{everyhing else would be kind of unfortunate, really}.
 
 You have probaly noticed that a lot of names in our examples start with \enquote{\cppcode{std::}}.
-This is because of a \cpp feature called \textit{namespace}s
+This is because of a \cpp feature called \introducepl{}{namespace}
 which is described in depth in chapter \ref{subsec:structure:namespace}.
 For the moment we just remember that it marks something as coming from the \cpp
-\textit{standard library} (hence the name) and write it in front of all these names.\\
+\introduce{standard library} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
 \begin{exerciseblock}{printer}
@@ -173,7 +173,7 @@ Remember to write the \cppcode{main} function and the include block as shown in 
 If you want to use variables, but are unsure how you do this in \cpp,
 you can look into \ref{sec:mem:vars},
 but here's a sneak peek:\\
-You can create a new \textit{variable} called \cppcode{foo} like this:
+You can create a new \introduce{}{variable} called \cppcode{foo} like this:
 \begin{c++code}
 auto foo {0};
 \end{c++code}
@@ -203,17 +203,17 @@ This might seem irritating at first
 but can improve code readability while providing a great deal of extensibility.
 
 There's one important point to note here:\\
-We always \textit{initialize} our variables when we create them,
+We always \introduce{}{initialize} our variables when we create them,
 even if we change their values immediately afterwards.
 There are two reasons for this:
 First, we always know the value of a variable at any given time.
-Second, this initialization is also needed to let the compiler figure out the variable's \textit{type}.
+Second, this initialization is also needed to let the compiler figure out the variable's \introduce{}{type}.
 So when you want a variable to represent fractional numbers,
 initialize it with something like \cppcode{0.0} to let the compiler know.
 More about this in the next chapter.
 
 Right now, it is important to know that \cppcode{std::cin} reads user input until it
-encounters a \textit{whitespace} character (i.e. until the user presses the \afz{enter}, \afz{space} or \afz{tab} key).
+encounters a \introduce{}{whitespace} character (i.e. until the user presses the \afz{enter}, \afz{space} or \afz{tab} key).
 An example is given here:
 
 \begin{c++code}
@@ -260,10 +260,10 @@ but you should also take your time to play around with what you've learned.
 
 To enable you to write simple but complete \cpp-programs,
 we will close this chapter by talking a little bit about control structures and arithmetic.
-You should already know four of the five \textit{arithmetic operators},
+You should already know four of the five \introducepl{}{arithmetic_operator},
 \cppcode{+}, \cppcode{-}, \cppcode{*} and \cppcode{/}.
 The remaining one is sometimes called the remainder operator,
-but is better known as \textit{modulo} operator%
+but is better known as \introduce{}{modulo} operator%
 \footnote{even though this is strictly speaking incorrect. Don't ever get a mathematician started on this\dots}.
 It is writen as a \cppstring{modulo} and it gives you the remainder of an integer division.
 
@@ -283,12 +283,12 @@ The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$),
 will be equal to $a$.
 
 Sometimes we also want to compare numbers. For this, we need
-\textit{comparison operators}:
+\introducepl{}{comparison_operator}:
 C++ offers comparison for equality (\cppcode{==}) and inequality (\cppcode{!=})
 as well as for ordering: \cppcode{<} (less), \cppcode{<=} (less or equal), \cppcode{>=} (greater or equal) and \cppcode{>} (greater).\\
-If we want to express more complicated relationships between numbers, we need \textit{logical operators} that operate on truth values:
+If we want to express more complicated relationships between numbers, we need \introducepl{}{logical_operator} that operate on truth values:
 For now, we only need the logical \afz{and} (\cppcode{&&}) and \afz{or} (\cppcode{||}) operators.\\
-Every now and then, it is convenient to \textit{assign} a new value to a variable (and override the existing one).
+Every now and then, it is convenient to \introduce{}{assign} a new value to a variable (and override the existing one).
 This is pretty easy to do by using a single equals sign: \cppcode{variable = new_value;}\\
 Consider the following example:
 \begin{c++code}
@@ -342,13 +342,14 @@ if(condition) {
     // and what happens if not
 }
 \end{c++code}
+
 As in many similiar languages, you do not need to write the block beginning with the \cppcode{else}
 if you don't need to handle that seperately.
 Notice, however, that we did not write a semicolon(\cppcode{;}) anywhere:
 Whenever we use a pair of curly braces to seperate a piece of code, we don't need to write a semicolon.
 This is also the reason why we have never written a semicolon after the \cppcode{main} block.
-It is common practice to \textit{indent} code between these curly braces, just as we have done with the \textit{main} block.
-One common \textit{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
+It is common practice to \introduce{}{indent} code between these curly braces, just as we have done with the \introduce{}{main} block.
+One common \introduce{}{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
 In this case%
 \footnote{and everywhere else you only write one statement inside the if block},
 you can leave out the curly braces.
@@ -392,9 +393,9 @@ while(condition) {
 }
 \end{c++code}
 It should be pretty self-explanatory how this loop works:
-We execute the code between the curly braces (this is called the \textit{body}) until \cppcode{condition} is \cppcode{false}.
+We execute the code between the curly braces (this is called the \introduce{}{body}) until \cppcode{condition} is \cppcode{false}.
 
-If \cppcode{condition} will never become \cppcode{false}, we have written an \textit{infinite loop}.
+If \cppcode{condition} will never become \cppcode{false}, we have written an \introduce{}{infinite_loop}.
 If you should ever be stuck in such a loop,
 you can terminate your program using the \console{Ctrl+c} key combination.
 
