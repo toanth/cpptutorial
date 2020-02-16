@@ -7,8 +7,8 @@
 using namespace std::literals;
 
 int main() {
-    auto val {0.0};     // initialise a fractional variable
-    auto other_val {0}; // initialise an integer variable
+    auto val{0.0};     // initialise a fractional variable
+    auto other_val{0}; // initialise an integer variable
     std::cout << "What variables do want to multiply? Enter a fractional and an integer number."s << std::endl; // output string
     std::cin  >> val >> // input the variable val
         other_val;  // and the variable other_val
