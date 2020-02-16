@@ -58,7 +58,8 @@ but this easy idea of types is already very helpful and will stay that way.
 
 For now, we will just introduce all types that we used in the \nameref{chap:intro},
 so they can be used:
-\paragraph{\cppcode{int}egers}
+\subsection{\cppcode{int}egers}
+\label{sec:typefunc:type:int}
 You just learned that integer themselves resemble a type.
 If you think back to the last chapter,
 you might remember that \cpp has its own concept of integer numbers, called \cppcode{int}.
@@ -72,7 +73,8 @@ like so: \cppcode{int foo{ 0 };}\footnote%
 {As you might imagine, we do not need the \texttt{0} any more as the compiler now knows the type.
 As stated last chapter, to assign a known value you should still write it.}.
 
-\paragraph{Floating Point Numbers}
+\subsection{Floating Point Numbers}
+\label{sec:typefunc:type:double}
 The next type we've been using were rational numbers.
 But, wait, you might think, this chapter is not about rational numbers.
 The title says \introduce{}{floating point numbers}.
@@ -88,7 +90,8 @@ closest approximation the language offers out of the box.
 The type of this number is called \cppcode{double},
 so instead of writing \cppcode{auto rational{ 0.0 };} we can now write \cppcode{double rational{ 0.0 };}.
 
-\paragraph{Booleans}
+\subsection{\cppcode{bool}eans}
+\label{sec:typefunc:type:bool}
 This will be quick: boolean values (\cppcode{true} and \cppcode{false}) share one type,
 called \cppcode{bool}%
 \footnote{warning: it's \cppcode{bool}, not \mintinline{java}{boolean}. this is not Java\dots}.
@@ -96,7 +99,8 @@ So, we can now write
 \cppcode{bool should_i_ask_that_person_out{ true };} instead of
 \cppcode{auto is_this_rocket_science{ false };}.
 
-\paragraph{Strings}
+\subsection{Strings}
+\label{sec:typefunc:type:std_string}
 By now, you will know our spiel\dots
 we give you the name of the type of a \cppcode{"string"s}, so here it is: \cppcode{std::string}.
 
@@ -106,7 +110,8 @@ So \cppcode{std::string} is special,
 as it is a type written in the standard library.
 So, spoiler alert: We're gonna do that to, writing types. Isn't that cool?
 
-\paragraph{\cppcode{auto} vs. explicit types}
+\subsection{\cppcode{auto} vs. Explicit Types}
+\label{sec:typefunc:type:aaa}
 You will have noticed that we by now know two ways to specify variables of a certain type,
 using \cppcode{auto} instead of writing the actual type.
 So what is the better way?%
