@@ -16,6 +16,26 @@ but both share a lot of identical operations:
 They can be multiplied, added or substracted.
 Therefore, mathematical integers are a type given our definition.
 
+In our type analogy, we established \afz{car} to be the type of the Volkswagen and the BMW,
+and \afz{integer number} to be the type of $21$ and $42$.
+But what is the role of Volkswagen, BMW, $21$ and $42$?
+Those are legal \introduce{}{values} of a type:
+A value is one special representation of what a type can be,
+and therefore an actual thing%
+\footnote{the term object would usually fit better here,
+but \afz{objects} already have a special meaning in this context.
+So this thing is closely related with an object,
+but is not an object as you know it from programming languages.}
+that you can use the aforementioned operations on.
+As an example, take $42 + 21 (=63)$%
+\footnote{the mathematical operation, not the \cpp-statement\dots}
+As before, $42$ and $21$ are values,
+but now $42 + 21$ also has a -derived- value, which is identical to the value $63$.
+
+As you can see, types and values are closely linked.
+The most helpful explanation therefore is a cyclical definition:
+types describe what can be done with a value, and a value is one special representation of a type.
+
 As you can imagine,
 types (and also values and variables) are more complex than this short introduction.
 In chapter \ref{sec:structs} there will be more explanations,
