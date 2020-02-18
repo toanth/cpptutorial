@@ -1,7 +1,7 @@
 \section{Functions}
 \label{sec:typefunc:func}
 
-A \introduce{}{function} is a named piece of code that can be \introduce{}{call}ed (executed) repeatedly.
+A \introduce{}{function} is a named piece of code that can be \introduce{}{call} (executed) repeatedly.
 You already know one function: The \introduce{}{main} function.
 Every \cpp program needs exactly one \cppcode{main} function,
 but you can write as many additional functions as you like.
@@ -144,6 +144,7 @@ If this makes your head hurt, think about what happens
 if you call \cppcode{f} with 0, then think about what it does if n is 1,
 and then think about this if n is 2, 3, etc.
 
+\begin{exerciseblock}{recursive fibonacci}
 Now, let's do a quick math exercise:
 The \emph{fibonacci} function is defined as follows:
 It takes a non-negative integer \cppcode{n}, and
@@ -155,6 +156,7 @@ Try to implement this in \cpp!
 In the main function, ask the user to input a non-negative integer \cppcode{n}.
 Then, print \cppcode{fibonacci(n)}.
 Our solution can be found at \texttt{examples/functions/fibonacci.cpp}.
+\end{exerciseblock}
 Call this function first with values between 0 and 20, and then with 45.
 If you are really patient, you can try calling it with \todo{50}{overflows}.
 But why does it take such a long time to compute?
@@ -171,10 +173,11 @@ After all, the value of \cppcode{fibonacci(n)} is the same every time we compute
 And yet, for \cppcode{fibonacci(n)}, we reach the \emph{base case} of \cppcode{n} equals 0 or 1
 a total of \cppcode{fibonacci(n)} times.
 There has to be a better way.
+\begin{exerciseblock}{better fibonacci}
 Can you find it?
 \todo{\texttt{examples/functions/fibonacci2.cpp}}{implement} contains two solutions,
 one recursive and one without any kind of recursion at all.
-
+\end{exerciseblock}
 
 \subsection{Function Types \& Overloading}
 If you try to call a function with too many or too few arguments,
@@ -208,7 +211,7 @@ int main() {
 }
 \end{c++code}
 
-The \cppcode{a?b:c} operator evaluates to \cppcode{b} if \cppcode{a} is true and to \cppcode{c} otherwise.
+The \cppcode{a ? b : c} operator evaluates to \cppcode{b} if \cppcode{a} is true and to \cppcode{c} otherwise.
 It's like a shorter version of \cppcode{if}-then-\cppcode{else}.
 
 Let's look at another example for function overloading:
@@ -234,6 +237,7 @@ in which case the \cppcode{base} parameter will default to 10.
 It's effectively the same as writing a function \cppcode{int num_digits(int n, int base)} as before
 and another function \cppcode{int num_digits(int n) { return num_digits(n, 10); }}.
 
+\begin{exerciseblock}{better calculator}
 With all that out of our way, let's focus on our main task:
 Beefing up the calculator from the introduction!
 \begin{itemize}
@@ -273,3 +277,4 @@ You are going to need a few helpful tips:
 \end{itemize}
 
 You can find our solution at \texttt{examples/functions/calculator.cpp}.
+\end{exerciseblock}
