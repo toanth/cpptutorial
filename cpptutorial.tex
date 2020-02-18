@@ -19,6 +19,14 @@
 
 \newcommand{\lT}[0]{$\Rightarrow$}
 
+% introduce a new term
+\newcommand{\introduce}[2]{\textsc{\gls{#2}}}
+\newcommand{\Introduce}[2]{\textsc{\Gls{#2}}}
+\newcommand{\introducepl}[2]{\textsc{\glspl{#2}}}
+\newcommand{\Introducepl}[2]{\textsc{\Glspl{#2}}}
+% stress something
+\newcommand{\stress}[1]{\textit{#1}}
+
 \input{lecture/glossary}
 \begin{document}
 
@@ -35,5 +43,8 @@
 \input{lecture/control_structures/main}
 
 \part{For Intermediates}
+
+\clearpage
+\printglossaries
 
 \end{document}

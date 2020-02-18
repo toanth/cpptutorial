@@ -1,292 +1,151 @@
-\section{What is a type?}
+\section{Types}
 \label{sec:typefunc:type}
 
-It's time to talk about types.
-In \cpp, there are two kinds of types:
-Those defined by the language itself and those defined by someone using the language.
+You may have heard that \cpp is a so-called \afz{hard-typed} or \afz{type-safe} language.
 But what is a type, anyway?
 
-The type of something is the union of everything this thing could be.
+As a pretty theoretical, hand-wavy definition,
+a \introduce{}{type} describes the operations you can do with something.
+To use cars as an example, look at a \stress{Volkswagen} or a \stress{BMW}.
+Even though there definitely are differences between them,
+both can be described as a \stress{car} (in this analogy that's their type),
+and both can be driven (the operation).
+To use a mathematical example, look at integer numbers:
+$21 \neq 42$\footnote{but thats only half the truth here},
+but both share a lot of identical operations:
+They can be multiplied, added or subtracted.
+Therefore, mathematical integers are a type given our definition.
 
-Less poetic, it enforces bounds on what \textit{value}s a variable, constant or function can have.
-We have already used a few types so far:
-Whenever we used strings of text,
-this was expressed by the type \cppcode{std::string}.
-Whenever we used whole numbers (a.k.a. integers), their type was \cppcode{int}.
-Whenever we used real numbers, their type was \cppcode{double}.
-Truth values (a.k.a. \textit{boolean} values) have always had type \cppcode{bool}.
+In our type analogy, we established \afz{car} to be the type of the Volkswagen and the BMW,
+and \afz{integer number} to be the type of $21$ and $42$.
+But what is the role of \stress{Volkswagen}, \stress{BMW}, $21$ and $42$?
+Those are legal \introducepl{}{value} of a type:
+A value is one special representation of what a type can be,
+and therefore an actual thing%
+\footnote{the term object would usually fit better here,
+but \afz{objects} already have a special meaning in this context.
+So this thing is closely related to an object,
+but is not an object as you may know it from other programming languages.}
+that you can use the aforementioned operations on.
+As an example, take $42 + 21\ (=63)$%
+\footnote{the mathematical operation, not the \cpp-statement\dots}
+As before, $42$ and $21$ are values,
+but $42 + 21$ also has a -derived- value, which is the value $63$.
 
-One of the major strengths of \cpp compared to many other languages is its \cppcode{type system}.
-In \cpp, everything\footnote{or very close to everything} has a type.
-You can build huge types out of many smaller types,
-modify existing types to get new ones,
-and even make types calculate difficult equations.
-Maybe you have already heard horror stories about \textit{template metaprogramming}:
-Whole programs written using nothing but \cpp's type system.
-We won't do this for now, though.
+As you can see, types and values are closely linked.
+The most helpful explanation may be a cyclical definition:
+Types describe what can be done with a value, and a value is one fixed special representation of a type.
 
-Let's instead look at this example:
+So we now know that when computers compute, they transform values into new, derived values.
+Because you usually want to do something with these new values,
+they need to be stored somewhere and you want to refer to it by some special name.
+This storage is called a \introduce{}{variable}\footnote{Technically, there are other ways to store values as well\dots}.
+The term is pretty self-explanatory:
+A variable can change the value stored in itself,
+thus being variable.
+Instead of saying a value is stored in a variable,
+we usually say a variable holds a value.
+You have already used variables: Every time you write \cppcode{auto}, you create a new variable.
+We can now apply the idea of types to variables:
+A variable of a certain type can only hold values of said type,
+but this allows us to generalize all operations from values to variables:
+When we do such an operation,
+we use the value currently inside the variable instead of a fixed value.
 
-\begin{c++code}
-#include <iostream>
-#include <string>
-using namespace std::literals;
+As you can imagine,
+types (and also values and variables) are more complex than this short introduction.
+In chapter \ref{sec:structs} there will be more explanations,
+but this easy idea of types is already very helpful and will stay that way.
 
-int main() {
-    auto this_is_a_string {"Hello world!"};
-    auto this_is_an_int {-1};
-    auto this_is_a_double {0.5};
-    auto is_this_a_bool {true};
-    return 0;
-}
-\end{c++code}
+For now, we will just introduce all types that we used in the \nameref{chap:intro}
+so you know what you are dealing with:
+\subsection{\cppcode{int}egers}
+\label{sec:typefunc:type:int}
+You just learned that integer themselves resemble a type.
+If you think back to the last chapter,
+you might remember that \cpp has its own concept of integer numbers, called \cppcode{int}.
+With this one (\cpp-)type, we can now learn how to use types in \cpp.
+Last chapter, to create an integer variable called \texttt{foo},
+you have just written \cppcode{auto foo{0};}.
+the \cppcode{auto}-keyword just tells the compiler to figure out the type on its own,
+without it being stated by you, the programmer.
+But now we can make it explicit: instead of \cppcode{auto}, we just write \cppcode{int},
+like so: \cppcode{int foo{0};}\footnote%
+{As you might imagine, we do not need the \texttt{0} any more as the compiler now knows the type.
+As stated last chapter, to assign a known value you should still write it.}.
 
-Instead of writing \cppcode{auto variable_name},
-we can also directly write the variable's type:
+\subsection{Floating Point Numbers}
+\label{sec:typefunc:type:double}
+The next type we've been using are rational numbers.
+But, wait, you might think, this chapter is not about rational numbers.
+The title says \introducepl{}{floating_point}.
+And you will be totally correct.
+Those floating point numbers are just a common approximation which can be used for many
+but by far not all use cases for fractional numbers%
+\footnote{\todo{therefore, as an exercise we will later implement actual rational numbers.}{}}.
+These numbers come in different qualities of their approximation,
+and we just use the most widely used%
+\footnote{actually, not the closest. But the best is cumbersome to use and usually not needed.}
+approximation the language offers out of the box.
 
-\begin{c++code}
-#include <iostream>
-#include <string>
-using namespace std::literals;
+The type of this number is called \cppcode{double},
+so instead of writing \cppcode{auto rational{0.0};} we can now write \cppcode{double rational{0.0};}.
 
-int main() {
-    std::string string {"Hi!"};
-    int an_int {0};
-    double a_double {-0.5};
-    bool isnt_this_a_bool {false};
-    return 0;
-}
-\end{c++code}
+\subsection{\cppcode{bool}eans}
+\label{sec:typefunc:type:bool}
+This will be quick: boolean values (\cppcode{true} and \cppcode{false}) share one type,
+called \cppcode{bool}%
+\footnote{warning: it's \cppcode{bool}, not \mintinline{java}{boolean}. This isn't Java\dots}.
+So, we can now write
+\cppcode{bool should_i_ask_that_person_out{true};} instead of
+\cppcode{auto is_this_rocket_science{false};}.
 
-\cppcode{int}, \cppcode{double} and \cppcode{bool} are \textit{fundamental types},
-i.e. they are defined by the language standard itself.
-This is why they are \textit{keyword}s:
-You cannot name anything \cppcode{int} yourself;
-the name is already taken.
-\cppcode{std::string} is an example of a type that is defined by the standard library instead.
-This is why we prefix it with \cppcode{std::} and why we are allowed to call our \cppcode{std::string} \cppcode{string}.
+\subsection{Strings}
+\label{sec:typefunc:type:std_string}
+By now, you will know our spiel\dots
+we give you the name of the type of a \cppcode{"string"s}, so here it is: \cppcode{std::string}.
 
+And now you remember that the \cppcode{std::}-part symbolized something from the standard,
+but this prefix was missing at the other types mentioned so far.
+So \cppcode{std::string} is special
+as it is a type defined in the standard library.
+So, spoiler alert: We're gonna do that too, defining new types. Isn't that cool?
 
-
-\subsection{Naming}
-In general, you can choose any name for variables, functions, types, etc. as long as it follows these rules:
+\subsection{\cppcode{auto} vs. Explicit Types}
+\label{sec:typefunc:type:aaa}
+You will have noticed that we know two different ways to specify variables of a certain type,
+by using \cppcode{auto} or by writing the actual type.
+So what is the better way?%
+\footnote{Warning: this again is a pretty controversial topic}
+In this book, we adopt a policy called \introduce{}{aaa}.
+As the name says, try to use auto as often as possible.
+There are actually quite a few reasons for doing that:
 \begin{itemize}
-    \item The name can only use letters (\cppcode{a}-\cppcode{z} and \cppcode{A}-\cppcode{Z}),
-        digits (0-9) and underscores (\cppcode{_}).
-    \item It cannot start with a digit (or \cpp would think you're writing a number)
-    \item It shouldn't start with an underscore (\cppcode{_}).
-    Your program would probably compile, but you're not going to make yourself friends among \cpp programmers.
-    \item Also, it shouldn't contain two consecutive underscores (\cppcode{__}).
-    \item Don't use a name that is a \textit{keyword}.
+    \item You can not forget to initialize variables this way
+    \item You do not state the type twice:\\
+    if you write \cppcode{double foo{0.1};},
+    a \cpp-programmer can already see from the \cppcode{0.1} that the type will be double,
+    no need to repeat yourself.
+
+    If you repeat yourself, at some point somewhere something will not match up:
+    \cppcode{int does_not_match{0.5};}.
+    A programmer\footnote{and compiler} reading this line will immediately be confused,
+    so you should not be in danger of writing this line.
+    \item it makes code more readable: all variables start at the same indentation level:
+    \begin{c++code}
+auto some_double_variable = 2.5;
+auto a_string = "What is the answer to life, the universe, and everything?"s;
+auto answer = 42;
+    \end{c++code}
 \end{itemize}
 
-Needless to say, try choosing names that make sense and describe what the thing is there for.
-Also, using the same name twice within the same pair of braces (\cppcode{\{}, \cppcode{\}},
-we call this a \textit{scope}) is not allowed, except for functions.
-You will learn more about this later in the chapter.
 
 
-
-\subsection{More built-in types}
-The \cpp language actually defines more types than those we've encountered so far.
-
-The most important one we haven't yet met is the \cppcode{char},
-a type used to represent single \textit{characters}.
-A \cppcode{std::string} consists of individual \cppcode{char}s.
-
-Now, let's talk about a bit about \cppcode{bit}s and \cppcode{byte}s.
-You are probably aware that all normal computers see the world as a series of zeros and ones.
-The most basic unit for a computer is therefore a \textit{bit},
-which can either be a \textit{zero} or a \textit{one}.
-In \cpp (and almost anywhere else), we don't usually deal with single bits.
-Instead, your computer always groups eight bits together and calls that a \textit{byte}.
-Every\footnote{Yes. Every.} type in \cpp consists of a number of bytes, that is,
-its size in bits is always a multiple of eight.
-With $n$ bits, you can express exactly $2^n$ different values.
-(This is why computer scientists like power of twos so much.)
-It follows that
-\begin{itemize}
-    \item one byte is enough to express $2^8 = 256$ different values,
-    \item four bytes are enough for $2^{8 * 4} = 2^{32} \approx 4 \text{ billion}$ values,
-    \item and eight bytes buy you $2^{64} \approx 18 \text{\textit{ quintillion}} = 18 \text{ billion billion}$ different values.
-\end{itemize}
-
-This doesn't mean that every type has to have exactly as many possible values,
-some choose to have fewer.
-This usually isn't an issue because modern computers have lots of memory anyway.
-
-The best example of this is the \cppcode{bool}, which needs a whole byte
-but can still only represent two values: \cppcode{true} and \cppcode{false}.
-
-Another small type is the \cppcode{char}.
-It is defined to be exactly one byte long\footnote{technically, \cpp defines it the other way round}.
-On your computer, it will almost certainly encode characters through their \textsc{ASCII} code,
-which means you can count on it being able to represent characters from the standard American keyboard.
-Don't \textit{count} on it being able to directly represent accented letters
-like \texttt{ä} or emojis like \includegraphics[height=1em]{lecture/functions_types/emoji1f603.png}.
-
-An \cppcode{int} usually takes up four bytes of memory, so it can represent about four billion values.
-They are the values between $-2^{31}$ and $2^{31} - 1$.
-
-The type \cppcode{unsigned int} (\cppcode{unsigned} for short) has the same size as an \cppcode{int}
-and can also store $2^{32}$ different values, but they are
-between zero and $2^{32} - 1$.
-
-There are also integer types of other sizes:
-\begin{itemize}
-    \item A \cppcode {short int} (or \cppcode {short} for short) is usually two bytes long,
-    \item a \cppcode{long int} (or \cppcode{long}) normally contains eight bytes
-on 64 bit Operating Systems except Windows and four bytes otherwise,
-    \item and \cppcode{long long int}s (or \cppcode{long long}s) are usually eight bytes long.
-\end{itemize}
-
-You also write \cppcode{unsigned} in front of their names to make them represent
-only non-negative numbers (without a minus \textit{sign}) similar to \cppcode{unsigned int}.
-
-Instead of hoping that a type like \cppcode{long} has the right size on your platform,
-you can also \cppcode{#include<cstdint>} at the top of your program
-and then use \cppcode{std::int64_t}, \cppcode{std::uint8_t}, etc.
-as 64 bit integer, 8 bit unsigned integer, etc.
-
-So what happens if you assign a number \cppcode{too_huge} to an integer type that cannot be represented by this type
-because it is either too big or too small?
-
-\begin{c++code}
-long long too_huge {5000000000};
-int too_small {too_huge};
-\end{c++code}
-
-This is called an overflow (or an underflow) and
-the answer is, unfortunately: It depends!
-
-If the type is an \texttt{unsigned} type that can represent numbers from zero to $n-1$,
-it's as if you had assigned \cppcode{too_huge} modulo \cppcode{n}.
-This way, minus one becomes $n-1$, minus two becomes $n-2$, etc.
-Therefore, the number is guaranteed to fit into your type!
-
-If your type is not \texttt{unsigned}, however, the result is undefined.
-\cpp simply treats this as your problem, so make sure this doesn't happen
-or your program will cease to be valid \cpp.
-In practice, something similar to \texttt{unsigned} values will happen:
-A value that is too large by one will often result in the smallest value,
-a value too large by two will result in the smallest value plus one,
-a value too small by one will result in the largest value, etc.
-But you can't rely on this, so better be careful when dealing with potential overflows!
-
-
-Just like there are integers of different sizes,
-there are also \textit{floating point} types of different sizes.
-You have heard of one already: \cppcode{double}.
-It is (usually) twice the size of the floating point type called
-\cppcode{float} (32 bits long usually), at 64 bits.
-There's also \cppcode{long double}, which is often 80 bits long.
-
-Floating points are a very complicated topic\footnote{and you better believe it if \textit{we} say that},
-so let's stick to the basics:
-\begin{itemize}
-    \item Floating points are not \textit{exact}.
-    They cannot exactly represent the value 0.2, for example.
-    Instead, they will represent a value close to it.
-    \item The larger (more bytes) the floating point type is,
-    the closer this approximation will be.
-    \item Also, larger floating point types can represent larger numbers.
-    Be careful though that inaccuracies get larger as your numbers get larger
-    (or smaller, if they are negative).
-    \item Because a 64 bit floating point type cannot possibly represent more values than a 64 bit integer type
-    but can also represent values an integer type can't,
-    it can't represent all possible values of the integer type.
-    \item Integer numbers \afz{close enough} to zero, however, can always be represented correctly.
-    \item Be \textit{very} careful about using \cppcode{==} to compare floating point numbers.
-    If only one of them is slightly inaccurate, the comparison will be false.
-    \item Floating points are \textit{weird}.
-    They can represent positive and negative infinity,
-    positive and negative zero\footnote{Ouch!}
-    and special values called \texttt{NaN}s (a.k.a. Not-a-Number).
-\end{itemize}
-
-Don't be afraid to use floating points, but if you have a choice use integers instead!
-
-Although there are other built-in types out there,
-these should be more than enough for everyday programming.
-In fact, even types like \cppcode{short} are rarely used
-as \cppcode{int}s work just as well.
-We advise you to always keep these different types and their properties in mind,
-but there's really only one important lesson to remember here:
-Different types can store different values; don't try to store something else in them.
-
-\subsection{Conversion}
-
-This begs the question:
-What actually happens if you try to store a floating point number like 1.5 inside an \cppcode{int}?
-
-Luckily, the answer is simple:
-\cpp will always round the number towards zero, i.e. it will round it down for positive numbers and up for negative ones.
-We already talked about what happens if the floating point number-turned-integer is too big to fit into the target integer type.
-
-Here's a slightly more difficult task to keep your mind occupied:
-How can you make \cpp round the number the \afz{usual} way, with .5 being rounded upwards?
-
-Unfortunately, converting an integer type to a floating point type can also make it necessary to round
-to the nearest value value the floating point type can handle.
-
-A similar problems occurs if you try to initialize an \cppcode{int} from a \cppcode{long}, for example.
-Because the value inside the \cppcode{long} might be too big for the \cppcode{int},
-you could get an overflow.
-
-The practical effect of it all is that your compiler will often yell at you if try to pull off something like this.
-If you are certain this really is what you want, that there are no overflows and
-that this is not the result of poor choices on your part when writing the offending code,
-you can tell the compiler to shut up by writing \cppcode{static_cast<target_type>(problem_value)}:
-
-\begin{c++code}
-#include <iostream>
-#include <string>
-using namespace std::literals;
-
-int main() {
-    long long val {1'000'000'000'000};
-    float one_tenth_of_val {0.1f * val};
-    long long as_long_long {static_cast<long long>(one_tenth_of_val)};
-    short as_short {static_cast<short>(as_long_long)};
-    std::cout << as_long_long << " " << as_short << std::endl;
-    return 0;
-}
-\end{c++code}
-
-There are a few things going on in this example:
-\begin{itemize}
-    \item The single quote (\texttt{\'}) inside the number simply improves readability,
-    the compiler ignores it.
-    \item The compiler treats all numbers containing a \cppcode(.) as \cppcode{double}s.
-    To make it treat them as \cppcode{float}s, we have to append a \cppcode{f} to them.
-    \item Multiplying a floating point and an integer type results in the floating point type.
-    The same goes for addition and any other binary operation.
-    We see that multiplying by 1.0 is a \afz{trick} to turn an integer into a floating point
-    without needing to write \cppcode{static_cast}.
-    \item \cppcode{static_cast} is needed, however, to assign the floating point type
-    to an integer type.
-    \item It is also needed to initialize the \cppcode{short} because of the potential overflow.
-\end{itemize}
-
-Try running the program.
-The output should be \afz{99999997952 -8192}.
-Why?
-How could you do the (mathematically) same calculation and get the correct result for \cppcode{as_long_long}?
-Is this, strictly speaking, a valid \cpp program?
-
-As you can see, writing \cppcode{static_cast} is often a bad sign
-and should set off red flags in your mind.
-Bjarne Stroustrup, the creator of \cpp, has said he made \cppcode{static_cast}
-look ugly on purpose so it's easy to spot if someone uses it.
-Try to avoid casting if possible!
-
-What about casting other types, though?
-\cpp also sees \cppcode{bool}s as integer types with \cppcode{false} corresponding to 0
-and \cppcode{true} corresponding to 1.
-In the same way, it treats \cppcode{char}s as integer types with a character corresponding to its (ASCII) code.
-
-For user-defined types, you get to decide to what types (if any) they should be \textit{convertible}.
-More about user-defined types follows in the next chapter.
-
-For now, we will turn our attention away from types and to another invaluable feature of \cpp:
-Functions!
+Last chapter, we tried to add exercises to as many parts as possible,
+and we have not stopped in this effort.
+Unfortunately, this introductory section about types is needed to understand the main part of this chapter,
+functions.
+So all the interesting exercises about functions will by their nature be interesting exercises about types, too.
+And for exercises about types themselves,
+wait for the actual types chapter in \ref{sec:types}.
+So, let's get to another invaluable feature of \cpp: Functions!
