@@ -7,8 +7,8 @@
 using namespace std::literals;
 
 int main() {
-    auto val {4}; // initialize a variable called "val" with the value 4.
-    auto summand {2}; // initialize another variable with the value 2.
+    auto val{4}; // initialize a variable called "val" with the value 4.
+    auto summand{2}; // initialize another variable with the value 2.
     std::cout << val << // output ... val
         " times "s <<    // the string " times "
         10 <<           // the numerical value 10
