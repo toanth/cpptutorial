@@ -149,7 +149,7 @@ Now, let's do a quick math exercise:
 The \emph{fibonacci} function is defined as follows:
 It takes a non-negative integer \cppcode{n}, and
 \begin{itemize}
-    \item if \cppcode{n} is either 0 or 1, it returns 1;
+    \item if \cppcode{n} is either 0 or 1, it returns \cppcode{n};
     \item else, it returns the sum of \cppcode{fibonacci(n-1)} and \cppcode{fibonacci(n-2)}.
 \end{itemize}
 Try to implement this in \cpp!
@@ -177,6 +177,8 @@ There has to be a better way.
 Can you find it?
 \todo{\texttt{examples/functions/fibonacci2.cpp}}{implement} contains two solutions,
 one recursive and one without any kind of recursion at all.
+
+Hint: Try to calculate each fibonacci number only once and store it so you can calculate the next two.
 \end{exerciseblock}
 
 \subsection{Function Types \& Overloading}
