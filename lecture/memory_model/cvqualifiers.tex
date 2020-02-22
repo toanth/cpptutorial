@@ -88,8 +88,7 @@ to always set counter to the correct value;
 #include <iostream>
 int main() {
     volatile long counter = 0;
-    for (long i = 0; i < 1'000'000'000; ++i)
-        ++counter;
+    for (long i = 0; i < 1'000'000'000; ++i) ++counter;
     std::cout << counter << std::endl;
 }
 \end{c++code}

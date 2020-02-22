@@ -159,9 +159,16 @@ Well, \cLang{} tries to cast as much as possible to make your statement compile\
 }.
 This makes the following valid \cpp:
 \begin{c++code}
-struct first  {int fst;};
-struct second {int scn;};
-struct combined {first first_mem; second second_mem;};
+struct first {
+    int fst;
+};
+struct second {
+    int scn;
+};
+struct combined {
+    first first_mem;
+    second second_mem;
+};
 int main() {
     combined bad = {}; // initializes everything to zero,
     // implicitely casting {} to 0 and 0 to {0}, {0};
