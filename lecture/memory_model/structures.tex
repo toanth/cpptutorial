@@ -70,7 +70,8 @@ but our names must be different (how else should the compiler know which member 
 
 At this point,
 we have figured out how to declare a struct (\cppcode{struct STRUCT_NAME;}),
-how to define it (\cppcode{struct STRUCT_NAME {/*contents*/};}) and
+how to define it (\cppcode{struct STRUCT_NAME { /*contents*/
+};}) and
 how the struct is represented in memory
 (just some bytes that the compiler interprets as a tuple of types)
 but we have yet to learn how to use it.
@@ -108,7 +109,7 @@ However, some more things can be done with structures:
     \item intialize all members in one go\\
     You remember the three different ways to initalize a variable
     (\cppcode{=}, \cppcode{()} and \cppcode{{}}),
-    with structures a fourth possibility is added (from now on referenced as \cppcode{={}})
+    with structures a fourth possibility is added (from now on referenced as \cppcode{= {}})
     \item initialize structures with other variables of the same structure \\
     pretty straightforward:
 \begin{c++code}
@@ -119,7 +120,7 @@ MY_STRUCT MY_OTHER_VARIABLE = MY_VARIABLE;
 \end{itemize}
 
 
-\paragraph{The \afz{\cppcode{={}}} initialization}
+\paragraph{The \afz{\cppcode{= {}}} initialization}
 This technique is one of the most \cLang{}-ly
 features we will discuss out of the \afz{\cpp{} unusual language feature}-chapter \ref{crazy-lang-feature}.
 Consider this a warning\footnote{

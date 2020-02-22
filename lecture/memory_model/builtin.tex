@@ -188,7 +188,7 @@ Converting \cppcode{bool} to any other other type treats \cppcode{false} like th
 If you convert any built-in numeric type to \cppcode{bool}, zero gets converted to \cppcode{false}, and every other value gets converted to \cppcode{true}.
 
 So far, we have only seen conversion when assigning variables, but it happens in other cases:
-If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{ a == b}, etc, where a is e.g. a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result of an arithmetic operation is of this type, too.
+If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{a == b}, etc, where a is e.g. a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result of an arithmetic operation is of this type, too.
 \begin{c++code}
 int an_int      = 42 / 9;
 double a_double = 42.0 / 9;            // 42 gets implicitly converted to double
