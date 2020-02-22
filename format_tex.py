@@ -72,6 +72,7 @@ def parse_files(filepath):
             output = sp.run(['clang-format', '-style=file'], input=single, text=True, capture_output=True).stdout
             print(single == output)
             if single != output:
+                print("modified in file:", filepath, file=sys.stderr)
                 revised_data = revised_data[0 : (tpl[0] + offset)] + \
                     output + \
                     data[tpl[1] : -1]
