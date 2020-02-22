@@ -15,20 +15,20 @@ int main() {
     auto operation{""s}; // use empty string as default value
     auto second_operand{0.0};
 
-    while(operation != "q"s) { // a while loop that continues as long as the character we read below is not 'q'
+    while (operation != "q"s) { // a while loop that continues as long as the character we read below is not 'q'
         std::cin >> first_operand >> operation >> second_operand; // input
 
         // here we find a pattern
         // we always check if our loaded character is something
         // then we execute the respective operation
-        if(operation == "+"s) {
-            std::cout << first_operand + second_operand  << std::endl;
-        } else if(operation == "-"s) { // we can put an if directly after an else , to shorten our code
-            std::cout << first_operand - second_operand  << std::endl;
-        } else if(operation == "*"s) {
-            std::cout << first_operand * second_operand  << std::endl;
-        } else if(operation == "/"s) {
-            std::cout << first_operand / second_operand  << std::endl;
+        if (operation == "+"s) {
+            std::cout << first_operand + second_operand << std::endl;
+        } else if (operation == "-"s) { // we can put an if directly after an else , to shorten our code
+            std::cout << first_operand - second_operand << std::endl;
+        } else if (operation == "*"s) {
+            std::cout << first_operand * second_operand << std::endl;
+        } else if (operation == "/"s) {
+            std::cout << first_operand / second_operand << std::endl;
         }
     }
 
