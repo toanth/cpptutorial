@@ -49,7 +49,7 @@ def lex(data):
                         if textptr == -1:
                             print("extra exit")
                             return
-                        print(data[old + 1:textptr])
+                        yield (old + 1, textptr)
                         indices = reset()
                 else:
                     indices[i] = 0
