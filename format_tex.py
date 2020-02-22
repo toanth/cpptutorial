@@ -31,8 +31,8 @@ def end_find(data, begin):
     return 0, ind
 
 PROCESSABLES = ((r'\ignoreLine{}', comment), \
-    #(r'\mintedstring{', curly_find), (r'\cppstring{', curly_find), \
-    #(r'\cppcode{', curly_find), \
+    (r'\mintedstring{', curly_find), (r'\cppstring{', curly_find), \
+    (r'\cppcode{', curly_find), \
     (r'\begin{c++code}', end_find))
 
 def lex(data):
