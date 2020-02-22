@@ -72,12 +72,15 @@ def parse_files(filepath):
             output = sp.run(['clang-format', '-style=file'], input=single, text=True, capture_output=True).stdout
             print(single == output)
             if single != output:
-                print(single)
-                print("=====")
-                print(output)
-
-                revised_data = revised_data[0 : (tpl[0] + offset)] + output + revised_data[ tpl[1] + offset : -1]
-                offset = len(output) - len(single)
+                revised_data = revised_data[0 : (tpl[0] + offset)] + \
+                    output + \
+                    data[tpl[1] : -1]
+                old_offset = offset
+                offset += +(len(output) - len(single))
+                print(len(single), len(output), offset)
+                print("'", data[tpl[0] - 30: tpl[0] + 30], "'\n'", revised_data[tpl[0] - 30 + old_offset: tpl[0] + old_offset + 30], "'", sep="")
+                print("====")
+                print("'", data[tpl[1] - 30: tpl[1] + 30], "'\n'", revised_data[tpl[1] - 30 + offset:     tpl[1] + offset + 30], "'", sep="")
 
         for i in range(5): print('<')
         filepath.write_text(revised_data)
