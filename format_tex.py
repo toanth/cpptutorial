@@ -83,7 +83,7 @@ def parse_files(filepath):
                 print("'", data[tpl[1] - 30: tpl[1] + 30], "'\n'", revised_data[tpl[1] - 30 + offset:     tpl[1] + offset + 30], "'", sep="")
 
         for i in range(5): print('<')
-        filepath.write_text(revised_data)
+        filepath.write_text(revised_data + ("\n" if revised_data[-1] != "\n" else ""))
         for i in range(5): print('>')
 
 
