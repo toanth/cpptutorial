@@ -175,12 +175,12 @@ you can look into \ref{sec:mem:vars},
 but here's a sneak peek:\\
 You can create a new \introduce{}{variable} called \cppcode{foo} like this:
 \begin{c++code}
-auto foo{0};
+auto foo {0};
 \end{c++code}
 You can use it like this:
 \begin{c++code}
-auto equals{" = "s};
-auto bar{foo + 1};
+auto equals {" = "s};
+auto bar {foo + 1};
 std::cout << bar << equals << foo + 1 << " = "s << 1 << std::endl;
 \end{c++code}
 
@@ -222,9 +222,9 @@ An example is given here:
 using namespace std::literals;
 
 int main() {
-    auto a{0};
-    auto b{0};
-    auto text{""s};
+    auto a {0};
+    auto b {0};
+    auto text {""s};
     std::cin >> a >> b >> text;
     return 0;
 }
@@ -298,9 +298,9 @@ using namespace std::literals;
 
 int main() {
     std::cout << "Please enter a integer number:"s << std::endl;
-    auto value{0};
+    auto value {0};
     std::cin >> value;
-    auto result{value * value < 100 && value >= 0};
+    auto result {value * value < 100 && value >= 0};
     std::cout << result << std::endl;
     value = value % 10;
     std::cout << value * value << std::endl;
@@ -336,7 +336,7 @@ there shouldn't be anything surprising in this chapter%
 
 In \cpp, \cppcode{if}s have the following syntax:
 \begin{c++code}
-if(condition) {
+if (condition) {
     // what happens if condition is true
 } else {
     // and what happens if not
@@ -362,8 +362,8 @@ using namespace std::literals;
 
 int main() {
     std::cout << "Please enter two numbers, a and b:"s << std::endl;
-    auto a{0};
-    auto b{0};
+    auto a {0};
+    auto b {0};
     std::cin >> a >> b;
     if (a == b) {
         std::cout << "Both numbers are equal!"s << std::endl;;
@@ -388,7 +388,7 @@ int main() {
 
 The next control structure we will need to learn is the simple loop:
 \begin{c++code}
-while(condition) {
+while (condition) {
     // what to do when condition is true
 }
 \end{c++code}
@@ -409,9 +409,9 @@ using namespace std::literals;
 int main() {
     while (true) {
         std::cout >> "Enter a integer number:"s >> std::endl;
-        auto value{0};
+        auto value {0};
         std::cin >> value;
-        auto i{0};
+        auto i {0};
         while (i < value) {
             std::cout << i << std::endl;
             i = i + 1;
@@ -474,4 +474,3 @@ As usual, a demo implementation can be found at \texttt{examples/introduction/ca
     \footnote{Hint: what type(s) do you need to memorize?}.
 \end{itemize}
 \end{additionalexerciseblock}
-

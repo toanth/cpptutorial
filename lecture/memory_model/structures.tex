@@ -60,7 +60,7 @@ but uses curly brackets to show that it is a definition\footnote{
 }:
 \begin{c++code}
 struct YOUR_STRUCT_NAME {
-    TYPE       MEMBER_NAME;
+    TYPE MEMBER_NAME;
     OTHER_TYPE OTHER_MEMBER_NAME = VALUE; // C++11 again, mind your compiler flags
     // ... you can add more types here
 }; // common pitfall: this semicolon is needed
@@ -86,7 +86,9 @@ by writing the type (the name of the struct)\footnote{
     and it is also extremely uncommon to do so
 } and then the name of the variable.
 \begin{c++code}
-struct MY_STRUCT{...}; // the struct must be fully defined
+struct MY_STRUCT {
+    ...
+}; // the struct must be fully defined
 // let this be a scope where variable instanciation is allowed
 MY_STRUCT MY_STRUCT_VARIABLE;
 \end{c++code}
@@ -162,7 +164,7 @@ struct second {int scn;};
 struct combined {first first_mem; second second_mem;};
 int main() {
     combined bad = {}; // initializes everything to zero,
-    //implicitely casting {} to 0 and 0 to {0}, {0};
+    // implicitely casting {} to 0 and 0 to {0}, {0};
     combined better = {{0}, {0}};
 }
 \end{c++code}
