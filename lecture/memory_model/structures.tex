@@ -151,7 +151,7 @@ Therefore, an empty initialization list implicitely sets all your struct to zero
     although \texttt{cLang++} will warn you if you do this, and for good reason.
     You can silence this warning by explicitely initializing all members.
 },
-and is equivalent to writing \cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
+and is equivalent to writing \ignoreLine{}\cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
 
 And what happens if the types do not match?\\
 Well, \cLang{} tries to cast as much as possible to make your statement compile\footnote{
