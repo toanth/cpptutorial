@@ -80,7 +80,7 @@ def parse_files(filepath):
                 offset = len(output) - len(single)
 
         for i in range(5): print('<')
-        print(revised_data)
+        filepath.write_text(revised_data)
         for i in range(5): print('>')
 
 
