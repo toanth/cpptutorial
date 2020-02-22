@@ -8,7 +8,7 @@ def find_files(ending='.tex'):
     return list(filter(lambda x : x.is_file(), base.glob('**/*' + ending)))
 
 def comment(data, begin):
-    return data.find("\n", begin)
+    return -1, data.find("\n", begin)
 
 def curly_find(data, begin):
     curly_found = 0
@@ -19,13 +19,16 @@ def curly_find(data, begin):
         elif data[begin] == '}':
             curly_found -= 1
             if curly_found == 0:
-                return begin
+                return 0, begin
         begin += 1
     print("not found, exiting", file=sys.stderr)
-    return -1
+    return -1, -1
 
 def end_find(data, begin):
-    return data.find(r"\end{c++code}", begin) - 1
+    ind = data.find(r"\end{c++code}", begin) - 1
+    if ind < 0:
+        return -1, -1
+    return 0, ind
 
 PROCESSABLES = ((r'\ignoreLine{}', comment), \
     #(r'\mintedstring{', curly_find), (r'\cppstring{', curly_find), \
@@ -45,11 +48,14 @@ def lex(data):
                     indices[i] += 1
                     if indices[i] == len(PROCESSABLES[i][0]):
                         old = textptr
-                        textptr = PROCESSABLES[i][1](data, textptr)
-                        if textptr == -1:
-                            print("extra exit")
-                            return
-                        yield (old + 1, textptr)
+                        tpl = PROCESSABLES[i][1](data, textptr)
+                        textptr = tpl[1] # always valid, if invalid will return before used
+                        if tpl[0] < -0:
+                            if tpl[1] < 0:
+                                print("extra exit")
+                                return
+                        else:
+                            yield (old + 1, textptr)
                         indices = reset()
                 else:
                     indices[i] = 0
