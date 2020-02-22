@@ -59,9 +59,32 @@ def lex(data):
     
 
 def parse_files(filepath):
+    workdir = Path("/tmp/formatter")
+    workdir.mkdir(parents=True,exist_ok=True)
+    workfile = workdir / "file.cpp"
     with open(filepath) as f:
         print("file:", filepath)
-        lex(f.read())
+        data = f.read()
+        revised_data = data
+        offset = 0
+        for tpl in lex(data):
+            single = data[tpl[0] : tpl[1]]
+            output = sp.run(['clang-format', '-style=file'], input=single, text=True, capture_output=True).stdout
+            print(single == output)
+            if single != output:
+                print(single)
+                print("=====")
+                print(output)
+
+                revised_data = revised_data[0 : (tpl[0] + offset)] + output + revised_data[ tpl[1] + offset : -1]
+                offset = len(output) - len(single)
+
+        for i in range(5): print('<')
+        print(revised_data)
+        for i in range(5): print('>')
+
+
+
 
 for f in find_files():
     parse_files(f)
