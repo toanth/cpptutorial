@@ -8,9 +8,9 @@ int main() {
     int initial             = 3;
     const int by_assignment = 5;
     const int by_parenthesis(initial);
-    const int by_curly{by_assignment};
+    const int by_curly {by_assignment};
 
-    int changable{by_curly};
+    int changable {by_curly};
     initial = by_assignment;
 
     const int calculations   = by_assignment + by_curly;
