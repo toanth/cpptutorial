@@ -1,5 +1,9 @@
 #! /bin/sh
 
+python3 format_tex.py >/dev/null
+./format-cleanup
+
+
 FILE=main.tex
 if [ -n "${1}" ]; then
     FILE="${1}"
