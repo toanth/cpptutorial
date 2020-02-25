@@ -27,8 +27,8 @@ you can shift it out of \cppcode{std::cin}:\\ \cppcode{std::cin >> look_a_value;
 
 \paragraph{Simple Mathematics}
 At the end, you build a simple calculator, which can actually compute\footnote{which is what a computer is for in the end, really} something.
-You can just use \cppcode{+, -, *, /} for arithmetic in \cpp by writing them between values:\\
-\cppcode{auto i{42 - 6 * 9}; // i = -12}
+You can just use \ignoreLine{}\cppcode{+, -, *, /} for arithmetic in \cpp by writing them between values:\\
+\cppcode{auto i {42 - 6 * 9}; // i = -12}
 
 \paragraph{Simple Types}
 Four basic types are introduced:
@@ -42,10 +42,14 @@ For the calculator to work, the computer needs to be able to do repetition and p
 For that, we use the \cppcode{if}-clause:
 it takes a condition and only executes some code if the condition is \cppcode{true}.
 If you append an \cppcode{else}-clause, this code is executed whenever the condition is \cppcode{false}:\\
-\cppcode{if(CONDITION){ THEN_CLAUSE; } else { OPTIONAL_ELSE_CODE; }}
+\cppcode{if (CONDITION) {
+    THEN_CLAUSE;
+} else {
+    OPTIONAL_ELSE_CODE;
+}}
 
 To be able to do repition, the \cppcode{while}-loop is used,
 it executes code as long as some condition holds:\\
-\cppcode{while(CONDITION){ SOME_CODE; }}
+\cppcode{while (CONDITION) { SOME_CODE; }}
 
 \end{gistblock}

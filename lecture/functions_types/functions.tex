@@ -22,7 +22,7 @@ so can \cpp functions:
 using namespace std::literals;
 
 int square(int x) {
-    auto result{x * x};
+    auto result {x * x};
     return result;
 }
 
@@ -53,7 +53,7 @@ void greeting(std::string name) {
 
 std::string get_name() {
     std::cout << "Please enter your first name:"s << std::endl;
-    std::string name{""s};
+    std::string name {""s};
     std::cin >> name;
     return name;
 }
@@ -88,8 +88,8 @@ using namespace std::literals;
 int minimum(int a, int b);
 
 int main() {
-    int a{0};
-    it b{0};
+    int a {0};
+    it b {0};
     std::cin >> a >> b;
     std::cout << minimum(a, b) << std::endl;
     return 0;
@@ -153,7 +153,7 @@ The \emph{fibonacci} function is defined as follows:
 It takes a non-negative integer \cppcode{n}, and
 \begin{itemize}
     \item if \cppcode{n} is either 0 or 1, it returns \cppcode{n};
-    \item else, it returns the sum of \cppcode{fibonacci(n-1)} and \cppcode{fibonacci(n-2)}.
+    \item else, it returns the sum of \cppcode{fibonacci(n - 1)} and \cppcode{fibonacci(n - 2)}.
 \end{itemize}
 Try to implement this in \cpp!
 In the main function, ask the user to input a non-negative integer \cppcode{n}.
@@ -240,7 +240,9 @@ we used 10 as \introduce{}{default_argument} for our base.
 It's now possible to omit the \cppcode{base} and call \cppcode{num_digits} with only one argument,
 in which case the \cppcode{base} parameter will default to 10.
 It's effectively the same as writing a function \cppcode{int num_digits(int n, int base)} as before
-and another function \cppcode{int num_digits(int n) { return num_digits(n, 10); }}.
+and another function \cppcode{int num_digits(int n) {
+    return num_digits(n, 10);
+}}.
 
 \begin{exerciseblock}{better calculator}
 With all that out of our way, let's focus on our main task:
@@ -274,7 +276,7 @@ You are going to need a few helpful tips:
     \item In the same way, \cppcode{std::stod} is a function that turns a \cppcode{std::string} into a \cppcode{double}.
     \item You already know that \cppcode{std::cin >> str;} inputs the next word into a \cppcode{std::string} called \cppcode{str}.
     Additionally, the value of this expression is \cppcode{false} if it can't read any more characters,
-    so \cppcode{while(std::cin >> str)} will read the entire line one token after another.
+    so \cppcode{while (std::cin >> str) } will read the entire line one token after another.
     \item Make sure to use a space between different tokens:
     \textbf{Don't} use \texttt{(1+2)} as input, write \texttt{( 1 + 2 )} instead.
     \item It's okay if your calculator crashes or produces incorrect results if the user enters invalid equations
