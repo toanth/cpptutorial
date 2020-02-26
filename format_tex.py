@@ -29,7 +29,7 @@ def curly_find(data, begin):
         elif data[end] == '}':
             curly_found -= 1
             if curly_found == 0:
-                return begin, end
+                return begin + 1, end
         end += 1
     print("not found, exiting", file=sys.stderr)
     return -1, -1
@@ -57,7 +57,6 @@ def lex(data):
                 if data[textptr] == PROCESSABLES[i][0][indices[i]]:
                     indices[i] += 1
                     if indices[i] == len(PROCESSABLES[i][0]):
-                        old = textptr
                         tpl = PROCESSABLES[i][1](data, textptr)
                         textptr = tpl[1] # always valid, if invalid will return before used
                         if tpl[0] < -0:
@@ -65,7 +64,7 @@ def lex(data):
                                 print("extra exit")
                                 return
                         else:
-                            yield (old + 1, textptr)
+                            yield tpl
                         indices = reset()
                 else:
                     indices[i] = 0
