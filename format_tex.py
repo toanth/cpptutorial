@@ -38,7 +38,7 @@ def end_find(data, begin):
     ind = data.find(r"\end{c++code}", begin) - 1
     if ind < 0:
         return -1, -1
-    return 0, ind
+    return begin, ind
 
 PROCESSABLES = (('\\ignoreLine{}', comment), \
     ('\\mintedstring{', lambda data, begin: multi_curly_find(data, begin, 2)), \
