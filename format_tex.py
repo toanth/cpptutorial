@@ -10,6 +10,15 @@ def find_files(ending='.tex'):
 def comment(data, begin):
     return -1, data.find("\n", begin)
 
+def multi_curly_find(data, begin, num):
+    when_to_find = 1
+    while when_to_find < num:
+        tpl = curly_find(data, begin)
+        if tpl[0] < 0: return tpl
+        begin = tpl[1] + 2
+        when_to_find += 1
+    return curly_find(data, begin)
+
 def curly_find(data, begin):
     curly_found = 0
     while begin < len(data):
@@ -30,10 +39,10 @@ def end_find(data, begin):
         return -1, -1
     return 0, ind
 
-PROCESSABLES = ((r'\ignoreLine{}', comment), \
-    (r'\mintedstring{', curly_find), (r'\cppstring{', curly_find), \
-    (r'\cppcode{', curly_find), \
-    (r'\begin{c++code}', end_find))
+PROCESSABLES = (('\\ignoreLine{}', comment), \
+    ('\\mintedstring{', lambda data, begin: multi_curly_find(data, begin, 2)), \
+    ('\\cppcode{', curly_find), \
+    ('\\begin{c++code}', end_find))
 
 def lex(data):
     def reset():
