@@ -21,15 +21,16 @@ def multi_curly_find(data, begin, num):
 
 def curly_find(data, begin):
     curly_found = 0
-    while begin < len(data):
-        #print("data:", data[begin], begin)
-        if data[begin] == '{':
+    end = begin
+    while end < len(data):
+        #print("data:", data[end], end)
+        if data[end] == '{':
             curly_found += 1
-        elif data[begin] == '}':
+        elif data[end] == '}':
             curly_found -= 1
             if curly_found == 0:
-                return 0, begin
-        begin += 1
+                return begin, end
+        end += 1
     print("not found, exiting", file=sys.stderr)
     return -1, -1
 
