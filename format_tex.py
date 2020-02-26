@@ -15,7 +15,7 @@ def multi_curly_find(data, begin, num):
     while when_to_find < num:
         tpl = curly_find(data, begin)
         if tpl[0] < 0: return tpl
-        begin = tpl[1] + 2
+        begin = tpl[1] + 1
         when_to_find += 1
     return curly_find(data, begin)
 
