@@ -35,10 +35,10 @@ Let's instead look at this example:
 using namespace std::literals;
 
 int main() {
-    auto this_is_a_string{"Hello world!"};
-    auto this_is_an_int{-1};
-    auto this_is_a_double{0.5};
-    auto is_this_a_bool{true};
+    auto this_is_a_string {"Hello world!"};
+    auto this_is_an_int {-1};
+    auto this_is_a_double {0.5};
+    auto is_this_a_bool {true};
     return 0;
 }
 \end{c++code}
@@ -83,7 +83,8 @@ In general, you can choose any name for variables, functions, types, etc. as lon
 \end{itemize}
 
 Needless to say, try choosing names that make sense and describe what the thing is there for.
-Also, using the same name twice within the same pair of braces (\cppcode{\{}, \cppcode{\}},
+Also, using the same name twice within the same pair of braces
+\ignoreLine{}(\cppcode{\{}, \cppcode{\}},
 we call this a \textit{scope}) is not allowed, except for functions.
 You will learn more about this later in the chapter.
 
@@ -146,7 +147,7 @@ You also write \cppcode{unsigned} in front of their names to make them represent
 only non-negative numbers (without a minus \textit{sign}) similar to \cppcode{unsigned int}.
 
 Instead of hoping that a type like \cppcode{long} has the right size on your platform,
-you can also \cppcode{#include<cstdint>} at the top of your program
+you can also \cppcode{#include <cstdint>} at the top of your program
 and then use \cppcode{std::int64_t}, \cppcode{std::uint8_t}, etc.
 as 64 bit integer, 8 bit unsigned integer, etc.
 
