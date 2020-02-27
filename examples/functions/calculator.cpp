@@ -79,6 +79,7 @@ int main() {
             std::cout << "did not recognize this operator, failing"s << std::endl;
         }
     }
+    std::cout << "the result is: " << first_operand <<  std::endl;
 
     return 0;
 }
