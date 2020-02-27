@@ -49,7 +49,7 @@ double multiply(double fst, double snd) {
  * \param divisor the divisor
  * \return fst + snd
  */
-double division(double dividend, double divisor) {
+double divide(double dividend, double divisor) {
     return dividend / divisor;
 }
 
