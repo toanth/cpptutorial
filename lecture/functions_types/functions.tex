@@ -109,7 +109,8 @@ int minimum(int a, int b) {
 Here's a challenging task:
 
 An integer greater than one is known as a prime number if it only divisible by 1 and itself.
-In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that \cppcode{b \% a == 0}.
+In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that
+\mintedstring{BmodAeq0}{b % a == 0}\cppstring{BmodAeq0}.
 Write a function \cppcode{is_prime} that takes an \cppcode{int} and returns (as a \cppcode{bool}) whether
 its parameter is a prime number.
 Use this function to print out all the primes below 100.
