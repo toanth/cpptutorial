@@ -67,7 +67,7 @@ int main() {
         // use if-pattern from first calculator, but now keep old value in first_operand
         if (operation == "+"s) {
             first_operand = add(first_operand, second_operand);
-        } else if (operation == "-"s) { // we can put an if directly after an else , to shorten our code
+        } else if (operation == "-"s) {
             first_operand = subtract(first_operand, second_operand);
         } else if (operation == "*"s) {
             first_operand = multiply(first_operand, second_operand);
