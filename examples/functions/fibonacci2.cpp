@@ -52,7 +52,7 @@ int fibonacci2(int n) {
     if (n <= 1) {
         return n;
     } else {
-        return fibonacci_recursive(n, 2, 1, 0);
+        return fibonacci_recursive(2, n, 1, 0);
     }
 }
 
