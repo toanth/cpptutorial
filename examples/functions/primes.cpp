@@ -16,9 +16,7 @@ bool is_prime(int n) {
     }
     auto i {2};
     while (i < n) {
-        if (n % i == 0) {
-            return false;
-        }
+        if (n % i == 0) { return false; }
         i = i + 1;
     }
     return true;
@@ -41,9 +39,7 @@ bool is_prime(int n) {
 int main() {
     auto i {0};
     while (i <= 100) {
-        if (is_prime(i)) {
-            std::cout << i << std::endl;
-        }
+        if (is_prime(i)) { std::cout << i << std::endl; }
         i = i + 1;
     }
     return 0;

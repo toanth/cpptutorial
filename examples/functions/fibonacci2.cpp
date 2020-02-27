@@ -11,17 +11,15 @@ using namespace std::literals;
 // than with the simple recursive version.
 // The reason behind this is that we store fib(n-2) and don't need to recalculate it for fib(n-1).
 int fibonacci1(int n) {
-    if (n <= 1) {
-        return n;
-    }
+    if (n <= 1) { return n; }
     auto fib_i_minus1 {1};
     auto fib_i_minus2 {0};
     auto i {2};
-    while(i < n) {
+    while (i < n) {
         auto fib_n {fib_i_minus1 + fib_i_minus2};
         fib_i_minus2 = fib_i_minus1;
         fib_i_minus1 = fib_n;
-        i = i + 1;
+        i            = i + 1;
     }
     return fib_i_minus1 + fib_i_minus2;
 }
@@ -62,12 +60,12 @@ int fibonacci2(int n) {
 // calculated in 2 different but efficient ways.
 // You should be able to notice that even executing both functions is significantly faster
 // than the  simple function from the last exercise.
-// Note that there are even more efficient ways to calculate fibonacci numbers, but we won't show them here.
-// In a real program, you should probably check that n is indeed non-negative.
+// Note that there are even more efficient ways to calculate fibonacci numbers, but we won't show
+// them here. In a real program, you should probably check that n is indeed non-negative.
 
 int main() {
-    while(true) {
-        auto n{0};
+    while (true) {
+        auto n {0};
         std::cout << "Please enter a non-negative number or ctrl+c to stop:" << std::endl;
         std::cin >> n;
         std::cout << fibonacci1(n) << " "s << fibonacci2(n) << std::endl;

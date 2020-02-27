@@ -66,11 +66,11 @@ If you think back to the last chapter,
 you might remember that \cpp has its own concept of integer numbers, called \cppcode{int}.
 With this one (\cpp-)type, we can now learn how to use types in \cpp.
 Last chapter, to create an integer variable called \texttt{foo},
-you have just written \cppcode{auto foo{0};}.
+you have just written \cppcode{auto foo {0};}.
 the \cppcode{auto}-keyword just tells the compiler to figure out the type on its own,
 without it being stated by you, the programmer.
 But now we can make it explicit: instead of \cppcode{auto}, we just write \cppcode{int},
-like so: \cppcode{int foo{0};}\footnote%
+like so: \cppcode{int foo {0};}\footnote%
 {As you might imagine, we do not need the \texttt{0} any more as the compiler now knows the type.
 As stated last chapter, to assign a known value you should still write it.}.
 
@@ -89,7 +89,7 @@ and we just use the most widely used%
 approximation the language offers out of the box.
 
 The type of this number is called \cppcode{double},
-so instead of writing \cppcode{auto rational{0.0};} we can now write \cppcode{double rational{0.0};}.
+so instead of writing \cppcode{auto rational {0.0};} we can now write \cppcode{double rational {0.0};}.
 
 \subsection{\cppcode{bool}eans}
 \label{sec:typefunc:type:bool}
@@ -97,8 +97,8 @@ This will be quick: boolean values (\cppcode{true} and \cppcode{false}) share on
 called \cppcode{bool}%
 \footnote{warning: it's \cppcode{bool}, not \mintinline{java}{boolean}. This isn't Java\dots}.
 So, we can now write
-\cppcode{bool should_i_ask_that_person_out{true};} instead of
-\cppcode{auto is_this_rocket_science{false};}.
+\cppcode{bool should_i_ask_that_person_out {true};} instead of
+\cppcode{auto is_this_rocket_science {false};}.
 
 \subsection{Strings}
 \label{sec:typefunc:type:std_string}
@@ -123,20 +123,20 @@ There are actually quite a few reasons for doing that:
 \begin{itemize}
     \item You can not forget to initialize variables this way
     \item You do not state the type twice:\\
-    if you write \cppcode{double foo{0.1};},
+    if you write \cppcode{double foo {0.1};},
     a \cpp-programmer can already see from the \cppcode{0.1} that the type will be double,
     no need to repeat yourself.
 
     If you repeat yourself, at some point somewhere something will not match up:
-    \cppcode{int does_not_match{0.5};}.
+    \cppcode{int does_not_match {0.5};}.
     A programmer\footnote{and compiler} reading this line will immediately be confused,
     so you should not be in danger of writing this line.
     \item it makes code more readable: all variables start at the same indentation level:
     \begin{c++code}
-auto some_double_variable = 2.5;
-auto a_string = "What is the answer to life, the universe, and everything?"s;
-auto answer = 42;
-    \end{c++code}
+auto some_double_variable {2.5};
+auto a_string {"What is the answer to life, the universe, and everything?"s};
+auto answer {42};
+ \end{c++code}
 \end{itemize}
 
 

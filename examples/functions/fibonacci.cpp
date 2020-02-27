@@ -1,7 +1,7 @@
 /*! \file fibonacci.cpp
  * calculates fibonacci numbers in a simple but inefficient way
  */
- #include <iostream>
+#include <iostream>
 #include <string>
 using namespace std::literals;
 

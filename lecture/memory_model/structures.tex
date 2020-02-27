@@ -60,7 +60,7 @@ but uses curly brackets to show that it is a definition\footnote{
 }:
 \begin{c++code}
 struct YOUR_STRUCT_NAME {
-    TYPE       MEMBER_NAME;
+    TYPE MEMBER_NAME;
     OTHER_TYPE OTHER_MEMBER_NAME = VALUE; // C++11 again, mind your compiler flags
     // ... you can add more types here
 }; // common pitfall: this semicolon is needed
@@ -70,7 +70,8 @@ but our names must be different (how else should the compiler know which member 
 
 At this point,
 we have figured out how to declare a struct (\cppcode{struct STRUCT_NAME;}),
-how to define it (\cppcode{struct STRUCT_NAME {/*contents*/};}) and
+how to define it (\cppcode{struct STRUCT_NAME { /*contents*/
+};}) and
 how the struct is represented in memory
 (just some bytes that the compiler interprets as a tuple of types)
 but we have yet to learn how to use it.
@@ -86,7 +87,9 @@ by writing the type (the name of the struct)\footnote{
     and it is also extremely uncommon to do so
 } and then the name of the variable.
 \begin{c++code}
-struct MY_STRUCT{...}; // the struct must be fully defined
+struct MY_STRUCT {
+    ...
+}; // the struct must be fully defined
 // let this be a scope where variable instanciation is allowed
 MY_STRUCT MY_STRUCT_VARIABLE;
 \end{c++code}
@@ -106,7 +109,7 @@ However, some more things can be done with structures:
     \item intialize all members in one go\\
     You remember the three different ways to initalize a variable
     (\cppcode{=}, \cppcode{()} and \cppcode{{}}),
-    with structures a fourth possibility is added (from now on referenced as \cppcode{={}})
+    with structures a fourth possibility is added (from now on referenced as \cppcode{= {}})
     \item initialize structures with other variables of the same structure \\
     pretty straightforward:
 \begin{c++code}
@@ -117,7 +120,7 @@ MY_STRUCT MY_OTHER_VARIABLE = MY_VARIABLE;
 \end{itemize}
 
 
-\paragraph{The \afz{\cppcode{={}}} initialization}
+\paragraph{The \afz{\cppcode{= {}}} initialization}
 This technique is one of the most \cLang{}-ly
 features we will discuss out of the \afz{\cpp{} unusual language feature}-chapter \ref{crazy-lang-feature}.
 Consider this a warning\footnote{
@@ -149,7 +152,7 @@ Therefore, an empty initialization list implicitely sets all your struct to zero
     although \texttt{cLang++} will warn you if you do this, and for good reason.
     You can silence this warning by explicitely initializing all members.
 },
-and is equivalent to writing \cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
+and is equivalent to writing \ignoreLine{}\cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
 
 And what happens if the types do not match?\\
 Well, \cLang{} tries to cast as much as possible to make your statement compile\footnote{
@@ -157,12 +160,19 @@ Well, \cLang{} tries to cast as much as possible to make your statement compile\
 }.
 This makes the following valid \cpp:
 \begin{c++code}
-struct first  {int fst;};
-struct second {int scn;};
-struct combined {first first_mem; second second_mem;};
+struct first {
+    int fst;
+};
+struct second {
+    int scn;
+};
+struct combined {
+    first first_mem;
+    second second_mem;
+};
 int main() {
     combined bad = {}; // initializes everything to zero,
-    //implicitely casting {} to 0 and 0 to {0}, {0};
+    // implicitely casting {} to 0 and 0 to {0}, {0};
     combined better = {{0}, {0}};
 }
 \end{c++code}
