@@ -6,6 +6,53 @@
 #include <string>
 using namespace std::literals;
 
+/*! \brief computes "value" to the "exponent"
+ * \param value base
+ * \param exponent exponent
+ * \param initial the value in which the values are multiplied up in
+ * \return value to the exponent
+ */
+double power(double value, int exponent, double initial = 1) {
+    if (exponent == 0) return initial;
+    return power(value, exponent - 1, initial * value);
+}
+
+/*! \brief adds two numbers
+ * \param fst first summand
+ * \param snd second summand
+ * \return fst + snd
+ */
+double add(double fst, double snd) {
+    return fst + snd;
+}
+
+/*! \brief subtracts two numbers
+ * \param minuend the minuend
+ * \param subtrahend the subtrahend
+ * \return fst + snd
+ */
+double subtract(double minuend, double subtrahend) {
+    return minuend - subtrahend;
+}
+
+/*! \brief multiplies two numbers
+ * \param fst first factor
+ * \param snd second factor
+ * \return fst + snd
+ */
+double multiply(double fst, double snd) {
+    return fst * snd;
+}
+
+/*! \brief divides two numbers
+ * \param dividend the dividend
+ * \param divisor the divisor
+ * \return fst + snd
+ */
+double division(double dividend, double divisor) {
+    return dividend / divisor;
+}
+
 int main() {
     // initialise the variables with a value,
     // because they are accessed before actual initialization
