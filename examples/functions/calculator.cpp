@@ -60,7 +60,8 @@ int main() {
 
     auto operation {""s}; // use empty string as default value
 
-    while (operation != "q"s) { // a while loop that continues as long as the character we read below is not 'q'
+    // a while loop that continues as long as the character we read below is not 'q'
+    while (std::cin >> operation >> second_operand) {
         std::cin >> first_operand >> operation >> second_operand; // input
 
         // here we find a pattern
