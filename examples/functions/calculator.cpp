@@ -60,6 +60,8 @@ int main() {
 
     auto operation {""s}; // use empty string as default value
 
+    std::cin >> first_operand; // read the first operand here, so we can loop over the others
+
     // a while loop that continues as long as the character we read below is not 'q'
     while (std::cin >> operation >> second_operand) {
         std::cin >> first_operand >> operation >> second_operand; // input
