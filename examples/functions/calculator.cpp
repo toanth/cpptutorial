@@ -66,13 +66,13 @@ int main() {
     while (std::cin >> operation >> second_operand) {
         // use if-pattern from first calculator, but now keep old value in first_operand
         if (operation == "+"s) {
-            std::cout << first_operand + second_operand << std::endl;
+            first_operand = add(first_operand, second_operand);
         } else if (operation == "-"s) { // we can put an if directly after an else , to shorten our code
-            std::cout << first_operand - second_operand << std::endl;
+            first_operand = subtract(first_operand, second_operand);
         } else if (operation == "*"s) {
-            std::cout << first_operand * second_operand << std::endl;
+            first_operand = multiply(first_operand, second_operand);
         } else if (operation == "/"s) {
-            std::cout << first_operand / second_operand << std::endl;
+            first_operand = divide(first_operand, second_operand);
         }
     }
 
