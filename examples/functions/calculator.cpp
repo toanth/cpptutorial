@@ -73,6 +73,8 @@ int main() {
             first_operand = multiply(first_operand, second_operand);
         } else if (operation == "/"s) {
             first_operand = divide(first_operand, second_operand);
+        } else if (operation == "^"s) {
+            first_operand = power(first_operand, second_operand);
         }
     }
 
