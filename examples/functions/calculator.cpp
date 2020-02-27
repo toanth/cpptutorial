@@ -12,8 +12,8 @@ using namespace std::literals;
  * \param initial the value in which the values are multiplied up in
  * \return value to the exponent
  */
-double power(double value, int exponent, double initial = 1) {
-    if (exponent == 0) return initial;
+double power(double value, double exponent, double initial = 1) {
+    if (exponent <= 0) return initial;
     return power(value, exponent - 1, initial * value);
 }
 
