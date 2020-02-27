@@ -54,12 +54,11 @@ double division(double dividend, double divisor) {
 }
 
 int main() {
-    // initialise the variables with a value,
-    // because they are accessed before actual initialization
-    auto first_operand {0};
-    // make sure to use std::string instead of auto here. The reason follows later.
-    auto operation {""s}; // use empty string as default value
+    // the operands
+    auto first_operand {0.0};
     auto second_operand {0.0};
+
+    auto operation {""s}; // use empty string as default value
 
     while (operation != "q"s) { // a while loop that continues as long as the character we read below is not 'q'
         std::cin >> first_operand >> operation >> second_operand; // input
