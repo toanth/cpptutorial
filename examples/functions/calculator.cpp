@@ -75,6 +75,8 @@ int main() {
             first_operand = divide(first_operand, second_operand);
         } else if (operation == "^"s) {
             first_operand = power(first_operand, second_operand);
+        } else {
+            std::cout << "did not recognize this operator, failing"s << std::endl;
         }
     }
 
