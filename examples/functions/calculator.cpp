@@ -64,11 +64,7 @@ int main() {
 
     // a while loop that continues as long as the character we read below is not 'q'
     while (std::cin >> operation >> second_operand) {
-        std::cin >> first_operand >> operation >> second_operand; // input
-
-        // here we find a pattern
-        // we always check if our loaded character is something
-        // then we execute the respective operation
+        // use if-pattern from first calculator, but now keep old value in first_operand
         if (operation == "+"s) {
             std::cout << first_operand + second_operand << std::endl;
         } else if (operation == "-"s) { // we can put an if directly after an else , to shorten our code
