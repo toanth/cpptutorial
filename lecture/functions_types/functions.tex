@@ -254,12 +254,13 @@ Beefing up the calculator from the introduction!
 \begin{itemize}
     \item It needs to support more operations:
     In addition to addition, subtraction, multiplication and division,
-    we now also want exponentiation (where the exponent is an int) by using the \cppcode{^} character.
+    we now also want exponentiation (where the exponent is an \cppcode{int}) by using the \cppcode{^} character.
     \item Also, it should take arbitrary long expressions such as \cppcode{1 + 2 * 3 ^ 4} on a single line
     and calculate the result as if there was no \emph{precedence}:
     It should first calculate \cppcode{1 + 2}, then multiply that by 3
     and raise that result to the 4th power
     (resulting in 6561)\footnote{as computed by the reference implementation\dots}.
+    You should use \cppcode{double}s as all operand's types except for the exponent.
 \end{itemize}
 
 You are going to need a few helpful tips:
@@ -298,10 +299,16 @@ but given that we're in the first chapter,
 we cannot use all the fancy stuff yet.
 So: For the more advanced, here's more to play with:
 \begin{itemize}
-    \item Try to handle parentheses and operator precedence\\
-    let $1 * 2 + 3 * 4$ be $2+12=14$, not $20$
+    \item Try to handle parentheses and, if you are feeling confident, operator precedence:\\
+    let \cppcode{1 * 2 + 3 * 4} be $2+12=14$, not $20$.
+    Be careful to use spaces around parentheses when you input them.
     \item Even more operators:
-    Maybe compute $\sqrt{x}$ as \texttt{sqrt x}
-    \item detect line endings without you stating them explicitely
+    Maybe compute $\sqrt{x}$ as \texttt{sqrt x}.
+    \cppcode{std::sqrt} will help a lot;
+    you get it by writing \mintedstring{include}{#include <cmath>}\cppstring{include} at the top of your program.
+    \item Detect line endings without needing to state them explicitly by typing \texttt{n}.
+    This is something you don't know how to do now, but you can come back later and try to improve your calculator even further!
 \end{itemize}
+A function that should prove extremely helpful is \cppcode{std::stod}, which converts a \cppcode{std::string} representing a number into a \cppcode{double}.
+Similarly, \cppcode{std::stoi} converts a \cppcode{std::string} into an \cppcode{int}.
 \end{additionalexerciseblock}
