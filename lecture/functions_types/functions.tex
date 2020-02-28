@@ -205,20 +205,23 @@ To fix this problem, we can write another version of \cppcode{minimum} that take
 using namespace std::literals;
 
 int minimum(int x, int y) {
-    return x < y ? x : y;
+    if (x < y)
+        return x;
+    else
+        return y;
 }
 
 double minimum(double x, double y) {
-    return x < y ? x : y;
+    if (x < y)
+        return x;
+    else
+        return y;
 }
 
 int main() {
     std::cout << minimum(4, 2) << std::endl << minimum(0.1, 1.2) << std::endl;
 }
 \end{c++code}
-
-The \cppcode{a ? b : c} operator evaluates to \cppcode{b} if \cppcode{a} is true and to \cppcode{c} otherwise.
-It's like a shorter version of \cppcode{if}-then-\cppcode{else}.
 
 Let's look at another example for function overloading:
 We want to write a function that takes a positive \cppcode{int} as input and prints the number of digits.
