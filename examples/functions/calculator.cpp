@@ -89,6 +89,7 @@ int main() {
             first_operand = power(first_operand, second_operand);
         } else {
             std::cout << "did not recognize this operator, failing"s << std::endl;
+            return 0;
         }
     }
     std::cout << "the result is: " << first_operand <<  std::endl;
