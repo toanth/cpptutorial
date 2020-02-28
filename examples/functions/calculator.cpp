@@ -11,6 +11,11 @@ using namespace std::literals;
  * \param exponent exponent
  * \param initial the value in which the values are multiplied up in
  * \return value to the exponent
+ * This calculates the power as if exponent where rounded up to the next natural number.
+ * It would also make sense to use int as the type of the exponent.
+ * Keep in mind that this is the solution to a beginner's exercise;
+ * some parts could be done better: Our power function is actually rather inefficient,
+ * and in a real program, you should use the function std::pow to calculate the power.
  */
 double power(double value, double exponent, double initial = 1) {
     if (exponent <= 0) return initial;
@@ -27,9 +32,9 @@ double add(double fst, double snd) {
 }
 
 /*! \brief subtracts two numbers
- * \param minuend the minuend
- * \param subtrahend the subtrahend
- * \return fst + snd
+ * \param minuend the minuend, i.e. the argument before the - sign
+ * \param subtrahend the subtrahend, i.e. the argument after the - sign
+ * \return minuend - subtrahend
  */
 double subtract(double minuend, double subtrahend) {
     return minuend - subtrahend;
@@ -38,16 +43,16 @@ double subtract(double minuend, double subtrahend) {
 /*! \brief multiplies two numbers
  * \param fst first factor
  * \param snd second factor
- * \return fst + snd
+ * \return fst * snd
  */
 double multiply(double fst, double snd) {
     return fst * snd;
 }
 
 /*! \brief divides two numbers
- * \param dividend the dividend
- * \param divisor the divisor
- * \return fst + snd
+ * \param dividend the dividend, i.e. the argument before the division sign
+ * \param divisor the divisor, i.e. the argument after the division sign
+ * \return divident / divisor
  */
 double divide(double dividend, double divisor) {
     return dividend / divisor;
@@ -72,7 +77,7 @@ int main() {
         } else if (operation == "n"s) {
             // print last result and restart
             std::cout << "the result is: "s << first_operand << std::endl
-                      << "please enter next line: "s << std::endl;
+                      << "please enter the next line: "s << std::endl;
             std::cin >> first_operand >> operation;
         }
         std::cin >> second_operand;
@@ -89,6 +94,7 @@ int main() {
             first_operand = power(first_operand, second_operand);
         } else {
             std::cout << "did not recognize this operator, failing"s << std::endl;
+            std::cout << "(result so far: "s << first_operand << ")"s << std::endl;
             return 0;
         }
     }
