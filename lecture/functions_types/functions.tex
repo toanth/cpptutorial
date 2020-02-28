@@ -257,17 +257,6 @@ Beefing up the calculator from the introduction!
     It should first calculate \cppcode{1 + 2}, then multiply that by 3
     and raise that result to the 4th power
     (resulting in 6561)\footnote{as computed by the reference implementation\dots}.
-    \item As an additional exercise, try to handle parentheses:
-    If the user writes an opening parenthesis,
-    call the calculator again to compute the result of the expression up to the closing parenthesis,
-    then proceed calculating.
-    \item You can even try to handle the case of nested parentheses as well,
-    e.g. \texttt{1 * ( 2 + ( 3 / 4 ) - 5 )} should also work and result in $-9 / 4$.
-    \item Another improvement could be to add some functions such as \emph{sqrt},
-    where \texttt{sqrt ( 4 )} results in 2.
-    You can use \cppcode{std::sqrt} for that, available by writing \cppcode{#include <cmath>}.
-    The same header also provides \cppcode{std::pow}, which  takes two \cppcode{double}s
-    \cppcode{a} and \cppcode{b} and computes $a^b$.
 \end{itemize}
 
 You are going to need a few helpful tips:
@@ -278,13 +267,6 @@ You are going to need a few helpful tips:
         \item \texttt{q} for \stress{quit}. Print the last result and terminates the program
         \item \texttt{n} for \stress{next}. Print the last result and start over freshly
     \end{itemize}
-    \item \cppcode{std::stoi} is a function that takes a \cppcode{std::string} representing an integer
-    and returns the integer as \cppcode{int}.
-    Don't use it on a string such as \afz{*} that does not represent a valid \cppcode{int}.
-    \item In the same way, \cppcode{std::stod} is a function that turns a \cppcode{std::string} into a \cppcode{double}.
-    \item You already know that \cppcode{std::cin >> str;} inputs the next word into a \cppcode{std::string} called \cppcode{str}.
-    Additionally, the value of this expression is \cppcode{false} if it can't read any more characters,
-    so \cppcode{while (std::cin >> str) } will read the entire line one token after another.
     \item Make sure to use a space between different tokens:
     \textbf{Don't} use \texttt{(1+2)} as input, write \texttt{( 1 + 2 )} instead.
     \item It's okay if your calculator crashes or produces incorrect results if the user enters invalid equations
