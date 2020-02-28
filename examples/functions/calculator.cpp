@@ -92,7 +92,5 @@ int main() {
             return 0;
         }
     }
-    std::cout << "the result is: " << first_operand <<  std::endl;
-
     return 0;
 }
