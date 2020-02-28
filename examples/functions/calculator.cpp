@@ -63,7 +63,19 @@ int main() {
     std::cin >> first_operand; // read the first operand here, so we can loop over the others
 
     // a while loop that continues as long as the character we read below is not 'q'
-    while (std::cin >> operation >> second_operand) {
+    while (true) {
+        std::cin >> operation;
+        if (operation == "q"s) {
+            // print last result and terminate program
+            std::cout << "the result is: "s << first_operand << std::endl;
+            return 0;
+        } else if (operation == "n"s) {
+            // print last result and restart
+            std::cout << "the result is: "s << first_operand << std::endl
+                      << "please enter next line: "s << std::endl;
+            std::cin >> first_operand >> operation;
+        }
+        std::cin >> second_operand;
         // use if-pattern from first calculator, but now keep old value in first_operand
         if (operation == "+"s) {
             first_operand = add(first_operand, second_operand);
