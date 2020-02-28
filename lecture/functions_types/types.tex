@@ -1,0 +1,151 @@
+\section{Types}
+\label{sec:typefunc:type}
+
+You may have heard that \cpp is a so-called \afz{hard-typed} or \afz{type-safe} language.
+But what is a type, anyway?
+
+As a pretty theoretical, hand-wavy definition,
+a \introduce{}{type} describes the operations you can do with something.
+To use cars as an example, look at a \stress{Volkswagen} or a \stress{BMW}.
+Even though there definitely are differences between them,
+both can be described as a \stress{car} (in this analogy that's their type),
+and both can be driven (the operation).
+To use a mathematical example, look at integer numbers:
+$21 \neq 42$\footnote{but thats only half the truth here},
+but both share a lot of identical operations:
+They can be multiplied, added or subtracted.
+Therefore, mathematical integers are a type given our definition.
+
+In our type analogy, we established \afz{car} to be the type of the Volkswagen and the BMW,
+and \afz{integer number} to be the type of $21$ and $42$.
+But what is the role of \stress{Volkswagen}, \stress{BMW}, $21$ and $42$?
+Those are legal \introducepl{}{value} of a type:
+A value is one special representation of what a type can be,
+and therefore an actual thing%
+\footnote{the term object would usually fit better here,
+but \afz{objects} already have a special meaning in this context.
+So this thing is closely related to an object,
+but is not an object as you may know it from other programming languages.}
+that you can use the aforementioned operations on.
+As an example, take $42 + 21\ (=63)$%
+\footnote{the mathematical operation, not the \cpp-statement\dots}
+As before, $42$ and $21$ are values,
+but $42 + 21$ also has a -derived- value, which is the value $63$.
+
+As you can see, types and values are closely linked.
+The most helpful explanation may be a cyclical definition:
+Types describe what can be done with a value, and a value is one fixed special representation of a type.
+
+So we now know that when computers compute, they transform values into new, derived values.
+Because you usually want to do something with these new values,
+they need to be stored somewhere and you want to refer to it by some special name.
+This storage is called a \introduce{}{variable}\footnote{Technically, there are other ways to store values as well\dots}.
+The term is pretty self-explanatory:
+A variable can change the value stored in itself,
+thus being variable.
+Instead of saying a value is stored in a variable,
+we usually say a variable holds a value.
+You have already used variables: Every time you write \cppcode{auto}, you create a new variable.
+We can now apply the idea of types to variables:
+A variable of a certain type can only hold values of said type,
+but this allows us to generalize all operations from values to variables:
+When we do such an operation,
+we use the value currently inside the variable instead of a fixed value.
+
+As you can imagine,
+types (and also values and variables) are more complex than this short introduction.
+In chapter \ref{sec:structs} there will be more explanations,
+but this easy idea of types is already very helpful and will stay that way.
+
+For now, we will just introduce all types that we used in the \nameref{chap:intro}
+so you know what you are dealing with:
+\subsection{\cppcode{int}egers}
+\label{sec:typefunc:type:int}
+You just learned that integer themselves resemble a type.
+If you think back to the last chapter,
+you might remember that \cpp has its own concept of integer numbers, called \cppcode{int}.
+With this one (\cpp-)type, we can now learn how to use types in \cpp.
+Last chapter, to create an integer variable called \texttt{foo},
+you have just written \cppcode{auto foo {0};}.
+the \cppcode{auto}-keyword just tells the compiler to figure out the type on its own,
+without it being stated by you, the programmer.
+But now we can make it explicit: instead of \cppcode{auto}, we just write \cppcode{int},
+like so: \cppcode{int foo {0};}\footnote%
+{As you might imagine, we do not need the \texttt{0} any more as the compiler now knows the type.
+As stated last chapter, to assign a known value you should still write it.}.
+
+\subsection{Floating Point Numbers}
+\label{sec:typefunc:type:double}
+The next type we've been using are rational numbers.
+But, wait, you might think, this chapter is not about rational numbers.
+The title says \introducepl{}{floating_point}.
+And you will be totally correct.
+Those floating point numbers are just a common approximation which can be used for many
+but by far not all use cases for fractional numbers%
+\footnote{\todo{therefore, as an exercise we will later implement actual rational numbers.}{}}.
+These numbers come in different qualities of their approximation,
+and we just use the most widely used%
+\footnote{actually, not the closest. But the best is cumbersome to use and usually not needed.}
+approximation the language offers out of the box.
+
+The type of this number is called \cppcode{double},
+so instead of writing \cppcode{auto rational {0.0};} we can now write \cppcode{double rational {0.0};}.
+
+\subsection{\cppcode{bool}eans}
+\label{sec:typefunc:type:bool}
+This will be quick: boolean values (\cppcode{true} and \cppcode{false}) share one type,
+called \cppcode{bool}%
+\footnote{warning: it's \cppcode{bool}, not \mintinline{java}{boolean}. This isn't Java\dots}.
+So, we can now write
+\cppcode{bool should_i_ask_that_person_out {true};} instead of
+\cppcode{auto is_this_rocket_science {false};}.
+
+\subsection{Strings}
+\label{sec:typefunc:type:std_string}
+By now, you will know our spiel\dots
+we give you the name of the type of a \cppcode{"string"s}, so here it is: \cppcode{std::string}.
+
+And now you remember that the \cppcode{std::}-part symbolized something from the standard,
+but this prefix was missing at the other types mentioned so far.
+So \cppcode{std::string} is special
+as it is a type defined in the standard library.
+So, spoiler alert: We're gonna do that too, defining new types. Isn't that cool?
+
+\subsection{\cppcode{auto} vs. Explicit Types}
+\label{sec:typefunc:type:aaa}
+You will have noticed that we know two different ways to specify variables of a certain type,
+by using \cppcode{auto} or by writing the actual type.
+So what is the better way?%
+\footnote{Warning: this again is a pretty controversial topic}
+In this book, we adopt a policy called \introduce{}{aaa}.
+As the name says, try to use auto as often as possible.
+There are actually quite a few reasons for doing that:
+\begin{itemize}
+    \item You can not forget to initialize variables this way
+    \item You do not state the type twice:\\
+    if you write \cppcode{double foo {0.1};},
+    a \cpp-programmer can already see from the \cppcode{0.1} that the type will be double,
+    no need to repeat yourself.
+
+    If you repeat yourself, at some point somewhere something will not match up:
+    \cppcode{int does_not_match {0.5};}.
+    A programmer\footnote{and compiler} reading this line will immediately be confused,
+    so you should not be in danger of writing this line.
+    \item it makes code more readable: all variables start at the same indentation level:
+    \begin{c++code}
+auto some_double_variable {2.5};
+auto a_string {"What is the answer to life, the universe, and everything?"s};
+auto answer {42};
+ \end{c++code}
+\end{itemize}
+
+
+
+Last chapter, we tried to add exercises to as many parts as possible,
+and we have not stopped in this effort.
+Unfortunately, this introductory section about types is needed to understand the main part of this chapter,
+functions.
+So all the interesting exercises about functions will by their nature be interesting exercises about types, too.
+And for exercises about types themselves,
+wait for the actual types chapter in \ref{sec:types}.
+So, let's get to another invaluable feature of \cpp: Functions!

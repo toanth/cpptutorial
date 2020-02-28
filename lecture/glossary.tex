@@ -62,16 +62,58 @@
     name={namespace},
     description={Groups declarations by introducing a scope.}
 }
+\newglossaryentry{declaration}
+{
+    name={declaration},
+    text={declare},
+    description={A declaration of a named entity tells the compiler this entity exists so that the name can be used.}
+}
+\newglossaryentry{definition}
+{
+    name={definition},
+    text={define},
+    description={The definition of a function provides the body of the function.
+    The definitions of a variables provides its (initial) value.
+    The definition of a user-defined type provides its layout (the list of its member objects, base classes, \dots).
+    Every definition is also a declaration.}
+}
 \newglossaryentry{statement}
 {
     name=statement,
     description={Smallest standalone unit of code, like a sentence in a real language.
         Ends with \cppcode{;} or \texttt{{more-statements}}.}
 }
+\newglossaryentry{call}
+{
+    name={call},
+    text={called},
+    description={Calling a functions (or coroutine) suspends execution of the current function and starts executing the called function.}
+}
+\newglossaryentry{recursion}
+{
+    name={recursion},
+    text={recursive},
+    description={A recursive function can (possibly indirectly) call itself.}
+}
 \newglossaryentry{function}
 {
     name=function,
     description={Named piece of code that hopefully does what you want when you call it.}
+}
+\newglossaryentry{argument}
+{
+    name={argument},
+    description={An argument to a function call is the value provided by the caller that will be stored in the corresponding function parameter.}
+}
+\newglossaryentry{parameter}
+{
+    name={parameter},
+    description={A function parameter is a local variable provided by the caller and part of the function's signature.}
+}
+\newglossaryentry{default_argument}
+{
+    name={default argument},
+    description={Default value for a parameter that is chosen if the caller does not provide a value.}
 }
 \newglossaryentry{member}
 {
@@ -104,9 +146,15 @@
     name=union,
     description={Like a class, but only one member present at the same time. Use with caution.}
 }
+\newglossaryentry{value}
+{
+    name={value},
+    description={A value of some type is a possible state for an instance of this type.}
+}
 \newglossaryentry{initialize}
 {
-    name={initialize},
+    name={initialization},
+    text={initialize},
     description={Create a variable with some value stored in it.}
 }
 \newglossaryentry{variable}
@@ -141,6 +189,11 @@
 {
     name={low-level},
     description={few layers of abstractions.}
+}
+\newglossaryentry{aaa}
+{
+    name={Almost Always Auto},
+    description={Programming style of letting the compiler deduce types in almost every case.}
 }
 \newglossaryentry{idiom}
 {
@@ -190,13 +243,19 @@
 }
 \newglossaryentry{assign}
 {
-    name=assign,
+    name={assignment},
+    text={assign},
     description={Assigning a value to a variable updates the value stored inside the variable to the new one.}
 }
 \newglossaryentry{N}
 {
     name={natural number},
     description={Here, always used to mean non-negative integer, i.e. including zero.}
+}
+\newglossaryentry{floating_point}
+{
+    name={floating point number},
+    description={Common inexact representation of rational numbers.}
 }
 \newglossaryentry{user}
 {
