@@ -255,7 +255,8 @@ Beefing up the calculator from the introduction!
     \item Also, it should take arbitrary long expressions such as \cppcode{1 + 2 * 3 ^ 4} on a single line
     and calculate the result as if there was no \emph{precedence}:
     It should first calculate \cppcode{1 + 2}, then multiply that by 3
-    and raise that result to the 4th power.
+    and raise that result to the 4th power
+    (resulting in 6561)\footnote{as computed by the reference implementation\dots}.
     \item As an additional exercise, try to handle parentheses:
     If the user writes an opening parenthesis,
     call the calculator again toG compute the result of the expression up to the closing parenthesis,
