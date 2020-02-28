@@ -205,17 +205,19 @@ To fix this problem, we can write another version of \cppcode{minimum} that take
 using namespace std::literals;
 
 int minimum(int x, int y) {
-    if (x < y)
+    if (x < y) {
         return x;
-    else
+    } else {
         return y;
+    }
 }
 
 double minimum(double x, double y) {
-    if (x < y)
+    if (x < y) {
         return x;
-    else
+    } else {
         return y;
+    }
 }
 
 int main() {
