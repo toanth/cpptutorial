@@ -272,6 +272,12 @@ Beefing up the calculator from the introduction!
 
 You are going to need a few helpful tips:
 \begin{itemize}
+    \item We need to be able to detect the end of an expression to compute
+    A good idea might be to reserve some special operator names, e.g.
+    \begin{itemize}
+        \item \texttt{q} for \stress{quit}. Print the last result and terminates the program
+        \item \texttt{n} for \stress{next}. Print the last result and start over freshly
+    \end{itemize}
     \item \cppcode{std::stoi} is a function that takes a \cppcode{std::string} representing an integer
     and returns the integer as \cppcode{int}.
     Don't use it on a string such as \afz{*} that does not represent a valid \cppcode{int}.
