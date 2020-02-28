@@ -270,6 +270,19 @@ You are going to need a few helpful tips:
         \item \texttt{q} for \stress{quit}. Print the last result and terminates the program
         \item \texttt{n} for \stress{next}. Print the last result and start over freshly
     \end{itemize}
+    this should result in something like this:
+\begin{consolecode}
+$ ./calculator
+1 + 2 + 3 + 4 n
+the result is: 10
+please enter next line:
+1 * 2 * 3 n
+the result is: 6
+please enter next line:
+5 + 5 q
+the result is: 10
+$
+\end{consolecode}
     \item Make sure to use a space between different tokens:
     \textbf{Don't} use \texttt{1+2} as input, write \texttt{1 + 2} instead.
     \item It's okay if your calculator crashes or produces incorrect results if the user enters invalid equations
