@@ -10,8 +10,8 @@
 using namespace std::literals;
 
 int main() {
-    auto i{1}; // we start at the value one
-    while (i < 100) {   // we go until 100
+    auto i {1};       // we start at the value one
+    while (i < 100) { // we go until 100
         // make sure you write the else-blocks, too
         if (i % 15 == 0) { // plain if
             std::cout << "fizzbuzz"s;
@@ -25,7 +25,7 @@ int main() {
             }
         }
         std::cout << std::endl; // end line
-        i = i + 1;  // don't forget to count up our number
+        i = i + 1;              // don't forget to count up our number
     }
     return 0;
 }

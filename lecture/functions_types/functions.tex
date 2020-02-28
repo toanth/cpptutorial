@@ -1,12 +1,12 @@
 \section{Functions}
 \label{sec:typefunc:func}
 
-A \emph{function} is a named piece of code that can be \emph{called} (executed) repeatedly.
-You already know one function: The \cppcode{main} function.
+A \introduce{}{function} is a named piece of code that can be \introduce{}{call} (executed) repeatedly.
+You already know one function: The \introduce{}{main} function.
 Every \cpp program needs exactly one \cppcode{main} function,
 but you can write as many additional functions as you like.
 
-A function can take \emph{parameter}s.
+A function can take \introducepl{}{parameter}.
 They are variables that are provided by the caller of the function.
 This way, if you call a function multiple times
 but with different values stored in the parameters,
@@ -53,7 +53,7 @@ void greeting(std::string name) {
 
 std::string get_name() {
     std::cout << "Please enter your first name:"s << std::endl;
-    std::string name{""s};
+    std::string name {""s};
     std::cin >> name;
     return name;
 }
@@ -64,7 +64,7 @@ int main() {
 }
 \end{c++code}
 
-We call \cppcode{get_name} and its as result as \emph{argument} for \cppcode{greeting}.
+We call \cppcode{get_name} and use its result as \introduce{}{argument} for \cppcode{greeting}.
 Because \cppcode{greeting} does not return anything,
 we use the keyword \cppcode{void} as its return type.
 \cppcode{get_name} does not need any parameters,
@@ -75,8 +75,8 @@ If we had written \cppcode{greeting} below \cppcode{main},
 we would have gotten an error from our compiler when we tried to call it.
 There are two workarounds for this situation:
 \begin{itemize}
-    \item Write Every function that you call before you write the function calling it.
-    \item Simply \emph{declare} the function up front and \emph{define} it afterwards.
+    \item Write \emph{every} function that you call before you write the function calling it.
+    \item Simply \introduce{}{declaration} the function up front and \introduce{}{definition} it afterwards.
 \end{itemize}
 You can declare a function by writing a semicolon (\cppcode{;}) instead of the function body:
 
@@ -88,8 +88,8 @@ using namespace std::literals;
 int minimum(int a, int b);
 
 int main() {
-    int a{0};
-    it b{0};
+    int a {0};
+    it b {0};
     std::cin >> a >> b;
     std::cout << minimum(a, b) << std::endl;
     return 0;
@@ -105,17 +105,21 @@ int minimum(int a, int b) {
 
 \end{c++code}
 
+\begin{exerciseblock}{Prime Numbers}
 Here's a challenging task:
 
 An integer greater than one is known as a prime number if it only divisible by 1 and itself.
-In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that \cppcode{b \% a == 0}.
-Write a function that takes an \cppcode{int} and returns (as a \cppcode{bool}) if
+In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that
+\mintedstring{BmodAeq0}{b % a == 0}\cppstring{BmodAeq0}.
+Write a function \cppcode{is_prime} that takes an \cppcode{int} and returns (as a \cppcode{bool}) whether
 its parameter is a prime number.
 Use this function to print out all the primes below 100.
 
+The solution can be found at \texttt{examples/functions/primes.cpp}.
+\end{exerciseblock}
 
 \subsection{Recursion}
-A function that calls itself is known as a \emph{recursive} function.
+A function that calls itself is known as a \introduce{}{recursion} function.
 Here's an example:
 
 \begin{c++code}
@@ -144,17 +148,19 @@ If this makes your head hurt, think about what happens
 if you call \cppcode{f} with 0, then think about what it does if n is 1,
 and then think about this if n is 2, 3, etc.
 
+\begin{exerciseblock}{recursive fibonacci}
 Now, let's do a quick math exercise:
 The \emph{fibonacci} function is defined as follows:
 It takes a non-negative integer \cppcode{n}, and
 \begin{itemize}
-    \item if \cppcode{n} is either 0 or 1, it returns 1;
-    \item else, it returns the sum of \cppcode{fibonacci(n-1)} and \cppcode{fibonacci(n-2)}.
+    \item if \cppcode{n} is either 0 or 1, it returns \cppcode{n};
+    \item else, it returns the sum of \cppcode{fibonacci(n - 1)} and \cppcode{fibonacci(n - 2)}.
 \end{itemize}
 Try to implement this in \cpp!
 In the main function, ask the user to input a non-negative integer \cppcode{n}.
 Then, print \cppcode{fibonacci(n)}.
 Our solution can be found at \texttt{examples/functions/fibonacci.cpp}.
+\end{exerciseblock}
 Call this function first with values between 0 and 20, and then with 45.
 If you are really patient, you can try calling it with \todo{50}{overflows}.
 But why does it take such a long time to compute?
@@ -171,10 +177,13 @@ After all, the value of \cppcode{fibonacci(n)} is the same every time we compute
 And yet, for \cppcode{fibonacci(n)}, we reach the \emph{base case} of \cppcode{n} equals 0 or 1
 a total of \cppcode{fibonacci(n)} times.
 There has to be a better way.
+\begin{exerciseblock}{better fibonacci}
 Can you find it?
 \todo{\texttt{examples/functions/fibonacci2.cpp}}{implement} contains two solutions,
 one recursive and one without any kind of recursion at all.
 
+Hint: Try to calculate each fibonacci number only once and store it so you can calculate the next two.
+\end{exerciseblock}
 
 \subsection{Function Types \& Overloading}
 If you try to call a function with too many or too few arguments,
@@ -196,20 +205,25 @@ To fix this problem, we can write another version of \cppcode{minimum} that take
 using namespace std::literals;
 
 int minimum(int x, int y) {
-    return x < y ? x : y;
+    if (x < y) {
+        return x;
+    } else {
+        return y;
+    }
 }
 
 double minimum(double x, double y) {
-    return x < y ? x : y;
+    if (x < y) {
+        return x;
+    } else {
+        return y;
+    }
 }
 
 int main() {
     std::cout << minimum(4, 2) << std::endl << minimum(0.1, 1.2) << std::endl;
 }
 \end{c++code}
-
-The \cppcode{a?b:c} operator evaluates to \cppcode{b} if \cppcode{a} is true and to \cppcode{c} otherwise.
-It's like a shorter version of \cppcode{if}-then-\cppcode{else}.
 
 Let's look at another example for function overloading:
 We want to write a function that takes a positive \cppcode{int} as input and prints the number of digits.
@@ -228,48 +242,75 @@ int num_digits(int n, int base = 10) {
 \end{c++code}
 
 Because we expect the caller of our function to only care about the base 10 case,
-we used 10 as \emph{default argument} for our base.
+we used 10 as \introduce{}{default_argument} for our base.
 It's now possible to omit the \cppcode{base} and call \cppcode{num_digits} with only one argument,
 in which case the \cppcode{base} parameter will default to 10.
 It's effectively the same as writing a function \cppcode{int num_digits(int n, int base)} as before
-and another function \cppcode{int num_digits(int n) { return num_digits(n, 10); }}.
+and another function \cppcode{int num_digits(int n) {
+    return num_digits(n, 10);
+}}.
 
+\begin{exerciseblock}{better calculator}
 With all that out of our way, let's focus on our main task:
 Beefing up the calculator from the introduction!
 \begin{itemize}
     \item It needs to support more operations:
     In addition to addition, subtraction, multiplication and division,
-    we now also want exponentiation (where the exponent is an int) by using the \cppcode{^} character.
+    we now also want exponentiation (where the exponent is an \cppcode{int}) by using the \cppcode{^} character.
     \item Also, it should take arbitrary long expressions such as \cppcode{1 + 2 * 3 ^ 4} on a single line
     and calculate the result as if there was no \emph{precedence}:
     It should first calculate \cppcode{1 + 2}, then multiply that by 3
-    and raise that result to the 4th power.
-    \item As an additional exercise, try to handle parentheses:
-    If the user writes an opening parenthesis,
-    call the calculator again to compute the result of the expression up to the closing parenthesis,
-    then proceed calculating.
-    \item You can even try to handle the case of nested parentheses as well,
-    e.g. \texttt{1 * ( 2 + ( 3 / 4 ) - 5 )} should also work and result in $-9 / 4$.
-    \item Another improvement could be to add some functions such as \textit{sqrt},
-    where \texttt{sqrt ( 4 )} results in 2.
-    You can use \cppcode{std::sqrt} for that, available by writing \cppcode{#include <cmath>}.
-    The same header also provides \cppcode{std::pow}, which  takes two \cppcode{double}s
-    \cppcode{a} and \cppcode{b} and computes $a^b$.
+    and raise that result to the 4th power
+    (resulting in 6561)\footnote{as computed by the reference implementation\dots}.
+    You should use \cppcode{double}s as all operand's types except for the exponent.
 \end{itemize}
 
 You are going to need a few helpful tips:
 \begin{itemize}
-    \item \cppcode{std::stoi} is a function that takes a \cppcode{std::string} representing an integer
-    and returns the integer as \cppcode{int}.
-    Don't use it on a string such as \afz{*} that does not represent a valid \cppcode{int}.
-    \item In the same way, \cppcode{std::stod} is a function that turns a \cppcode{std::string} into a \cppcode{double}.
-    \item You already know that \cppcode{std::cin >> str;} inputs the next word into a \cppcode{std::string} called \cppcode{str}.
-    Additionally, the value of this expression is \cppcode{false} if it can't read any more characters,
-    so \cppcode{while(std::cin >> str)} will read the entire line one token after another.
+    \item We need to be able to detect the end of an expression to compute.
+    A good idea might be to reserve some special operator names, e.g.
+    \begin{itemize}
+        \item \texttt{q} for \stress{quit}. Print the last result and terminates the program
+        \item \texttt{n} for \stress{next}. Print the last result and start over freshly
+    \end{itemize}
+    this should result in something like this:
+\begin{consolecode}
+$ ./calculator
+1 + 2 + 3 + 4 n
+the result is: 10
+please enter next line:
+1 * 2 * 3 n
+the result is: 6
+please enter next line:
+5 + 5 q
+the result is: 10
+$
+\end{consolecode}
     \item Make sure to use a space between different tokens:
-    \textbf{Don't} use \texttt{(1+2)} as input, write \texttt{( 1 + 2 )} instead.
+    \textbf{Don't} use \texttt{1+2} as input, write \texttt{1 + 2} instead.
     \item It's okay if your calculator crashes or produces incorrect results if the user enters invalid equations
     such as \texttt{2 - *}.
 \end{itemize}
 
 You can find our solution at \texttt{examples/functions/calculator.cpp}.
+\end{exerciseblock}
+
+\begin{additionalexerciseblock}{Even More Fancy Calculator}
+A command-line calculator can come in quite handy pretty often,
+but given that we're in the first chapter,
+we cannot use all the fancy stuff yet.
+So: For the more advanced, here's more to play with:
+\begin{itemize}
+    \item Try to handle parentheses and, if you are feeling confident, operator precedence:\\
+    let \cppcode{1 * 2 + 3 * 4} be $2+12=14$, not $20$.
+    Be careful to use spaces around parentheses when you input them.
+    \item Even more operators:
+    Maybe compute $\sqrt{x}$ as \texttt{sqrt x}.
+    \cppcode{std::sqrt} will help a lot;
+    you get it by writing \mintedstring{include}{#include <cmath>}\cppstring{include} at the top of your program.
+    \item Detect line endings without needing to state them explicitly by typing \texttt{n}.
+    This is something you don't know how to do now, but you can come back later and try to improve your calculator even further!
+\end{itemize}
+A function that should prove extremely helpful is \cppcode{std::stod}, which converts a \cppcode{std::string} representing a number into a \cppcode{double}.
+Similarly, \cppcode{std::stoi} converts a \cppcode{std::string} into an \cppcode{int}.
+\end{additionalexerciseblock}

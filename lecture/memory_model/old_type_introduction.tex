@@ -12,7 +12,8 @@ In general, you can choose any name for variables, functions, types, etc. as lon
 \end{itemize}
 
 Needless to say, try choosing names that make sense and describe what the thing is there for.
-Also, using the same name twice within the same pair of braces (\cppcode{\{}, \cppcode{\}},
+Also, using the same name twice within the same pair of braces
+\ignoreLine{}(\cppcode{\{}, \cppcode{\}},
 we call this a \textit{scope}) is not allowed, except for functions.
 You will learn more about this later in the chapter.
 
@@ -75,7 +76,7 @@ You also write \cppcode{unsigned} in front of their names to make them represent
 only non-negative numbers (without a minus \textit{sign}) similar to \cppcode{unsigned int}.
 
 Instead of hoping that a type like \cppcode{long} has the right size on your platform,
-you can also \cppcode{#include<cstdint>} at the top of your program
+you can also \cppcode{#include <cstdint>} at the top of your program
 and then use \cppcode{std::int64_t}, \cppcode{std::uint8_t}, etc.
 as 64 bit integer, 8 bit unsigned integer, etc.
 
@@ -217,4 +218,4 @@ and \cppcode{true} corresponding to 1.
 In the same way, it treats \cppcode{char}s as integer types with a character corresponding to its (ASCII) code.
 
 For user-defined types, you get to decide to what types (if any) they should be \textit{convertible}.
-More about user-defined types follows in the next chapter.
+More about user-defined types follows in the next chapter
