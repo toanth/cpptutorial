@@ -73,15 +73,26 @@
     name=function,
     description={Named piece of code that hopefully does what you want when you call it.}
 }
+\newglossaryentry{method}
+{
+    name=method,
+    description={Member function}
+}
+\newglossaryentry{member-variable}
+{
+    name={member variable},
+    description={Variable contained in a \cppcode{class} (or \cppcode{struct} (or \cppcode{union})).}
+}
 \newglossaryentry{member}
 {
     name=member,
     description={Part of a \gls{Class}, \gls{Struct} or \gls{Union}.}
 }
-\newglossaryentry{method}
+\newglossaryentry{POD}
 {
-    name=method,
-    description={Member function}
+    name={POD},
+    description={Plain Old Data: A \afz{C}-like \cppcode{struct}; usually allowed to have methods, but no other feature not in \cLang.
+    Precise definitions vary and are not important for our purposes in any case.}
 }
 \newglossaryentry{type}
 {
