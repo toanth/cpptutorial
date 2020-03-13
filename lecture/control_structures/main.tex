@@ -81,9 +81,9 @@ A loop opens a new scope, so when we only need the variable within the loop,
 we can also just use it in the loop.
 This helps us avoid errors.
 By now, you should be able to guess how our starting value looks like:\\
-\cppcode{for (auto index {STARTING_VALUE}; CONDITION; CHANGING_CONDITION) { ... }}
+\cppcode{for (auto index {VALUE}; CONDITION; CHANGING_CONDITION) { ... }}
 or
-\cppcode{for (index = STARTING_VALUE; CONDITION; CHANGING_CONDITION) { ... }}
+\cppcode{for (index = VALUE; CONDITION; CHANGING_CONDITION) { ... }}
 should you want to use the \cppcode{index} also outside of the loop.
 
 With this example, we introduced the \cppcode{index},
