@@ -89,7 +89,7 @@ and one that does afterwards.
 \label{subsec:ControlStructs:Deciders:if}
 Let's quickly recap what we already know about \cppcode{if}:
 Like any other control structure, it's a keyword, so you can't name anything in your program \cppcode{if}.
-This is necessary because although on the surface, \cppcode{if (condition)} looks just like a function call,
+This is necessary because although on the surface, \cppcode{if (condition) } looks just like a function call,
 it isn't really.
 The most obvious difference is that you write a statement (or usually, a block of statements inside a pair or curly braces)
 immediately after the closing parenthesis surrounding the condition.
@@ -99,7 +99,7 @@ To be compatible with \cLang, \cpp automatically converts integers \todo{and poi
 {wann führen wir die ein? Referenzen sollten wir schon relativ früh einführen, Pointer nicht unbedingt.} to \cppcode{bool}s
 when they are used as the \cppcode{condition} of control statements like \cppcode{if} and \cppcode{while}:
 
-\cppcode{if (some_int)} is the same as \cppcode{if (some_int != 0)}.
+\cppcode{if (some_int) } is the same as \cppcode{if (some_int != 0) }.
 While this conversion is sort of ok in this case (everyone, including the compiler, knows \cppcode{condition} absolutely always has to be a \cppcode{bool}),
 in general, try to avoid implicit conversions.\todo{\dots}{talk about \cppcode{an_int == true}?}
 
@@ -121,7 +121,7 @@ and then goes on to create a new variable with the same name and value 0.
 Because the second variable is defined at a lower scope, it hides the previously defined variable,
 but as soon as the block is over, this new variable is gone.
 Therefore, this code will print 0, followed by 1.
-We could have omitted the \cppcode{if (foo)} and only kept the braces without changing the result;
+We could have omitted the \cppcode{if (foo) } and only kept the braces without changing the result;
 you can introduce scopes at will.
 
 The benefit of this scope mechanism is that any variable declared inside the \cppcode{if} block does not change
