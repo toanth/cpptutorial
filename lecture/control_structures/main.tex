@@ -93,6 +93,20 @@ and were invented by mathematicians%
 \footnote{which are even more lazy than programmers}
 the index is usually abbreviated to the simple letter \cppcode{i}.
 
+As you might have guessed, it is ok and quite common to nest for loops:
+\ignoreLine{}\begin{c++code}
+...
+auto sum {0};
+for (auto i {0}; i < 10; i = i + 1) {
+    for (auto j {0}; j < i; j = j + 1) { sum = sum + j; }
+}
+...
+\end{c++code}
+Again, lazy mathematicians just decided that the successor of \cppcode{i} should be \cppcode{j},
+which sometimes%
+\footnote{e.g. for matrices}
+is extended to \cppcode{k} or even \cppcode{l}.
+
 
 \subsection{The \cppcode{while}-loops}
 \label{subsec:ControlStructs:Loops:while}
