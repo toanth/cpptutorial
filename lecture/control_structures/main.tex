@@ -40,6 +40,41 @@ Actually, there are two kinds of \cppcode{for}-loops:
 The old style \cppcode{for}-loop where the programmer needed to state the values that control the execution of the loop,
 and the \cppEleven-style \stress{for each}-loop that can lift this burden from the programmer.
 
+So, let's discuss the old loop first:
+\subsubsection{The old-style \cppcode{for}-loop}
+When the \cLang-Programming-Language was initially created,
+ranges were mostly defined in terms of numbers.
+To define a range over numbers that allows for some degree of control,
+they enabled three fields of customization:
+\begin{enumerate}
+    \item the starting value
+    \item the continuation condition (often a value to compare against) and
+    \item a statement that changes the value between each iteration of the loop
+\end{enumerate}
+With this in mind, the structure of the \cppcode{for}-loop is easy to understand and remember:
+
+\cppcode{for (STARTING_VALUE; CONDITION; CHANGING_CONDITION) { ... }}
+
+So, let's go through those steps and build a working for loop.
+For our example, we'll create a vector with some values that we want to sum up.
+So, obviously, we start with what we already know, a working implementation of this:
+\begin{c++code}
+... std::vector<int> values = {1, 2, 3, 4};
+auto index {0};
+auto sum {0};
+while (index < values.size()) {
+    sum   = sum + values.at(index);
+    index = index + 1;
+}
+std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
+\end{c++code}
+
+\paragraph{The starting value}
+So, first things first: Can you recognize the line that contains our starting value?\\
+Correct: It's the line with the index.
+When you think back to the introduction in chapter \ref{sec:intro:control},
+we have already used this pattern in the example there to output all elements from 0 to \cppcode{value}.
+
 
 \subsection{The \cppcode{while}-loops}
 \label{subsec:ControlStructs:Loops:while}
