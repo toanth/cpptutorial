@@ -74,6 +74,24 @@ So, first things first: Can you recognize the line that contains our starting va
 Correct: It's the line which creates the index with its initial value $0$.
 When you think back to the introduction in chapter \ref{sec:intro:control},
 we have already used this pattern in the example there to output all elements from 0 to \cppcode{value}.
+The starting value itself is pretty easy:
+you write a usual statement that creates a new variable or assigns an already existing one.
+Usually, we want to create a new variable, though:
+A loop opens a new scope, so when we only need the variable within the loop,
+we can also just use it in the loop.
+This helps us avoid errors.
+By now, you should be able to guess how our starting value looks like:\\
+\cppcode{for (auto index {STARTING_VALUE}; CONDITION; CHANGING_CONDITION) { ... }}
+or
+\cppcode{for (index = STARTING_VALUE; CONDITION; CHANGING_CONDITION) { ... }}
+should you want to use the \cppcode{index} also outside of the loop.
+
+With this example, we introduced the \cppcode{index},
+which contains the position in the range we are currently in.
+Because \cppcode{for}-loops are actually a lot older than computers
+and were invented by mathematicians%
+\footnote{which are even more lazy than programmers}
+the index is usually abbreviated to the simple letter \cppcode{i}.
 
 
 \subsection{The \cppcode{while}-loops}
