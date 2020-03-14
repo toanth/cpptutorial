@@ -101,6 +101,14 @@ There will be no example here, as every condition you can think of%
 \footnote{and express in \cpp\dots}
 can also be a valid \cppcode{CONDITION}.
 
+\paragraph{How to Change the Value}
+Given that we\footnote{usually} have multiple elements in our range,
+we need some way to get to the next element, and therefore to the next index.
+Given the fact that we often need to use the index within the loop,
+this will usually be done at the end of the loop,
+so this is where the \cppcode{VALUE_CHANGE}-statement is executed.
+It will often simply be an addition of $1$ to the index:
+\cppcode{for (STARTING_VALUE; CONDITION; index = index + 1) { ... }}
 
 \paragraph{Nesting of Loops}
 As you might have guessed, it is ok and quite common to nest for loops:
