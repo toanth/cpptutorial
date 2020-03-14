@@ -148,7 +148,6 @@ Just to reiterate the point about references: They can be used everywhere we can
     int& reference_to_i {i};
     int& still_a_reference_to_i {reference_to_i};
     still_a_reference_to_i = 1;
-
 \end{c++code}
 
 will set \cppcode{i} to 1, and because both references reference \cppcode{i}, they are also 1.
@@ -175,4 +174,3 @@ But when we use this reference to initialize the variable \cppcode{problem},
 This creates \introduce{}{UB}, and you have no way of knowing what value will end up being stored in \cppcode{problem}.
 Fortunately, your compiler will usually warn you if you try something like this, but it's best to keep this in mind nonetheless.
 We'll talk more about the whole concept of a variable's \stress{lifetimes} later.
-

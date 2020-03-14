@@ -1,6 +1,114 @@
 \section{Access Modifiers: \cppcode{public} \& \cppcode{private}}
 \label{sec:struct:private}
 
+At the start of the last sub-chapter, we told you that thinking only about member variables
+when creating a new type is often not a very good idea.
+Now, we'll take this one step further:
+It's often (but not always) even a good idea to actively \stress{hide} the exact member variables of a type.
+
+In keeping with the spirit of the last chapter, let's imagine we have a \cppcode{struct} called \cppcode{Rectangle}.
+We might also want to change the coordinates of the rectangle's corner points later on,
+so there should be a method to do this, just like in the last chapter.
+What would the \cppcode{struct} definition look like?
+
+Well, every rectangle is a quadrangle, and every quadrangle is characterized by its four corners.
+Let's see how this might look:
+
+\begin{c++code}
+struct Point {
+    int x;
+    int y;
+};
+
+// Not a very good idea - read on
+struct Rectangle {
+    Point top_left_corner;
+    Point top_right_corner;
+    Point bottom_left_corner;
+    Point bottom_right_corner;
+
+    void set_top_left_corner(Point new_coordinates) {
+        top_left_corner = new_coordinates;
+    }
+    // similar methods for the other three corners
+};
+\end{c++code}
+
+Straight away, we can notice several problems:
+\begin{itemize}
+\item We didn't state anywhere that the rectangle had to be axes-aligned, i.e. there might not \stress{be} a top left corner.
+Think of a \afz{diamond}, where the first corner is on top, the fourth on the bottom, and the other two on the same level between them.
+We should have probably chosen different names.
+Assume we are only talking about axes-aligned rectangles for now, i.e. it's sides are all in either the x or y axis direction.
+\item We don't actually need to store all four corner points, 3 would already be enough to infer the fourth.
+In fact, for axes-aligned rectangles, even two diagonally opposed corners are enough.
+But imagine that we only just now realized that two corners are redundant
+and there is already a lot of code outside of the \cppcode{struct}'s definition using it.
+We'd have to change all that too, which could be quite annoying.
+\item Worse, we never check if our \cppcode{Rectangle} actually \stress{is} rectangular.
+All four points are completely independent of each other, so we might as well name our \cppcode{struct} \cppcode{Quadrangle}.
+Every time we use a \cppcode{Rectangle}, we could be operating with something non-rectangular, after all.
+\item Every time we change a corner of an actually rectangular rectangle, we make it non-rectangular,
+so the \cppcode{set_top_left_corner} method and its relatives are actually a terrible idea.
+\item We could provide different methods that do not allow the user to make a non-rectangular \cppcode{Rectangle},
+but there is a fundamental problem:
+At any point, some programmer might (accidentally or otherwise) create a non-rectangular \cppcode{Rectangle}
+from anywhere in the program by directly accessing its member variables: \cppcode{my_rectangle.top_left_corner = evil_point; }
+If we were worried about this, we would need to check a \cppcode{Rectangle} object lives up to its name
+in every function that gets passed such an object, including every member function.
+\end{itemize}
+
+All of these problems (except the first one, but that's simply the programmer's fault,
+really\footnote{though even this problem won't matter as much anymore}) can be solved with one weird trick,
+which is such a great secret it was literally named \cppcode{private}:
+
+\cpp allows us to write \cppcode{private:} before any of the \cppcode{struct}'s members to make
+\stress{all} members after this keyword hidden from outside.
+We can write \cppcode{public:} to make members after that accessible again (and continue with \cppcode{private} if we want more hidden members):
+
+\begin{c++code}
+// Much better
+struct AxesAlignedRectangle {
+private:
+    Point top_left_corner;
+    Point bottom_right_corner;
+
+public:
+    Point get_top_left_corner() {
+        return top_left_corner;
+    }
+    Point get_top_right_corner() {
+        return {bottom_right_corner.x, top_left_corner.y};
+    }
+    // and so on...
+
+    Point set_right_side_x_coordinate(int new_x_coordinate) {
+        bottom_right_corner.x = new_x_coordinate;
+    }
+    // and so on...
+};
+\end{c++code}
+
+Now, code outside of \cppcode{AxesAlignedRectangle}'s member functions can't use the two private \cppcode{Point} members,
+it can only access them through the \cppcode{public} member function.
+Remember that \cppcode{get_top_left_corner} only returns a copy (because there is no \cppcode{&} after the return type)
+of the corner, so it really is impossible for anyone outside of the \cppcode{struct} to change it
+except by calling the member functions we provided:
+We can choose how much \cppcode{control} we want to give the user of our \cppcode{struct};
+we could even have chosen not to provide methods that can change coordinates at all!
+
+Another really nice property of \cppcode{private} members is that we can change them easily
+and code outside of the \cppcode{struct} won't change at all:
+While it would still be a pretty bad idea to represent all four corners with individual member variables,
+we could do so without anyone outside of the \cppcode{struct} really noticing!
+It would still be impossible to create non-rectangular objects of our type.
+We could still have the \cppcode{change_top_corner} style methods and as long as they were \cppcode{private},
+we could make sure they were always called in a way that results in a valid rectangle.
+
+\todo{...}{Constructors! Also, introduce the class keyword and give at least one non-geometry example or task,
+else readers might think all this is only useful for geometry}
+
+
 \begin{exerciseblock}{Let's play a game}
 After all these dry lectures, let's do something relaxing and program a little game!
 
