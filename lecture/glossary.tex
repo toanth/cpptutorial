@@ -73,10 +73,15 @@
     name=function,
     description={Named piece of code that hopefully does what you want when you call it.}
 }
+\newglossaryentry{memfunc}
+{
+    name={member function},
+    description={Method}
+}
 \newglossaryentry{method}
 {
     name=method,
-    description={Member function}
+    description={Member function: Function that is a part of a \cppcode{class} (or \cppcode{struct}) and takes that as first parameter.}
 }
 \newglossaryentry{member-variable}
 {
@@ -120,6 +125,11 @@
     name={initialize},
     description={Create a variable with some value stored in it.}
 }
+\newglossaryentry{reference}
+{
+    name={reference},
+    description={A new name that refers to an already existing variable.}
+}
 \newglossaryentry{variable}
 {
     name={variable},
@@ -157,6 +167,11 @@
 {
     name={idiom},
     description={Widely known technique to express an idea.}
+}
+\newglossaryentry{UB}
+{
+    name={undefined behaviour},
+    description={Invalid \cpp; a program with undefined behaviour can do anything when executed.}
 }
 \newglossaryentry{standardese}
 {
