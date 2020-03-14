@@ -59,7 +59,8 @@ So, let's go through those steps and build a working for loop.
 For our example, we'll create a vector with some values that we want to sum up.
 So, obviously, we start with what we already know, a working implementation of this:
 \begin{c++code}
-... std::vector<int> values = {1, 2, 3, 4};
+// ...
+std::vector<int> values = {1, 2, 3, 4};
 auto index {0};
 auto sum {0};
 while (index < values.size()) {
@@ -67,6 +68,7 @@ while (index < values.size()) {
     index = index + 1;
 }
 std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
+// ...
 \end{c++code}
 
 \paragraph{The Starting Value}
@@ -107,18 +109,18 @@ we need some way to get to the next element, and therefore to the next index.
 Given the fact that we often need to use the index within the loop,
 this will usually be done at the end of the loop,
 so this is where the \cppcode{VALUE_CHANGE}-statement is executed.
-It will often simply be an addition of $1$ to the index:
+It will often simply be an addition of $1$ to the index:\\
 \cppcode{for (STARTING_VALUE; CONDITION; index = index + 1) { ... }}
 
 \paragraph{Nesting of Loops}
 As you might have guessed, it is ok and quite common to nest loops:
-\ignoreLine{}\begin{c++code}
-...
+\begin{c++code}
+// ...
 auto sum {0};
 for (auto i {0}; i < 10; i = i + 1) {
     for (auto j {0}; j < i; j = j + 1) { sum = sum + j; }
 }
-...
+// ...
 \end{c++code}
 Again, lazy mathematicians just decided that the successor of \cppcode{i} should be \cppcode{j},
 which sometimes%
