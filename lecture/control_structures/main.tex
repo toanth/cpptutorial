@@ -53,7 +53,7 @@ they enabled three fields of customization:
 \end{enumerate}
 With this in mind, the structure of the \cppcode{for}-loop is easy to understand and remember:
 
-\cppcode{for (STARTING_VALUE; CONDITION; CHANGING_CONDITION) { ... }}
+\cppcode{for (STARTING_VALUE; CONDITION; VALUE_CHANGE) { ... }}
 
 So, let's go through those steps and build a working for loop.
 For our example, we'll create a vector with some values that we want to sum up.
@@ -81,9 +81,9 @@ A loop opens a new scope, so when we only need the variable within the loop,
 we can also just use it in the loop.
 This helps us avoid errors.
 By now, you should be able to guess how our starting value looks like:\\
-\cppcode{for (auto index {VALUE}; CONDITION; CHANGING_CONDITION) { ... }}
+\cppcode{for (auto index {VALUE}; CONDITION; VALUE_CHANGE) { ... }}
 or
-\cppcode{for (index = VALUE; CONDITION; CHANGING_CONDITION) { ... }}
+\cppcode{for (index = VALUE; CONDITION; VALUE_CHANGE) { ... }}
 should you want to use the \cppcode{index} also outside of the loop.
 
 With this example, we introduced the \cppcode{index},
