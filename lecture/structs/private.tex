@@ -2,7 +2,7 @@
 \label{sec:struct:private}
 
 At the start of the last sub-chapter, we told you that thinking only about member variables
-when creating a new type is often not a very good idea.
+when creating a new type is usually not a very good idea.
 Now, we'll take this one step further:
 It's often (but not always) even a good idea to actively \stress{hide} the exact member variables of a type.
 
@@ -38,8 +38,8 @@ Straight away, we can notice several problems:
 \begin{itemize}
 \item We didn't state anywhere that the rectangle had to be axes-aligned, i.e. there might not \stress{be} a top left corner.
 Think of a \afz{diamond}, where the first corner is on top, the fourth on the bottom, and the other two on the same level between them.
-We should have probably chosen different names.
-Assume we are only talking about axes-aligned rectangles for now, i.e. it's sides are all in either the x or y axis direction.
+We should probably have chosen different names.
+Let's assume we are only talking about axes-aligned rectangles for now, i.e. it's sides are all in either the x or y axis direction.
 \item We don't actually need to store all four corner points, 3 would already be enough to infer the fourth.
 In fact, for axes-aligned rectangles, even two diagonally opposed corners are enough.
 But imagine that we only just now realized that two corners are redundant
@@ -64,10 +64,10 @@ which is such a great secret it was literally named \cppcode{private}:
 
 \cpp allows us to write \cppcode{private:} before any of the \cppcode{struct}'s members to make
 \stress{all} members after this keyword hidden from outside.
-We can write \cppcode{public:} to make members after that accessible again (and continue with \cppcode{private} if we want more hidden members):
+We can write \cppcode{public:} to make members after that accessible again (and continue with \cppcode{private:} if we want more hidden members):
 
 \begin{c++code}
-// Much better
+// Much better, but still not perfect
 struct AxesAlignedRectangle {
 private:
     Point top_left_corner;
@@ -105,12 +105,133 @@ It would still be impossible to create non-rectangular objects of our type.
 We could still have the \cppcode{change_top_corner} style methods and as long as they were \cppcode{private},
 we could make sure they were always called in a way that results in a valid rectangle.
 
-\todo{...}{Constructors! Also, introduce the class keyword and give at least one non-geometry example or task,
-else readers might think all this is only useful for geometry}
+There is one problem though:
+We hid our internal data members so well that we can't easily create any actual object of type \cppcode{AxesAlignedRectangle}!
+Code like \cppcode{AxesAlignedRectangle rect {point_a, point_b};} won't compile.
+In order to create a meaningful rectangle, we have to specify its coordinates,
+but they are \cppcode{private} (and should remain so),
+so the compiler won't let us set them when initializing the new rectangle.
 
+The solution, as you might have guessed, is to add another \cppcode{public} function that does the work of initializing our member variables.
+That's more easily said than done, though, because we can't call a method on an object that does not even exist yet!
+
+To fix this, \cpp allows us to define special functions knows as \introducepl{}{constructor}.
+As the name implies, they \stress{construct} our new \cppcode{AxesAlignedRectangle} object,
+so the return type is already clear - we don't need to (and can't) state it explicitly.
+The name of a constructor is always the exact name of the \cppcode{struct} itself, so it will look like this:
+
+\begin{c++code}
+struct Point {
+    int x;
+    int y;
+};
+
+// still some problems with this approach, but almost good enough for now
+struct AxesAlignedRectangle {
+private:
+    Point upper_left_corner_;
+    Point lower_right_corner_;
+
+public:
+    AxesAlignedRectangle(Point upper_left_corner, Point lower_right_corner) {
+        upper_left_corner_ = upper_left_corner;
+        lower_right_corner_ = lower_right_corner;
+    }
+    AxesAlignedRectangle(int min_x, int max_x, int min_y, int max_y) {
+        upper_left_corner = Point {max_x, min_y};
+        lower_right_corner = Point {min_x, max_y};
+    }
+    // rest as above...
+};
+\end{c++code}
+
+We have given our \cppcode{struct} two constructors:
+One that simply takes the upper left and lower right corner, and one that takes minimum and maximum x and y coordinates.
+It then creates temporary \cppcode{Point} variables from these \cppcode{int}s  (the \cppcode{Point {x, y}} parts)
+and assigns them to the member variables.
+Notice that we could add additional constructors (taking some other combination of parameters)
+without ever needing to change anything else in the \cppcode{struct}, especially the member variables.
+
+To avoid confusion, we decided to let all \cppcode{private} member variables end in an underscore.
+\cpp doesn't force you to do so, and not all \cpp programmers use this style, but we'll adopt it for this book.
+
+Two main points to consider about this code:
+
+First, we didn't really check that the constructor arguments are actually valid;
+a programmer could, for example, swap both \cppcode{Point} arguments and create an invalid rectangle
+(where the left corner is to the right of the right corner).
+We'll discuss that much later, though, because we can't give an easy and elegant solution right away.
+
+Second, while the previous code snippet is valid,
+almost all \cpp programmers would actually write the constructors in a different style:
+
+\begin{c++code}
+AxesAlignedRectangle(Point upper_left_corner, Point lower_right_corner)
+    : upper_left_corner_ {upper_left_corner},
+    lower_right_corner_ {lower_right_corner} {}
+
+AxesAlignedRectangle(int min_x, int max_x, int min_y, int max_y)
+    : upper_left_corner_ {max_x, min_y}, lower_right_corner_ {min_x, max_y} {}
+\end{c++code}
+
+This does essentially the same as the code above, and for now, let's just remember to habitually use the second version.
+We'll go into detail in a short while, but for now, we write constructors (and only them!) this way.
+Use the same order of member variables as in the \cppcode{struct}'s definition or your compiler will complain.
+
+Great, we're almost at the end of this sub-chapter!
+All that remains is one minor piece of syntax that you will come across very often:
+A \introduce{}{Class}!
+
+Remember how we would often write \cppcode{struct NAME {private:...};}?
+Well, in \cpp, a \cppcode{class} is little more than a shortcut for this pattern:
+
+\begin{c++code}
+class AxesAlignedRectangle {
+    int upper_left_corner_;
+    int lower_right_corner_;
+
+    public:
+    // rest as before...
+};
+\end{c++code}
+
+This is basically the same as our previous examples.
+
+It has become common practice to use \cppcode{class} whenever you have private members,
+and \cppcode{struct} only when all members are public.
+Often, these \cppcode{struct}s do not have any member functions, either, and are usually pretty simple.
+A good example would be our \cppcode{Point} \cppcode{struct}.
+
+That's the end of axes-aligned rectangles for quite some time, we promise!
 
 \begin{exerciseblock}{Let's play a game}
-After all these dry lectures, let's do something relaxing and program a little game!
+After all these dry lectures, let's do something fun and program a little game!
 
-We'll start with a rudimentary version of the famous, if often ridiculed, game of \stress{Tic-Tac-Toe}!
+We'll start with a very rudimentary version of the famous, if often ridiculed, game of \stress{Tic-Tac-Toe}!
+Create a \cppcode{class} called \cppcode{Board} with nine \cppcode{private} member variables
+(one for each field) of type \cppcode{bool}.
+The value \cppcode{false} should mean that the given field is empty (this is the starting state) while \cppcode{true}
+means that it is occupied.
+
+Create a \cppcode{public} method called \cppcode{make_move} that takes two \cppcode{int}s as input:
+The x and y coordinate of a field.
+If the coordinates are outside of the board or the given field is not empty, return \cppcode{false}.
+Else, set the given field to \cppcode{true} and return \cppcode{true}.
+
+Additionally, create another \cppcode{public} method called \cppcode{is_over} that returns \cppcode{true}
+if all three fields in a row, column or diagonal are not empty. Else, return \cppcode{false}.
+
+Last but not least, we want a method that prints out the board (via \cppcode{std::cout}).
+We will print a space for each empty field and an x for each non-empty field.
+Remember to start a new line for each row.
+
+In the \cppcode{main} function, \cppcode{while} the game is not over,
+print the current board.
+Then, ask the user to make a move and update your board accordingly.
+If the user entered an invalid move, tell them to try again.
+When the game ends, print the board again, together with a message congratulating the player for
+achieving victory in this incredibly hard game.
+
+
+We will revisit our Tic-Tac-Toe game after the next sub-chapter and upgrade it to an actually enjoyable experience.
 \end{exerciseblock}
