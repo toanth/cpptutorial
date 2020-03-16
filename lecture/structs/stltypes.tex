@@ -1,2 +1,86 @@
 \section{Helpful Types \cpp{}'s Standard Library}
 \label{sec:struct:stltypes}
+
+In this sub-chapter, we will learn about some types and functions defined in the \cpp standard and shipping with your compiler.
+This means that you can use them right away to accomplish what would otherwise be very tedious or impossible to do.
+
+You already know some very important \cppcode{class}es, such as \cppcode{std::cout}, \cppcode{std::cin} and \cppcode{std::string}.
+
+But now, we'll get know one equally important \cppcode{class}: \cppcode{std::vector}!
+
+\subsection{std::vector}
+
+Very often, we need more than just a few variables, often we don't even know beforehand how many we are going to need.
+For this, we'll use \cppcode{std::vector}. Let's look at an example:
+
+\begin{c++code}
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <string>
+using namespace std::literals;
+
+int main() {
+    std::vector<int> some_ints {10, 20, 30};
+    std::vector<std::string> words {" plus "s, " equals "s};
+    std::cout << some_ints.at(0) << words.at(0) << some_ints.at(1)
+        << words.at(1) << some_ints.at(2) << std::endl;
+    return 0;
+}
+\end{c++code}
+
+First, we \cppcode{include} \cppcode{vector}.
+(We also include \cppcode{algorithm} because it contains many useful functions that we are going to need very soon.)
+Then, we create a \cppcode{std::vector} of \cppcode{int}s (that's why we write \cppcode{int}
+inside the angle brackets of \cppcode{std::vector<int>}) with the values 10, 20 and 30
+and another \cppcode{std::vector} of \cppcode{std::string}s.
+We can then access the nth element, counting from zero, by calling the \cppcode{at} method of \cppcode{std::vector}.
+As the name suggests, the method \cppcode{size} returns the number of elements in a \cppcode{std::vector},
+so given a \cppcode{std::vector v}, we can access the elements \cppcode{v.at(i)} where \cppcode{i >= 0 && i < v.size()} is \cppcode{true}.
+It's invalid to access any other elements, such as \cppcode{v.at(v.size())}, and will make your program print an error and crash!
+
+But \cppcode{std::vector} can actually do even more:
+The member function \cppcode{push_back} appends one element to the \cppcode{std::vector}
+and the member function \cppcode{pop_back} removes the last element:
+\begin{c++code}
+std::vector<int> vec {1, 1, 2, 3, 5, 7};
+vec.pop_back();
+vec.push_back(8);
+vec.push_back(13);
+\end{c++code}
+results in $1, 1, 2, 3, 5, 8, 13$, the beginning of the fibonacci sequence.
+
+
+\begin{exerciseblock}{Sorting}
+Given a \cppcode{std::vector} \cppcode{v} of $n$ \cppcode{int}s, we say that it is \stress{sorted} if, for all $i < n - 1$,
+\cppcode{v.at(i) <= v.at(i + 1)} holds.
+
+Write a function that takes one \cppcode{std::vector} parameter and returns (as a \cppcode{bool}) whether it is sorted.
+
+Write another function that takes a \cppcode{std::vector v} of \cppcode{int}s as input and reverses it,
+i.e. the element at position \cppcode{i} gets swapped with the element at position \cppcode{v.size() - 1 - i}.
+You can call the function \cppcode{std::swap(a, b)} to swap two variables \cppcode{a} and \cppcode{b},
+or you can implement the swapping yourself.
+When reversing the \cppcode{std::vector}, think about when to stop swapping elements, or you might swap them 2 times.
+
+Also, write a function that returns the \stress{index} (i.e. position) of the smallest element of a \cppcode{vector},
+if we don't consider the first \cppcode{i} elements, where \cppcode{i} is another parameter of the function.
+That is, given a \cppcode{std::vector v} and an \cppcode{int i}, return an \cppcode{int} \cppcode{j}
+such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with \cppcode{i <= k && k < v.size()}.
+
+You can use this function to implement a function \cppcode{selection_sort} that sorts the \cppcode{std::vector}
+by finding the smallest element and swapping it with the element at index 0,
+finding the smallest list in the vector except for the element at index 0, swapping this with the element at index 1, and so on.
+This results in a simple, if inefficient, sorting
+algorithm\fottnote{In practice, you should use \cppcode{std::sort}. We'll learn about it soon}.
+
+Last but not least, we want to print the content of our \cppcode{std::vector}.
+Write a function that prints all elements, separated by spaces, and then starts a new line.
+
+In the \cppcode{main} function, let the user input \cppcode{int}s into a vector until the user enters the number -1.
+Then, using the first function you have just written, tell the user if their \cppcode{std::vector} is sorted.
+If it isn't, sort it in increasing order using \cppcode{selection_sort} and in decreasing order
+by reversing the sorted \cppcode{std::vector}.
+Print both sorted \cppcode{std::vector}s.
+\end{exerciseblock}
+
