@@ -97,6 +97,61 @@ Print both sorted \cppcode{std::vector}s.
 \end{exerciseblock}
 
 
+\subsection{More about \cppcode{std::vector}}
+
+Sometimes, we already know the size and maybe even content of our vector beforehand,
+but it's so huge that we can't comfortably specify all elements when declaring the \cppcode{std::vector}.
+
+Luckily, \cppcode{std::vector} has other constructors:
+
+\cppcode{std::vector<int> vec(1000);} does \stress{not} create a \cppcode{std::vector} with one element of value
+1000 as it would do if we had used the usual curly braces,
+but instead creates a \cppcode{std::vector} of 1000 elements, all of which are 0
+(because \cppcode{int}'s default constructor assigns the zero to the
+elements\footnote{But only if you explicitly call it, writing \cppcode{int i;} leaves the value of \cppcode{i} unspecified.}).
+
+If you want to use another value, you can give that as second argument: \cppcode{std::vector<int> vec(1000, 1)}
+sets all 1000 elements to 1.
+
+For an already existing \cppcode{std::vector}, we can do the same by calling the \cppcode{resize} method,
+which also takes the (new) size as first argument and the value as an optional second argument.
+
+So far, we've mainly used \cppcode{std::vector}s of \cppcode{int}s, but actually, we can put nearly anything in there
+except for references (which makes sense because conceptually, they aren't values but only names for already existing values).
+
+We can even put another \cppcode{std::vector} in a \cppcode{std::vector} and thereby create a 2 dimensional \cppcode{std::vector}:
+
+\begin{c++code}
+#include <vector>
+#include <iostream>
+#include <string>
+using namespace std::literals;
+
+int main() {
+    std::vector<std::vector<int>> vector2D (10, std::vector<int>(20));
+    int i {0};
+    while (i < vector2D.size()) {
+        int j {0};
+        while (j < vector2D.at(i).size()) {
+            vector2D.at(i).at(j) = i * j;
+            std::cout << vector2D.at(i).at(j) << "\t"s;
+            j = j + 1;
+        }
+        std::cout << std::endl;
+        i = i + 1;
+    }
+}
+\end{c++code}
+
+When we create our \cppcode{std::vector} of \cppcode{std::vector}s, we give it a size of 10,
+and each of the 10 elements is another \cppcode{std::vector} with 20 elements.
+
+Then, we iterate over all elements of our \cppcode{std::vector} and assign \cppcode{i * j} to the element
+in the ith row and jth column.
+We print this element and then print \cppcode{\t}, which is the character your computer uses
+when you press the \afz{tab} key on your keyboard.
+
+
 \subsection{random numbers}
 
 Computers are, by their very nature, meant to do calculations in a \introduce{}{determinism} way:
@@ -154,12 +209,15 @@ But this object will actually\footnote{hopefully. The standard doesn't quite enf
 they will be different each time you run your program.
 
 The next step is create a fast \cppcode{random engine}.
-It takes a random number from our \cppcode{random_device} and uses that to construct a sequence of numbers
+It takes a random number from our \cppcode{random_device}, called the \stress{seed},
+and uses that to construct a sequence of numbers
 that \stress{appears} random, even though it actually isn't:
 If you know the number returned from the \cppcode{random_device}, you can already calculate the entire infinite sequence
 of numbers produced by the \cppcode{random engine}.
 We use this engine because it is \stress{really} fast (much faster than the \cppcode{random_device}) and quite good,
 but don't use it for cryptography!
+Don't worry about it's cryptic name, it's not important for our purposes
+(but you can read about it on wikipedia by searching for \afz{Mersenne Twister} if you like).
 
 The last step is to turn our random \cppcode{int}s into valid dice rolls,
 which means constructing a uniform distribution of the integers between 1 and 6, inclusive.
@@ -172,12 +230,86 @@ our \cppcode{random engine} to create the next \cppcode{int} between 1 and 6.
 If you wonder how we can call objects as if they were functions, don't worry;
 we'll cover that in the next chapter!
 
+Now, let's combine everything we've learned so far to create great games!
+
 \begin{exerciseblock}{Better Tic-Tac-Toe}
-Now, let's combine everything we learned so far to create great games!
-We'll start with Tic-Tac-Toe, but there are many other games out there.
-Be creative and come up with your own console-based game to implement after this one!
+We'll start with Tic-Tac-Toe, but there are many other games out there,
+so be creative and come up with your own console-based game to implement after this one!
 
 We'll now play against an actual opponent, albeit one that makes random moves.
-\todo{enum class}{Where to explain that?}
+This means that a field can now either be empty, contain an \stress{x} or contain an \stress{o}.
+Write an \cppcode{enum class} called \cppcode{FieldState} that represents these values.
 
+Each field has a \cppcode{Position}, so make that into a \cppcode{struct}.
+A \cppcode{Move} is characterized by a \cppcode{Position} and a \cppcode{FieldState} and
+should also be a \cppcode{struct}.
+
+Now, we can see that our board can easily be represented as a \cppcode{class}
+that has a \cppcode{private} 2 dimensional \cppcode{std::vector} of \cppcode{FieldState}s as member variable.
+Of course, it is also going to need \cppcode{public} methods:
+\begin{itemize}
+    \item We'd later regret it if we didn't write two methods \cppcode{width} and \cppcode{height} that
+    both \cppcode{return 3;}, the \cppcode{Board}'s width and height.
+    \item Write a method \cppcode{valid_position} that returns (as a \cppcode{bool}) whether a given \cppcode{Position}
+    is within the board.
+    \item Write a member function \cppcode{is_empty} that takes one valid \cppcode{Position} and returns \cppcode{true}
+    if and only if the field at this coordinates is indeed empty.
+    \item You should write a function \cppcode{move_valid} that return whether a \cppcode{Move} could be executed
+    by testing if it references a \cppcode{valid_position} and if the field \cppcode{is_empty}.
+    \item Even cooler is to have function \cppcode{valid_moves}
+    that returns a \cppcode{std::vector} of all possible valid \cppcode{Move}s.
+    \item Write another method \cppcode{change_state} that takes a \cppcode{Move}
+    and changes the state if the move is valid.
+    \item Write one function \cppcode{} that returns \cppcode{true} exactly if there are any non-empty fields left.
+    \item Another function, \cppcode{game_won} tests if a \cppcode{Move} is valid and would win the game
+    by creating three same non-empty states in a row, column or diagonal.
+    This function assumes the move has not yet been played and it doesn't change the \cppcode{Board}.
+    \item We will also need to \cppcode{print} the board.
+\end{itemize}
+
+Write another \cppcode{class}, called \cppcode{Opponent}, that has a \cppcode{std::mt19937} as a member variable.
+Remember that the random engine (i.e. \cppcode{std::mt19937}) must be seeded with a random value.
+Where's the best place to do that?
+\cppcode{Opponent} should have a method \cppcode{make_move} that takes a reference to the \cppcode{Board}
+and makes one random valid move.
+For this, a \cppcode{std::uniform_int_distribution} should come in handy.
+
+In the \cppcode{main} function, call a free-standing function \cppcode{play_game}
+that takes an (empty) \cppcode{Board} and an \cppcode{Oponent}.
+As long as no one has won and there are still moves possible,
+this function should let the human player and their opponent take turns:
+First, call a free-standing function \cppcode{input_move} until the user has entered a valid move.
+Then, execute that move and let the \cppcode{Opponent} make its move.
+Print the board every round before the human player makes their move and print an appropriate message if the game ends.
+\end{exerciseblock}
+
+There are many possible improvements to our new game, some of which we have also implemented in our solution:
+
+\begin{additionalexerciseblock}{Even better Tic-Tac-Toe!}
+One simple improvement would be to let the player choose if they want to be the first or second to move.
+Hint: You don't need to change anything in the \cppcode{play_game} function for this!
+
+Another great idea is to make the opponent more challenging:
+Instead of making a purely random move, you could check if any move would win the game and do so in that case.
+Even better, you could try not to make any move after which the human player could win, unless you have to.
+For this, you'll need to act \stress{as if} you had already made the move in question,
+which would result in a new and slightly different \cppcode{Board}.
+
+You could create different \cppcode{class}es for different \cppcode{Opponent}s and let the user choose against which they are playing.
+\end{additionalexerciseblock}
+
+\begin{exerciseblock}{Connect Four}
+Your next task is to program the game of \stress{Connect Four}.
+Luckily, we can reuse large parts of our Tic-Tac-Toe program!
+The rules are somewhat similar to Tic-Tac-Toe played on a \cppcode{Board} with six times seven fields
+where 4 same \cppcode{FieldState}s in a row are needed to win.
+The main difference is that it is only ever possibly to change the state of the lowest\footnote{i.e. highest index} empty field
+in each of the seven columns.
+This means that a \cppcode{Move} is now completely specified by its row number $0 \leq i < 7$.
+
+If you were careful in the previous task, you won't need to change any \cppcode{class} or \cppcode{struct}
+apart of \cppcode{Board} and \cppcode{Move}, not even \cppcode{Opponent}.
+The only free-standing function you'll need to change is the \cppcode{input_move} function.
+
+Even better, the additional improvements for \stress{Tic-Tac-Toe} should work for \stress{Connect Four} as well!
 \end{exerciseblock}
