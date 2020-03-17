@@ -66,7 +66,7 @@ which is such a great secret it was literally named \cppcode{private}:
 \stress{all} members after this keyword hidden from outside.
 We can write \cppcode{public:} to make members after that accessible again (and continue with \cppcode{private:} if we want more hidden members):
 
-\begin{c++code}
+\ignoreLine{}\begin{c++code}
 // Much better, but still not perfect
 struct AxesAlignedRectangle {
 private:
@@ -75,7 +75,9 @@ private:
 
 public:
     Point get_top_left_corner() { return top_left_corner; }
-    Point get_top_right_corner() { return {bottom_right_corner.x, top_left_corner.y}; }
+    Point get_top_right_corner() {
+        return {bottom_right_corner.x, top_left_corner.y};
+    }
     // and so on...
 
     Point set_right_side_x_coordinate(int new_x_coordinate) {
