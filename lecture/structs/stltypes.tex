@@ -110,7 +110,8 @@ but instead creates a \cppcode{std::vector} of 1000 elements, all of which are 0
 (because \cppcode{int}'s default constructor assigns the zero to the
 elements\footnote{But only if you explicitly call it, writing \cppcode{int i;} leaves the value of \cppcode{i} unspecified.}).
 
-If you want to use another value, you can give that as second argument: \cppcode{std::vector<int> vec(1000, 1)}
+If you want to use another value, you can give that as second argument:\\
+\cppcode{std::vector<int> vec(1000, 1)}
 sets all 1000 elements to 1.
 
 For an already existing \cppcode{std::vector}, we can do the same by calling the \cppcode{resize} method,
