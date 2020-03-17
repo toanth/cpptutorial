@@ -14,7 +14,7 @@ What would the \cppcode{struct} definition look like?
 Well, every rectangle is a quadrangle, and every quadrangle is characterized by its four corners.
 Let's see how this might look:
 
-\ignoreLine{}\begin{c++code}
+\begin{c++code}
 struct Point {
     int x;
     int y;
@@ -66,7 +66,7 @@ which is such a great secret it was literally named \cppcode{private}:
 \stress{all} members after this keyword hidden from outside.
 We can write \cppcode{public:} to make members after that accessible again (and continue with \cppcode{private:} if we want more hidden members):
 
-\ignoreLine{}\begin{c++code}
+\begin{c++code}
 // Much better, but still not perfect
 struct AxesAlignedRectangle {
 private:
