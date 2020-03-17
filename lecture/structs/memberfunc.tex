@@ -10,7 +10,7 @@ When we define a new type, it is often helpful to ask "What do we want to do wit
 In many cases, these functions are very closely linked to the newly created type, and \cpp allows us to define them together with the type:
 
 \begin{c++code}
-struct Point{
+struct Point {
     int x;
     int y;
 };
@@ -19,9 +19,7 @@ struct Circle {
     Point centre;
     int radius;
 
-    double area() {
-        return radius * radius * 3.14159;
-    }
+    double area() { return radius * radius * 3.14159; }
 
     bool set_radius(int new_radius) {
         if (new_radius >= 0) {
@@ -40,12 +38,10 @@ the same way we accessed member variables in the last sub-chapter:
 
 \begin{c++code}
 int main() {
-    Circle unit_circle {Point{0, 0}, 1};
+    Circle unit_circle {Point {0, 0}, 1};
     Circle bigger_circle {unit_circle};
     bigger_circle.set_radius(2 * unit_circle.radius);
-    if (bigger_circle.area() <= unit_circle.area()) {
-        return 1;
-    }
+    if (bigger_circle.area() <= unit_circle.area()) { return 1; }
     return 0;
 }
 \end{c++code}
@@ -57,7 +53,7 @@ the \cpp compiler adds another parameter to every member function: The object on
 Does this mean that we can write our member functions as \afz{normal}, i.e. \stress{free standing} functions?
 
 \begin{c++code}
-struct Point{
+struct Point {
     int x;
     int y;
 };
@@ -89,12 +85,10 @@ If we want to call them, we can no longer use the dot (because they are no longe
 
 \begin{c++code}
 int main() {
-    Circle unit_circle {Point{0, 0}, 1};
+    Circle unit_circle {Point {0, 0}, 1};
     Circle bigger_circle {unit_circle};
     set_radius(bigger_circle, 2 * unit_circle.radius);
-    if (area(bigger_circle) <= area(unit_circle)) {
-        return 1;
-    }
+    if (area(bigger_circle) <= area(unit_circle)) { return 1; }
     return 0;
 }
 \end{c++code}
@@ -124,7 +118,7 @@ It's really straightforward to declare a reference:
 After the type, but before the variable's name, we write a single ampersand (\cppcode{&}):
 
 \begin{c++code}
-bool set_radius(Circle& the_circle, int new_radius) {
+bool set_radius(Circle &the_circle, int new_radius) {
     if (new_radius >= 0) {
         the_circle.radius = new_radius;
         return true;
@@ -144,10 +138,10 @@ Internally, the implicit object parameter of the member function uses the same m
 Just to reiterate the point about references: They can be used everywhere we can use a variable, so this code:
 
 \begin{c++code}
-    int i {0};
-    int& reference_to_i {i};
-    int& still_a_reference_to_i {reference_to_i};
-    still_a_reference_to_i = 1;
+int i {0};
+int &reference_to_i {i};
+int &still_a_reference_to_i {reference_to_i};
+still_a_reference_to_i = 1;
 \end{c++code}
 
 will set \cppcode{i} to 1, and because both references reference \cppcode{i}, they are also 1.
@@ -159,7 +153,7 @@ References are only meant to reference an existing variable, so
 be very careful when returning a reference from a function:
 
 \begin{c++code}
-int& callee() {
+int &callee() {
     int i {0};
     return i;
 }

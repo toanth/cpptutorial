@@ -23,8 +23,8 @@ using namespace std::literals;
 int main() {
     std::vector<int> some_ints {10, 20, 30};
     std::vector<std::string> words {" plus "s, " equals "s};
-    std::cout << some_ints.at(0) << words.at(0) << some_ints.at(1)
-        << words.at(1) << some_ints.at(2) << std::endl;
+    std::cout << some_ints.at(0) << words.at(0) << some_ints.at(1) << words.at(1) << some_ints.at(2)
+              << std::endl;
     return 0;
 }
 \end{c++code}
@@ -78,7 +78,7 @@ When reversing the \cppcode{std::vector}, think about when to stop swapping elem
 Also, write a function that returns the \stress{index} (i.e. position) of the smallest element of a \cppcode{vector},
 if we don't consider the first \cppcode{i} elements, where \cppcode{i} is another parameter of the function.
 That is, given a \cppcode{std::vector v} and an \cppcode{int i}, return an \cppcode{int} \cppcode{j}
-such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with \cppcode{i <= k && k < v.size()}.
+such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with \cppcode{i <= k &&k < v.size()}.
 
 You can use this function to implement a function \cppcode{selection_sort} that sorts the \cppcode{std::vector}
 by finding the smallest element and swapping it with the element at index 0,
@@ -128,7 +128,7 @@ We can even put another \cppcode{std::vector} in a \cppcode{std::vector} and the
 using namespace std::literals;
 
 int main() {
-    std::vector<std::vector<int>> vector2D (10, std::vector<int>(20));
+    std::vector<std::vector<int>> vector2D(10, std::vector<int>(20));
     int i {0};
     while (i < vector2D.size()) {
         int j {0};
@@ -146,7 +146,7 @@ int main() {
 When we create our \cppcode{std::vector} of \cppcode{std::vector}s, we give it a size of 10,
 and each of the 10 elements is another \cppcode{std::vector} with 20 elements.
 
-Then, we iterate over all elements of our \cppcode{std::vector} and assign \cppcode{i * j} to the element
+Then, we iterate over all elements of our \cppcode{std::vector} and assign \cppcode{i *j} to the element
 in the ith row and jth column.
 We print this element and then print \cppcode{\t}, which is the character your computer uses
 when you press the \afz{tab} key on your keyboard.
@@ -186,7 +186,7 @@ Let's see how we can accomplish this in \cpp:
 
 int main() {
     std::random_device rd {};
-    std::mt19937 mt{rd()};
+    std::mt19937 mt {rd()};
     std::uniform_int_distribution<int> distribution {1, 6};
     int rounds {10};
     while (rounds > 0) {

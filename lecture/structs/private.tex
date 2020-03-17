@@ -27,9 +27,7 @@ struct Rectangle {
     Point bottom_left_corner;
     Point bottom_right_corner;
 
-    void set_top_left_corner(Point new_coordinates) {
-        top_left_corner = new_coordinates;
-    }
+    void set_top_left_corner(Point new_coordinates) { top_left_corner = new_coordinates; }
     // similar methods for the other three corners
 };
 \end{c++code}
@@ -53,7 +51,7 @@ so the \cppcode{set_top_left_corner} method and its relatives are actually a ter
 \item We could provide different methods that do not allow the user to make a non-rectangular \cppcode{Rectangle},
 but there is a fundamental problem:
 At any point, some programmer might (accidentally or otherwise) create a non-rectangular \cppcode{Rectangle}
-from anywhere in the program by directly accessing its member variables: \cppcode{my_rectangle.top_left_corner = evil_point; }
+from anywhere in the program by directly accessing its member variables: \cppcode{my_rectangle.top_left_corner = evil_point;}
 If we were worried about this, we would need to check a \cppcode{Rectangle} object lives up to its name
 in every function that gets passed such an object, including every member function.
 \end{itemize}
@@ -74,12 +72,8 @@ private:
     Point bottom_right_corner;
 
 public:
-    Point get_top_left_corner() {
-        return top_left_corner;
-    }
-    Point get_top_right_corner() {
-        return {bottom_right_corner.x, top_left_corner.y};
-    }
+    Point get_top_left_corner() { return top_left_corner; }
+    Point get_top_right_corner() { return {bottom_right_corner.x, top_left_corner.y}; }
     // and so on...
 
     Point set_right_side_x_coordinate(int new_x_coordinate) {
@@ -134,11 +128,11 @@ private:
 
 public:
     AxesAlignedRectangle(Point upper_left_corner, Point lower_right_corner) {
-        upper_left_corner_ = upper_left_corner;
+        upper_left_corner_  = upper_left_corner;
         lower_right_corner_ = lower_right_corner;
     }
     AxesAlignedRectangle(int min_x, int max_x, int min_y, int max_y) {
-        upper_left_corner = Point {max_x, min_y};
+        upper_left_corner  = Point {max_x, min_y};
         lower_right_corner = Point {min_x, max_y};
     }
     // rest as above...
@@ -147,7 +141,9 @@ public:
 
 We have given our \cppcode{struct} two constructors:
 One that simply takes the upper left and lower right corner, and one that takes minimum and maximum x and y coordinates.
-It then creates temporary \cppcode{Point} variables from these \cppcode{int}s  (the \cppcode{Point {x, y}} parts)
+It then creates temporary \cppcode{Point} variables from these \cppcode{int}s  (the \cppcode{Point {
+    x, y
+}} parts)
 and assigns them to the member variables.
 Notice that we could add additional constructors (taking some other combination of parameters)
 without ever needing to change anything else in the \cppcode{struct}, especially the member variables.
@@ -166,12 +162,11 @@ Second, while the previous code snippet is valid,
 almost all \cpp programmers would actually write the constructors in a different style:
 
 \begin{c++code}
-AxesAlignedRectangle(Point upper_left_corner, Point lower_right_corner)
-    : upper_left_corner_ {upper_left_corner},
-    lower_right_corner_ {lower_right_corner} {}
+AxesAlignedRectangle(Point upper_left_corner, Point lower_right_corner) :
+        upper_left_corner_ {upper_left_corner}, lower_right_corner_ {lower_right_corner} {}
 
-AxesAlignedRectangle(int min_x, int max_x, int min_y, int max_y)
-    : upper_left_corner_ {max_x, min_y}, lower_right_corner_ {min_x, max_y} {}
+AxesAlignedRectangle(int min_x, int max_x, int min_y, int max_y) :
+        upper_left_corner_ {max_x, min_y}, lower_right_corner_ {min_x, max_y} {}
 \end{c++code}
 
 This does essentially the same as the code above, and for now, let's just remember to habitually use the second version.
@@ -182,7 +177,10 @@ Great, we're almost at the end of this sub-chapter!
 All that remains is one minor piece of syntax that you will come across very often:
 A \introduce{}{Class}!
 
-Remember how we would often write \cppcode{struct NAME {private:...};}?
+Remember how we would often write \cppcode{struct NAME {
+private:
+    ...
+};}?
 Well, in \cpp, a \cppcode{class} is little more than a shortcut for this pattern:
 
 \begin{c++code}
@@ -190,7 +188,7 @@ class AxesAlignedRectangle {
     int upper_left_corner_;
     int lower_right_corner_;
 
-    public:
+public:
     // rest as before...
 };
 \end{c++code}
