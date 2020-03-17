@@ -167,7 +167,8 @@ almost all \cpp programmers would actually write the constructors in a different
 
 \begin{c++code}
 AxesAlignedRectangle(Point upper_left_corner, Point lower_right_corner) :
-        upper_left_corner_ {upper_left_corner}, lower_right_corner_ {lower_right_corner} {}
+        upper_left_corner_ {upper_left_corner}, lower_right_corner_ {
+                                                    lower_right_corner} {}
 
 AxesAlignedRectangle(int min_x, int max_x, int min_y, int max_y) :
         upper_left_corner_ {max_x, min_y}, lower_right_corner_ {min_x, max_y} {}
