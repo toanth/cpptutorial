@@ -92,7 +92,7 @@ it can only access them through the \cppcode{public} member function.
 Remember that \cppcode{get_top_left_corner} only returns a copy (because there is no \cppcode{&} after the return type)
 of the corner, so it really is impossible for anyone outside of the \cppcode{struct} to change it
 except by calling the member functions we provided:
-We can choose how much \cppcode{control} we want to give the user of our \cppcode{struct};
+We can choose how much \stress{control} we want to give the user of our \cppcode{struct};
 we could even have chosen not to provide methods that can change coordinates at all!
 
 Another really nice property of \cppcode{private} members is that we can change them easily
