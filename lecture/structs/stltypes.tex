@@ -274,11 +274,11 @@ Where's the best place to do that?\\
 and makes one random valid move.
 For this, a \cppcode{std::uniform_int_distribution} should come in handy.
 
-In the \cppcode{main} function, call a free-standing function \cppcode{play_game}
+In the \cppcode{main} function, call a free\footnote{non-member} function \cppcode{play_game}
 that takes an (empty) \cppcode{Board} and an \cppcode{Opponent}.
 As long as no one has won and there are still moves possible,
 this function should let the human player and their opponent take turns:
-First, call a free-standing function \cppcode{input_move} until the user has entered a valid move.
+First, call a free function \cppcode{input_move} until the user has entered a valid move.
 Then, execute that move and, if the game is not over, let the \cppcode{Opponent} make its move.
 Print the board every round before the human player makes their move and print an appropriate message when the game ends.
 \end{exerciseblock}
@@ -309,7 +309,7 @@ This means that a \cppcode{Move} is now completely specified by its row number $
 
 If you were careful in the previous task, you won't need to change any \cppcode{class} or \cppcode{struct}
 apart of \cppcode{Board} and \cppcode{Move}, not even \cppcode{Opponent}.
-The only free-standing function you'll need to change is the \cppcode{input_move} function.
+The only non-member function you'll need to change is the \cppcode{input_move} function.
 
 Even better, the additional improvements for \stress{Tic-Tac-Toe} should work for \stress{Connect Four} as well!
 \end{exerciseblock}
