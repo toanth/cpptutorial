@@ -14,7 +14,7 @@ What would the \cppcode{struct} definition look like?
 Well, every rectangle is a quadrangle, and every quadrangle is characterized by its four corners.
 Let's see how this might look:
 
-\begin{c++code}
+\ignoreLine{}\begin{c++code}
 struct Point {
     int x;
     int y;
@@ -27,7 +27,9 @@ struct Rectangle {
     Point bottom_left_corner;
     Point bottom_right_corner;
 
-    void set_top_left_corner(Point new_coordinates) { top_left_corner = new_coordinates; }
+    void set_top_left_corner(Point new_coordinates) {
+        top_left_corner = new_coordinates;
+    }
     // similar methods for the other three corners
 };
 \end{c++code}
