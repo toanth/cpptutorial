@@ -1,14 +1,14 @@
-\section{Helpful Types \cpp{}'s Standard Library}
+\section{\cppcode{std::vector} and some helpful functions}
 \label{sec:struct:stltypes}
 
-In this sub-chapter, we will learn about some types and functions defined in the \cpp standard and shipping with your compiler.
-This means that you can use them right away to accomplish what would otherwise be very tedious or impossible to do.
+In this sub-chapter, we will learn about more types and functions defined in the \cpp standard and shipping with your compiler.
+You can use them right away to accomplish what would otherwise be very tedious or impossible to do.
 
 You already know some very important \cppcode{class}es, such as \cppcode{std::cout}, \cppcode{std::cin} and \cppcode{std::string}.
 
 But now, we'll get know one equally important \cppcode{class}: \cppcode{std::vector}!
 
-\subsection{std::vector}
+\subsection{\cppcode{std::vector}}
 
 Very often, we need more than just a few variables, often we don't even know beforehand how many we are going to need.
 For this, we'll use \cppcode{std::vector}. Let's look at an example:
@@ -43,12 +43,24 @@ But \cppcode{std::vector} can actually do even more:
 The member function \cppcode{push_back} appends one element to the \cppcode{std::vector}
 and the member function \cppcode{pop_back} removes the last element:
 \begin{c++code}
-std::vector<int> vec {1, 1, 2, 3, 5, 7};
+std::vector<int> vec {0, 1, 2, 3, 5, 7};
 vec.pop_back();
 vec.push_back(8);
 vec.push_back(13);
+vec.at(0) = 1;
 \end{c++code}
 results in $1, 1, 2, 3, 5, 8, 13$, the beginning of the fibonacci sequence.
+
+By the way, the reason that you can change a value stored in a \cppcode{std::vector} so easily is that
+the \cppcode{at} method returns a reference.
+If it returned a value, code like \cppcode{vec.at(1) = 1;} would not work. (Why?)
+There's one caveat though:
+If you change a \cppcode{std::vector}'s size (by adding or removing elements),
+it \stress{may} need to move its elements around in memory.
+This makes references to elements of the \cppcode{std::vector} invalid, but your compiler will probably not warn you.
+So avoid creating references to elements of a \cppcode{std::vector} if you might add or remove elements
+from it while the reference is \afz{alive} (can be used).
+
 
 
 \begin{exerciseblock}{Sorting}
@@ -72,7 +84,7 @@ You can use this function to implement a function \cppcode{selection_sort} that 
 by finding the smallest element and swapping it with the element at index 0,
 finding the smallest list in the vector except for the element at index 0, swapping this with the element at index 1, and so on.
 This results in a simple, if inefficient, sorting
-algorithm\fottnote{In practice, you should use \cppcode{std::sort}. We'll learn about it soon}.
+algorithm\footnote{In practice, you should use \cppcode{std::sort}. We'll learn about it soon}.
 
 Last but not least, we want to print the content of our \cppcode{std::vector}.
 Write a function that prints all elements, separated by spaces, and then starts a new line.
@@ -84,3 +96,88 @@ by reversing the sorted \cppcode{std::vector}.
 Print both sorted \cppcode{std::vector}s.
 \end{exerciseblock}
 
+
+\subsection{random numbers}
+
+Computers are, by their very nature, meant to do calculations in a \introduce{}{determinism} way:
+Running the same program twice with the same input should always produce the same result.
+
+Sometimes, however, we want randomness.
+Good examples are games and simulations (to make them play out differently each time),
+cryptography (if it was deterministic, it would be \stress{really} easy to guess your secret keys)
+and many important algorithms (such as
+quicksort\footnote{many quicksort implementations in other languages do not use randomness.
+This makes them \stress{really} problematic if someone else can control what values you are trying to sort.}).
+
+First, we need to think about what we mean by \afz{randomness}.
+We repeatedly tossed a dice and it produced the following sequence:
+\todo{...}{toss dice}.
+Is this sequence random?
+
+Well, you certainly couldn't have predicted it, so in that sense, yes, it is.
+But imagine we wrote a \cpp program that outputs this exact sequence.
+The first time the user runs it, it does indeed fulfill everything we want.
+But as soon as they run the program a second time, they are going to catch on to our \afz{randomness}\dots
+
+Clearly, \afz{seeming} random (i.e. not containing any (obvious) patterns) is necessary, but not enough.
+We usually\footnote{there are exceptions, because sometimes we want our results to be reproducible} also want the values to be different each time we run the program.
+Also, we want our random values in a certain range (such as 1 to t for dice rolls) and \stress{distributed} according to some
+mathematical probability distribution, usually the uniform distribution, where each value is equally likely.
+Let's see how we can accomplish this in \cpp:
+
+\begin{c++code}
+#include <random>
+#include <iostream>
+
+int main() {
+    std::random_device rd {};
+    std::mt19937 mt{rd()};
+    std::uniform_int_distribution<int> distribution {1, 6};
+    int rounds {10};
+    while (rounds > 0) {
+        rounds = rounds - 1;
+        std::cout << distribution(mt) << std::endl;
+    }
+    return 0;
+}
+\end{c++code}
+
+If this seems confusing, don't worry; it's actually really neat.
+
+First, we include \cppcode{random}.
+
+Then, we create a \cppcode{std::random_device}.
+This is responsible for creating actually random \cppcode{int}s,
+i.e. it is the one source of non-deterministic behaviour:
+Everything else is just some code that you could have written yourself to do some calculations on \cppcode{int}s.
+But this object will actually\footnote{hopefully. The standard doesn't quite enforce it.} create truly random numbers;
+they will be different each time you run your program.
+
+The next step is create a fast \cppcode{random engine}.
+It takes a random number from our \cppcode{random_device} and uses that to construct a sequence of numbers
+that \stress{appears} random, even though it actually isn't:
+If you know the number returned from the \cppcode{random_device}, you can already calculate the entire infinite sequence
+of numbers produced by the \cppcode{random engine}.
+We use this engine because it is \stress{really} fast (much faster than the \cppcode{random_device}) and quite good,
+but don't use it for cryptography!
+
+The last step is to turn our random \cppcode{int}s into valid dice rolls,
+which means constructing a uniform distribution of the integers between 1 and 6, inclusive.
+If we had wanted to print \cppcode{double}s between 0 and 1 instead, we would only have needed to change this line to\\
+\cppcode{std::uniform_real_distribution<double> distribution {0.0, 1.0};}
+
+After all this is done, we can print ten results from our dice rolls by giving the \cppcode{distribution} object
+our \cppcode{random engine} to create the next \cppcode{int} between 1 and 6.
+
+If you wonder how we can call objects as if they were functions, don't worry;
+we'll cover that in the next chapter!
+
+\begin{exerciseblock}{Better Tic-Tac-Toe}
+Now, let's combine everything we learned so far to create great games!
+We'll start with Tic-Tac-Toe, but there are many other games out there.
+Be creative and come up with your own console-based game to implement after this one!
+
+We'll now play against an actual opponent, albeit one that makes random moves.
+\todo{enum class}{Where to explain that?}
+
+\end{exerciseblock}
