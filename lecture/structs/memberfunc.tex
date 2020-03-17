@@ -50,7 +50,7 @@ So far, so good.
 We can use \cppcode{Circle} members inside our member functions, and the reason for this is that internally,
 the \cpp compiler adds another parameter to every member function: The object on which it is called (the part before the dot)!
 
-Does this mean that we can write our member functions as \afz{normal}, i.e. \stress{free standing} functions?
+Does this mean that we can write our member functions as \afz{normal}, i.e. \stress{free} functions?
 
 \begin{c++code}
 struct Point {
@@ -78,7 +78,7 @@ bool set_radius(Circle the_circle, int new_radius) {
 \end{c++code}
 
 As you can see, this is essentially the same code as before, but because \cppcode{area} and \cppcode{set_radius}
-are now free standing functions instead of member functions,
+are now free functions instead of member functions,
 they explicitly take a \cppcode{Circle} parameter we called \cppcode{the_circle}.
 
 If we want to call them, we can no longer use the dot (because they are no longer members of \cppcode{Circle}), so our \cppcode{main} function would look like this:
@@ -95,7 +95,7 @@ int main() {
 
 Some syntactic differences, but essentially the same, right?\\
 \dots\\
-There is one important problem in our implementation of \cppcode{set_radius} as a free standing function:
+There is one important problem in our implementation of \cppcode{set_radius} as a free function:
 The radius of \cppcode{bigger_circle} is actually still 1, so it isn't bigger than \cppcode{unit_circle} at all,
 and our program returns 1 instead of 0!\\
 What's going on?
