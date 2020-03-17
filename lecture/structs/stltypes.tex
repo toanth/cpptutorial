@@ -97,7 +97,7 @@ Print both sorted \cppcode{std::vector}s.
 \end{exerciseblock}
 
 
-\subsection{More about \cppcode{std::vector}}
+\subsection{More about \cppcode{std::vector} and \cppcode{std::string}}
 
 Sometimes, we already know the size and maybe even content of our vector beforehand,
 but it's so huge that we can't comfortably specify all elements when declaring the \cppcode{std::vector}.
@@ -116,6 +116,25 @@ sets all 1000 elements to 1.
 
 For an already existing \cppcode{std::vector}, we can do the same by calling the \cppcode{resize} method,
 which also takes the (new) size as first argument and the value as an optional second argument.
+
+Now some \stress{good news, everyone}: Everything we have said about \cppcode{std::vector}
+is actually also true for \cppcode{std::string}!
+Additionally, we'll learn two new methods of \cppcode{std::string}:
+
+\cppcode{find} is a method that takes another \cppcode{std::string s} and an optional starting index \cppcode{i}
+(which defaults to zero) and returns the index of the first occurrence of \cppcode{s} not before \cppcode{i}:
+\cppcode{"Hello world"s.find("world"s);}\footnote{be careful to write the \cppcode{s}} returns 6, and
+\cppcode{"Hello world"s.find("l"s, 4);} returns 9.
+If there's no such \cppcode{std::string} contained in the string, -1 is returned (which is \stress{not} a valid index!).
+
+The second interesting method is \cppcode{replace}, which takes an index and a length to specify the part that is going to go,
+and a \cppcode{std::string} that will get inserted instead:
+\begin{c++code}
+auto str {"I have a bad feeling about this"s};
+str.replace(str.find("bad"s), 3, "good"s);
+\end{c++code}
+This results in a \cppcode{std::string} expressing what we think about your future \cpp career.
+Be careful though that calling this function repeatedly with long \cppcode{std::string}s might be a bit slower.
 
 So far, we've mainly used \cppcode{std::vector}s of \cppcode{int}s, but actually, we can put nearly anything in there
 except for references (which makes sense because conceptually, they aren't values but only names for already existing values).
@@ -148,7 +167,7 @@ When we create our \cppcode{std::vector} of \cppcode{std::vector}s, we give it a
 and each of the 10 elements is another \cppcode{std::vector} with 20 elements.
 
 Then, we iterate over all elements of our \cppcode{std::vector} and assign \cppcode{i *j} to the element
-in the ith row and jth column.
+in the \cppcode{i}th row and \cppcode{j}th column.
 We print this element and then print \cppcode{\t}, which is the character your computer uses \todo{}{}
 when you press the \afz{tab} key on your keyboard.
 
