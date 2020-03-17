@@ -256,12 +256,12 @@ Of course, it is also going to need \cppcode{public} methods:
     if and only if the field at this coordinates is indeed empty.
     \item You should write a function \cppcode{move_valid} that return whether a \cppcode{Move} could be executed
     by testing if it references a \cppcode{valid_position} and if the field \cppcode{is_empty}.
-    \item Even cooler is to have function \cppcode{valid_moves}
+    \item It's really handy to have a function \cppcode{valid_moves}
     that returns a \cppcode{std::vector} of all possible valid \cppcode{Move}s.
     \item Write another method \cppcode{change_state} that takes a \cppcode{Move}
-    and changes the state if the move is valid.
-    \item Write one function \cppcode{} that returns \cppcode{true} exactly if there are any non-empty fields left.
-    \item Another function, \cppcode{game_won} tests if a \cppcode{Move} is valid and would win the game
+    and changes the state of the specified field if the move is valid.
+    \item Write one function \cppcode{game_drawed} that returns \cppcode{true} exactly if there is no non-empty field left.
+    \item Another function, \cppcode{game_won}, tests if a \cppcode{Move} is valid and would win the game
     by creating three same non-empty states in a row, column or diagonal.
     This function assumes the move has not yet been played and it doesn't change the \cppcode{Board}.
     \item We will also need to \cppcode{print} the board.
@@ -269,18 +269,18 @@ Of course, it is also going to need \cppcode{public} methods:
 
 Write another \cppcode{class}, called \cppcode{Opponent}, that has a \cppcode{std::mt19937} as a member variable.
 Remember that the random engine (i.e. \cppcode{std::mt19937}) must be seeded with a random value.
-Where's the best place to do that?
+Where's the best place to do that?\\
 \cppcode{Opponent} should have a method \cppcode{make_move} that takes a reference to the \cppcode{Board}
 and makes one random valid move.
 For this, a \cppcode{std::uniform_int_distribution} should come in handy.
 
 In the \cppcode{main} function, call a free-standing function \cppcode{play_game}
-that takes an (empty) \cppcode{Board} and an \cppcode{Oponent}.
+that takes an (empty) \cppcode{Board} and an \cppcode{Opponent}.
 As long as no one has won and there are still moves possible,
 this function should let the human player and their opponent take turns:
 First, call a free-standing function \cppcode{input_move} until the user has entered a valid move.
-Then, execute that move and let the \cppcode{Opponent} make its move.
-Print the board every round before the human player makes their move and print an appropriate message if the game ends.
+Then, execute that move and, if the game is not over, let the \cppcode{Opponent} make its move.
+Print the board every round before the human player makes their move and print an appropriate message when the game ends.
 \end{exerciseblock}
 
 There are many possible improvements to our new game, some of which we have also implemented in our solution:
