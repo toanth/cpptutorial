@@ -11,7 +11,7 @@ int main() {
     // initialise the variables with a value,
     // because they are accessed before actual initialization
     auto first_operand {0};
-    // make sure to use std::string instead of auto here. The reason follows later.
+
     auto operation {""s}; // use empty string as default value
     auto second_operand {0.0};
 
