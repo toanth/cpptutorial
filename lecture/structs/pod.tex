@@ -16,7 +16,7 @@ struct Point {
 };
 
 int main() {
-    Point p {0, 0};
+    auto p {Point {0, 0}};
     p.x = 1;
     std::cout << "p is ("s << p.x << ","s << p.y << ")"s << std::endl;
     return 0;
