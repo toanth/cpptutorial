@@ -16,6 +16,7 @@ struct Point {
 };
 
 int main() {
+    // equivalent: Point p {0, 0};
     auto p {Point {0, 0}};
     p.x = 1;
     std::cout << "p is ("s << p.x << ","s << p.y << ")"s << std::endl;
@@ -25,14 +26,18 @@ int main() {
 
 The \cppcode{struct} keyword introduces a new type called \cppcode{Point}.
 This type has two \introducepl{}{member-variable}, that is, it \stress{consists} of two \cppcode{int}s called \cppcode{x} and \cppcode{y}.
-We can create new variables of type \cppcode{Point} like any other type;
-inside the curly braces used to initialize our new \cppcode{Point} variable we write the values of its members.
+We can't use \cppcode{auto} here because the compiler cannot possibly know what the actual types of \cppcode{x} and \cppcode{y} are:
+We are only creating a \afz{blueprint} for variables of the new \cppcode{Point} type,
+not an actual variable that we could initialize with a value (which would allow the compiler to figure out the type).
+
+After we have declared our new type \cppcode{Point}, we can create new variables with this type the same way we always do;
+inside the curly braces used to initialize our new \cppcode{Point} variable we write the values of its member variables.
 To \stress{access} its \stress{members}, we can write the \stress{name} of the \cppcode{Point} variable (here: \cppcode{p}),
 followed by a dot (\cppcode{.}), followed by the member name (here: \cppcode{x} or \cppcode{y}).
 
 Of course, there is nothing special about the types we create this way:
 Just like the types you know, we can use them as function parameters and return types,
-and we can also use them as members of other \cppcode{structs}:
+and we can also use them as members of other \cppcode{struct}s:
 
 \begin{c++code}
 struct Line {
