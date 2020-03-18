@@ -272,11 +272,11 @@ Of course, it is also going to need \cppcode{public} methods:
 \begin{itemize}
     \item We'd later regret it if we didn't write two methods \cppcode{width} and \cppcode{height} that
     both \cppcode{return 3;}, the \cppcode{Board}'s width and height\footnote{Who would have thought?}.
-    \item Write a method \cppcode{valid_position} that returns (as a \cppcode{bool}) whether a given \cppcode{Position}
+    \item Write a method \cppcode{is_valid_position} that returns (as a \cppcode{bool}) whether a given \cppcode{Position}
     is within the board.
     \item Write a member function \cppcode{is_empty} that takes one valid \cppcode{Position} and returns \cppcode{true}
     if and only if the field at this coordinates is indeed empty.
-    \item You should write a function \cppcode{move_valid} that return whether a \cppcode{Move} could be executed
+    \item You should write a function \cppcode{is_move_valid} that return whether a \cppcode{Move} could be executed
     by testing if it references a \cppcode{valid_position} and if the field \cppcode{is_empty}.
     \item It's really handy to have a function \cppcode{valid_moves}
     that returns a \cppcode{std::vector} of all possible valid \cppcode{Move}s.
