@@ -117,6 +117,9 @@ sets all 1000 elements to 1.
 For an already existing \cppcode{std::vector}, we can do the same by calling the \cppcode{resize} method,
 which also takes the (new) size as first argument and the value as an optional second argument.
 
+If you want to know if a given \cppcode{std::vector} \cppcode{v} is empty, you could write \cppcode{v.size() == 0},
+but it's easier to just use the method \cppcode{empty}: \cppcode{v.empty()}.
+
 Now some \stress{good news, everyone}: Everything we have said about \cppcode{std::vector}
 is actually also true for \cppcode{std::string}!
 Additionally, we'll learn two new methods of \cppcode{std::string}:
@@ -231,7 +234,7 @@ But this object will actually\footnote{hopefully. The standard doesn't quite enf
 they will be different each time you run your program.
 
 The next step is to create a fast \stress{random engine}.
-It takes a random number from our \cppcode{random_device}, called the \stress{seed},
+It takes a random number\footnote{not an \cppcode{int}, though} from our \cppcode{random_device}, called the \stress{seed},
 and uses that to construct an infinite sequence of numbers
 that \stress{appears} random, even though it actually isn't:
 If you know the number returned from the \cppcode{random_device}, you can already calculate the entire infinite sequence
@@ -270,8 +273,7 @@ Now, we can see that our board can easily be represented as a \cppcode{class}
 that has a \cppcode{private} 2-dimensional \cppcode{std::vector} of \cppcode{FieldState}s as member variable.
 Of course, it is also going to need \cppcode{public} methods:
 \begin{itemize}
-    \item We'd later regret it if we didn't write two methods \cppcode{width} and \cppcode{height} that
-    both \cppcode{return 3;}, the \cppcode{Board}'s width and height\footnote{Who would have thought?}.
+    \item We'll profit from having a method \cppcode{sidelength} that returns 3, the width and height of the board.
     \item Write a method \cppcode{is_valid_position} that returns (as a \cppcode{bool}) whether a given \cppcode{Position}
     is within the board.
     \item Write a member function \cppcode{is_empty} that takes one valid \cppcode{Position} and returns \cppcode{true}
@@ -283,7 +285,7 @@ Of course, it is also going to need \cppcode{public} methods:
     \item Write another method \cppcode{change_state} that takes a \cppcode{Move}
     and changes the state of the specified field if the move is valid.
     \item Write one function \cppcode{game_drawed} that returns \cppcode{true} exactly if there is no non-empty field left.
-    \item Another function, \cppcode{game_won}, tests if a \cppcode{Move} is valid and would win the game
+    \item Another function, \cppcode{game_won_after}, tests if a \cppcode{Move} is valid and would win the game
     by creating three same non-empty states in a row, column or diagonal.
     This function assumes the move has not yet been played and it doesn't change the \cppcode{Board}.
     \item We will also need to \cppcode{print} the board.
@@ -292,8 +294,8 @@ Of course, it is also going to need \cppcode{public} methods:
 Write another \cppcode{class}, called \cppcode{Opponent}, that has a \cppcode{std::mt19937} as a member variable.
 Remember that the random engine (i.e. \cppcode{std::mt19937}) must be seeded with a random value.
 Where's the best place to do that?\\
-\cppcode{Opponent} should have a method \cppcode{make_move} that takes a reference to the \cppcode{Board}
-and makes one random valid move.
+\cppcode{Opponent} should have a method \cppcode{next_move} that takes a reference to the \cppcode{Board}
+and returns one random valid move.
 For this, a \cppcode{std::uniform_int_distribution} should come in handy.
 
 In the \cppcode{main} function, call a free\footnote{non-member} function \cppcode{play_game}
@@ -303,6 +305,8 @@ this function should let the human player and their opponent take turns:
 First, call a free function \cppcode{input_move} until the user has entered a valid move.
 Then, execute that move and, if the game is not over, let the \cppcode{Opponent} make its move.
 Print the board every round before the human player makes their move and print an appropriate message when the game ends.
+
+Feel free to add more functions if they help you in your task.
 \end{exerciseblock}
 
 There are many possible improvements to our new game, some of which we have also implemented in our solution:
@@ -311,6 +315,8 @@ There are many possible improvements to our new game, some of which we have also
 One simple improvement would be to let the player choose if they want to be the first or second to move.
 Hint: You don't need to change anything in the \cppcode{play_game} function for this!
 
+Maybe you think the usual \cppcode{Tic-Tac-Toe} is boring, so what about the same game on a board with a different size?
+
 Another great idea is to make the opponent more challenging:
 Instead of making a purely random move, you could check if any move would win the game and do so in that case.
 Even better, you could try not to make any move after which the human player could win, unless you have to.
@@ -318,6 +324,14 @@ For this, you'll need to act \stress{as if} you had already made the move in que
 which would result in a new and slightly different \cppcode{Board}.
 
 You could create different methods for different \cppcode{Opponent}s and let the user choose against which they are playing.
+
+If you are already quite experienced, it might be interesting to implement an \cppcode{Opponent} that never looses:
+Consider all possible moves and make one with the best possible outcome in the current position.
+The outcome of a move is the worst possible outcome of the adversary's move in the new position,
+which in turn is the best possible outcome of your moves in that position, etc.
+This recursion ends if a move actually means the game is lost, won, or a draw.
+Be careful though that this approach can be \stress{very} expensive to compute, so
+don't use it on larger boards.
 \end{additionalexerciseblock}
 
 \begin{exerciseblock}{\stress{Connect Four}}
