@@ -141,9 +141,9 @@ public:
             while (j < sidelength()) {
                 auto current_state {field_at(Position {i, j})};
                 if (current_state == FieldState::X) {
-                    std::cout << "x"s;
+                    std::cout << "X"s;
                 } else if (current_state == FieldState::O) {
-                    std::cout << "o"s;
+                    std::cout << "O"s;
                 } else {
                     std::cout << "*"s;
                 }
@@ -233,6 +233,9 @@ public:
         auto winning_moves {std::vector<Move> {}};
         auto drawing_moves {std::vector<Move> {}};
         while (i < moves.size()) {
+            if (board.game_won_after(moves.at(i))) {
+                return moves.at(i);
+            }
             auto new_board {board};
             new_board.change_state(moves.at(i));
             auto result_after_move {eval_min(new_board)};
@@ -409,7 +412,6 @@ int input_board_side_length(int max_value) {
     while (true) {
         std::cout << "Enter the side length of the board: (the side length "s;
         std::cout << "should not be greater than "s << max_value << ")"s << std::endl;
-        std::cout << std::endl;
         std::cin >> input;
         if (input <= 1 || input > max_value) {
             std::cout << "That's not a good side length. Try again!"s << std::endl;
