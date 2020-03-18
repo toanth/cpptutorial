@@ -1,4 +1,4 @@
-\section{\cppcode{std::vector} and some helpful functions}
+\section{\cppcode{std::vector} and other helpful types}
 \label{sec:struct:stltypes}
 
 In this sub-chapter, we will learn about more types and functions defined in the \cpp standard and shipping with your compiler.
@@ -78,7 +78,7 @@ When reversing the \cppcode{std::vector}, think about when to stop swapping elem
 Also, write a function that returns the \stress{index} (i.e. position) of the smallest element of a \cppcode{vector},
 if we don't consider the first \cppcode{i} elements, where \cppcode{i} is another parameter of the function.
 That is, given a \cppcode{std::vector v} and an \cppcode{int i}, return an \cppcode{int} \cppcode{j}
-such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with \cppcode{i <= k &&k < v.size()}.
+such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with \cppcode{i <= k && k < v.size()}.
 
 You can use this function to implement a function \cppcode{selection_sort} that sorts the \cppcode{std::vector}
 by finding the smallest element and swapping it with the element at index 0,
@@ -180,10 +180,11 @@ Running the same program twice with the same input should always produce the sam
 
 Sometimes, however, we want randomness.
 Good examples are games and simulations (to make them play out differently each time),
-cryptography (if it was deterministic, it would be \stress{really} easy to guess your secret keys)
+cryptography (if encryption was deterministic, it would be \stress{really} easy to guess your secrets:
+The same text would always be encrypted to the same result)
 and many important algorithms (such as
 quicksort\footnote{many quicksort implementations in other languages do not use randomness.
-This makes them \stress{really} problematic if someone else can control what values you are trying to sort.}).
+This makes them quite problematic if someone else can control what values you are trying to sort.}).
 
 First, we need to think about what we mean by \afz{randomness}.
 We repeatedly tossed a dice and it produced the following sequence:
@@ -192,7 +193,7 @@ Is this sequence random?
 
 Well, you certainly couldn't have predicted it, so in that sense, yes, it is.
 But imagine we wrote a \cpp program that outputs this exact sequence.
-The first time the user runs it, it does indeed fulfill everything we want.
+The first time the user runs it, it does indeed fulfill everything we want, except that we can only ask for so many random numbers.
 But as soon as they run the program a second time, they are going to catch on to our \afz{randomness}\dots
 
 Clearly, \afz{seeming} random (i.e. not containing any (obvious) patterns) is necessary, but not enough.
@@ -229,16 +230,16 @@ Everything else is just some code that you could have written yourself to do som
 But this object will actually\footnote{hopefully. The standard doesn't quite enforce it.} create truly random numbers;
 they will be different each time you run your program.
 
-The next step is create a fast \cppcode{random engine}.
+The next step is to create a fast \stress{random engine}.
 It takes a random number from our \cppcode{random_device}, called the \stress{seed},
-and uses that to construct a sequence of numbers
+and uses that to construct an infinite sequence of numbers
 that \stress{appears} random, even though it actually isn't:
 If you know the number returned from the \cppcode{random_device}, you can already calculate the entire infinite sequence
 of numbers produced by the \cppcode{random engine}.
 We use this engine because it is \stress{really} fast (much faster than the \cppcode{random_device}) and quite good,
 but don't use it for cryptography!
-Don't worry about it's cryptic name, it's not important for our purposes
-(but you can read about it on wikipedia by searching for \afz{Mersenne Twister} if you like).
+Don't worry about it's cryptic name either, it's not important for our purposes
+(but you can read about it on wikipedia by searching for \afz{Mersenne Twister} if you are mathematically inclined).
 
 The last step is to turn our random \cppcode{int}s into valid dice rolls,
 which means constructing a uniform distribution of the integers between 1 and 6, inclusive.
@@ -253,8 +254,8 @@ we'll cover that in the next chapter!
 
 Now, let's combine everything we've learned so far to create great games!
 
-\begin{exerciseblock}{Better Tic-Tac-Toe}
-We'll start with Tic-Tac-Toe, but there are many other games out there,
+\begin{exerciseblock}{Better \stress{Tic-Tac-Toe}}
+We'll start with \stress{Tic-Tac-Toe}, but there are many other games out there,
 so be creative and come up with your own console-based game to implement after this one!
 
 We'll now play against an actual opponent, albeit one that makes random moves.
@@ -266,11 +267,11 @@ A \cppcode{Move} is characterized by a \cppcode{Position} and a \cppcode{FieldSt
 should also be a \cppcode{struct}.
 
 Now, we can see that our board can easily be represented as a \cppcode{class}
-that has a \cppcode{private} 2 dimensional \cppcode{std::vector} of \cppcode{FieldState}s as member variable.
+that has a \cppcode{private} 2-dimensional \cppcode{std::vector} of \cppcode{FieldState}s as member variable.
 Of course, it is also going to need \cppcode{public} methods:
 \begin{itemize}
     \item We'd later regret it if we didn't write two methods \cppcode{width} and \cppcode{height} that
-    both \cppcode{return 3;}, the \cppcode{Board}'s width and height.
+    both \cppcode{return 3;}, the \cppcode{Board}'s width and height\footnote{Who would have thought?}.
     \item Write a method \cppcode{valid_position} that returns (as a \cppcode{bool}) whether a given \cppcode{Position}
     is within the board.
     \item Write a member function \cppcode{is_empty} that takes one valid \cppcode{Position} and returns \cppcode{true}
@@ -306,7 +307,7 @@ Print the board every round before the human player makes their move and print a
 
 There are many possible improvements to our new game, some of which we have also implemented in our solution:
 
-\begin{additionalexerciseblock}{Even better Tic-Tac-Toe!}
+\begin{additionalexerciseblock}{Even better \stress{Tic-Tac-Toe}!}
 One simple improvement would be to let the player choose if they want to be the first or second to move.
 Hint: You don't need to change anything in the \cppcode{play_game} function for this!
 
@@ -316,20 +317,20 @@ Even better, you could try not to make any move after which the human player cou
 For this, you'll need to act \stress{as if} you had already made the move in question,
 which would result in a new and slightly different \cppcode{Board}.
 
-You could create different \cppcode{class}es for different \cppcode{Opponent}s and let the user choose against which they are playing.
+You could create different methods for different \cppcode{Opponent}s and let the user choose against which they are playing.
 \end{additionalexerciseblock}
 
-\begin{exerciseblock}{Connect Four}
+\begin{exerciseblock}{\stress{Connect Four}}
 Your next task is to program the game of \stress{Connect Four}.
-Luckily, we can reuse large parts of our Tic-Tac-Toe program!
-The rules are somewhat similar to Tic-Tac-Toe played on a \cppcode{Board} with six times seven fields
-where 4 same \cppcode{FieldState}s in a row are needed to win.
+Luckily, we can reuse large parts of our \stress{Tic-Tac-Toe} program!
+The rules are somewhat similar to \stress{Tic-Tac-Toe} played on a \cppcode{Board} with six times seven fields
+where $4$ same \cppcode{FieldState}s in a row, column or diagonal are needed to win.
 The main difference is that it is only ever possibly to change the state of the lowest\footnote{i.e. highest index} empty field
 in each of the seven columns.
 This means that a \cppcode{Move} is now completely specified by its row number $0 \leq i < 7$.
 
 If you were careful in the previous task, you won't need to change any \cppcode{class} or \cppcode{struct}
-apart of \cppcode{Board} and \cppcode{Move}, not even \cppcode{Opponent}.
+apart from \cppcode{Board} and \cppcode{Move}, not even \cppcode{Opponent}.
 The only non-member function you'll need to change is the \cppcode{input_move} function.
 
 Even better, the additional improvements for \stress{Tic-Tac-Toe} should work for \stress{Connect Four} as well!

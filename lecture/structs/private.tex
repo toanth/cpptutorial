@@ -218,7 +218,8 @@ means that it is occupied.
 
 Create a \cppcode{public} method called \cppcode{make_move} that takes two \cppcode{int}s as input:
 The x and y coordinate of a field.
-If the coordinates are outside of the board or the given field is not empty, return \cppcode{false}.
+If the coordinates are outside of the board\footnote{less than zero or greater than 2}
+or the given field is not empty, return \cppcode{false}.
 Else, set the given field to \cppcode{true} and return \cppcode{true}.
 
 Additionally, create another \cppcode{public} method called \cppcode{is_over} that returns \cppcode{true}
@@ -236,5 +237,5 @@ When the game ends, print the board again, together with a message congratulatin
 achieving victory in this incredibly hard game.
 
 
-We will revisit our Tic-Tac-Toe game after the next sub-chapter and upgrade it to an actually enjoyable experience.
+We will revisit our \stress{Tic-Tac-Toe} game after the next sub-chapter and upgrade it to an actually enjoyable experience.
 \end{exerciseblock}
