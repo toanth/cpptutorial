@@ -244,11 +244,12 @@ public:
             i = i + 1;
         }
         if (!winning_moves.empty()) {
+            std::cout << "Computer: You cannot avoid loosing! Better resign now."s << std::endl;
             return make_random_move(board, winning_moves);
         } else if (!drawing_moves.empty()) {
             return make_random_move(board, drawing_moves);
         } else {
-            std::cout << "I cannot possibly win!"s << std::endl;
+            std::cout << "Computer: I cannot avoid loosing! This game is unfair."s << std::endl;
             return make_random_move(board, moves);
         }
     }
@@ -372,7 +373,7 @@ void play_game(Board board, Opponent opponent, FieldState human_symbol) {
             return;
         }
         move = opponent.next_move(board);
-        std::cout << "Your opponent plays ("s << move.pos.row + 1  << ","s
+        std::cout << "Computer: I play ("s << move.pos.row + 1  << ","s
             << move.pos.column + 1 << ")"s << std::endl;
         if (board.game_won_after(move)) {
             board.change_state(move);
@@ -390,15 +391,15 @@ Difficulty set_difficulty(int value) {
     std::cout << "Setting the difficulty to "s;
     if (value == 2) {
         difficulty = Difficulty::MEDIUM;
-        std::cout << "medium"s << std::endl;
+        std::cout << "MEDIUM"s << std::endl;
     } else if (value == 3) {
         difficulty = Difficulty::HARD;
-        std::cout << "hard"s << std::endl;
+        std::cout << "HARD"s << std::endl;
     } else if (value >= 4) {
         difficulty = Difficulty::INVINCIBLE;
-        std::cout << "invincible!"s << std::endl;
+        std::cout << " I N V I N C I B L E !"s << std::endl;
     } else {
-        std::cout << "easy? You should try something harder!"s << std::endl;
+        std::cout << "EASY? You should try something harder!"s << std::endl;
     }
     return difficulty;
 }
@@ -445,9 +446,9 @@ Settings change_settings() {
     if (new_settings.difficulty == Difficulty::INVINCIBLE) {
         std::cout << "The invincible opponent will take too long on a large board, "s;
         std::cout << "so you can only enter small side lengths." << std::endl;
-        new_settings.board_side_length = input_board_side_length(4);
+        new_settings.board_side_length = input_board_side_length(3);
     } else {
-        new_settings.board_side_length = input_board_side_length(100);
+        new_settings.board_side_length = input_board_side_length(9);
     }
     return new_settings;
 }
@@ -455,7 +456,7 @@ Settings change_settings() {
 int main() {
     auto settings {Settings {Difficulty::MEDIUM, true, FieldState::X, 3}};
     auto input {0};
-    std::cout << "Please enter the difficulty level (between 1 and 4) or another value "
+    std::cout << "Please enter the difficulty level (between 1 and 4) or another value "s
         << "to go to all settings:"s << std::endl;
     std::cin >> input;
     if (input < 1 || input > 4) {
