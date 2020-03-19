@@ -120,9 +120,9 @@ which also takes the (new) size as first argument and the value as an optional s
 If you want to know if a given \cppcode{std::vector} \cppcode{v} is empty, you could write \cppcode{v.size() == 0},
 but it's easier to just use the method \cppcode{empty}: \cppcode{v.empty()}.
 
-Now some \stress{good news, everyone}: Everything we have said about \cppcode{std::vector}
+Now some \stress{good news}: Everything we have said about \cppcode{std::vector}
 is actually also true for \cppcode{std::string}!
-Additionally, we'll learn two new methods of \cppcode{std::string}:
+Additionally, we'll learn two new methods of \cppcode{std::string} and one important free function:
 
 \cppcode{find} is a method that takes another \cppcode{std::string s} and an optional starting index \cppcode{i}
 (which defaults to zero) and returns the index of the first occurrence of \cppcode{s} not before \cppcode{i}:
@@ -140,10 +140,24 @@ str.replace(str.find("bad"s), 3, "good"s);
 This results in a \cppcode{std::string} expressing what we think about your future \cpp career.
 Be careful though that calling this function repeatedly with long \cppcode{std::string}s might be a bit slower.
 
+The overloaded free function \cppcode{std::to_string} takes an \cppcode{int} or \cppcode{double}
+and turns it into a \cppcode{std::string}: \cppcode{std::to_string(42)} returns \cppcode{"42"s}.
+
+A \cppcode{std::string} consists of \cppcode{char}acters; you can specify a character by using single quotes:
+\cppcode{"Hallo"s.at(1) = 'e'} results in \cppcode{"Hello"s}.
+We can use \cppcode{+} to \stress{concatenate} two \cppcode{std::string}s, i.e. to join them together:
+\begin{c++code}
+auto hello {"Hell"s};
+hell.push_back('o');
+std::cout << hello + " "s + "world"s << std::endl;
+\end{c++code}
+
+Now, we're ready to learn more about \cppcode{std::vector}:
 So far, we've mainly used \cppcode{std::vector}s of \cppcode{int}s, but actually, we can put nearly anything in there
 except for references (which makes sense because conceptually, they aren't values but only names for already existing values).
 
-We can even put another \cppcode{std::vector} in a \cppcode{std::vector} and thereby create a 2 dimensional \cppcode{std::vector}:
+We can even put another \cppcode{std::vector} in a \cppcode{std::vector}
+and thereby create a 2-dimensional \cppcode{std::vector}:
 
 \begin{c++code}
 #include <vector>
@@ -158,7 +172,7 @@ int main() {
         auto j {0};
         while (j < vector2D.at(i).size()) {
             vector2D.at(i).at(j) = i * j;
-            std::cout << vector2D.at(i).at(j) << "\t"s;
+            std::cout << vector2D.at(i).at(j) << '\t's;
             j = j + 1;
         }
         std::cout << std::endl;

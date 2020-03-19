@@ -21,6 +21,10 @@ FieldState other_player(FieldState a_player) {
 struct Position {
     int row;
     int column;
+
+    std::string to_string() {
+        return "("s + std::to_string(row + 1) + ", "s + std::to_string(column + 1) + ")"s;
+    }
 };
 
 
@@ -376,8 +380,7 @@ void play_game(Board board, Opponent opponent, FieldState human_symbol) {
             return;
         }
         move = opponent.next_move(board);
-        std::cout << "Computer: I play ("s << move.pos.row + 1  << ","s
-            << move.pos.column + 1 << ")"s << std::endl;
+        std::cout << "Computer: I play "s << move.pos.to_string() << std::endl;
         if (board.game_won_after(move)) {
             board.change_state(move);
             print_message(board, "Y O U   L O S T"s);
@@ -452,6 +455,7 @@ Settings change_settings() {
     } else {
         new_settings.board_side_length = input_board_side_length(9);
     }
+    std::cout << std::endl << std::endl;
     return new_settings;
 }
 
@@ -469,7 +473,9 @@ int main() {
     auto board {Board {settings.board_side_length}};
     auto computer {Opponent {settings.difficulty, other_player(settings.human_symbol)}};
     if (!settings.human_start) {
-        board.change_state(computer.next_move(board));
+        auto first_move {computer.next_move(board)};
+        std::cout << "Computer: My first move is " << first_move.pos.to_string() << std::endl;
+        board.change_state(first_move);
     }
     play_game(board, computer, settings.human_symbol);
 }
