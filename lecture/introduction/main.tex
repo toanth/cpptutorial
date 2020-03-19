@@ -5,7 +5,7 @@
 
 In this introductory chapter,
 you will learn to set up your working environment and write your first \cpp-program, which \dots\\
-prints\footnote{to the screen. No printer involved.} \texttt{Hello World!}.\\
+prints\footnote{to the screen. No printer involved.} \cppoutput{Hello World!}.\\
 Even if you don't find that too exciting, just read on:
 At the end of the chapter you will have created your own simple calculator.
 
@@ -16,16 +16,16 @@ At the end of the chapter you will have created your own simple calculator.
 
 The first step will be to install all required tools,
 namely a compiler and a text editor.
-The compiler is a tool that takes your program as input
+The compiler is a tool that takes your program code as input
 and turns it into something your computer can actually execute
 while the text editor allows you to write a program in the first place.
-This will be shown with the authors' preferences, and we use
-Vim\footnote{\url{http://www.vim.org/}}
+One popular text editor is Vim\footnote{\url{http://www.vim.org/}}
 because it is better than Emacs%
 \footnote{\url{https://www.gnu.org/s/emacs}}%
 \footnote{\url{http://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim}}%
 \dots
-Feel free to use any other IDE or text editor though,
+Feel free to use any other text editor or
+IDE\footnote{Integrated Development Environment, a text editor and compiler in one} though,
 especially if you are new to programming.
 In this case: Don't use \textit{Word}.
 If you are on Windows, consider switching to Linux\footnote{
@@ -33,7 +33,10 @@ There are good tutorials online, but this is out of scope here. This tutorial is
 If needed we'll use Fedora Linux (\url{https://getfedora.org/}) as an example, though.
 }, it's way cooler!
 Alternatively, you can download the Visual Studio IDE, which comes with its own compiler.
-In our examples, we will assume you use the \texttt{clang}\footnote{\url{https://clang.llvm.org/}} compiler,
+If you, for whatever strange reason, don't want to install a compiler
+(maybe because you want to show someone else your new \cpp skills on their computer),
+you can also use an online \cpp IDE for shorter programs.
+We will show you how to use the \texttt{clang}\footnote{\url{https://clang.llvm.org/}} compiler
 because it is easy to use on all major operating systems,
 but you can just as easily use \texttt{GCC}\footnote{\url{https://gcc.gnu.org/}} if you are using Linux
 by typing \texttt{g++} instead of \texttt{clang++} everywhere:\\
