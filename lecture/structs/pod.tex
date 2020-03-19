@@ -82,7 +82,12 @@ it's not even clear to which of these enumerations it belongs\dots
 You already know a better way: By defining one \cppcode{struct} for each of the above points,
 we can at least know if something is supposed to be a continent, but we still don't know which one.
 
-Luckily, \cpp offers a solution: \introducepl{}{Enum_class}.
+Luckily, \cpp offers a solution: \introducepl{}{Enum_class}:
+Just as can define a new type with the \cppcode{struct} keyword,
+we can also use the \cppcode{enum class} keyword to define a new type.
+The difference is that instead of listing members,
+we simply list (a.k.a. \cppcode{enum}erate) and name all the possible values
+that this type can hold:
 
 \begin{c++code}
 enum class Direction { NORTH, EAST, SOUTH, WEST };
