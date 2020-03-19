@@ -148,34 +148,36 @@ To implement these features,
 we need some basic understanding of how to get variables into our program,
 do basic arithmetic and print them out again.
 
-\subsection{cout}
+\subsection{\cppcode{std::cout}}
 \label{subsec:intro:io:cout}
 
 If you don't remember the last chapter: We used \cout to output our greetings to the world like this:\\
-\cppcode{std::cout << EVERYTHING; // prints value of the variable EVERYTHING}
+\cppcode{std::cout << SOMETHING; // prints value of SOMETHING}
 
-As suggested by the name \textsc{EVERYTHING},
-you can indeed shift basically everything into \cout,
-but for now we will only use it for
+\cppcode{//} starts a \introduce{}{comment}: Everything after it until to the next line
+is ignored by the compiler, but humans can still read it, of course.
+
+You can \stress{shift} basically everything into \cout:
 numbers,
 strings\footnote{\cppcode{"this is a string"s}}
 and variables\footnote{simply names containing values like numbers and strings}.
-We will discuss the \afz{\textsc{EVERYTHING}}-part of EVERYTHING later in chapter \ref{subsec:streams:outputShift}.
+We will discuss this later in chapter \ref{subsec:streams:outputShift}.
 You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
-\cppcode{std::cout << a << two << 3 << "four"s;}
+\cppcode{std::cout << 1 << " two "s << 3 << " four"s;}.
+Try it out yourself!
 
 Usually, text is formatted in lines,
-and usually, at the end of the line there is something called a newline%
+and usually, at the end of the line there is something called a \stress{newline character}%
 \footnote{what your editor inserts when you hit the 'enter' key}.
 In \cpp, you can achieve this by shifting \cppcode{std::endl} into \cout as we did in the last chapter.
 Additionally, \cppcode{std::endl} will make sure your line is actually displayed%
 \footnote{everyhing else would be kind of unfortunate, really}.
 
 You have probaly noticed that a lot of names in our examples start with \enquote{\cppcode{std::}}.
-This is because of a \cpp feature called \introducepl{}{namespace}
+This is due to a \cpp feature called \introducepl{}{namespace}
 which is described in depth in chapter \ref{subsec:structure:namespace}.
-For the moment we just remember that it marks something as coming from the \cpp
+For the moment we just remember that \cppcode{std::} marks something as coming from the \cpp
 \introduce{}{stl} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
@@ -201,11 +203,12 @@ You are very much encouraged to try and play around a little bit until you feel 
 with the syntax.
 It's not that different from other languages like \cLang{} or \texttt{Java}!
 
-A sample implementation is given in \texttt{examples/introduction/output.cpp}.
+A sample implementation is given in \href{run:./examples/introduction/output.cpp}{examples/introduction/output.cpp}.
+With the right PDF viewer, clicking this link should open the solution in your standard text editor.
 \end{exerciseblock}
 
 
-\subsection{cin}
+\subsection{\cppcode{std::cin}}
 \label{subsec:intro:io:cin}
 
 Loading variables into a program in \cpp{} is as easy and extensible as printing them out.
