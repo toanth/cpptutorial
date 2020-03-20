@@ -457,7 +457,7 @@ using namespace std::literals;
 
 int main() {
     while (true) {
-        std::cout >> "Enter a integer number:"s >> std::endl;
+        std::cout >> "Enter a whole number:"s >> std::endl;
         auto value {0};
         std::cin >> value;
         auto i {0};
@@ -473,29 +473,29 @@ int main() {
 It prints all integer numbers from zero up to the number the user entered on a new line.
 If you enter the number $1000000$ (a million),
 you should be able to notice that it takes some time to finish.
-Here is one example where \console{Ctrl+c} comes in handy.
+This is one example where \console{Ctrl+c} comes in handy.
 
 \paragraph{recap}
 
 In this chapter, we first learned how to compile and execute our program.
-After that, we learned how to print variables (using \cppcode{cout})
-and load variables into our program (using \cppcode{cin}).
-The last part was a quick introduction into \cpp-control structures,
+After that, we learned how to print variables (using \cppcode{std::cout})
+and load variables into our program (using \cppcode{std::cin}).
+The last part was a quick introduction into \cpp control structures,
 namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
-\begin{exerciseblock}{\cppcode{fizzbuzz}}
+\begin{exerciseblock}{fizzbuzz}
 Many companies allegedly pose this challenge to applicants:\\
 Write a program that outputs all the whole numbers from one to one hundred on a new line,\\
-except if the number is divisible by 3, in which case you output \afz{fizz},\\
-or if the number is divisible by 5, in which case you output \afz{buzz},\\
-but if the number is divisible by 15 you output \afz{fizzbuzz} instead.
+except if the number is divisible by 3, in which case you output \cppoutput{fizz},\\
+or if the number is divisible by 5, in which case you output \cppoutput{buzz},\\
+but if the number is divisible by 15 you output \cppoutput{fizzbuzz} instead.
 
 Try coming up with a solution to this task yourself.
 If you feel lost, don't give up!
 We always recommend trial and error for learning any task,
 and this is especially true for programming languages.
 You can also reread this chapter (hint: The modulo operator might come in handy)
-or, as a last resort, consult our solution to this task at \texttt{examples/introduction/fizzbuzz.cpp}.
+or, as a last resort, consult our \href{examples/introduction/fizzbuzz.cpp}{solution} to this task.
 \end{exerciseblock}
 
 
@@ -503,7 +503,7 @@ or, as a last resort, consult our solution to this task at \texttt{examples/intr
 \begin{exerciseblock}{Basic Calculator}
 The idea is to read a binary operation and its two parameters
 in the correct order:
-You will read an integer number as the first parameter,
+You will read a whole number as the first parameter,
 then a \cppcode{string} for the operation,
 and finally a fractional number for the second parameter.
 The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cppcode{"/"s},
@@ -511,15 +511,15 @@ or \cppcode{"q"s} to quit the program.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
 It will do this forever until the operation is \cppcode{"q"s}.
 
-As usual, a demo implementation can be found at \texttt{examples/introduction/calculator.cpp}
+As usual, a demo implementation can be found at \href{examples/introduction/calculator.cpp}{\texttt{calculator.cpp}}.
 \end{exerciseblock}
 
 \begin{additionalexerciseblock}{Possible extensions}
 \begin{itemize}
     \item Improve output formatting, e.g.\@ as in the exercise from section \ref{subsec:intro:io:cin}.
     \item Notify if the input was not recognized%
-    \footnote{Hint: What happens in the last else?}.
+    \footnote{Hint: What happens in the last \cppcode{else}?}.
     \item Give the program a memory so that you can access the result of the last calculation by a special command%
-    \footnote{Hint: what type(s) do you need to memorize?}.
+    \footnote{Hint: What type of number do you need to memorize?}.
 \end{itemize}
 \end{additionalexerciseblock}
