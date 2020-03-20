@@ -302,9 +302,37 @@ Sometimes we also want to compare numbers. For this, we need
 \introducepl{}{comparison_operator}:
 C++ offers comparison for equality (\cppcode{==}) and inequality (\cppcode{!=})
 as well as for ordering: \cppcode{<} (less), \cppcode{<=} (less or equal), \cppcode{>=} (greater or equal) and \cppcode{>} (greater).\\
+They take numbers and give back a \stress{truth} value: Either \cppcode{true} or \cppcode{false}.
+
 If we want to express more complicated relationships between numbers, we need \introducepl{}{logical_operator} that operate on truth values:
-For now, we only need the logical \afz{and} (\cppcode{&&}) and \afz{or} (\cppcode{||}) operators.\\
-Every now and then, it is convenient to \introduce{}{assign} a new value to a variable (and override the existing one).
+The \afz{not} operator (written \cppcode{!}) \stress{negates} its argument:
+\cppcode{true} becomes \cppcode{false} and \cppcode{false} becomes \cppcode{true}. \todo{Insert a joke here.}{}
+We will now also need the logical \afz{and} (\cppcode{&&}) and \afz{or} (\cppcode{||}) operators.
+To understand them, let's look at their \stress{truth table}s:
+
+\begin{center}
+\begin{table}[H]
+    \centering
+    \begin{minipage}{.4\textwidth}
+        \begin{tabular}{ c | c c }
+            \cppcode{&&} & \cellcolor{gray!10} \cppcode{true} & \cellcolor{gray!10} \cppcode{false} \\
+            \hline
+            \cellcolor{gray!10} \cppcode{true} & \cppcode{true} & \cppcode{false} \\
+            \cellcolor{gray!10} \cppcode{false} & \cppcode{false} & \cppcode{false} \\
+        \end{tabular}
+    \end{minipage}
+    \begin{minipage}{.4\textwidth}
+        \begin{tabular}{ c | c c }
+            \cppcode{||} & \cellcolor{gray!10} \cppcode{true} & \cellcolor{gray!10} \cppcode{false} \\
+            \hline
+            \cellcolor{gray!10} \cppcode{true} & \cppcode{true} & \cppcode{true} \\
+            \cellcolor{gray!10} \cppcode{false} & \cppcode{true} & \cppcode{false} \\
+        \end{tabular}
+    \end{minipage}
+\end{table}
+\end{center}
+
+Quite ofte, we want to \introduce{}{assign} a new value to a variable (and override the existing one).
 This is pretty easy to do by using a single equals sign: \cppcode{variable = new_value;}\\
 Consider the following example:
 \begin{c++code}
