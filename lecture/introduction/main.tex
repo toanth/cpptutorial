@@ -154,7 +154,7 @@ do basic arithmetic and print them out again.
 If you don't remember the last chapter: We used \cout to output our greetings to the world like this:\\
 \cppcode{std::cout << SOMETHING; // prints value of SOMETHING}
 
-\cppcode{//} starts a \introduce{}{comment}: Everything after it until to the next line
+\cppcode{//} starts a \introduce{}{comment}: Everything after it until the next line
 is ignored by the compiler, but humans can still read it, of course.
 
 You can \stress{shift} basically everything into \cout:
@@ -314,17 +314,17 @@ To understand them, let's look at their \stress{truth table}s:
 \begin{table}[H]
     \centering
     \begin{minipage}{.4\textwidth}
-        \begin{tabular}{ c | c c }
+        \begin{tabular}{ c V{1.5} c c }
             \cppcode{&&} & \cellcolor{gray!10} \cppcode{true} & \cellcolor{gray!10} \cppcode{false} \\
-            \hline
+            \hlineB{1.5}
             \cellcolor{gray!10} \cppcode{true} & \cppcode{true} & \cppcode{false} \\
             \cellcolor{gray!10} \cppcode{false} & \cppcode{false} & \cppcode{false} \\
         \end{tabular}
     \end{minipage}
     \begin{minipage}{.4\textwidth}
-        \begin{tabular}{ c | c c }
+        \begin{tabular}{ c V{1.5} c c }
             \cppcode{||} & \cellcolor{gray!10} \cppcode{true} & \cellcolor{gray!10} \cppcode{false} \\
-            \hline
+            \hlineB{1.5}
             \cellcolor{gray!10} \cppcode{true} & \cppcode{true} & \cppcode{true} \\
             \cellcolor{gray!10} \cppcode{false} & \cppcode{true} & \cppcode{false} \\
         \end{tabular}
@@ -333,7 +333,10 @@ To understand them, let's look at their \stress{truth table}s:
 \end{center}
 
 Quite ofte, we want to \introduce{}{assign} a new value to a variable (and override the existing one).
-This is pretty easy to do by using a single equals sign: \cppcode{variable = new_value;}\\
+This is pretty easy to do by using a single equals sign: \cppcode{variable = new_value;}
+Just don't confuse it with equality: \cppcode{==} tests if two values are equal,
+but \cppcode{=} \stress{assigns} a value to the variable on the left side.
+
 Consider the following example:
 \begin{c++code}
 #include <iostream>
@@ -341,20 +344,21 @@ Consider the following example:
 using namespace std::literals;
 
 int main() {
-    std::cout << "Please enter a integer number:"s << std::endl;
-    auto value {0};
-    std::cin >> value;
-    auto result {value * value < 100 && value >= 0};
+    // the next line makes C++ print truth values as text instead of numbers
+    std::cout << std::boolalpha;
+    std::cout << "Please enter an integer number:"s << std::endl;
+    auto variable {0};
+    std::cin >> variable;
+    auto result {variable * variable < 100 && variable >= 0};
     std::cout << result << std::endl;
-    value = value % 10;
-    std::cout << value * value << std::endl;
+    variable = variable % 10;
+    std::cout << variable * variable << std::endl;
     return 0;
 }
 \end{c++code}
 What does this program do?
-What is the type of \cppcode{result} (i.e. what could you have written instead of \cppcode{auto})?
 Could we have written the program without an assignment (i.e. without the single equals sign)? How?
-If you are unsure, try running it multiple times with different input and rereading the previous chapters.
+If you are unsure, try running it multiple times with different input and rereading the previous sub-chapters.
 
 
 Actually, the language offers many more operators,
