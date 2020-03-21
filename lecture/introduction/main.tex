@@ -39,7 +39,7 @@ We will show you how to use the \href{https://clang.llvm.org/}{clang} compiler
 because it is easy to use on all major operating systems,
 but you can just as easily use \href{https://gcc.gnu.org/}{GCC} if you are using Linux
 by typing \texttt{g++} instead of \texttt{clang++} everywhere:\\
-On Fedora Linux, open a shell and type this to install \stress{vim} and \cppcode{clang} (don't type the \$):
+On Fedora Linux, open a shell and type this to install \texttt{vim} and \texttt{clang} (don't type the \$):
 
 \begin{consolecode}
 $ sudo dnf install vim clang
@@ -74,8 +74,9 @@ Hello World!
 \end{consolecode}
 
 Assuming you didn't get trapped inside \texttt{vim} and don't have any typos,
-you too should see the message \cppoutput{"Hello World!"} on your screen.\\
+you too should see the message \cppoutput{"Hello World!"} on your screen.
 
+\paragraph{The Toolchain:}
 Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
 \cpp program!
 But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:\\
@@ -106,6 +107,7 @@ but for now we will use the command line.
 To recap, we have now learned how to sucessfully compile and run a program.
 Now, let's see what we have actually written:
 
+\paragraph{The Code:}
 We can see that this program consists of two blocks of indention,
 the first one starting with \mintedstring{include}{#include <iostream>}\cppstring{include}
 and the second one starting with \cppcode{int main() {
@@ -160,8 +162,8 @@ is ignored by the compiler, but humans can still read it, of course.
 You can \stress{shift} basically everything into \cout:
 numbers,
 strings\footnote{\cppcode{"this is a string"s}}
-and variables\footnote{simply names containing values like numbers and strings}.
-We will discuss this later in chapter \ref{subsec:streams:outputShift}.
+and variables\footnote{simply names containing values like numbers and strings};
+we will discuss this later in chapter \ref{subsec:streams:outputShift}.
 You don't even need to write \cout in front of every single shift operator,
 instead you can cascade them like this: \\
 \cppcode{std::cout << 1 << " two "s << 3 << " four"s;}.
@@ -211,7 +213,7 @@ With the right PDF viewer, clicking this link should open the solution in your s
 \subsection{\cppcode{std::cin}}
 \label{subsec:intro:io:cin}
 
-Loading variables into a program in \cpp{} is as easy and extensible as printing them out.
+Loading variables into a \cpp program is as easy and extensible as printing them out.
 To load variables, we can use the \cppcode{std::cin} object:
 We can create new variables,
 and then shift the values from \cppcode{cin} into the variables.
@@ -242,11 +244,12 @@ int main() {
     auto b {0};
     auto text {""s};
     std::cin >> a >> b >> text;
+    std::cout << a << " "s << b << " "s << text << std::endl;
     return 0;
 }
 \end{c++code}
 
-Note that the direction of the shift goes from \cppcode{std::cin} \textit{into} the variables,
+Note that the direction of the shift goes from \cppcode{std::cin} \stress{into} the variables,
 the reverse direction of the shift used to output something to \cppcode{std::cout}.
 Don't mess the shift directions up or your compiler will punish you with a seemingly incomprehensible error message!
 As you can see in this example, we are again able to cascade the shifts from \cppcode{std::cin}.\\
