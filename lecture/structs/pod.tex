@@ -67,6 +67,7 @@ A hallmark of bad code is being confusing, often because names are not very clea
 Your \cpp compiler wouldn't care if you had named the \cppcode{Point} \cppcode{struct} \afz{\cppcode{NotAPoint}} instead,
 but anyone reading your code, including you (especially after a few weeks), would be quite confused.
 
+\paragraph{\cppcode{enum class}es}
 Naming is not only important for \stress{types}, but for \stress{values} as well:
 Sometimes, we want to have types that have a limited set of values, for example:
 \begin{itemize}
@@ -115,4 +116,7 @@ If you're mathematically inclined, you can also add more geometric types such as
 Then, you can write \cppcode{intersect} functions\footnote{one function for each pair of geometric objects, see function overloading in the previous chapter}
 that return true if and only if the two objects intersect.
 You could also add functions to calculate the area and minimum / maximum x and y coordinates.
+
+Create an \cppcode{enum class} of all your geometric types and write a function that lets the user input two of them.
+Then, print all information about them that you can calculate, such as intersections and areas.
 \end{additionalexerciseblock}
