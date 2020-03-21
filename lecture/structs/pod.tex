@@ -72,6 +72,8 @@ Naming is not only important for \stress{types}, but for \stress{values} as well
 Sometimes, we want to have types that have a limited set of values, for example:
 \begin{itemize}
 \item 7 continents: Africa, Antarctica, Asia, Australia, Europe, North \& South America
+\item 6 3D directions: forward, backward, right, left, up, down
+\item 5 platonic solids: Tetrahedron, Cube, Octahedron, Dodecahedron and Icosahedron
 \item 4 geographic directions: North, East, South and West
 \item 3 primary colours of your computer's monitor: Red, Green, Blue
 \end{itemize}
@@ -91,11 +93,24 @@ we simply list (a.k.a. \cppcode{enum}erate) and name all the possible values
 that this type can hold:
 
 \begin{c++code}
-enum class Direction { NORTH, EAST, SOUTH, WEST };
+enum class GeographicDirection { NORTH, EAST, SOUTH, WEST };
+enum class MoveDirection { UP, DOWN, LEFT, RIGHT, FORWARD, BACKWARD };
 enum class Colour { RED, GREEN, BLUE };
 
 bool is_blue(Colour colour) {
     return colour == Colour::BLUE;
+}
+
+MoveDirection on_map(GeographicDirection direction) {
+    if (direction == GeographicDirection::NORTH) {
+        return MoveDirection::UP;
+    } else if (direction == GeographicDirection::EAST) {
+        return MoveDirection::RIGHT;
+    } else if (direction == GeographicDirection::SOUTH) {
+        return MoveDirection::DOWN;
+    } else {
+        return MoveDirection::LEFT;
+    }
 }
 \end{c++code}
 
