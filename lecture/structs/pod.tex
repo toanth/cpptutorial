@@ -71,11 +71,13 @@ but anyone reading your code, including you (especially after a few weeks), woul
 Naming is not only important for \stress{types}, but for \stress{values} as well:
 Sometimes, we want to have types that have a limited set of values, for example:
 \begin{itemize}
-\item 7 continents: Africa, Antarctica, Asia, Australia, Europe, North \& South America
-\item 6 3D directions: forward, backward, right, left, up, down
-\item 5 platonic solids: Tetrahedron, Cube, Octahedron, Dodecahedron and Icosahedron
-\item 4 geographic directions: North, East, South and West
-\item 3 primary colours of your computer's monitor: Red, Green, Blue
+\item 7 \stress{continents}: \texttt{Africa}, \texttt{Antarctica}, \texttt{Asia},
+    \texttt{Australia}, \texttt{Europe}, \texttt{North} \& \texttt{South America}
+\item 6 \stress{3D directions}: \texttt{forward}, \texttt{backward}, \texttt{right}, \texttt{left}, \texttt{up}, \texttt{down}
+\item 5 \stress{platonic solids}: \texttt{Tetrahedron}, \texttt{Cube}, \texttt{Octahedron},
+    \texttt{Dodecahedron} and \texttt{Icosahedron}
+\item 4 \stress{geographic directions}: \texttt{North}, \texttt{East}, \texttt{South} and \texttt{West}
+\item 3 primary \stress{colors} of your computer's monitor: \texttt{Red}, \texttt{Green}, \texttt{Blue}
 \end{itemize}
 
 While we could of course just use plain old \cppcode{int}s for them,
@@ -86,19 +88,19 @@ You already know a better way: By defining one \cppcode{struct} for each of the 
 we can at least know if something is supposed to be a continent, but we still don't know which one.
 
 Luckily, \cpp offers a solution: \introducepl{}{Enum_class}:
-Just as can define a new type with the \cppcode{struct} keyword,
+Just as we can define a new type with the \cppcode{struct} keyword,
 we can also use the \cppcode{enum class} keyword to define a new type.
 The difference is that instead of listing members,
-we simply list (a.k.a. \cppcode{enum}erate) and name all the possible values
+we simply list (a.k.a.\& \cppcode{enum}erate) and name all the possible values
 that this type can hold:
 
 \begin{c++code}
 enum class GeographicDirection { NORTH, EAST, SOUTH, WEST };
 enum class MoveDirection { UP, DOWN, LEFT, RIGHT, FORWARD, BACKWARD };
-enum class Colour { RED, GREEN, BLUE };
+enum class Color { RED, GREEN, BLUE };
 
-bool is_blue(Colour colour) {
-    return colour == Colour::BLUE;
+bool is_blue(Color color) {
+    return color == Color::BLUE;
 }
 
 MoveDirection on_map(GeographicDirection direction) {
@@ -114,24 +116,31 @@ MoveDirection on_map(GeographicDirection direction) {
 }
 \end{c++code}
 
-Where in a \cppcode{struct} we would put the members, we now simply \stress{enum}erate all possible values.
+Unlike \cppcode{struct}s, we can't define members; we simply enumerate all possible values
+when we define our new \cppcode{enum class}.
 To use them, we write the enumeration type, followed by two colons (you will see these double colons again soon!),
 followed by the enumeration value.
 
 \begin{exerciseblock}{Circle}
 Now, to your first task in this chapter:
-Write a struct called \cppcode{Circle} that represents a circle with a radius and a \stress{centre} (midpoint).
-Then, write a function that takes a \cppcode{Point} and a \cppcode{Circle} and returns \cppcode{true}
-if (and only if) the point is inside the circle (return \cppcode{true} even if the Point lies exactly on the circle's perimeter).\\
-(Hint: What can we say about the distance between the circle's centre and any point inside the circle?)
+Write a \cppcode{struct} called \cppcode{Circle} that represents a circle with a radius and a \stress{center} (midpoint).
+A point can either lie \stress{inside} the circle, on the \stress{perimeter}, or on the \stress{outside}.
+Write an \cppcode{enum class} for these three possibilities.
+Then, write a function that takes a \cppcode{Point}, a \cppcode{Circle} and your \cppcode{enum class}
+and returns \cppcode{true} if (and only if) the \cppcode{Point}'s position relative to the \cppcode{Circle} matches the value of the \cppcode{enum class} parameter.
+(Hint: What can we say about the distance between the circle's center and any point inside the circle?
+You don't need to calculate any square roots.)
+
+Our solution is called \todo{implement and link!}{\texttt{circle.cpp}}.
 \end{exerciseblock}
 
 \begin{additionalexerciseblock}{More geometry}
 If you're mathematically inclined, you can also add more geometric types such as lines, triangles, etc.
-Then, you can write \cppcode{intersect} functions\footnote{one function for each pair of geometric objects, see function overloading in the previous chapter}
+Then, you can write \cppcode{intersect} functions\footnote{one function for each pair of geometric objects,
+see chapter \ref{subsec:typefunc:func:paramtypes}}
 that return true if and only if the two objects intersect.
 You could also add functions to calculate the area and minimum / maximum x and y coordinates.
 
-Create an \cppcode{enum class} of all your geometric types and write a function that lets the user input two of them.
+Write a function that lets the user input two geometric types.
 Then, print all information about them that you can calculate, such as intersections and areas.
 \end{additionalexerciseblock}

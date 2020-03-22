@@ -34,7 +34,7 @@ struct Circle {
 Our \cppcode{struct} \cppcode{Circle} now has two \introducepl{}{method}, also called \introducepl{}{memfunc}:
 The \cppcode{area} and \cppcode{set_radius} functions are a \stress{part} of the \cppcode{Circle}.
 The effect is that we can now call them on a \cppcode{circle} object using the dot (\cppcode{.})
-the same way we accessed member variables in the last sub-chapter:
+the same way we accessed \stress{member variables} in the last sub-chapter:
 
 \begin{c++code}
 int main() {
@@ -47,8 +47,8 @@ int main() {
 \end{c++code}
 
 So far, so good.
-We can use \cppcode{Circle} members inside our member functions, and the reason for this is that internally,
-the \cpp compiler adds another parameter to every member function: The object on which it is called (the part before the dot)!
+We can use \cppcode{Circle}'s members inside our member functions, and the reason for this is that internally,
+the \cpp compiler adds another parameter to every member function: The object on which it is called (the part before the dot).
 
 Does this mean that we can write our member functions as \afz{normal}, i.e. \stress{free} functions?
 
@@ -93,8 +93,10 @@ int main() {
 }
 \end{c++code}
 
-Some syntactic differences, but essentially the same, right?\\
-\dots\\
+Some syntactic differences, but essentially the same, right?
+Unfortunately, the answer to this question is \afz{no}.
+
+\paragraph{References}
 There is one important problem in our implementation of \cppcode{set_radius} as a free function:
 The radius of \cppcode{bigger_circle} is actually still 1, so it isn't bigger than \cppcode{unit_circle} at all,
 and our program returns 1 instead of 0!\\
