@@ -198,7 +198,9 @@ public:
 };
 \end{c++code}
 
-This is basically the same as our previous examples.
+This does exactly the same as our previous examples.
+Similarly, we can write \cppcode{struct Foo {...};} instead of \cppcode{class Foo {public: ...};}.
+So, when do we write which?
 
 It has become common practice to use \cppcode{class} whenever you have private members,
 and \cppcode{struct} only when all members are public.

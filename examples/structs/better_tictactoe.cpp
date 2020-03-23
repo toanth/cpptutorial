@@ -54,7 +54,7 @@ class Board {
 public:
 
     Board(int sidelength = 3)
-        : fields_(sidelength, std::vector<FieldState>(sidelength, FieldState::EMPTY)) {}
+        : fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)) {}
 
     int sidelength() {
         return fields_.size();
