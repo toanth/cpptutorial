@@ -127,6 +127,20 @@ which sometimes%
 \footnote{e.g. for matrices}
 is extended to \cppcode{k} or even \cppcode{l}.
 
+\subsubsection{\cppEleven-style \cppcode{for}-loop}
+As you saw, we will often want to loop over all elements in a vector%
+\footnote{or similar container of elements}.
+To be able to write more concise code,
+in \cppEleven the so called \cppEleven-style or ranged \cppcode{for}-loop was introduced.
+
+It is quite easy to use,
+and should therefore be preferred over the old \cLang-style \cppcode{for}-loop.
+You just have to state the type of the element, a name and a container to loop over:
+\cppcode{for (TYPE NAME : CONTAINER) { CODE }}.
+As usual, instead of explicitely stating a type,
+you can just use \cppcode{auto}, which simplifies the pattern even further:\\
+\cppcode{for (auto NAME : CONTAINER) { CODE }}.
+
 
 \subsection{The \cppcode{while}-loops}
 \label{subsec:ControlStructs:Loops:while}
