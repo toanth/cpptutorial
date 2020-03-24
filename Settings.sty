@@ -259,5 +259,20 @@
 % allow for a suggestion in a todoblock
 \newenvironment{suggestionblock}[1]{\color{blue}}{}
 
+%discuss c++20 changes
+\newenvironment{c++20block}[1]{%
+    \tcolorbox[beamer,%
+    noparskip,%
+    breakable,%
+    colback=white, colframe=white!25!blue,%
+    colbacklower=blue!50!red,%
+    title=#1]}%
+{\endtcolorbox}
+
+%Give hints in exercises
+\newcommand{\hint}[1]{
+    \todo{(Hint: #1)}{Implement a better solution}
+}
+
 %print the output of a program in a special style
 \newcommand{\cppoutput}[1]{\todo{\textbf{\texttt{#1}}}{Do something more sophisticated?}}
