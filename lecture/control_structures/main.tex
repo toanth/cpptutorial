@@ -198,6 +198,58 @@ Again there are two flavors of \cppcode{while}-loops,
 one that checks the condition before the execution of the body of the loop,
 and one that does afterwards.
 
+\subsubsection{The normal \cppcode{while}-loop}
+This is like the third time\footnote{or so\dots} we're speaking about this type of loop,
+so really quickly:
+\cppcode{while (CONDITION) { /* Do something */
+}}
+Done.
+
+\subsubsection{The \cppcode{do { ... } while ();}-loop}
+Basically, the headline is a spoiler for the syntax,
+and what it does isn't to difficult to grasp either:
+Check the condition after each iteration of the loop,
+instead of prioŕ to it.
+In particular,
+this means that the loop's body is executed at least once before the condition is checked the first time.
+
+There is one catch, though:
+The scope of the loops body, so the part between the curly brackets,
+does \stress{not} extend to the condition.
+So, if you want to use a value computed in the loop,
+you will need to create the variable before starting the loop.
+
+The interesting part here is: Why would anyone do such thing?\\
+To be quite honest, this loop isn't used often,
+but sometimes you need to make some tricky computations to get to the conditions,
+that depend on the body of the loop.
+A classical example is reading input:
+
+Let's write a simple function that echos the input to the output,
+using a function called \cppcode{std::getchar()}%
+\footnote{You'll have to \cppcode{#include <cstdio>}.
+It just gives us the next character from the terminal input and writes into a \cppcode{char}%
+\footnote{actually, this function is a bit more involved, as it comes from \cLang.
+As this language lacks proper error handling, \cLang-magic happens here. We'll just ignore that here,
+but be careful when using it to read from files\dots}
+\begin{c++code}
+#include <iostream>
+#include <string>
+#include <cstdio>
+using namespace std::literals;
+
+int main() {
+    auto the_line {""s};
+    auto buffer {char {}};
+    do {
+        buffer = std::getchar();
+        the_line += buffer;
+    } while (buffer != '\n');
+    std::cout << the_line; // no endl needed as it's in the string
+}
+\end{c++code}
+
+
 \section{Decision Makers}
 \label{sec:ControlStructs:Deciders}
 
