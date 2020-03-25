@@ -73,7 +73,7 @@ def lex(data):
         textptr += 1
     
 
-def parse_files(filepath, printing=False):
+def parse_files(filepath, printing=False, status_printing=True):
     workdir = Path("/tmp/formatter")
     workdir.mkdir(parents=True,exist_ok=True)
     workfile = workdir / "file.cpp"
@@ -90,7 +90,7 @@ def parse_files(filepath, printing=False):
             if single != output:
                 if printing: print("single: \"([" + data[tpl[0] -30 : tpl[0]] + "])\"|\"([" + single + "])\"")
                 if printing: print("output: \"([" + data[tpl[0] -30 : tpl[0]] + "])\"|\"([" + output + "])\"")
-                if printing: print("modified in file:", filepath, file=sys.stderr)
+                if status_printing: print("modified in file:", filepath, file=sys.stderr)
                 revised_data = revised_data[0 : (tpl[0] + offset)] + \
                     output + \
                     data[tpl[1] : -1]
