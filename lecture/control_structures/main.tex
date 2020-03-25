@@ -179,7 +179,8 @@ setting all \cppcode{int}egers to 0.
 \begin{c++code}
 auto nested {std::vector {std::vector {1, 2, 3}, std::vector {4, 5, 6, 7, 8}}};
 for (auto &inner : nested)
-    for (auto &el : inner) el = 0;
+    // element can be abbreviated to el
+    for (auto &element : inner) element = 0;
 // results in
 // std::vector{std::vector{0, 0, 0}, std::vector{0, 0, 0, 0, 0}}
 \end{c++code}
