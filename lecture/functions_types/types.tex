@@ -27,8 +27,7 @@ but \afz{objects} already have a special meaning in this context.
 So this thing is closely related to an object,
 but is not an object as you may know it from other programming languages.}
 that you can use the aforementioned operations on.
-As an example, take $42 + 21\ (=63)$%
-\footnote{the mathematical operation, not the \cpp-statement\dots}
+As an example, take $42 + 21\ (=63)$.
 As before, $42$ and $21$ are values,
 but $42 + 21$ also has a -derived- value, which is the value $63$.
 
@@ -43,8 +42,8 @@ This storage is called a \introduce{}{variable}\footnote{Technically, there are 
 The term is pretty self-explanatory:
 A variable can change the value stored in itself,
 thus being variable.
-Instead of saying a value is stored in a variable,
-we usually say a variable holds a value.
+Instead of saying that a value is stored in a variable,
+we usually say that a variable \stress{holds} a value.
 You have already used variables: Every time you write \cppcode{auto}, you create a new variable.
 We can now apply the idea of types to variables:
 A variable of a certain type can only hold values of said type,
@@ -54,8 +53,8 @@ we use the value currently inside the variable instead of a fixed value.
 
 As you can imagine,
 types (and also values and variables) are more complex than this short introduction.
-In chapter \ref{sec:structs} there will be more explanations,
-but this easy idea of types is already very helpful and will stay that way.
+In chapter \ref{sec:structs} there will be further explanations,
+but this simple notion of types is already very helpful and will stay that way.
 
 For now, we will just introduce all types that we used in the \nameref{chap:intro}
 so you know what you are dealing with:
@@ -63,26 +62,26 @@ so you know what you are dealing with:
 \label{sec:typefunc:type:int}
 You just learned that integer themselves resemble a type.
 If you think back to the last chapter,
-you might remember that \cpp has its own concept of integer numbers, called \cppcode{int}.
-With this one (\cpp-)type, we can now learn how to use types in \cpp.
+you might remember that \cpp has its own concept of integer numbers, which is called \cppcode{int}.
+With this one (\cpp) type, we can now learn how to use types in \cpp.
 Last chapter, to create an integer variable called \texttt{foo},
-you have just written \cppcode{auto foo {0};}.
+you have written \cppcode{auto foo {0};}.
 the \cppcode{auto}-keyword just tells the compiler to figure out the type on its own,
 without it being stated by you, the programmer.
 But now we can make it explicit: instead of \cppcode{auto}, we just write \cppcode{int},
-like so: \cppcode{int foo {0};}\footnote%
-{As you might imagine, we do not need the \texttt{0} any more as the compiler now knows the type.
-As stated last chapter, to assign a known value you should still write it.}.
+like so: \cppcode{int foo {0};}%
+\footnote{Technically, we do not need the \texttt{0} any more as the compiler now knows the type.
+But as stated in the last chapter, you should still \stress{initialize} every variable so that you always know its value.}.
 
 \subsection{Floating Point Numbers}
 \label{sec:typefunc:type:double}
-The next type we've been using are rational numbers.
-But, wait, you might think, this chapter is not about rational numbers.
-The title says \introducepl{}{floating_point}.
+The next type we've been using are fractional numbers.
+But, wait, you might think, this chapter is not about fractional numbers.
+The title clearly says \introducepl{}{floating_point}.
 And you will be totally correct.
-Those floating point numbers are just a common approximation which can be used for many
-but by far not all use cases for fractional numbers%
-\footnote{\todo{therefore, as an exercise we will later implement actual rational numbers.}{}}.
+Those floating point numbers are just a common approximation which is good enough for many
+(but, sadly, not all) use cases of fractional numbers%
+\footnote{\todo{therefore, we will later implement actual rational numbers as an exercise.}{}}.
 These numbers come in different qualities of their approximation,
 and we just use the most widely used%
 \footnote{actually, not the closest. But the best is cumbersome to use and usually not needed.}
@@ -103,7 +102,8 @@ So, we can now write
 \subsection{Strings}
 \label{sec:typefunc:type:std_string}
 By now, you will know our spiel\dots
-we give you the name of the type of a \cppcode{"string"s}, so here it is: \cppcode{std::string}.
+we give you the name of the type of a \cppcode{"string"s}, so here it is: \cppcode{std::string}%
+\footnote{The \cppcode{s} at the end turns the text inside the quotation marks into a \cppcode{std::string}.}.
 
 And now you remember that the \cppcode{std::}-part symbolized something from the standard,
 but this prefix was missing at the other types mentioned so far.
@@ -121,20 +121,31 @@ In this book, we adopt a policy called \introduce{}{aaa}.
 As the name says, try to use auto as often as possible.
 There are actually quite a few reasons for doing that:
 \begin{itemize}
-    \item You can not forget to initialize variables this way
+    \item It's a simple rule that's easy to memorize and follow.
+    \item You can not forget to initialize variables this way.
     \item You do not state the type twice:\\
     if you write \cppcode{double foo {0.1};},
     a \cpp-programmer can already see from the \cppcode{0.1} that the type will be double,
     no need to repeat yourself.
 
-    If you repeat yourself, at some point somewhere something will not match up:
-    \cppcode{int does_not_match {0.5};}.
-    A programmer\footnote{and compiler} reading this line will immediately be confused,
-    so you should not be in danger of writing this line.
-    \item it makes code more readable: all variables start at the same indentation level:
+    Whenever you repeat yourself\footnote{This is a general rule, not just related to types},
+    and you later decide to change something\footnote{Which happens all the time and means that you are improving},
+    it's really easy to forget to change it everywhere, and then something will not match up:
+    \begin{c++code}
+int answer {42};
+std::cout << "The answer is "s << answer << std::endl;
+    \end{c++code}
+    If we later realize the answer had actually been 2.5 all along and change our program
+    to \cppcode{int answer {2.5};}, your compiler will (fortunately!) decline to compile this program.
+    Much existing \cpp code is written in an older style where your compiler would happily compile it
+    and your program would print a completely wrong answer!
+    If we use \cppcode{auto}, this at least won't be a problem for us.
+    \item We'll later learn about advanced \cppver{20} features that require you to use \cppcode{auto}.
+    \item It makes code more readable: all\footnote{well, \stress{most}, actually. Read on\dots}
+    variable declarations start with \cppcode{auto}, and their names start at the same indentation level:
     \begin{c++code}
 auto some_double_variable {2.5};
-auto a_string {"What is the answer to life, the universe, and everything?"s};
+auto question {"The answer to life, the universe, and everything"s};
 auto answer {42};
  \end{c++code}
 \end{itemize}
@@ -148,4 +159,4 @@ functions.
 So all the interesting exercises about functions will by their nature be interesting exercises about types, too.
 And for exercises about types themselves,
 wait for the actual types chapter in \ref{sec:types}.
-So, let's get to another invaluable feature of \cpp: Functions!
+So, let's get to another invaluable feature of \cpp: \stress{Functions}!
