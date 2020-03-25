@@ -4,8 +4,7 @@ import sys
 from sys import argv
 
 
-def find_files(ending='.tex'):
-    base = Path('.')
+def find_files(ending='.tex', base = Path(".")):
     return list(filter(lambda x : x.is_file(), base.glob('**/*' + ending)))
 
 def comment(data, begin):
