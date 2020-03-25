@@ -114,8 +114,9 @@ def main():
             else:
                 for f in find_files(base=path):
                     parse_files(f)
-    for f in find_files():
-        parse_files(f)
+    else:
+        for f in find_files():
+            parse_files(f)
 
 if __name__ == '__main__':
     main()
