@@ -401,7 +401,34 @@ should you ever work on a project which doesn't yet use \cppver{20}.
 \paragraph{in and out}
 Our \cppcode{Fraction} is almost finished, but a few important features are still missing.
 
+We'd like to output a \cppcode{Fraction} simply by writing code like \cppcode{std::cout << Fraction{1, 2}}.
+We can now understand what we have done when we shifted something into \cppcode{std::cout}:
+\cppcode{std::cout} is simply an object of type \cppcode{std::ostream}, for which the \stress{shift} operator \cppcode{<<} is overloaded.
+To allow us to output \cppcode{Fraction}s, all we have to do is to create another overload:
 
+\begin{c++code}
+std::ostream& operator<<(std::ostream& os, Fraction fraction) {
+    return os << fraction.numerator() << "/"s << fraction.denominator();
+}
+\end{c++code}
+
+This operator takes the output stream \footnote{by reference, because we output everything to the same place.
+It wouldn't make sense to copy the \cppcode{std::ostream}.} and the \cppcode{Fraction}.
+It then outputs the numerator, the \afz{/} sign and the denominator.
+Note again that we return the \cppcode{std::ostream} (by reference; see above)
+because we want to chain \cppcode{<<} operators.
+
+We can enable inputting from \cppcode{std::cin} in a similar way:
+
+\begin{c++code}
+class Fraction {
+// code as above...
+    friend std::istream& operator>>(std::istream& is, Fraction fraction) {
+        return is >> fraction.numerator_ >> fraction.denominator_;
+    }
+};
+\end{c++code}
+\cppcode{numerator_} and \cppcode{denominator_} are private; they can't be accessed outside of the \cppcode{class}.
 
 \section{Logical Operators}
 \label{subsec:Operators:logic}
