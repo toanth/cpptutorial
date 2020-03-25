@@ -143,6 +143,54 @@ As usual, instead of explicitely stating a type,
 you can just use \cppcode{auto}, which simplifies the pattern even further:\\
 \cppcode{for (auto NAME : CONTAINER) { CODE }}.
 
+A simple example to sum up all numbers in a vector would look like this:
+\begin{c++code}
+auto numbers {std::vector {1, 2, 3, 4, 5}};
+auto sum = 0;
+for (auto number : numbers) sum += number;
+std::cout << sum << std::endl; // prints 15
+\end{c++code}
+
+There is a catch, though.
+Let's assume we want to set all elements in a vector to a new value,
+so we write this code:
+\begin{c++code}
+std::vector numbers {1, 2, 3, 4, 5};
+auto newval = 6;
+for (auto number : numbers) number = 6;
+\end{c++code}
+Can you spot the problem?
+
+Correct, the elements in the vector have not changed,
+we only changed the \stress{copy} called \cppcode{number}.
+To fix this problem, we need references%
+\footnote{again\dots Be prepared, references will save your day quite a few times in the future}.
+So correctly, our code needs to look like this:
+\begin{c++code}
+auto numbers {std::vector {1, 2, 3, 4, 5}};
+auto newval = 6;
+for (auto &ref_to_number : numbers) number = 6;
+\end{c++code}
+
+As with normal \cppcode{for}-loops, we can nest these loops,
+thus shortening our loops again.
+So here's an example of iterating over nested vectors,
+setting all \cppcode{int}egers to 0.
+\begin{c++code}
+auto nested {std::vector {std::vector {1, 2, 3}, std::vector {4, 5, 6, 7, 8}}};
+for (auto &inner : nested)
+    for (auto &el : inner) el = 0;
+// results in
+// std::vector{std::vector{0, 0, 0}, std::vector{0, 0, 0, 0, 0}}
+\end{c++code}
+
+
+You maybe wondering:
+How do we enable our own types to support this?
+We will discuss this question when we get a deeper understanding of iterators in a future chapter, see \todo{set link}{iterators}.
+
+
+
 
 \subsection{The \cppcode{while}-loops}
 \label{subsec:ControlStructs:Loops:while}
