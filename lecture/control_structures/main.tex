@@ -41,7 +41,10 @@ The old style \cppcode{for}-loop where the programmer needed to state the values
 and the \cppEleven-style \stress{for each}-loop that can lift this burden from the programmer.
 
 So, let's discuss the old loop first:
+
 \subsubsection{The Old-Style \cppcode{for}-Loop}
+\label{subsubsec:ControlStructs:Loops:for:old}
+
 When the \cLang-Programming-Language was initially created,
 ranges were mostly defined in terms of numbers.
 To define a range over numbers that allows for some degree of control,
@@ -128,6 +131,8 @@ which sometimes%
 is extended to \cppcode{k} or even \cppcode{l}.
 
 \subsubsection{\cppEleven-style \cppcode{for}-loop}
+\label{subsubsec:ControlStructs:Loops:for:new}
+
 As you saw, we will often want to loop over all elements in a vector%
 \footnote{or similar container of elements}.
 To be able to write more concise code,
@@ -195,11 +200,13 @@ We will discuss this question when we get a deeper understanding of iterators in
 
 \subsection{The \cppcode{while}-loops}
 \label{subsec:ControlStructs:Loops:while}
+
 Again there are two flavors of \cppcode{while}-loops,
 one that checks the condition before the execution of the body of the loop,
 and one that does afterwards.
 
 \subsubsection{The normal \cppcode{while}-loop}
+\label{subsubsec:ControlStructs:Loops:while:normal}
 This is like the third time\footnote{or so\dots} we're speaking about this type of loop,
 so really quickly:
 \cppcode{while (CONDITION) { /* Do something */
@@ -207,6 +214,8 @@ so really quickly:
 Done.
 
 \subsubsection{The \cppcode{do { ... } while ();}-loop}
+\label{subsubsec:ControlStructs:Loops:while:do_while}
+
 Basically, the headline is a spoiler for the syntax,
 and what it does isn't to difficult to grasp either:
 Check the condition after each iteration of the loop,
@@ -252,6 +261,7 @@ int main() {
 
 \subsection{Special Loop Keywords}
 \label{subsec:ControlStructs:Loops:keywords}
+
 Sometimes, you want to control the execution of a loop in finer detail.
 For example, you might want to stop the execution of the loop altogether,
 e.g. because you prematurely finished your work,
@@ -259,6 +269,8 @@ or you might decide that you skip the remainder of this loop body's execution.
 \cpp, like most languages, offers special language support for these purposes.
 
 \subsubsection{\cppcode{continue}}
+\label{subsubsec:ControlStructs:Loops:keywords:continue}
+
 Let's suppose we want to set all elements in a vector that are less than zero to zero,
 and all elements greater than five to seven%.
 \footnote{because why be consistent?}
@@ -291,6 +303,8 @@ for (auto &el : vec) {
 \end{c++code}
 
 \subsubsection{\cppcode{break}}
+\label{subsubsec:ControlStructs:Loops:keywords:break}
+
 So we just learned that \cppcode{continue} will be used to skip parts of a single iteration,
 there is also a way to finish the loop prematurely.
 We just use the statement \cppcode{break;}.
