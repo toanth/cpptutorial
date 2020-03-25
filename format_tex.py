@@ -106,6 +106,14 @@ def parse_files(filepath, printing=False):
 
 
 def main():
+    if len(argv) > 1:
+        for argument in argv[1:]:
+            path = Path(argument)
+            if path.is_file():
+                parse_files(path)
+            else:
+                for f in find_files(base=path):
+                    parse_files(f)
     for f in find_files():
         parse_files(f)
 
