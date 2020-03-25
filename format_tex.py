@@ -80,6 +80,7 @@ def parse_files(filepath, printing=False):
     with open(filepath) as f:
         print("file:", filepath)
         data = f.read()
+        if len(data) == 0: return
         revised_data = data
         offset = 0
         for tpl in lex(data):
