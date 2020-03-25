@@ -105,7 +105,9 @@ def parse_files(filepath):
         for i in range(5): print('>')
 
 
+def main():
+    for f in find_files():
+        parse_files(f)
 
-
-for f in find_files():
-    parse_files(f)
+if __name__ == '__main__':
+    main()
