@@ -60,13 +60,19 @@
 \urlstyle{same}
 
 
+\definecolor{codeBackgroundColor}{gray}{0.95}
+\newcommand{\inlineCodeBackground}[1]{\colorbox{codeBackgroundColor}{#1}}
+
+% \newtcbox{\inlineCodeBackground}{on line, frame hidden, colback=white, colframe=codeBackgroundColor, boxrule=0pt, left=1pt, right=1pt, top=2pt, bottom=2pt}
+
 
 % fix all them % and # signs in minted
 \usepackage{xparse}
 % code highlighting
 \usepackage{minted}
 % \usemintedstyle{emacs} %better than vim?
-\usemintedstyle{autumn}
+% \usemintedstyle{xcode}
+\usemintedstyle{tango}
 % Box um minted blocks
 %\BeforeBeginEnvironment{minted}{
 %    \begin{tcolorbox}
@@ -91,7 +97,7 @@
  }
 \cs_new_protected:Nn \minted_inline_string:nn
  {
-  \mintinline{#1}{#2}
+  \inlineCodeBackground{\mintinline{#1}{#2}}
  }
 \cs_generate_variant:Nn \minted_inline_string:nn { nv }
 \ExplSyntaxOff
@@ -269,3 +275,8 @@
 
 %print the output of a program in a special style
 \newcommand{\cppoutput}[1]{\todo{\textbf{\texttt{#1}}}{Do something more sophisticated?}}
+
+
+\newcommand{\cppcode}[1]{\inlineCodeBackground{\mintinline{C++}{#1}}}
+\newcommand{\console}[1]{\inlineCodeBackground{\mintinline{console}{#1}}}
+
