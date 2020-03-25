@@ -289,6 +289,48 @@ for (auto &el : vec) {
 }
 \end{c++code}
 
+\subsubsection{\cppcode{break}}
+So we just learned that \cppcode{continue} will be used to skip parts of a single iteration,
+there is also a way to finish the loop prematurely.
+We just use the statement \cppcode{break;}.
+This is especially handy when it comes to searching stuff in a range:
+\begin{c++code}
+auto vec {std::vector {1, 2, 3, 4, 5, 6}};
+auto contains_3 {false};
+for (auto &el : vec) {
+    if (el == 3) {
+        contains_3 = true;
+        break; // terminates the loop in iteration 3
+    }
+}
+contains_3; // is now true!
+\end{c++code}
+This can come in handy to save some computational time.
+
+With \cppcode{continue}, we could avoid using this keyword by using \cppcode{if}s and \cppcode{else}s.
+To replace \cppcode{break}, we need a more involved procedure%
+\footnote{to pascal programmers: yes, this IS a pun}.
+Can you think of one?
+
+We often can move the loop out into another function,
+and can return the value we were looking for.
+This actually is considered good style,
+because it is usually much more understandable,
+so you should try to use functions if possible.
+In our case, this would look something like this:
+\begin{c++code}
+bool contains(std::vector<int> vec, int value) {
+    for (auto &el : vec)
+        if (el == value) return true;
+    return false;
+}
+int some_other_function() {
+    auto vec {std::vector {1, 2, 3, 4, 5, 6}};
+    auto contains_3 {contains(vec, 3)}; // true, again
+}
+\end{c++code}
+
+
 \section{Decision Makers}
 \label{sec:ControlStructs:Deciders}
 
