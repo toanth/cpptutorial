@@ -73,7 +73,7 @@ def lex(data):
         textptr += 1
     
 
-def parse_files(filepath):
+def parse_files(filepath, printing=False):
     workdir = Path("/tmp/formatter")
     workdir.mkdir(parents=True,exist_ok=True)
     workfile = workdir / "file.cpp"
@@ -85,24 +85,24 @@ def parse_files(filepath):
         for tpl in lex(data):
             single = data[tpl[0] : tpl[1]]
             output = sp.run(['clang-format', '-style=file'], input=single, text=True, capture_output=True).stdout
-            print(single == output)
+            if printing: print(single == output)
             if single != output:
-                print("single: \"([" + data[tpl[0] -30 : tpl[0]] + "])\"|\"([" + single + "])\"")
-                print("output: \"([" + data[tpl[0] -30 : tpl[0]] + "])\"|\"([" + output + "])\"")
-                print("modified in file:", filepath, file=sys.stderr)
+                if printing: print("single: \"([" + data[tpl[0] -30 : tpl[0]] + "])\"|\"([" + single + "])\"")
+                if printing: print("output: \"([" + data[tpl[0] -30 : tpl[0]] + "])\"|\"([" + output + "])\"")
+                if printing: print("modified in file:", filepath, file=sys.stderr)
                 revised_data = revised_data[0 : (tpl[0] + offset)] + \
                     output + \
                     data[tpl[1] : -1]
                 old_offset = offset
                 offset += +(len(output) - len(single))
-                print(len(single), len(output), offset)
-                print("'", data[tpl[0] - 30: tpl[0] + 30], "'\n'", revised_data[tpl[0] - 30 + old_offset: tpl[0] + old_offset + 30], "'", sep="")
-                print("====")
-                print("'", data[tpl[1] - 30: tpl[1] + 30], "'\n'", revised_data[tpl[1] - 30 + offset:     tpl[1] + offset + 30], "'", sep="")
+                if printing: print(len(single), len(output), offset)
+                if printing: print("'", data[tpl[0] - 30: tpl[0] + 30], "'\n'", revised_data[tpl[0] - 30 + old_offset: tpl[0] + old_offset + 30], "'", sep="")
+                if printing: print("====")
+                if printing: print("'", data[tpl[1] - 30: tpl[1] + 30], "'\n'", revised_data[tpl[1] - 30 + offset:     tpl[1] + offset + 30], "'", sep="")
 
-        for i in range(5): print('<')
+        if printing: for i in range(5): print('<')
         filepath.write_text(revised_data + ("\n" if revised_data[-1] != "\n" else ""))
-        for i in range(5): print('>')
+        if printing: for i in range(5): print('>')
 
 
 def main():
