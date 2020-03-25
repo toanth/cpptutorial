@@ -1,6 +1,7 @@
 import subprocess as sp
 from pathlib import Path
 import sys
+from sys import argv
 
 
 def find_files(ending='.tex'):
