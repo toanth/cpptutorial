@@ -8,11 +8,11 @@ using namespace std::literals;
 
 
 int main() {
-    // initialise the variables with a value,
+    // initialise the variables with some value,
     // because they are accessed before actual initialization
     auto first_operand {0};
 
-    auto operation {""s}; // use empty string as default value
+    auto operation {""s}; // use the empty string as default value
     auto second_operand {0.0};
 
     while (operation != "q"s) { // a while loop that continues as long as the character we read below is not 'q'
@@ -23,7 +23,7 @@ int main() {
         // then we execute the respective operation
         if (operation == "+"s) {
             std::cout << first_operand + second_operand << std::endl;
-        } else if (operation == "-"s) { // we can put an if directly after an else , to shorten our code
+        } else if (operation == "-"s) { // we put the if directly after the else to shorten our code
             std::cout << first_operand - second_operand << std::endl;
         } else if (operation == "*"s) {
             std::cout << first_operand * second_operand << std::endl;

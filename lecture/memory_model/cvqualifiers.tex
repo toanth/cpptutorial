@@ -38,7 +38,7 @@ Whenever you are copying a variable
 assuming j is another integer variable),
 \cppcode{const}ness can be added, but also
 removed from the copy.
-This makes sense because it is often useful to modify 
+This makes sense because it is often useful to modify
 the copy, even if the original object was (and still is)
 \cppcode{const}.
 
@@ -111,7 +111,7 @@ it will contain a very much up to date value.
 As \cpp{} contains an own multi threading library\footnote{see chapter \ref{sec:std_threads}}
 offering some better ways to enforce updating,
 some of the relevance of \cppcode{volatile} has been voided,
-but it still comes in handy to disable optimizations\footnote{e.g. for benchmarks} and
+but it still comes in handy to disable optimizations\footnote{e.g.\@ for benchmarks} and
 for other use cases as describe above.
 
 

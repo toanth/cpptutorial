@@ -1,7 +1,7 @@
 
 \cpp is a \introduce{}{language} designed to offer you as many features as possible,
 especially if you are using a recent revision like \introduce{}{C++20}.
-It supports several programming paradigms, for example:
+It supports several \introducepl{}{paradigm}, for example:
 \begin{itemize}
     \item \Introduce{}{procedural}:\\
     Basically the \cLang subset of \cpp.
@@ -25,9 +25,9 @@ Arguments that are often used are
     \item the language changes faster than one is able to keep up
 \end{itemize}
 The authors want to add one more:\\
-The knowledge about the language differs greatly between its users,
+The knowledge about the language differs greatly between its users
 and there are many tips and design patterns published
-that are confusing not only to newcomers because they tend to be outdated\footnote{often without the authors even knowing}.
+that are confusing (not only) to newcomers because they tend to be outdated\footnote{often without the authors even knowing}.
 
 With this document, we strive to prove the opposite
 by providing a clearly structured tutorial
@@ -35,11 +35,15 @@ that focuses on the important parts of the language
 while showing some of the pitfalls and flaws when needed.
 To further support inexperienced programmers,
 we will try to highlight recurring errors and how to avoid them.
-To help the learning experience even further,
-we will also try to add small programming exercises as often as possible.
-Most of these exercises will have idiomatic \cpp solutions provided.
-\todo{As soon as we have the absolute basics done,
-we will build one larger program as an example project.}{WHAT?!}
+To improve your learning experience even further,
+we will also add small programming exercises as often as possible.
+Most of these exercises will have idiomatic \cpp solutions provided,
+but you should always try to solve them yourself.
+You can't learn a human language just by reading a book
+and the same is true for a programming language:
+You have to try and program in \cpp to learn it.
+As soon as we have the absolute basics done,
+we will build larger (and hopefully more interesting) programs as example projects.
 
 As stated before, the \cpp community is pretty fragmented when it comes to style,
 so there are still some conflicts and strong opinions within the community.
@@ -59,7 +63,7 @@ but we could not test this assumption on our friends.
 To help you reading this text,
 we will be using recurring formatting.
 This starts at the fonts:
-to introduce new words, we use \introduce{}{small_caps},
+To introduce new words, we use \introduce{}{small_caps},
 and to stress something, we use \stress{Italic}.
 You have also already seen the footnotes that are scattered around the text.
 They provide extra context and/or some\footnote{more or less serious} commentary by the authors.
@@ -70,7 +74,7 @@ so you can easily find your way around this book.
 
 The start of each chapter will always contain the gist of it:
 \begin{gistblock}{Chapter Spotlight}
-\paragraph{About this Block}
+\paragraph{About this block}
 Because you might already know a thing or two,
 we offer a short recap of what's to come at the beginning of each chapter.
 It's also great if you come back to a chapter later and only need a refresher.
