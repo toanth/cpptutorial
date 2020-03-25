@@ -29,7 +29,7 @@ especially if you are new to programming.
 In this case: Don't use \textit{Word}.
 If you are on Windows, consider switching to Linux\footnote{
 There are good tutorials online, but this is out of scope here. This tutorial is about \cpp after all.
-If needed we'll use \href{https://getfedora.org/}{Fedora Linux} as an example, though.
+If needed we'll use \href{https://getfedora.org/}{Fedora Linux}\footnote{https://getfedora.org/} as an example, though.
 }, it's way cooler!
 Alternatively, you can download the Visual Studio IDE, which comes with its own compiler.
 If you, for whatever strange reason, don't want to install a compiler
@@ -90,7 +90,8 @@ it tried to come up with a name itself, and chose \texttt{a.out}. Very creative.
 To avoid this in the future, we will now specify some options that help us with compiling \cpp.
 For Visual Studio, open the project settings to set the \cpp standard to \texttt{latest}
 and the warning level to 4.
-For \texttt{clang++} and \texttt{g++}, the options are \texttt{-Wall -Wextra} (some warnings), \texttt{-std=c++14} (a somewhat modern \cpp version) and \texttt{-o PROGRAMNAME} (output name).
+For \texttt{clang++} and \texttt{g++}, the options are \texttt{-Wall -Wextra} (some warnings), \texttt{-std=c++17}
+(a somewhat modern \cpp version) and \texttt{-o PROGRAMNAME} (output name).
 This makes our compiler call \\
 \console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp}.
 We now have three files in our folder:
@@ -205,7 +206,7 @@ You are very much encouraged to try and play around a little bit until you feel 
 with the syntax.
 It's not that different from other languages like \cLang{} or \texttt{Java}!
 
-A sample implementation is given in \href{run:./examples/introduction/output.cpp}{examples/introduction/output.cpp}.
+A sample implementation is given in \href{run:./examples/introduction/output.cpp}{\texttt{examples/introduction/output.cpp}}.
 With the right PDF viewer, clicking this link should open the solution in your standard text editor.
 \end{exerciseblock}
 
@@ -256,7 +257,7 @@ As you can see in this example, we are again able to cascade the shifts from \cp
 
 In your exercise for this short section,
 we will extend the program from section \ref{subsec:intro:io:cout}.
-Load a fractional and an \stress{integer}\footnote{whole number} value and multiply them.
+Load a fractional and an \stress{integer}\footnote{\afz{whole} number} value and multiply them.
 \begin{exerciseblock}{Multiplication}
 Your program output should look something like this
 ( \cppcode{<<} at the beginning of a line symbolises an input and should not be entered into your simple program):
@@ -269,7 +270,8 @@ Enter a fractional and an integer number.
 $
 \end{consolecode}
 
-As before, a demonstration can be found in our solution called \href{run:./examples/introduction/input.cpp}{\texttt{input.cpp}},
+As before, a demonstration can be found in our solution called \href{run:./examples/introduction/input.cpp}
+{\texttt{examples/introduction/input.cpp}},
 but you should also take your time to play around with what you've learned.
 \end{exerciseblock}
 
@@ -309,7 +311,7 @@ They take numbers and give back a \stress{truth} value: Either \cppcode{true} or
 
 If we want to express more complicated relationships between numbers, we need \introducepl{}{logical_operator} that operate on truth values:
 The \afz{not} operator (written \cppcode{!}) \stress{negates} its argument:
-\cppcode{true} becomes \cppcode{false} and \cppcode{false} becomes \cppcode{true}. \todo{Insert a joke here.}{}
+\cppcode{true} becomes \cppcode{false} and \cppcode{false} becomes \cppcode{true}\footnote{this is \cppcode{!funny}}.
 We will now also need the logical \afz{and} (\cppcode{&&}) and \afz{or} (\cppcode{||}) operators.
 To understand them, let's look at their \stress{truth table}s:
 
@@ -460,7 +462,7 @@ using namespace std::literals;
 
 int main() {
     while (true) {
-        std::cout >> "Enter a whole number:"s >> std::endl;
+        std::cout >> "Enter an integer number:"s >> std::endl;
         auto value {0};
         std::cin >> value;
         auto i {0};
@@ -488,7 +490,7 @@ namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
 \begin{exerciseblock}{fizzbuzz}
 Many companies allegedly pose this challenge to applicants:\\
-Write a program that outputs all the whole numbers from one to one hundred on a new line,\\
+Write a program that outputs all the integers from one to one hundred on a new line,\\
 except if the number is divisible by 3, in which case you output \cppoutput{fizz},\\
 or if the number is divisible by 5, in which case you output \cppoutput{buzz},\\
 but if the number is divisible by 15 you output \cppoutput{fizzbuzz} instead.
@@ -498,7 +500,8 @@ If you feel lost, don't give up!
 We always recommend trial and error for learning any task,
 and this is especially true for programming languages.
 You can also reread this chapter (hint: The modulo operator might come in handy)
-or, as a last resort, consult our \href{examples/introduction/fizzbuzz.cpp}{solution} to this task.
+or, as a last resort, consult our \href{examples/introduction/fizzbuzz.cpp}{solution} to this task,
+at \texttt{examples/introduction/fizzbuzz.cpp}.
 \end{exerciseblock}
 
 
@@ -506,7 +509,7 @@ or, as a last resort, consult our \href{examples/introduction/fizzbuzz.cpp}{solu
 \begin{exerciseblock}{Basic Calculator}
 The idea is to read a binary operation and its two parameters
 in the correct order:
-You will read a whole number as the first parameter,
+You will read an integer as the first parameter,
 then a \cppcode{string} for the operation,
 and finally a fractional number for the second parameter.
 The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cppcode{"/"s},
@@ -514,7 +517,7 @@ or \cppcode{"q"s} to quit the program.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
 It will do this forever until the operation is \cppcode{"q"s}.
 
-As usual, a demo implementation can be found at \href{examples/introduction/calculator.cpp}{\texttt{calculator.cpp}}.
+As usual, a demo implementation can be found at \href{examples/introduction/calculator.cpp}{\texttt{examples/introduction/calculator.cpp}}.
 \end{exerciseblock}
 
 \begin{additionalexerciseblock}{Possible extensions}
