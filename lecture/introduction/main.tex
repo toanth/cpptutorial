@@ -36,7 +36,7 @@ Alternatively, you can download the Visual Studio IDE, which comes with its own 
 In our examples, we will assume you use the \texttt{clang}\footnote{\url{https://clang.llvm.org/}} compiler,
 because it is easy to use on all major operating systems,
 but you can just as easily use \texttt{GCC}\footnote{\url{https://gcc.gnu.org/}} if you are using Linux
-by typing \texttt{g++} instead of \texttt{clang++} everywhere:\\
+by typing \console{g++} instead of \console{clang++} everywhere:\\
 On Fedora Linux, open a shell and type this to install vim and clang (don't type the \$):
 
 \begin{consolecode}
@@ -69,21 +69,21 @@ $ ./a.out # and execute
 Hello World!
 \end{consolecode}
 
-Assuming you didn't get trapped inside \texttt{vim} and don't have any typos,
+Assuming you didn't get trapped inside \console{vim} and don't have any typos,
 you too should see the message \cppoutput{"Hello World!"} on your screen.\\
 
 Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
 \cpp-program!
 But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:\\
-The \texttt{clang++} command calls the compiler.
-Unlike the \texttt{java} compiler for example, \cpp compilers translate your code into an executable binary
+The \console{clang++} command calls the compiler.
+Unlike the \console{javac} compiler for example, \cpp compilers translate your code into an executable binary
 that can run directly on your machine, not just into an intermediate language\footnote{e.g. the so-called java bytecode}.
 Because we did not tell the compiler how to call our program,
-it tried to come up with a name itself, and chose \texttt{a.out}. Very creative.
-(It will use this name every time you don't specify it and also override your old \texttt{a.out} without asking.)
+it tried to come up with a name itself, and chose \console{a.out}. Very creative.
+(It will use this name every time you don't specify it and also override your old \console{a.out} without asking.)
 
 To avoid this in the future, we will now specify some options that help us with compiling \cpp.
-These are \texttt{-Wall -Wextra} (some warnings), \texttt{-std=c++14} (a somewhat modern \cpp version) and \texttt{-o PROGRAMMPREFIX} (output name).
+These are \console{-Wall -Wextra} (some warnings), \console{-std=c++14} (a somewhat modern \cpp version) and \console{-o PROGRAMMPREFIX} (output name).
 This makes our compiler call \\
 \console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp}.
 We now have three files in our folder:
@@ -94,7 +94,7 @@ a.out  hello  hello.cpp
 $ rm a.out # remove this artefact
 \end{consolecode}
 
-For larger projects we strongly recommend a build system such as \texttt{make} or \texttt{cmake},
+For larger projects we strongly recommend a build system such as \console{make} or \console{cmake},
 but for now we will use the command line.
 
 To recap, we have now learned how to sucessfully compile and run a program.
