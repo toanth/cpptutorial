@@ -249,6 +249,44 @@ int main() {
 }
 \end{c++code}
 
+\subsection{Special Loop Keywords}
+\label{subsec:ControlStructs:Loops:keywords}
+Sometimes, you want to control the execution of a loop in finer detail.
+For example, you might want to stop the execution of the loop altogether,
+e.g. because you prematurely finished your work,
+or you might decide that you skip the remainder of this loop body's execution.
+\cpp, like most languages, offers special language support for these purposes.
+
+\subsubsection{\cppcode{continue}}
+Let's suppose we want to set all elements in a vector that are less than zero to zero,
+and all elements greater than five to seven%.
+\footnote{because why be consistent?}
+The obvious solution to this problem would be the following loop:
+\begin{c++code}
+auto vec = std::vector {-10, -5, 0, 5, 10};
+for (auto &el : vec)
+    if (el < 0)
+        el = 0;
+    else if (el > 5)
+        el = 7;
+\end{c++code}
+But maybe, we want to do something else with the values between zero and five,
+so we'd need even more \cppcode{if} and \cppcode{else} statements.
+\cppcode{continue} can help us here,
+as it just skips the rest of this iteration of the loop:
+\begin{c++code}
+auto vec = std::vector {-10, -5, 0, 5, 10};
+for (auto &el : vec) {
+    if (el < 0) {
+        el = 0;
+        continue;
+    }
+    if (el > 5) {
+        el = 7;
+        continue
+    };
+}
+\end{c++code}
 
 \section{Decision Makers}
 \label{sec:ControlStructs:Deciders}
