@@ -5,21 +5,57 @@
 \todo {missing}{}
 \end{gistblock}
 
-\todo{Talk about modulo with negative numbers!}{}
-
 \paragraph{arithmetic \& assignment}
 Mathematical symbols like \cppcode{+}, \cppcode{<} and so forth are also known as \stress{operator}s.
 In \cpp, we can actually use even more operators, some of which we have already encountered so far.
 
+\paragraph{An operator called \cppcode{?:}?}
+One operator we haven't used so far is the \cppcode{?:} operator, which is the only operator in \cpp that takes 3 arguments:
+First, a condition (of type \cppcode{bool}), then 2 values of the same type.
+If the condition is true, this operator returns the first value, else the second.
+You can think of it like an \cppcode{if (...){...} else{...}} statement, except that it produces a result which you can immediately use.
+Using \cppcode{if} and \cppcode{else}, we would often repeat ourselves, for example:
+\begin{c++code}
+if (some_condition) {
+    some_int_variable = 1701;
+} else {
+    some_int_variable = 1031;
+}
+\end{c++code}
+or
+\begin{c++code}
+if (some_condition) {
+    some_function(a, many_more_arguments);
+} else {
+    some_function(b, many_more_arguments);
+}
+\end{c++code}
+Using \cppcode{?:}, we can express this much more compactly:
+\begin{c++code}
+some_int_variable = some_condition ? 1701 : 1031;
+some_function(some_condition ? a : b, many_more_arguments);
+\end{c++code}
+Don't overuse this feature, though, as it can also make your code less readable.
+
+\paragraph{More arithmetic operators}
+First, let us explain why \mintedstring{mod}{%}\cppstring{mod} isn't actually the \stress{modulo} operator:
+For any positive integer $n$, the mathematical operation $\mod n$ always returns a value in the range $[0, n-1]$.
+For the \mintedstring{mod}{%}\cppstring{mod} operator, this isn't true:
+A negative value on the left side will also make the result negative; for any positive \cppcode{int} \cppcode{i},
+\mintedstring{minusimodn}{-i % n}\cppstring{minusimodn} is the same as
+\mintedstring{imodn}{-1 * (i % n)}\cppstring{imodn}.
+On the other hand, whether the right hand side is a positive value \cppcode{n} or a negative value \cppcode{-n} doesn't matter.
+
+Now, we get to the promised new operators:
 You already know that there are 5 binary arithmetic operators in \cpp:
 \cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} and \mintedstring{modulo}{%}\cppstring{modulo}.
 Additionally, there is also the \stress{unary minus}:
 \cppcode{-1} turns the positive number $1$ into the negative number $-1$.
 Similarly, there is the unary \cppcode{+} operator.
 It is rarely used because mathematically, \cppcode{+i} is just the same as \cppcode{i}.
+
 Very often, especially in \cppcode{while} loops, we have seen code like the following:\\
 \cppcode{i = i + j};
-
 This is such a common pattern that \cpp provides a shortcut:
 From now on, we will simply write \cppcode{i += j} if we want to increase a variable \cppcode{i} by \cppcode{j};
 similar operators are defined for the other 4 arithmetic operators:
@@ -28,12 +64,13 @@ similar operators are defined for the other 4 arithmetic operators:
 
 Because incrementing or decrementing a value by 1 are especially common, \cpp defines another, even shorter operator:
 \cppcode{++i} increases \cppcode{i} by one and \cppcode{--i} decreases \cppcode{i} by one.
-You can use them almost everywhere you can use use the variables themselves,
+You can use them\footnote{and all other operators, even assignment like \cppcode{i = i + 2} or, shorter, \cppcode{i += 2}}
+ more or less everywhere you can use use the variables themselves,
 but it's usually more readable to write them as an additional statement:
 \begin{c++code}
 --i;
 std::cout << i << std::endl;
-// shorter, but less readable:
+// shorter, but it's harder to notice that we are decrementing i:
 std::cout << --i << std::endl;
 \end{c++code}
 
@@ -79,7 +116,7 @@ For some other languages, there'd be nothing we could do about it.
 Fortunately, though, we are using \cpp:
 
 Just like we can \stress{overload} normal \todo{functions}{link to overload sub-chapter},
-we can also create overloaded versions of almost all operators.
+we can also create overloaded versions of most operators.
 
 Using this neat feature, let's see how a first draft or our \cppcode{Fraction} idea might look:
 
@@ -134,7 +171,6 @@ which is precisely what we do in this method.
 
 We can use the \cppcode{to_string} method to print a textual representation of a \cppcode{Fraction}
 and do so in the \cppcode{main} function:
-
 First, we create the fractions $x = 2 / 1$ and $y = 1 / 4$.
 Then we multiply them (using our new \cppcode{operator*}), convert the result to a \cppcode{std::string}
 and print that out using \cppcode{std::cout}.
@@ -166,16 +202,16 @@ Great, now let's run our program!
 The output is \cppoutput{2/4} and \cppoutput{42/1}.
 Clearly, we should reduce our fraction by dividing both numerator and denominator by their \stress{greatest common divisor}.
 
-To find it, we implement \todo{\stress{Euclid's algorithm}{Link wikipedia!}} and call it \cppcode{gcd}:
+To find it, we implement \todo{\stress{Euclid's algorithm}{Link wikipedia!}} and call it \cppcode{gcd}.
+We also want to make sure that the denominator is always positive,
+so two \cppcode{Fraction}s are equal exactly if both their members are equal.
+Here's our new code:
+
 \begin{c++code}
 #include <exception>
 
 int gcd(int a, int b) {
-    if (b == 0) {
-        return a;
-    } else {
-        return gcd(b, a % b);
-    }
+    return b == 0 ? a : gcd(b, a % b);
 }
 
 class Fraction {
@@ -264,7 +300,7 @@ operator functions member function and to always \cppcode{return} by reference f
 Then, you should use them to implement the \afz{normal} arithmetic operators, from which you should return by value.
 
 \begin{exerciseblock}{Addition and Subtraction}
-It's time to implement addition and Subtraction.
+We want to add addition and subtraction.
 First, implement the \stress{unary} \cppcode{-} operator as a free function \cppcode{Fraction operator-(Fraction f)}.
 Then, implement \cppcode{operator+=} in a similar fashion to our \cppcode{operator*=}.
 To perform the actual addition, you need bring both \cppcode{Fraction}s to the same denominator
@@ -275,7 +311,39 @@ After you have implemented \cppcode{operator+=}, the remaining three \cppcode{op
 be very straightforward functions consisting only of a single \cppcode{return} statement.
 \end{exerciseblock}
 
-Of course, doing arithmetic isn't the only thing our \cppcode{Fraction} needs to be able to do.
+To implement both increment operators, we add two member functions:
+
+\begin{c++code}
+class Fraction {
+    // as before, including your operators...
+
+    Fraction& operator++() {
+        return *this += 1;
+    }
+    Fraction operator++(int) {
+        Fraction copy (*this);
+        ++*this;
+        return copy;
+    }
+};
+\end{c++code}
+The first one implements the prefix \cppcode{++} operator and is pretty straightforward;
+notice that we \cppcode{return} a reference.
+
+The second method implements the postfix \cppcode{++} operator;
+to distinguish it, we give it an \cppcode{int} parameter.
+Because we don't use this parameter, we don't even bother to give it a name.
+Then, we copy ourselves, increment ourselves, and return the copy.
+Notice that we return by \stress{value} instead of by reference.
+Again, the reason is that we would be referencing an object which only lives inside our method
+and ceases to exist once we \cppcode{return} from it.
+
+\begin{exerciseblock}{Decrement}
+In addition to the increment operators, you should also implement both decrement operators.
+\end{exerciseblock}
+
+\paragraph{Comparing \cppcode{Fraction}s}
+Of course, doing arithmetic isn't the only thing our \cppcode{Fraction} needs to be able to support.
 Another important feature is being able to \stress{compare} two Fractions:
 \begin{c++code}
 bool operator==(Fraction left, Fraction right) {
@@ -284,22 +352,24 @@ bool operator==(Fraction left, Fraction right) {
 }
 
 bool operator<(Fraction left, Fraction right) {
-    return left.numerator() * right.denominator() < right.numerator() * left.denominator();
+    return left.numerator() * right.denominator()
+        < right.numerator() * left.denominator();
 }
 \end{c++code}
 
 \begin{exerciseblock}{Missing comparisons}
 Implement \cppcode{operator!=} by using \cppcode{operator==}.
 
-Then, implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
+For \stress{greater} flexibility, we also want the remaining comparison operators.
+Implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
 using only \cppcode{operator<}, without using \cppcode{operator==}.
 \end{exerciseblock}
 
 The code you have just written is basically he same for every \cppcode{class} with overloaded comparison operators.
-There really should be a better way than to write this every time we want to implement comparison operators:
+There should really be a better way than to write this every time we want to implement comparison operators:
 
 \begin{c++20block}{spaceship operator}
-\cppver{20} introduced another a new comparison operator, often called the \introduce{}{spaceship}:
+\cppver{20} introduced a new comparison operator, often called the \introduce{}{spaceship}:
 Fortunately, we now only need to write this \stress{one} comparison operator to rule them all:
 
 \begin{c++code}
@@ -309,7 +379,8 @@ class Fraction {
     // code as before...
 
      std::strong_ordering operator<=>(Fraction other) {
-        return left.numerator() * right.denominator() <=> right.numerator() * left.denominator();
+        return left.numerator() * right.denominator()
+            <=> right.numerator() * left.denominator();
     }
 };
 \end{c++code}
@@ -321,8 +392,16 @@ the returned value is greater than 0 exactly if the left side is greater than th
 and it's equal to zero exactly if they are both equal:\\
 \cppcode{a < b} is the same as \cppcode{a <=> b < 0}.
 
-You compiler can use your definition of \cppcode{operator<=>} to create the other 6 comparison operators automagically.
+You compiler can use your definition of \cppcode{operator<=>} to create the other 6 comparison operators automagically,
+so you can remove them again.
+Don't be mad at us; aside from being character building, it's also good to know how to write them
+should you ever work on a project which doesn't yet use \cppver{20}.
 \end{c++20block}
+
+\paragraph{in and out}
+Our \cppcode{Fraction} is almost finished, but a few important features are still missing.
+
+
 
 \section{Logical Operators}
 \label{subsec:Operators:logic}
