@@ -344,3 +344,25 @@ int some_other_function() {
     auto contains_3 {contains(vec, 3)}; // true, again
 }
 \end{c++code}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsubsection{The one legitimate usage of \cppcode{goto}}
+\label{subsubsec:ControlStructs:Loops:keywords:goto}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{3}}
+
+And there it is,
+the most hated \cLang and \cpp feature%
+\footnote{probably. \cpp isn't the most liked programming language on this planet, far from it.}.
+It is hated enough that we decided to hide this whole section from the table of contents%
+\footnote{you did check, did you?}.
+But what exactly does it do, why would we need it and why is it so controversial?
+
+\cppcode{goto} is actually pretty easily explained:
+You can leave special markers in your code, called \introducepl{}{label},
+and use \cppcode{goto} to continue to execute at exactly that marker:
+\begin{c++code}
+// ...
+infinite_loop: // the label
+goto infinite_loop; // jump up a line
+// can't be reached
+\end{c++code}
