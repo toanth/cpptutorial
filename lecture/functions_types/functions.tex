@@ -13,7 +13,7 @@ but with different values stored in the parameters,
 it can do different things each time.
 
 It is often a good idea to think about functions like mathematical functions:
-Just like the function $f(x) = x * x$ takes one parameter \cppcode{x} and computes a result \cppcode{f(x)},
+Just as the function $f(x) \coloneqq x * x$ takes one parameter \cppcode{x} and computes a result \cppcode{f(x)},
 so can \cpp functions:
 
 \begin{c++code}
@@ -33,8 +33,28 @@ int main() {
 \end{c++code}
 
 Unlike in math, we need to use a type for function parameters (here, the \cppcode{int x} part)
-and the result of the function (here, the \cppcode{int} before the function name).
-We can use the \cppcode{return} keyword to end the execution of our function
+and the result of the function (here, the \cppcode{int} before the function name).\\
+We \stress{don't} use \cppcode{auto} for function parameters for now.
+There are three main reasons for this:
+\begin{itemize}
+    \item Our \cppcode{square} doesn't work with all types - you can't square a \cppcode{std::string}, for instance.
+    To make this immediately clear to everyone reading the function, we explicitly state the type we expect.
+    \item Before \cppver{20}, we can't simply write \cppcode{auto} but need need to use a different syntax that we will learn about later.
+    \item You need to learn more about \cpp before you can understand what \stress{actually} happens
+    when you use \cppcode{auto} as a function's parameter type - basically, the compiler creates a different function
+    for every different type this function is called with.
+\end{itemize}
+Stay tuned for the second part of this tutorial to learn more about \cppcode{auto} as function parameter.
+
+We \stress{can} use \cppcode{auto} for the return type, but mostly won't do so for now
+to make clear what the function is doing and help you learn the concept of a function's type.
+
+With this out of the way, let's do something more interesting and look at the function at hand:
+Inside the function, the \cppcode{x} parameter can be used as if we had declared it with \cppcode{auto x {???};}.
+The difference is that its value is given by the \stress{caller},
+and it's possible to call the function multiple times with different values, just like in math.
+At any point inside the function's \introduce{}{body},
+we can use the \cppcode{return} keyword to end the execution of our function
 and \cppcode{return} the computed value back to the caller.
 In this case, the caller is the \cppcode{main} function, which prints the result.
 
@@ -48,12 +68,12 @@ Let's look at this example:
 using namespace std::literals;
 
 void greeting(std::string name) {
-    std::cout << "Hello, "s << name << "."s std::endl;
+    std::cout << "Hello, "s << name << "."s << std::endl;
 }
 
 std::string get_name() {
     std::cout << "Please enter your first name:"s << std::endl;
-    std::string name {""s};
+    auto name {""s};
     std::cin >> name;
     return name;
 }
@@ -88,8 +108,8 @@ using namespace std::literals;
 int minimum(int a, int b);
 
 int main() {
-    int a {0};
-    it b {0};
+    auto a {0};
+    auto b {0};
     std::cin >> a >> b;
     std::cout << minimum(a, b) << std::endl;
     return 0;
@@ -108,14 +128,14 @@ int minimum(int a, int b) {
 \begin{exerciseblock}{Prime Numbers}
 Here's a challenging task:
 
-An integer greater than one is known as a prime number if it only divisible by 1 and itself.
+An integer greater than one is known as a \stress{prime number} if it only divisible by 1 and itself.
 In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that
-\mintedstring{BmodAeq0}{b % a == 0}\cppstring{BmodAeq0}.
+\mintedstring{BmodAeq0}{b % a == 0}\cppstring{BmodAeq0}\footnote{You might remember this from a previous exercise}.
 Write a function \cppcode{is_prime} that takes an \cppcode{int} and returns (as a \cppcode{bool}) whether
 its parameter is a prime number.
 Use this function to print out all the primes below 100.
 
-The solution can be found at \texttt{examples/functions/primes.cpp}.
+The solution can be found at \href{run:./examples/functions/primes.cpp}{\texttt{examples/functions/primes.cpp}}.
 \end{exerciseblock}
 
 \subsection{Recursion}
@@ -158,9 +178,9 @@ It takes a non-negative integer \cppcode{n}, and
     \item else, it returns the sum of \cppcode{fibonacci(n - 1)} and \cppcode{fibonacci(n - 2)}.
 \end{itemize}
 Try to implement this in \cpp!
-In the main function, ask the user to input a non-negative integer \cppcode{n}.
+In the \cppcode{main} function, ask the user to input a non-negative integer \cppcode{n}.
 Then, print \cppcode{fibonacci(n)}.
-Our solution can be found at \texttt{examples/functions/fibonacci.cpp}.
+Our solution is called \href{run:./examples/functions/fibonacci.cpp}{\texttt{examples/functions/fibonacci.cpp}}.
 \end{exerciseblock}
 Call this function first with values between 0 and 20, and then with 45.
 If you are really patient, you can try calling it with \todo{50}{overflows}.
@@ -180,7 +200,7 @@ a total of \cppcode{fibonacci(n)} times.
 There has to be a better way.
 \begin{exerciseblock}{better fibonacci}
 Can you find it?
-\todo{\texttt{examples/functions/fibonacci2.cpp}}{implement} contains two solutions,
+\href{run:./examples/functions/fibonacci2.cpp}{\texttt{examples/functions/fibonacci2.cpp}} contains two solutions,
 one recursive and one without any kind of recursion at all.
 
 Hint: Try to calculate each fibonacci number only once and store it so you can calculate the next two.
@@ -199,7 +219,8 @@ The result will be 0, because both \cppcode{double}s get converted to \cppcode{i
 so \cppcode{minimum} really computes the minimum of 0 and 1.
 Don't ignore warnings the compiler is giving to you!
 
-To fix this problem, we can write another version of \cppcode{minimum} that takes doubles as input:
+To fix this problem, we can write another version of \cppcode{minimum} that takes \cppcode{double}s as input%
+\footnote{Later, we will learn an even better way to solve this problem}:
 
 \begin{c++code}
 #include <iostrean>
@@ -270,7 +291,7 @@ Beefing up the calculator from the introduction!
 You are going to need a few helpful tips:
 \begin{itemize}
     \item We need to be able to detect the end of an expression to compute.
-    A good idea might be to reserve some special operator names, e.g.
+    A good idea might be to reserve some special operator names, e.g.\@
     \begin{itemize}
         \item \texttt{q} for \stress{quit}. Print the last result and terminates the program
         \item \texttt{n} for \stress{next}. Print the last result and start over freshly
@@ -280,10 +301,10 @@ You are going to need a few helpful tips:
 $ ./calculator
 1 + 2 + 3 + 4 n
 the result is: 10
-please enter next line:
+please enter the next line:
 1 * 2 * 3 n
 the result is: 6
-please enter next line:
+please enter the next line:
 5 + 5 q
 the result is: 10
 $
@@ -294,10 +315,10 @@ $
     such as \texttt{2 - *}.
 \end{itemize}
 
-You can find our solution at \texttt{examples/functions/calculator.cpp}.
+You can find our solution at \href{run:./examples/functions/calculator.cpp}{\texttt{examples/functions/calculator.cpp}}.
 \end{exerciseblock}
 
-\begin{additionalexerciseblock}{Even More Fancy Calculator}
+\begin{additionalexerciseblock}{Even Fancier Calculator}
 A command-line calculator can come in quite handy pretty often,
 but given that we're in the first chapter,
 we cannot use all the fancy stuff yet.
@@ -307,7 +328,7 @@ So: For the more advanced, here's more to play with:
     let \cppcode{1 * 2 + 3 * 4} be $2+12=14$, not $20$.
     Be careful to use spaces around parentheses when you input them.
     \item Even more operators:
-    Maybe compute $\sqrt{x}$ as \texttt{sqrt x}.
+    Maybe allow the user to write \texttt{sqrt x} to calculate $\sqrt{x}$.
     \cppcode{std::sqrt} will help a lot;
     you get it by writing \mintedstring{include}{#include <cmath>}\cppstring{include} at the top of your program.
     \item Detect line endings without needing to state them explicitly by typing \texttt{n}.
