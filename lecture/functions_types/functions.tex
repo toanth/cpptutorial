@@ -50,7 +50,8 @@ We \stress{can} use \cppcode{auto} for the return type, but mostly won't do so f
 to make clear what the function is doing and help you learn the concept of a function's type.
 
 With this out of the way, let's do something more interesting and look at the function at hand:
-Inside the function, the \cppcode{x} parameter can be used as if we had declared it with \cppcode{auto x {???};}.
+Inside the function, the \cppcode{x} parameter can be used as if we had declared it with
+\ignoreLine{}\cppcode{auto x {???};}.
 The difference is that its value is given by the \stress{caller},
 and it's possible to call the function multiple times with different values, just like in math.
 At any point inside the function's \introduce{}{body},
