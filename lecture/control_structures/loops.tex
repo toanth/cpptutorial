@@ -93,6 +93,23 @@ so this is where the \cppcode{VALUE_CHANGE}-statement is executed.
 It will often simply be an addition of $1$ to the index:\\
 \cppcode{for (STARTING_VALUE; CONDITION; index = index + 1) { ... }}
 
+So, armed with this new knowledge,
+let's reimplement the aforementioned sum:
+\begin{c++code}
+// ...
+std::vector<int> values = {1, 2, 3, 4};
+// auto index {0}; moved down
+auto sum {0};
+for (auto index {0}; index < values.size(); index = index + 1) {
+    sum   = sum + values.at(index);
+    // index = index + 1; moved up
+}
+std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
+// ...
+\end{c++code}
+
+
+
 \paragraph{Nesting of Loops}
 As you might have guessed, it is ok and quite common to nest loops:
 \begin{c++code}
