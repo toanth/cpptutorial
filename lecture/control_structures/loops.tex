@@ -366,3 +366,68 @@ infinite_loop: // the label
 goto infinite_loop; // jump up a line
 // can't be reached
 \end{c++code}
+You can do this basically arbitrarily,
+except you can't leave the function that you're currently executing with a goto.
+But leaving an \cppcode{if}, a loop or a scope?
+No problem.
+
+You might start to see why this feature is considered bad practice and often completely forbidden.
+But there's more:
+When you see code written without \cppcode{goto}s,
+the structure of the code is usually pretty clear from the indentions,
+but when you start jumping around in your code,
+all this structure is pointless.
+And not even the performance is good:
+Contrary to what you may have heard,
+modern compilers like to understand code to optimize it well%
+\footnote{This actually is a good rule of thumb to remember about performance.}.
+So if you come across a neat optimization using \cppcode{goto}s,
+think twice\footnote{or more} if you actually need it.
+
+So now that you've understood that we've entrusted you with a very sharp and double-edged sword,
+we can now discuss what this is actually used for.
+
+When you saw the combination of nested loops and \cppcode{continue} as well as \cppcode{break},
+you might have wondered whether you can use these keywords to leave multiple loops.
+The answer, sadly, is that you can't, and therefore in \cpp you have to use \cppcode{goto}s.
+But how do we do that correctly?
+
+Let's first reimplement a normal \cppcode{continue} and \cppcode{break} in terms of \cppcode{goto},
+then we extend it to multiple nested loops.
+
+\begin{exerciseblock}{reimplement \cppcode{continue}}
+Try to reimplement this simple \cpp program without the \cppcode{continue} statement:
+\begin{c++code}
+#include <vector>
+#include <iostream>
+int main() {
+    auto vec{std::vector{1,2,3,4,5}};
+    for(auto &el : vec) {
+        if (el < 3) continue;
+        el = 3;
+    }
+    // printing
+    for(auto el : vec) std::cout << el << " ";
+    std::cout << std::endl;
+}
+\end{c++code}
+As usual, a solution can be found here:
+\end{exerciseblock}
+\begin{exerciseblock}{reimplement \cppcode{break}}
+Try to reimplement this simple \cpp program without the \cppcode{break} statement:
+\begin{c++code}
+#include <vector>
+#include <iostream>
+int main() {
+    auto vec{std::vector{1,2,3,4,5}};
+    for(auto &el : vec) {
+        if (el > 3) break;
+        el = 3;
+    }
+    // printing
+    for(auto el : vec) std::cout << el << " ";
+    std::cout << std::endl;
+}
+\end{c++code}
+As usual, a solution can be found here:
+\end{exerciseblock}
