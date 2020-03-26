@@ -41,7 +41,7 @@ For our example, we'll create a vector with some values that we want to sum up.
 So, obviously, we start with what we already know, a working implementation of this exercise using a \cppcode{while}-loop:
 \begin{c++code}
 // ...
-std::vector<int> values = {1, 2, 3, 4};
+auto values {std::vector<int> {1, 2, 3, 4}};
 auto index {0};
 auto sum {0};
 while (index < values.size()) {
@@ -97,7 +97,7 @@ So, armed with this new knowledge,
 let's reimplement the aforementioned sum:
 \begin{c++code}
 // ...
-std::vector<int> values = {1, 2, 3, 4};
+auto values {std::vector<int> {1, 2, 3, 4}};
 // auto index {0}; moved down
 auto sum {0};
 for (auto index {0}; index < values.size(); index = index + 1) {
@@ -146,7 +146,7 @@ you can just use \cppcode{auto}, which simplifies the pattern even further:\\
 As an example, let's again reimplement the sum from before in section \ref{subsubsec:ControlStructs:Loops:for:old}:
 \begin{c++code}
 // ...
-std::vector<int> values = {1, 2, 3, 4};
+auto values {std::vector<int> {1, 2, 3, 4}};
 auto sum {0};
 for (auto number : values) { sum = sum + number; }
 std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
@@ -159,7 +159,7 @@ There is a catch, though.
 Let's assume we want to set all elements in a vector to a new value,
 so we write this code:
 \begin{c++code}
-std::vector numbers {1, 2, 3, 4, 5};
+auto numbers {std::vector {1, 2, 3, 4, 5}};
 auto newval = 6;
 for (auto number : numbers) number = 6;
 \end{c++code}
@@ -276,7 +276,7 @@ and all elements greater than five to seven%.
 \footnote{because why be consistent?}
 The obvious solution to this problem would be the following loop:
 \begin{c++code}
-auto vec = std::vector {-10, -5, 0, 5, 10};
+auto vec {std::vector {-10, -5, 0, 5, 10}};
 for (auto &el : vec)
     if (el < 0)
         el = 0;
