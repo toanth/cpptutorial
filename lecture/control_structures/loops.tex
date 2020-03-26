@@ -359,12 +359,16 @@ But what exactly does it do, why is it so controversial, and if it is controvers
 
 \cppcode{goto} is actually pretty easily explained:
 You can leave special markers in your code, called \introducepl{}{label},
-and use \introduce{}{goto} to continue to execute at exactly that marker:
+and use \introduce{}{goto} to continue to execute at exactly that marker,
+or, more precisely the statement following that marker.
+This means that you need an (empty) statement following the label,
+you can't just go to the end of a block.
+A label is a normal name followed by a colon.
 \begin{c++code}
 // ...
-infinite_loop: // the label
+infinite_loop:;     // the label (with empty statement following it)
 goto infinite_loop; // jump up a line
-// can't be reached
+                    // can't be reached
 \end{c++code}
 You can do this basically arbitrarily,
 except you can't leave the function that you're currently executing with a goto.
