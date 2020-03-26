@@ -101,7 +101,7 @@ std::vector<int> values = {1, 2, 3, 4};
 // auto index {0}; moved down
 auto sum {0};
 for (auto index {0}; index < values.size(); index = index + 1) {
-    sum   = sum + values.at(index);
+    sum = sum + values.at(index);
     // index = index + 1; moved up
 }
 std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
