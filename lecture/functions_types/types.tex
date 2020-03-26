@@ -134,7 +134,7 @@ There are actually quite a few reasons for doing that:
     \begin{c++code}
 int answer {42};
 std::cout << "The answer is "s << answer << std::endl;
- \end{c++code}
+\end{c++code}
     If we later realize the answer had actually been 2.5 all along and change our program
     to \cppcode{int answer {2.5};}, your compiler will (fortunately!) decline to compile this program.
     Much existing \cpp code is written in an older style where your compiler would happily compile it
@@ -143,11 +143,11 @@ std::cout << "The answer is "s << answer << std::endl;
     \item We'll later learn about advanced \cppver{20} features that require you to use \cppcode{auto}.
     \item It makes code more readable: all\footnote{well, \stress{most}, actually. Read on\dots}
     variable declarations start with \cppcode{auto}, and their names start at the same indentation level:
-    \begin{c++code}
+\begin{c++code}
 auto some_double_variable {2.5};
 auto question {"The answer to life, the universe, and everything"s};
 auto answer {42};
- \end{c++code}
+\end{c++code}
 \end{itemize}
 
 
