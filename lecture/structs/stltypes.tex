@@ -84,7 +84,8 @@ When reversing the \cppcode{std::vector}, think about when to stop swapping elem
 Also, write a function that returns the \stress{index} (i.e.\@ position) of the smallest element of a \cppcode{vector},
 if we don't consider the first \cppcode{i} elements, where \cppcode{i} is another parameter of the function.
 That is, given a \cppcode{std::vector v} and an \cppcode{int i}, return an \cppcode{int} \cppcode{j}
-such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with \cppcode{i <= k && k < v.size()}.
+such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with
+\ignoreLine{}\cppcode{i <= k && k < v.size()}.
 
 You can use this function to implement a function \cppcode{selection_sort} that sorts the \cppcode{std::vector}
 by finding the smallest element and swapping it with the element at index 0,
@@ -137,7 +138,9 @@ Additionally, we'll learn two new methods of \cppcode{std::string} and one impor
 (which defaults to zero) and returns the index of the first occurrence of \cppcode{s} not before \cppcode{i}:
 \cppcode{"Hello world"s.find("world"s);}\footnote{be careful to write the \cppcode{s}} returns \cppcode{6}, and
 \cppcode{"Hello world"s.find("l"s, 4);} returns \cppcode{9}.
-If there's no such \cppcode{std::string} contained in the string, \cppcode{-1} is returned
+If there's no such \cppcode{std::string} contained in the string,
+\ignoreLine{}\cppcode{-1}
+is returned
 (which is \stress{not} a valid index!).
 
 The second interesting method is \cppcode{replace}, which takes an index and a length to specify the part that is going to go,
@@ -153,7 +156,9 @@ and turns it into a \cppcode{std::string}: \cppcode{std::to_string(42)} returns 
 
 A \cppcode{std::string} consists of \cppcode{char}acters; you can specify a character by using single quotes:
 \cppcode{"Hallo"s.at(1) = 'e'} results in \cppcode{"Hello"s}.
-Furthermore, we can use \cppcode{+} to \stress{concatenate} two \cppcode{std::string}s, i.e.\@ to join them together:
+Furthermore, we can use
+\ignoreLine{}\cppcode{+}
+to \stress{concatenate} two \cppcode{std::string}s, i.e.\@ to join them together:
 \begin{c++code}
 auto hello {"Hell"s};
 hell.push_back('o');
@@ -351,7 +356,9 @@ There are many possible improvements to our new game, some of which we have also
 One simple improvement would be to let the player choose if they want to be the first or second to move.
 Hint: You don't need to change anything in the \cppcode{play_game} function for this!
 
-Maybe you think the usual \cppcode{Tic-Tac-Toe} is boring, so what about the same game on a board with a different size?
+Maybe you think the usual
+\ignoreLine{}\cppcode{Tic-Tac-Toe}
+is boring, so what about the same game on a board with a different size?
 
 Another great idea is to make the opponent more challenging:
 Instead of making a purely random move, you could check if any move would win the game and do so in that case.
