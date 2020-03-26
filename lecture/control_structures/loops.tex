@@ -437,3 +437,51 @@ int main() {
 As usual, a solution can be found here:
 \href{run:./examples/control_structures/break.cpp}{\texttt{examples/control\_structures/break.cpp}}
 \end{exerciseblock}
+
+So, with implementing this exercise,
+we learned that to \cppcode{continue}, we need to go to the end of the loops body,
+but before the closing curly brace.
+To \cppcode{break} on the other hand,
+we need to leave the loop altogether,
+thus the label needs to go behind the closing curly brace.
+To break from two loops,
+we can use the same pattern,
+just jumping through two loops.
+Here's a simple example:
+We want to find the first vector that contains a 3, but no 5 coming before it%
+\footnote{yes this example is constructed for the sake of demonstration,
+not because it is so realistic}.
+The example will cheat at one point where we could have used \cppcode{break} to leave the inner loop,
+but instead used our \cppcode{continue}-reimplementation for the sake of the example.
+And we could have used a function to avoid this problem altogether.
+Therefore, this whole example is not really the best code,
+but we still want to show some code using \cppcode{goto} reasonably.
+
+\begin{c++code}
+int main() {
+    auto vec {std::vector {std::vector {5, 3, 1}, std::vector {1, 3, 5}}};
+    auto result {std::vector<int> {}};
+    for (auto inner : vec) {
+        for (auto el : inner) {
+            if (el == 5) {
+                // could have used break here
+                goto continue_outer_loop;
+            } else if (el == 3) {
+                // if this was a function,
+                // we could just return inner;
+                // here
+                result = inner;
+                goto break_outer_loop;
+            }
+        }
+    continue_outer_loop:;
+    }
+break_outer_loop:;
+
+    // prints 1 3 5
+    for (auto el : inner) std::cout << el << " ";
+    std::cout << std::endl;
+
+    return 0;
+}
+\end{c++code}
