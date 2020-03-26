@@ -64,7 +64,7 @@ So avoid \stress{storing} references to elements of a \cppcode{std::vector} if y
 from it while the reference is \afz{alive} (can be used):
 \begin{c++code}
 auto vec {std::vector<double> {1.7, 8.9}};
-auto& trouble {vec.at(1)};
+auto &trouble {vec.at(1)};
 vec.push_back(26.8);
 // it's dangerous to use trouble now, so don't do it!
 \end{c++code}
@@ -113,14 +113,14 @@ but it's so huge that we can't comfortably specify all elements when declaring t
 
 Luckily, \cppcode{std::vector} has other constructors:
 
-\cppcode{std::vector<int> (1000)} does \stress{not} create a \cppcode{std::vector} with one element of value
+\cppcode{std::vector<int>(1000)} does \stress{not} create a \cppcode{std::vector} with one element of value
 1000 as it would do if we had used the usual curly braces,
 but instead creates a \cppcode{std::vector} of 1000 elements, all of which are 0
 (because \cppcode{int}'s default constructor assigns zero to the
 elements\footnote{But only if you explicitly call it, writing \cppcode{int i;} leaves the value of \cppcode{i} unspecified.}).
 
 If you want to use another value, you can give that as second argument:\\
-\cppcode{std::vector<int> (1000, 1)}
+\cppcode{std::vector<int>(1000, 1)}
 sets all 1000 elements to 1.
 
 For an already existing \cppcode{std::vector}, we can do the same by calling the \cppcode{resize} method,
