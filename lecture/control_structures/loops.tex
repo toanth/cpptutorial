@@ -401,18 +401,18 @@ Try to reimplement this simple \cpp program without the \cppcode{continue} state
 #include <vector>
 #include <iostream>
 int main() {
-    auto vec{std::vector{1,2,3,4,5}};
-    for(auto &el : vec) {
+    auto vec {std::vector {1, 2, 3, 4, 5}};
+    for (auto &el : vec) {
         if (el < 3) continue;
         el = 3;
     }
     // printing
-    for(auto el : vec) std::cout << el << " ";
+    for (auto el : vec) std::cout << el << " ";
     std::cout << std::endl;
 }
 \end{c++code}
 As usual, a solution can be found here:
-\href{run:./examples/control_structures/continue.cpp}{\texttt{examples/control_structures/continue.cpp}}
+\href{run:./examples/control_structures/continue.cpp}{\texttt{examples/control\_structures/continue.cpp}}
 \end{exerciseblock}
 \begin{exerciseblock}{reimplement \cppcode{break}}
 Try to reimplement this simple \cpp program without the \cppcode{break} statement:
@@ -420,16 +420,16 @@ Try to reimplement this simple \cpp program without the \cppcode{break} statemen
 #include <vector>
 #include <iostream>
 int main() {
-    auto vec{std::vector{1,2,3,4,5}};
-    for(auto &el : vec) {
+    auto vec {std::vector {1, 2, 3, 4, 5}};
+    for (auto &el : vec) {
         if (el > 3) break;
         el = 3;
     }
     // printing
-    for(auto el : vec) std::cout << el << " ";
+    for (auto el : vec) std::cout << el << " ";
     std::cout << std::endl;
 }
 \end{c++code}
 As usual, a solution can be found here:
-\href{run:./examples/control_structures/break.cpp}{\texttt{examples/control_structures/break.cpp}}
+\href{run:./examples/control_structures/break.cpp}{\texttt{examples/control\_structures/break.cpp}}
 \end{exerciseblock}
