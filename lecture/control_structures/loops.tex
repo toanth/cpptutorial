@@ -312,7 +312,7 @@ This is especially handy when it comes to searching stuff in a range:
 \begin{c++code}
 auto vec {std::vector {1, 2, 3, 4, 5, 6}};
 auto contains_3 {false};
-for (auto &el : vec) {
+for (auto el : vec) {
     if (el == 3) {
         contains_3 = true;
         break; // terminates the loop in iteration 3
@@ -335,7 +335,7 @@ so you should try to use functions if possible.
 In our case, this would look something like this:
 \begin{c++code}
 bool contains(std::vector<int> vec, int value) {
-    for (auto &el : vec)
+    for (auto el : vec)
         if (el == value) return true;
     return false;
 }
