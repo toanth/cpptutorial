@@ -143,13 +143,17 @@ As usual, instead of explicitly stating a type,
 you can just use \cppcode{auto}, which simplifies the pattern even further:\\
 \cppcode{for (auto NAME : CONTAINER) { CODE }}.
 
-A simple example to sum up all numbers in a vector would look like this:
+As an example, let's again reimplement the sum from before in section \ref{subsubsec:ControlStructs:Loops:for:old}:
 \begin{c++code}
-auto numbers {std::vector {1, 2, 3, 4, 5}};
-auto sum = 0;
-for (auto number : numbers) sum += number;
-std::cout << sum << std::endl; // prints 15
+// ...
+std::vector<int> values = {1, 2, 3, 4};
+auto sum {0};
+for (auto number : values) { sum = sum + number; }
+std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
+// ...
 \end{c++code}
+As you can see, the loop got even shorter,
+and it is even more clear what happens.
 
 There is a catch, though.
 Let's assume we want to set all elements in a vector to a new value,
