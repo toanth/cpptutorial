@@ -36,6 +36,11 @@
     name={object orientet programming},
     description={A programming paradigm.}
 }
+\newglossaryentry{comment}
+{
+    name={comment},
+    description={Piece of code that is ignored by the compiler. Helpful to clarify what's happening to a reader.}
+}
 \newglossaryentry{main}
 {
     name={\cppcode{main}},
@@ -81,7 +86,7 @@
 {
     name=statement,
     description={Smallest standalone unit of code, like a sentence in a real language.
-        Ends with \cppcode{;} or \texttt{{more-statements}}.}
+        Ends with \cppcode{;} or \cppcode{{more statements}}.}
 }
 \newglossaryentry{call}
 {
@@ -213,6 +218,16 @@
         They get executed if the function or loop gets executed.},
     plural={bodies}
 }
+\newglossaryentry{keyword}
+{
+    name={keyword},
+    description={token (i.e.\@ word) that has a special meaning in the language. Can't be used as a name. }
+}
+\newglossaryentry{control_structure}
+{
+    name={control structure},
+    description={a keyword that is used to redirect the control flow, such as a loop.}
+}
 \newglossaryentry{infinite_loop}
 {
     name={infinite loop},
@@ -223,6 +238,11 @@
     name={deterministic},
     description={deterministic behaviour is pre-determined, i.e. a function that always produces the same result
     given the same input is deterministic. Non-determinism appears \afz{random}.}
+}
+\newglossaryentry{loop}
+{
+    name={loop},
+    description={Execute the same code multiple (possibly zero) times.}
 }
 \newglossaryentry{low-level}
 {
@@ -272,7 +292,7 @@
 \newglossaryentry{comparison_operator}
 {
     name={comparison operator},
-    description={Mathematical function expressed in infix notation that maps 2 values to a truth values, e.g. $<$.
+    description={Mathematical function expressed in infix notation that maps 2 values to a truth values, e.g.\@ $<$.
         Should satisfy certain properties depending on the operator.}
 }
 \newglossaryentry{logical_operator}
@@ -294,7 +314,7 @@
 \newglossaryentry{N}
 {
     name={natural number},
-    description={Here, always used to mean non-negative integer, i.e. including zero.}
+    description={Here, always used to mean non-negative integer, i.e.\@ including zero.}
 }
 \newglossaryentry{floating_point}
 {
