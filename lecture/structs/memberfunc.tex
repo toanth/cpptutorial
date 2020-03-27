@@ -139,8 +139,9 @@ this parameter is simply another \stress{name} that refers to the same variable 
 Changing \cppcode{the_circle} will now actually change \cppcode{bigger_circle}
 because there simply isn't any variable called \cppcode{the_circle}.
 There is only the function argument (\cppcode{bigger_circle}), but we've given it a name so we can use it in the function.
-This code now does exactly the same as the first version using member functions, and again, there's nothing magical about it:
-Internally, the implicit object parameter of the member function uses the same mechanism as our reference.
+This code now does exactly the same as the first version using member functions.
+Given the fact that both member functions as well as free functions with references use a similar internal implementation,
+this behavior shouldn't be too surprising.
 
 Just to reiterate the point about references: They can be used everywhere we can use a variable, so this code:
 
