@@ -6,6 +6,9 @@ The main purpose of user-defined types such as \cppcode{struct}s is to represent
 
 But usually, defining these concepts only through their internal representation (such as a Point consisting of two \cppcode{int}s)
 is not a very good idea.
+
+\subsection{Member Functions}
+\label{subsec:struct:memberfunc:memberfunc}
 When we define a new type, it is often helpful to ask "What do we want to do with this type?", and write functions that do exactly this.
 In many cases, these functions are very closely linked to the newly created type, and \cpp allows us to define them together with the type:
 
@@ -96,7 +99,9 @@ int main() {
 Some syntactic differences, but essentially the same, right?
 Unfortunately, the answer to this question is \afz{no}.
 
-\paragraph{References}
+\subsection{References}
+\label{subsec:struct:memberfunc:refs}
+
 There is one important problem in our implementation of \cppcode{set_radius} as a free function:
 The radius of \cppcode{bigger_circle} is actually still 1, so it isn't bigger than \cppcode{unit_circle} at all,
 and our program returns 1 instead of 0!\\
