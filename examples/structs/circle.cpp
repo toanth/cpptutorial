@@ -69,4 +69,6 @@ int main() {
     std::cout << to_string(inside) + " is "s + to_string(center.where_is_point(inside)) << std::endl
               << to_string(on_edge) + " is "s + to_string(center.where_is_point(on_edge)) << std::endl
               << to_string(outside) + " is "s + to_string(center.where_is_point(outside)) << std::endl;
+
+    return 0;
 }
