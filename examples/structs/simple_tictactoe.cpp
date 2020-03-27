@@ -27,7 +27,7 @@ class Board {
     std::vector<std::vector<FieldState>> fields_;
 
 
-    const FieldState &field_at(Position pos) const { return fields_.at(pos.row).at(pos.column); }
+    FieldState field_at(Position pos) const { return fields_.at(pos.row).at(pos.column); }
     FieldState &field_at(Position pos) { return fields_.at(pos.row).at(pos.column); }
 
     void update_win_var(Position pos, FieldState player, bool &maybe_won) const {
@@ -157,7 +157,7 @@ public:
     Opponent(FieldState player = FieldState::X) :
             random_engine_ {std::random_device {}()}, player_ {player} {}
 
-    Move next_move(const Board &board) {
+    Move next_move(Board board) {
         std::vector<Move> possible_moves {board.valid_moves(player_)};
         int max_val {static_cast<int>(possible_moves.size() - 1)};
         auto dist {std::uniform_int_distribution<int> {0, max_val}};
@@ -176,7 +176,7 @@ Position input_position() {
 }
 
 
-Move input_move(const Board &board, FieldState human_symbol) {
+Move input_move(Board board, FieldState human_symbol) {
     while (true) {
         auto pos {input_position()};
         if (board.is_empty(pos)) {
@@ -187,7 +187,7 @@ Move input_move(const Board &board, FieldState human_symbol) {
     }
 }
 
-void print_draw_message(const Board &board) {
+void print_draw_message(Board board) {
     board.print();
     std::cout << "The game is over. No one won."s << std::endl << std::endl;
 }
