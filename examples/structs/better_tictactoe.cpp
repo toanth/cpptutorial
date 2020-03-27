@@ -22,7 +22,7 @@ struct Position {
     int row;
     int column;
 
-    std::string to_string() {
+    std::string to_string() const {
         return "("s + std::to_string(row + 1) + ", "s + std::to_string(column + 1) + ")"s;
     }
 };
@@ -40,9 +40,10 @@ class Board {
     std::vector<std::vector<FieldState>> fields_;
 
 
+    const FieldState &field_at(Position pos) const { return fields_.at(pos.row).at(pos.column); }
     FieldState &field_at(Position pos) { return fields_.at(pos.row).at(pos.column); }
 
-    void update_win_var(Position pos, FieldState player, bool &maybe_won) {
+    void update_win_var(Position pos, FieldState player, bool &maybe_won) const {
         maybe_won = maybe_won && field_at(pos) == player;
     }
 
@@ -51,19 +52,19 @@ class Board {
 public:
     Board(int sidelength = 3) : fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)) {}
 
-    int sidelength() { return fields_.size(); }
+    int sidelength() const { return fields_.size(); }
 
-    bool is_valid_position(Position pos) {
+    bool is_valid_position(Position pos) const {
         return pos.row >= 0 && pos.row < sidelength() && pos.column >= 0 && pos.column < sidelength();
     }
 
-    bool is_empty(Position pos) {
+    bool is_empty(Position pos) const {
         return is_valid_position(pos) && field_at(pos) == FieldState::EMPTY;
     }
 
-    bool is_move_valid(Move move) { return is_empty(move.pos); }
+    bool is_move_valid(Move move) const { return is_empty(move.pos); }
 
-    std::vector<Move> valid_moves(FieldState player) {
+    std::vector<Move> valid_moves(FieldState player) const {
         auto result {std::vector<Move> {}};
         if (player == FieldState::EMPTY) { return result; }
         auto i {0};
@@ -87,9 +88,9 @@ public:
         return false;
     }
 
-    bool game_drawed() { return valid_moves(FieldState::O).empty(); }
+    bool game_drawed() const { return valid_moves(FieldState::O).empty(); }
 
-    bool game_won_at(Position pos) {
+    bool game_won_at(Position pos) const {
         auto player {field_at(pos)};
         auto win_row {true};
         auto win_column {true};
@@ -111,14 +112,14 @@ public:
         return win_row || win_column || win_main_diagonal || win_other_diagonal;
     }
 
-    bool game_won_after(Move next_move) {
+    bool game_won_after(Move next_move) const {
         if (!is_move_valid(next_move)) { return false; }
         auto board_copy {Board {fields_}};
         board_copy.field_at(next_move.pos) = next_move.player;
         return board_copy.game_won_at(next_move.pos);
     }
 
-    void print() {
+    void print() const {
         auto i {0};
         std::cout << std::endl << std::endl;
         while (i < sidelength()) {
@@ -165,13 +166,13 @@ public:
     Opponent(Difficulty difficulty, FieldState player = FieldState::X) :
             random_engine_ {std::random_device {}()}, player_ {player}, difficulty_ {difficulty} {}
 
-    Move make_random_move(Board &board, std::vector<Move> &moves) {
+    Move make_random_move(const Board &board, const std::vector<Move> &moves) {
         int max_val {static_cast<int>(moves.size() - 1)};
         auto dist {std::uniform_int_distribution<int> {0, max_val}};
         return moves.at(dist(random_engine_));
     }
 
-    Move find_winning_move(Board &board, std::vector<Move> &moves) {
+    Move find_winning_move(const Board &board, const std::vector<Move> &moves) {
         auto i {0};
         while (i < moves.size()) {
             if (board.game_won_after(moves.at(i))) { return moves.at(i); }
@@ -180,7 +181,7 @@ public:
         return make_random_move(board, moves);
     }
 
-    Move make_hard_move(Board &board, std::vector<Move> &moves) {
+    Move make_hard_move(const Board &board, const std::vector<Move> &moves) {
         auto result {find_winning_move(board, moves)};
         if (board.game_won_after(result)) { return result; }
         auto non_loosing_moves {std::vector<Move> {}};
@@ -205,7 +206,7 @@ public:
 
     enum class Result { WIN, LOOSE, DRAW };
 
-    Move make_best_move(Board &board, std::vector<Move> &moves) {
+    Move make_best_move(const Board &board, const std::vector<Move> &moves) {
         auto i {0};
         auto winning_moves {std::vector<Move> {}};
         auto drawing_moves {std::vector<Move> {}};
@@ -232,7 +233,7 @@ public:
         }
     }
 
-    Result eval_max(Board &board) {
+    Result eval_max(const Board &board) const {
         auto best_res {Result::LOOSE};
         auto moves {board.valid_moves(player_)};
         auto i {0};
@@ -255,7 +256,7 @@ public:
         return best_res;
     }
 
-    Result eval_min(Board &board) {
+    Result eval_min(const Board &board) const {
         auto worst_res {Result::WIN};
         auto moves {board.valid_moves(other_player(player_))};
         auto i {0};
@@ -279,7 +280,7 @@ public:
     }
 
 
-    Move next_move(Board &board) {
+    Move next_move(const Board &board) {
         std::vector<Move> possible_moves {board.valid_moves(player_)};
         if (difficulty_ == Difficulty::EASY) {
             return make_random_move(board, possible_moves);
@@ -304,7 +305,7 @@ Position input_position() {
 }
 
 
-Move input_move(Board &board, FieldState human_symbol) {
+Move input_move(const Board &board, FieldState human_symbol) {
     while (true) {
         auto pos {input_position()};
         if (board.is_empty(pos)) {
@@ -316,7 +317,7 @@ Move input_move(Board &board, FieldState human_symbol) {
 }
 
 
-void print_message(Board &board, std::string message) {
+void print_message(const Board &board, std::string message) {
     board.print();
     auto bar {std::string(message.size() + 7, '-')};
     bar.at(0)              = ' ';
@@ -327,7 +328,7 @@ void print_message(Board &board, std::string message) {
     std::cout << bar << std::endl << std::endl << std::endl;
 }
 
-void print_draw_message(Board &board) {
+void print_draw_message(const Board &board) {
     print_message(board, "The game is over. No one won."s);
 }
 
