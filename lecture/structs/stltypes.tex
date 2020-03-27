@@ -192,7 +192,8 @@ int main() {
 When we create our \cppcode{std::vector} of \cppcode{std::vector}s, we give it a size of 10,
 and each of the 10 elements is another \cppcode{std::vector} with 20 elements.
 
-Then, we iterate over all elements of our \cppcode{std::vector} and assign \cppcode{i *j} to the element
+Then, we iterate over all elements of our \cppcode{std::vector} and assign
+\ignoreLine{}\cppcode{i * j} to the element
 in the \cppcode{i}th row and \cppcode{j}th column.
 We print this element and then print \mintedstring{tab}{'\t'}\cppstring{tab},
 which is the character your computer uses
