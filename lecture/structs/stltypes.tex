@@ -4,8 +4,7 @@
 In this sub-chapter, we will learn about more types and functions defined in the \cpp standard and shipping with your compiler.
 You can use them right away to accomplish what would otherwise be very tedious or impossible to do.
 
-You already know some very important \cppcode{class}es, such as \cppcode{std::cout}, \cppcode{std::cin} and \cppcode{std::string}.
-
+You already know some very important \cppcode{class}es, such as \cppcode{std::string}.
 But now, we'll get know one equally important \cppcode{class}: \cppcode{std::vector}!
 
 \subsection{\cppcode{std::vector}}
@@ -15,7 +14,6 @@ For this, we'll use \cppcode{std::vector}. Let's look at an example:
 
 \begin{c++code}
 #include <vector>
-#include <algorithm>
 #include <iostream>
 #include <string>
 using namespace std::literals;
@@ -30,8 +28,6 @@ int main() {
 \end{c++code}
 
 First, we \mintedstring{include}{#include <vector>}\cppstring{include}.
-(We also \mintedstring{include}{#include <algorithm>}\cppstring{include}
-because it contains many useful functions that we are going to need very soon.)
 Then, we create a \cppcode{std::vector} of \cppcode{int}s (that's why we write \cppcode{int}
 inside the angle brackets of \cppcode{std::vector<int>}) with the values 10, 20 and 30
 and another \cppcode{std::vector} of \cppcode{std::string}s.
@@ -77,8 +73,6 @@ Write a function that takes one \cppcode{std::vector} parameter and returns (as 
 
 Write another function that takes a \cppcode{std::vector v} of \cppcode{int}s as input and reverses it,
 i.e. the element at position \cppcode{i} gets swapped with the element at position \cppcode{v.size() - 1 - i}.
-You can call the function \cppcode{std::swap(a, b)} to swap two variables \cppcode{a} and \cppcode{b},
-or you can implement the swapping yourself.
 When reversing the \cppcode{std::vector}, think about when to stop swapping elements, or you might swap them 2 times.
 
 Also, write a function that returns the \stress{index} (i.e.\@ position) of the smallest element of a \cppcode{vector},
@@ -198,7 +192,8 @@ int main() {
 When we create our \cppcode{std::vector} of \cppcode{std::vector}s, we give it a size of 10,
 and each of the 10 elements is another \cppcode{std::vector} with 20 elements.
 
-Then, we iterate over all elements of our \cppcode{std::vector} and assign \cppcode{i *j} to the element
+Then, we iterate over all elements of our \cppcode{std::vector} and assign
+\ignoreLine{}\cppcode{i * j} to the element
 in the \cppcode{i}th row and \cppcode{j}th column.
 We print this element and then print \mintedstring{tab}{'\t'}\cppstring{tab},
 which is the character your computer uses
