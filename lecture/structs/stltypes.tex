@@ -387,11 +387,16 @@ The rules are somewhat similar to \stress{Tic-Tac-Toe} played on a \cppcode{Boar
 where 4 same \cppcode{FieldState}s in a row, column or diagonal are needed to win.
 The main difference is that it is only ever possibly to change the state
 of the lowest\footnote{i.e\@. highest index} empty field in each of the seven columns.
-This means that a \cppcode{Move} is now completely specified by its row number $0 \leq i < 7$.
+This means that a \cppcode{Move} is now completely specified by its column number $0 \leq i < 7$
+and the player making it.
 
 If you were careful in the previous task, you won't need to change any \cppcode{class} or \cppcode{struct}
 apart from \cppcode{Board} and \cppcode{Move}, not even \cppcode{Opponent}.
-The only non-member function you'll need to change is the \cppcode{input_move} function.
+The only non-member function you'll need to change are those that handle the input of the user's moves.
 
-Even better, the additional improvements for \stress{Tic-Tac-Toe} should work for \stress{Connect Four} as well!
+Even better, the additional improvements for \stress{Tic-Tac-Toe} should work for \stress{Connect Four} as well%
+\footnote{But don't try to use the hardest difficulty, it will run for \stress{ages}}!
+
+Our solution, a modified version of the improved Tic-Tac-Toe-solution, can be found at
+\href{run:./examples/structs/connect\_four.cpp}{\texttt{examples/structs/connect\_four.cpp}}.
 \end{exerciseblock}
