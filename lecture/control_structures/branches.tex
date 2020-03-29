@@ -29,7 +29,8 @@ we learned that \cLang{}-style-\cppcode{for}-loops have a built-in area to defin
 that can be used for the loop.
 With \cppSeventeen{}, this was also introduced for \cppcode{if}-clauses:
 We now can add a variable definition%
-\footnote{or any other statement, actually}
+\footnote{or any other statement, actually.
+This, sadly, makes \cppcode{if (false; true) {}} valid \cpp}
 before the condition,
 separated by semicolon: \cppcode{if (VARIABLE_DEFINITION; CONDITION) ...}
 This can come in quite handy if you need to make a decision based on a value multiple times,
