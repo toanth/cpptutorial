@@ -1,11 +1,11 @@
 \section{\cppcode{std::map} and \cppcode{std::set}}
 \label{sec:operators:containers}
-\todo{talk about std::priority_queue first, use an example such as scheduling.
+\todo{talk about std::priority\_queue first, use an example such as scheduling.
 This way, we can talk about every ordered stl container.
-Also, it's much easier to understand why a priority_queue needs operator< and why
+Also, it's much easier to understand why a priority\_queue needs operator< and why
 it would make sense to use a different comparator.}{}
 
-\todo{Introduce iterators for \cppcode{std::vector}{Maybe somewhere else?}
+\todo{Introduce iterators for \cppcode{std::vector}}{Maybe somewhere else?}
 Now that we know how to overload the \cppcode{<} operator, we are ready to use five new
 \introducepl{}{container} from the standard library.
 But first, we should understand why can't simply use \cppcode{std::vector} everywhere.
@@ -228,3 +228,5 @@ int main() {
 
 Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent according to our \cppcode{PointComparator},
 this prints the integers from 0 to 9.
+If we had used a \cppcode{std::set} instead of a \cppcode{std::multiset}, \cppcode{points} would only contain
+the first \cppcode{Point} of any \cppcode{x} coordinate that we tried to insert.
