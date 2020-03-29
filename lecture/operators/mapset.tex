@@ -1,12 +1,12 @@
 \section{\cppcode{std::map} and \cppcode{std::set}}
-\label{sec:operators:mapset}
+\label{sec:operators:containers}
 \todo{talk about std::priority_queue first, use an example such as scheduling.
 This way, we can talk about every ordered stl container.
 Also, it's much easier to understand why a priority_queue needs operator< and why
 it would make sense to use a different comparator.}{}
 
 \todo{Introduce iterators for \cppcode{std::vector}{Maybe somewhere else?}
-Now that we know how to overload the \cppcode{<} operator, we are ready to use four new
+Now that we know how to overload the \cppcode{<} operator, we are ready to use five new
 \introducepl{}{container} from the standard library.
 But first, we should understand why can't simply use \cppcode{std::vector} everywhere.
 
@@ -24,7 +24,7 @@ A previous task has been to implement sorting for a \cppcode{std::vector}.
 Now, we are going to use this to efficiently find elements in a \stress{sorted} \cppcode{std::vector v}:
 
 Write a function \cppcode{binary_search} that takes a \cppcode{double element},
-a \cppcode{std::vector} of \cppcode{double}s by reference,
+a \cppcode{std::vector} of \cppcode{double}s (by \cppcode{const} reference),
 a \cppcode{begin_index} and an \cppcode{end_index}.
 At the first invocation, \cppcode{begin_index} should be zero, and \cppcode{end_index} should be \cppcode{v.size()}%
 \footnote{which is \stress{not} a valid index, so don't call \cppcode{v.at} on it},
@@ -44,7 +44,7 @@ Else, \cppcode{return binary_search(element, v, middle_index, end_index)}.
 Our solution can be found at \todo{write one!}{}.
 \end{exerciseblock}
 
-Great, now we can find elements in a \cppcode{std::vector} very fast, provided it is sorted.
+Great, now we can find elements in a \cppcode{std::vector} pretty fast, provided it is sorted.
 There's a big downside, though:
 We can't insert new elements simply by calling \cppcode{push_back},
 or the \cppcode{std::vector} might no longer be sorted.
@@ -55,8 +55,112 @@ This again is rather slow for larger \cppcode{std::vector}s, and there's no easy
 to this problem using \cppcode{std::vector}.
 
 
-\paragraph{\cppcode{std::set}}
-Meet \cppcode{std::set}, which allows us to \stress{insert}, \cppcode{remove}, and \cppcode{find} elements
+\subsection{\cppcode{std::priority_queue}}
+\label{sec:operators:containers:prioq}
+
+Imagine that we want to write a very simple \stress{scheduler}:
+This is a part of your computer's operating system that decides which program is allowed to run
+at each moment.
+For simplicity's sake, imagine that we only have a CPU with one core, so we can't run programs in parallel.
+They have to run one after another, but the order in which we run them matters:
+Each program\footnote{technically, we are talking about processes, but this is not an OS tutorial}
+has some \stress{priority}, which describes how badly we want the program to complete,
+so it looks somewhat like the following:
+\begin{c++code}
+struct Program {
+    // some things we don't care about here, and
+    int priority;
+
+    void run() {
+        // executes the program
+    }
+};
+
+bool operator<(Program a, Program b) {
+    return a.priority < b. priority;
+}
+\end{c++code}
+
+Our scheduler is called in an infinite loop:
+First, we check if the user wants to run any new programs.
+Then, of all the programs that we want to run, we start one with the highest priority.
+When this programs has finished running, we repeat those steps.
+
+One possible solution would be to keep a \cppcode{std::vector} of all \cppcode{Program}s that we want to run,
+but again, this is pretty slow if we want to run many programs:
+If the \cppcode{std::vector} is unsorted, it's hard to find a program with the highest priority,
+but if it is sorted, it's hard to insert new \cppcode{Program}s while keeping everything sorted.
+
+The solution is to use another \stress{container}, called \cppcode{std::priority_queue}:
+Using the \cppcode{push} method, we can efficiently insert elements,
+and using the \cppcode{top} method, we can efficiently get an element with the highest priority.
+We can efficiently remove this element from the priority queue though the \cppcode{pop} method.
+To know when the priority queue is empty, we can use the \cppcode{empty} and \cppcode{size} methods.
+
+Our scheduler might look something like this:
+\begin{c++code}
+#include <queue>
+
+void schedule() {
+    auto programs {std::priority_queue<Program> {}};
+    while (true) {
+        while (user_wants_to_run_another_program()) {
+            programs.push(get_new_program_to_run());
+        }
+        if (!programs.empty()) {
+            auto run_now {programs.top()};
+            run_now.run();
+            programs.pop();
+        }
+    }
+}
+\end{c++code}
+
+Obviously, we need a way to compare elements in the \cppcode{std::priority_queue} to decide which one is the greatest.
+For this, and everywhere else in the \cpp standard library where we want to order elements, \cppcode{<} is enough;
+we don't need to provide the other comparison operators.
+But we don't always want to (or are even able to) add this \cppcode{<} operator to a \cppcode{class}.
+Quite often, we also want to order elements in the \cppcode{priority_queue} in some other way.
+For example, we often want \cppcode{top} to retrieve the smallest instead of the greatest element.
+
+To fix these problems, \cppcode{std::priority_queue} allows us to specify a \stress{comparator}:
+We can write \cppcode{class}es with an overloaded call operator (\cppcode{operator()}) that takes
+two elements and returns \cppcode{true} if we consider the first argument to be smaller.
+
+So, to make a \cppcode{std::priority_queue}'s \cppcode{top} give you the smallest element,
+we use a comparator that returns \cppcode{true} if the first element is \cppcode{greater} than second.
+\cppcode{std::greater<>} is exactly what we are looking for, we get it by including \cppcode{<functional>}:
+
+\begin{c++code}
+#include <queue>
+#include <functional>
+
+void heap_sort(std::vector<int>& vec) {
+    auto prio_q {std::priority_queue<int, std::vector<int>, std::greater<>> {}};
+    for (auto elem : vec) {
+        prio_q.push(elem);
+    }
+    for (auto& elem : vec) {
+        elem = prio_q.top();
+        prio_q.pop();
+    }
+}
+\end{c++code}
+
+Between the angle brackets, we have to write three arguments: The element type (here \cppcode{int}),
+the type of the underlying container%
+\footnote{internally, \cppcode{std::priority_queue} uses another container to store its elements}
+(usually \cppcode{std::vector} of the element type), and then the comparator.
+The sorting function we have just written is not just short,
+it's actually much faster than \cppcode{insertion_sort} for larger containers.
+
+Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
+except for the element returned by \cppcode{top}.
+Sometimes, though, we need to access other elements as well.
+
+
+\subsection{\cppcode{std::set} and \cppcode{std::multi_set}}
+Meet \cppcode{std::set}, which allows us to \stress{insert}, \cppcode{erase}, and \cppcode{find} elements
 pretty \stress{fast}, even if we have \stress{many} elements stored in the \cppcode{std::set}.
 
 Here's how to use it:
@@ -64,7 +168,8 @@ Here's how to use it:
 #include <set>
 
 int main() {
-    std::set<double> s {0.2, 0.0, 0.1, 0.7};
+    // same as std::set<double> {0.2, 0.0, 0.1, 0.7};
+    auto s {std::set {0.2, 0.0, 0.1, 0.7}};
     s.insert(0.3);
     s.erase(0.7);
     return 0;
@@ -75,7 +180,51 @@ The elements inside a \cppcode{std::set} are sorted in ascending order,
 so \cppcode{s} look like this at the end: $\{0.0, 0.1, 0.2, 0.3\}$.
 Just like a mathematical \stress{set}, it can't contain duplicates.
 Just like \cppcode{std::vector}, we can use pretty much any type as the type of the \cppcode{std::set}'s elements,
-but we have to tell \cpp how to \stress{compare} them:
+but we have to tell \cpp how to \stress{compare} them, either through the \cppcode{<} operator
+or by providing a \stress{comparator}.
 
-The easiest solution is to make sure this type has a \cppcode{<} operator;
-we can simply write \cppcode{std::set<Fraction>} and everything works as expected.
+There's one important difference to \cppcode{std::vector}:
+There is no \cppcode{at} method; we can't access an element through its \stress{index}.
+We'll learn another way to accomplish the same and \stress{iterate} over elements shortly,
+but for now, it's enough to use \cppcode{for}-\texttt{each}-loops.
+With \cppver{20}, you can use the \cppcode{contains} method to learn whether a \cppcode{std::set} contains a value.
+In all versions, you can also use the \cppcode{count} method:
+It returns the number of elements equal to its argument that in the container.
+
+For a \cppcode{std::set}, this method may seem really strange:
+After all, there are no duplicates, so it will always return either 0 or 1.
+But there is another container, called \cppcode{std::multiset},
+that is exactly like \cppcode{std::set}, except that it \stress{can} contain equivalent elements.
+A this context, two elements are equivalent if neither compares less than the other;
+they could still be pretty different, depending on your comparator.
+You have to \cppcode{#include <multiset>} (instead of \cppcode{#include <set>}) to use it.
+
+\begin{c++code}
+#include <multiset>
+#include <iostream>
+
+struct Point {
+    int x;
+    int y;
+};
+
+struct PointComparator {
+    bool operator()(Point a, Point b) {
+        return a.x < b.y;
+    }
+};
+
+int main() {
+    auto points {std::multiset<Point, PointComparator> {}};
+    for (auto i {0}; i < 10; ++i) {
+        for (auto j {0}; j < i; ++j) {
+            points.insert(Point {i, j});
+        }
+        std::cout << points.count(Point {i, -1}) << std::endl;
+    }
+    return 0;
+}
+\end{c++code}
+
+Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent according to our \cppcode{PointComparator},
+this prints the integers from 0 to 9.
