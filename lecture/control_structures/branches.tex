@@ -24,6 +24,17 @@ This means we have to possibilities:
 }}. As with loops,
 if the block only contains one statement we can leave out the curly braces.
 
+When we discussed loops,
+we learned that \cLang{}-style-\cppcode{for}-loops have a built-in area to define variables in
+that can be used for the loop.
+With \cppSeventeen{}, this was also introduced for \cppcode{if}-clauses:
+We now can add a variable definition%
+\footnote{or any other statement, actually}
+before the condition,
+separated by semicolon: \cppcode{if (VARIABLE_DEFINITION; CONDITION) ...}
+This can come in quite handy if you need to make a decision based on a value multiple times,
+but want to\footnote{or can} compute the value only once.
+
 
 \subsection{\ignoreLine{}\cppcode{switch}\cppcode{case}}
 \label{subsec:ControlStructs:Deciders:switch}
