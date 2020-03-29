@@ -124,7 +124,7 @@ public:
     bool game_won_after(Move next_move) const {
         if (!is_move_valid(next_move)) { return false; }
         auto board_copy {Board {fields_}};
-        board_copy.field_at(next_move.pos) = next_move.player;
+        board_copy.change_state(next_move);
         return board_copy.game_won_at(next_move.pos);
     }
 
@@ -315,7 +315,7 @@ public:
             random_engine_ {std::random_device {}()}, player_ {player}, difficulty_ {difficulty} {}
 
     // The only public method (aside from the constructor);
-    // we make a move according to some strategy defined though the difficulty level
+    // we make a move according to some strategy defined by the difficulty level
     Move next_move(Board board) {
         std::vector<Move> possible_moves {board.valid_moves(player_)};
         if (difficulty_ == Difficulty::EASY) {
@@ -343,7 +343,7 @@ Position input_position() {
 
 Move input_move(Board board, FieldState human_symbol) {
     while (true) {
-        auto move {input_position(), human_symbol};
+        auto move {Move {input_position(), human_symbol}};
         if (board.is_move_valid(move)) {
             return move;
         } else {

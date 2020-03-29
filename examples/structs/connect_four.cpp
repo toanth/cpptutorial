@@ -256,7 +256,7 @@ public:
             random_engine_ {std::random_device {}()}, player_ {player}, difficulty_ {difficulty} {}
 
     // The only public method (aside from the constructor);
-    // we make a move according to some strategy defined though the difficulty level
+    // we make a move according to some strategy defined by the difficulty level
     Move next_move(Board board) {
         std::vector<Move> possible_moves {board.valid_moves(player_)};
         if (difficulty_ == Difficulty::EASY) {
@@ -281,7 +281,7 @@ int input_column() {
 
 Move input_move(Board board, FieldState human_symbol) {
     while (true) {
-        Move result {input_column(), human_symbol};
+        auto result {Move {input_column(), human_symbol}};
         if (board.is_move_valid(result)) {
             return result;
         } else {

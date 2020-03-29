@@ -74,7 +74,7 @@ class Board {
         return win_row || win_column || win_main_diagonal || win_other_diagonal;
     }
 
-    // This private constructor is helpful to make a copy if our Board
+    // This private constructor is helpful to make a copy of our Board
     // from within a member function. We'll learn another way soon!
     Board(std::vector<std::vector<FieldState>> fields) : fields_ {fields} {}
 
@@ -128,12 +128,12 @@ public:
     bool game_drawed() const { return valid_moves(FieldState::O).empty(); }
 
 
-    // We make a copy of this board and simulate the move on it.
+    // We make a copy of the board and simulate the move on it.
     // Because this board remains unchanged, this method can be marked const
     bool game_won_after(Move next_move) const {
         if (!is_move_valid(next_move)) { return false; }
         auto board_copy {Board {fields_}};
-        board_copy.field_at(next_move.pos) = next_move.player;
+        board_copy.change_state(next_move);
         return board_copy.game_won_at(next_move.pos);
     }
 
@@ -211,7 +211,7 @@ Position input_position() {
 
 Move input_move(Board board, FieldState human_symbol) {
     while (true) {
-        auto move {Position {input_position(), human_symbol}};
+        auto move {Move {input_position(), human_symbol}};
         if (board.is_move_valid(move)) {
             return move;
         } else {
