@@ -343,9 +343,9 @@ Position input_position() {
 
 Move input_move(Board board, FieldState human_symbol) {
     while (true) {
-        auto pos {input_position()};
-        if (board.is_empty(pos)) {
-            return Move {pos, human_symbol};
+        auto move {input_position(), human_symbol};
+        if (board.is_move_valid(move)) {
+            return move;
         } else {
             std::cout << "Invalid move, please try again!" << std::endl;
         }

@@ -340,7 +340,7 @@ Of course, it is also going to need \cppcode{public} methods:
 Write another \cppcode{class}, called \cppcode{Opponent}, that has a \cppcode{std::mt19937} as a member variable.
 Remember that the random engine (i.e.\@ \cppcode{std::mt19937}) must be seeded with a random value.
 Where's the best place to do that?\\
-\cppcode{Opponent} should have a method \cppcode{next_move} that takes a reference to the \cppcode{Board}
+\cppcode{Opponent} should have a method \cppcode{next_move} that takes a \cppcode{Board}
 and returns one random valid move.
 For this, a \cppcode{std::uniform_int_distribution} should come in handy.
 
@@ -367,13 +367,13 @@ Maybe you think the usual
 \ignoreLine{}\cppcode{Tic-Tac-Toe}
 is boring, so what about the same game on a board with a different size?
 
-Another great idea is to make the opponent more challenging:
+Another great idea is to make the \cppcode{Opponent} more challenging:
 Instead of making a purely random move, you could check if any move would win the game and do so in that case.
 Even better, you could try not to make any move after which the human player could win, unless you have to.
 For this, you'll need to act \stress{as if} you had already made the move in question,
 which would result in a new and slightly different \cppcode{Board}.
 
-You could create different methods for different \cppcode{Opponent}s and let the user choose against which they are playing.
+You could create different methods for different difficulties and let the user choose against which they are playing.
 
 If you are already quite experienced, it might be interesting to implement an \cppcode{Opponent} that never looses:
 Consider all possible moves and make one with the best possible outcome in the current position.

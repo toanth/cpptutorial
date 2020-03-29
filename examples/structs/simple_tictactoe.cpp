@@ -116,7 +116,7 @@ public:
     }
 
     // This is the only public method that is not const.
-    // It calls the con-const field_at method, which allows it to change the field state.
+    // It calls the non-const field_at method, which allows it to change the field state.
     bool change_state(Move move) {
         if (is_move_valid(move)) {
             field_at(move.pos) = move.player;
@@ -211,9 +211,9 @@ Position input_position() {
 
 Move input_move(Board board, FieldState human_symbol) {
     while (true) {
-        auto pos {input_position()};
-        if (board.is_empty(pos)) {
-            return Move {pos, human_symbol};
+        auto move {Position {input_position(), human_symbol}};
+        if (board.is_move_valid(move)) {
+            return move;
         } else {
             std::cout << "Invalid move, please try again!" << std::endl;
         }

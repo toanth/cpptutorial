@@ -341,7 +341,7 @@ Difficulty set_difficulty(int value) {
     if (value == 2) {
         difficulty = Difficulty::MEDIUM;
         std::cout << "MEDIUM"s << std::endl;
-    } else if (value == 3) {
+    } else if (value >= 3) {
         difficulty = Difficulty::HARD;
         std::cout << "HARD"s << std::endl;
     } else {
