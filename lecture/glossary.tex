@@ -105,6 +105,21 @@
     name=function,
     description={Named piece of code that hopefully does what you want when you call it.}
 }
+\newglossaryentry{memfunc}
+{
+    name={member function},
+    description={Method}
+}
+\newglossaryentry{method}
+{
+    name=method,
+    description={Member function: Function that is a part of a \cppcode{class} (or \cppcode{struct}) and takes that as first parameter.}
+}
+\newglossaryentry{member-variable}
+{
+    name={member variable},
+    description={Variable contained in a \cppcode{class} (or \cppcode{struct} (or \cppcode{union})).}
+}
 \newglossaryentry{argument}
 {
     name={argument},
@@ -125,15 +140,22 @@
     name=member,
     description={Part of a \gls{Class}, \gls{Struct} or \gls{Union}.}
 }
-\newglossaryentry{method}
+\newglossaryentry{POD}
 {
-    name=method,
-    description={Member function}
+    name={POD},
+    description={Plain Old Data: A \afz{C}-like \cppcode{struct}; usually allowed to have methods, but no other feature not in \cLang.
+    Precise definitions vary and are not important for our purposes in any case.}
 }
 \newglossaryentry{type}
 {
     name={type},
     description={Every variable has a type that defines what can be done with this variable.}
+}
+\newglossaryentry{Enum_class}
+{
+    name={\cppcode{enum class}},
+    description={A user-defined type that is an enumeration of the values it can possibly have.},
+    plural={\cppcode{enum class}es}
 }
 \newglossaryentry{Struct}
 {
@@ -151,6 +173,12 @@
     name=union,
     description={Like a class, but only one member present at the same time. Use with caution.}
 }
+\newglossaryentry{constructor}
+{
+    name={constructor},
+    description={Special function that creates and initializes an instance of a type.
+    Has the same name as the type.}
+}
 \newglossaryentry{value}
 {
     name={value},
@@ -161,6 +189,11 @@
     name={initialization},
     text={initialize},
     description={Create a variable with some value stored in it.}
+}
+\newglossaryentry{reference}
+{
+    name={reference},
+    description={A new name that refers to an already existing variable.}
 }
 \newglossaryentry{variable}
 {
@@ -200,6 +233,12 @@
     name={infinite loop},
     description={Loop that does not terminate and gets executed an \afz{infinite} number of times.}
 }
+\newglossaryentry{determinism}
+{
+    name={deterministic},
+    description={deterministic behaviour is pre-determined, i.e. a function that always produces the same result
+    given the same input is deterministic. Non-determinism appears \afz{random}.}
+}
 \newglossaryentry{loop}
 {
     name={loop},
@@ -219,6 +258,16 @@
 {
     name={idiom},
     description={Widely known technique to express an idea.}
+}
+\newglossaryentry{debugging}
+{
+    name={debugging},
+    description={process of finding and eliminating bugs, i.e.\@ incorrect code}.
+}
+\newglossaryentry{UB}
+{
+    name={undefined behaviour},
+    description={Invalid \cpp; a program with undefined behaviour can do anything when executed.}
 }
 \newglossaryentry{standardese}
 {

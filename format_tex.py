@@ -84,7 +84,7 @@ def parse_files(filepath):
         offset = 0
         for tpl in lex(data):
             single = data[tpl[0] : tpl[1]]
-            output = sp.run(['clang-format', '-style=file'], input=single, text=True, capture_output=True).stdout
+            output = sp.run(['./format_text.sh'], input=single, text=True, capture_output=True).stdout
             print(single == output)
             if single != output:
                 print("single: \"([" + data[tpl[0] -30 : tpl[0]] + "])\"|\"([" + single + "])\"")

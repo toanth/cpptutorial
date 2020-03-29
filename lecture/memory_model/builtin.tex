@@ -15,8 +15,8 @@ You should enclose the argument of \cppcode{sizeof} in parenthesis, although for
 \begin{c++code}
 char c = sizeof(char); // sizeof(char) returns 1
 int i  = sizeof(c);    // sizeof(c) is the same as sizeof(char),
-                       // or sizeof c (which you should probably avoid writing)
-int j = sizeof(i);     // not defined by the C++ standard
+                   // or sizeof c (which you should probably avoid writing)
+int j = sizeof(i); // not defined by the C++ standard
 \end{c++code}
 
 As you can see in the example code, you can (in theory) not know sizeof (int), although the standard makes some guarantees, which will be listed for each type when it is explained in greater detail below. Now to the most important family of types:
@@ -116,20 +116,21 @@ Because these character encodings are not that often used in \cpp{} and have som
 
 To help prevent any misunderstandings, here is another example:
 \begin{c++code}
-int i  = 6 * 9;                  // 54 (unfortunately, not 42)
-long l = 0b0010'1010L;           // the integer value 42 in base 2,
-                                 // the literal's type is long.
-unsigned long long ull = 0xfull; // hexadecimal f (decimal 15),
-                                 // as unsigned long long. ull is the same as Llu, lUl, etc.
+int i  = 6 * 9;        // 54 (unfortunately, not 42)
+long l = 0b0010'1010L; // the integer value 42 in base 2,
+                       // the literal's type is long.
+unsigned long long ull =
+    0xfull; // hexadecimal f (decimal 15),
+            // as unsigned long long. ull is the same as Llu, lUl, etc.
 double d       = 1.5;
 long double ld = 420e-1;   // ld has the value 42 of type long double
 float f        = 0xA.0p0f; // the trailing f makes this a float,
-                           // 0x makes this base 16, p starts the exponent, so the result is 10
-bool b = !true;            // false
-char c = 'a';              // assigns the integer representation of this character,
-                           // but printing c with cout will result in <a>, because c is of type char
-i = c;                     // assigns i the value of c, which is also the representation of 'a',
-                           // but C++ doesn't care: Printing i will print a number instead of 'a'.
+                    // 0x makes this base 16, p starts the exponent, so the result is 10
+bool b = !true; // false
+char c = 'a'; // assigns the integer representation of this character,
+              // but printing c with cout will result in <a>, because c is of type char
+i = c; // assigns i the value of c, which is also the representation of 'a',
+       // but C++ doesn't care: Printing i will print a number instead of 'a'.
 \end{c++code}
 
 \subsection{Conversion}
@@ -150,7 +151,7 @@ Here is an example of how to use it:
 \begin{c++code}
 long long variable_with_big_type = 6 * 9;
 signed char bad_style            = variable_with_big_type; // will likely generate a warning
-signed char better_style         = static_cast<char>(variable_with_big_type);
+signed char better_style = static_cast<char>(variable_with_big_type);
 // will not generate a warning
 int perfectly_fine = better_style;
 // ok because an int can hold all values a signed char can hold
@@ -191,8 +192,8 @@ So far, we have only seen conversion when assigning variables, but it happens in
 If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{a == b}, etc.\@, where a is e.g.\@ a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result of an arithmetic operation is of this type, too.
 \begin{c++code}
 int an_int      = 42 / 9;
-double a_double = 42.0 / 9;            // 42 gets implicitly converted to double
-                                       // (which is considered the greater type)
+double a_double = 42.0 / 9; // 42 gets implicitly converted to double
+                            // (which is considered the greater type)
 bool incorrect = (an_int == a_double); // the int gets implicitly converted to double
 bool correct   = (an_int == static_cast<int>(a_double)); // the double gets explicitly casted to int
 \end{c++code}
@@ -203,9 +204,10 @@ Every built-in numeric type can in special contexts be implicitly converted to \
 Although this feature is often used, it can lead to subtle bugs:
 \begin{c++code}
 int i = 2;
-if (i) {}         // i gets implicitly converted to true
-if (i == true) {} // true gets implicitly converted to 1,
-                  // so this never gets executed (but the compiler should generate a warning)
+if (i) {} // i gets implicitly converted to true
+if (i == true) {
+} // true gets implicitly converted to 1,
+  // so this never gets executed (but the compiler should generate a warning)
 \end{c++code}
 
 \subsection{Pre-defined aliases}
