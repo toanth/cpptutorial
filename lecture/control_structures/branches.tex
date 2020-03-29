@@ -36,6 +36,18 @@ separated by semicolon: \cppcode{if (VARIABLE_DEFINITION; CONDITION) ...}
 This can come in quite handy if you need to make a decision based on a value multiple times,
 but want to\footnote{or can} compute the value only once.
 
+\paragraph{about \cppTwenty and range-\cppcode{for}-loops}
+After introducing the variable definition-feature for \cppcode{if}-clauses,
+the standard-committee decided it would be a nice feature
+for range-\cppcode{for}-loops, too.
+If you needed the value that you iterate over somewhere in the loop
+(e.g. a \cppcode{std::vector} returned from a function),
+you still needed to define the variable outside the loop.
+With \cppTwenty, you can now write:
+\begin{c++code}
+for (auto vec {get_vec()}; auto el : vec) { std::cout << (el < vec.size()); }
+\end{c++code}
+
 
 \subsection{\ignoreLine{}\cppcode{switch}\cppcode{case}}
 \label{subsec:ControlStructs:Deciders:switch}
