@@ -36,7 +36,18 @@ As the name suggests, the method \cppcode{size} returns the number of elements i
 so given a \cppcode{std::vector v}, we can access the elements \cppcode{v.at(i)} where \cppcode{i >= 0 && i < v.size()} is \cppcode{true}.
 It's invalid to access any other elements, such as \cppcode{v.at(v.size())}, and will make your program print an error and crash.
 
-But \cppcode{std::vector} can actually do even more:
+One word about \cppcode{size()}: Its \cppcode{return} type isn't actually an \cppcode{int},
+but another type which we will discuss in detail later.
+For now, you should remember that it can't represent negative values%
+\footnote{which is why it may seem like a good fit for size()}, it will treat them as \stress{huge} positive values instead.
+This is why it's dangerous to write code like \cppcode{vec.size() - 1}: If the \cppcode{std::vector} called \cppcode{vec}
+is empty, you get a huge positive value, which is probably not what you expected.
+For this reason, in \stress{cppver{20}}, all \texttt{stl} containers with a \cppcode{size} method (like \cppcode{std::vector})
+also provide a \cppcode{ssize} method, which returns something much more like the \cppcode{int} you know.
+We use \cppcode{size} everywhere to be compatible with \cppver{17}, but you should use \cppcode{ssize} instead if your
+compiler supports \cppver{20}.
+
+\cppcode{std::vector} can actually do even more than what we have shown to you so far:
 The member function \cppcode{push_back} appends one element to the \cppcode{std::vector}
 and the member function \cppcode{pop_back} removes the last element:
 \begin{c++code}
