@@ -11,6 +11,21 @@ and a special construct that can sometimes be a more elegant substitute.
 \subsection{More about \cppcode{if}-Clauses}
 \label{subsec:ControlStructs:Deciders:if}
 Let's quickly recap what we already know about \cppcode{if}:
+It has a condition, and given the condition is \cppcode{true},
+it will execute a block of code following after the condition.
+We can also follow with an \cppcode{else} and yet another block of code,
+that is always executed when the first block isn't.
+This means we have to possibilities:
+\cppcode{if (CONDITION) { ... }} and
+\cppcode{if (CONDITION) {
+    ...
+} else {
+    ...
+}}. As with loops,
+if the block only contains one statement we can leave out the curly braces.
+
+
+
 Like any other control structure, it's a keyword, so you can't name anything in your program \cppcode{if}.
 This is necessary because although on the surface, \cppcode{if (condition) } looks just like a function call,
 it isn't really.
