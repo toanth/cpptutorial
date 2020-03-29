@@ -103,6 +103,10 @@ class Board {
         return won;
     }
 
+    bool is_valid_column(int column_number) const {
+        return column_number >= 0 && column_number < num_columns();
+    }
+
     // This constructor is unnecessary if you already know about *this
     Board(std::vector<std::vector<FieldState>> fields, int winning_run_length)
         : fields_ {fields}, winning_run_length_ {winning_run_length} {}
@@ -122,7 +126,7 @@ public:
 
     bool is_valid_position(Position pos) const {
         return pos.row >= 0 && pos.row < num_rows()
-            && pos.column >= 0 && pos.column < num_columns();
+            && is_valid_column(pos.column);
     }
 
     bool is_empty(Position pos) const {
@@ -130,7 +134,7 @@ public:
     }
 
     bool is_move_valid(Move move) const {
-        return is_valid_position(lowest_empty(move.column));
+        return is_valid_column(move.column) && is_valid_position(lowest_empty(move.column));
     }
 
     std::vector<Move> valid_moves(FieldState player) const {
