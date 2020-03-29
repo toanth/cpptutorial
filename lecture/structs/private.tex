@@ -74,8 +74,8 @@ private:
     Point bottom_right_corner;
 
 public:
-    Point get_top_left_corner() { return top_left_corner; }
-    Point get_top_right_corner() {
+    Point get_top_left_corner() const { return top_left_corner; }
+    Point get_top_right_corner() const {
         return Point {bottom_right_corner.x, top_left_corner.y};
     }
     // and so on...
