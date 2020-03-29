@@ -37,7 +37,7 @@ struct Move {
 
 class Board {
     std::vector<std::vector<FieldState>> fields_;
-    int winning_run_length_;
+    const int winning_run_length_;
 
 
     FieldState field_at(Position pos) const { return fields_.at(pos.row).at(pos.column); }
@@ -209,8 +209,8 @@ enum class Difficulty { EASY, MEDIUM, HARD };
 
 class Opponent {
     std::mt19937 random_engine_;
-    FieldState player_;
-    Difficulty difficulty_;
+    const FieldState player_;
+    const Difficulty difficulty_;
 
     Move make_random_move(Board board, std::vector<Move> moves) {
         int max_val {static_cast<int>(moves.size() - 1)};

@@ -177,7 +177,8 @@ public:
 // However, in this simple solution, it only makes random moves.
 class Opponent {
     std::mt19937 random_engine_;
-    FieldState player_;
+    // The symbol of this computer player. const because we never change it.
+    const FieldState player_;
 
 public:
     // In the constructor, we initialize our random engine with a truly random number,

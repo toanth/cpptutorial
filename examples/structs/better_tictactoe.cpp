@@ -169,8 +169,8 @@ enum class Difficulty { EASY, MEDIUM, HARD, INVINCIBLE };
 
 class Opponent {
     std::mt19937 random_engine_;
-    FieldState player_;
-    Difficulty difficulty_;
+    const FieldState player_;
+    const Difficulty difficulty_;
 
     // This is essentially the same method as in the simple solution,
     // but by taking the moves as parameters, we use it in additional situations.
