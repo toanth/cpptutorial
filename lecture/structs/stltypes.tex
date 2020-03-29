@@ -392,8 +392,8 @@ Your next task is to program the game of \stress{Connect Four}.
 Luckily, we can reuse large parts of our \stress{Tic-Tac-Toe} program!
 The rules are somewhat similar to \stress{Tic-Tac-Toe} played on a \cppcode{Board} with six times seven fields
 where 4 same \cppcode{FieldState}s in a row, column or diagonal are needed to win.
-The main difference is that it is only ever possibly to change the state
-of the lowest\footnote{i.e\@. highest index} empty field in each of the seven columns.
+The main difference is that it is only ever possibly to change the state of the lowest%
+\footnote{this may be the highest index in your \cppcode{std::vector}} empty field in each of the seven columns.
 This means that a \cppcode{Move} is now completely specified by its column number $0 \leq i < 7$
 and the player making it.
 
