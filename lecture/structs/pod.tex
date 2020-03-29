@@ -1,0 +1,148 @@
+\ignoreLine{}\section{Simple \cppcode{struct}s}
+\label{sec:struct:pod}
+
+The most basic user-defined type is commonly\footnote{but not officially} known as \introduce{}{POD}.
+It stands for \stress{Plain Old Data (Type)}, because this was essentially introduced with \cLang \cppcode{struct}s in the 1970's.
+Let's look at an example to understand how this works:
+
+\begin{c++code}
+#include <string>
+#include <iostream>
+using namespace std::literals;
+
+struct Point {
+    int x;
+    int y;
+};
+
+int main() {
+    // equivalent: Point p {0, 0};
+    auto p {Point {0, 0}};
+    p.x = 1;
+    std::cout << "p is ("s << p.x << ","s << p.y << ")"s << std::endl;
+    return 0;
+}
+\end{c++code}
+
+The \cppcode{struct} keyword introduces a new type called \cppcode{Point}.
+This type has two \introducepl{}{member-variable}, that is, it \stress{consists} of two \cppcode{int}s called \cppcode{x} and \cppcode{y}.
+We can't use \cppcode{auto} here because the compiler cannot possibly know what the actual types of \cppcode{x} and \cppcode{y} are:
+We are only creating a \afz{blueprint} for variables of the new \cppcode{Point} type,
+not an actual variable that we could initialize with a value (which would allow the compiler to figure out the type).
+
+After we have declared our new type \cppcode{Point}, we can create new variables with this type the same way we always do;
+inside the curly braces used to initialize our new \cppcode{Point} variable we write the values of its member variables.
+To \stress{access} its \stress{members}, we can write the \stress{name} of the \cppcode{Point} variable (here: \cppcode{p}),
+followed by a dot (\cppcode{.}), followed by the member name (here: \cppcode{x} or \cppcode{y}).
+
+Of course, there is nothing special about the types we create this way:
+Just like the types you know, we can use them as function parameters and return types,
+and we can also use them as members of other \cppcode{struct}s:
+
+\begin{c++code}
+struct Line {
+    Point begin;
+    Point end;
+};
+
+double slope(Line line) {
+    return (line.end.y - line.begin.y + 0.0) /
+           (line.end.x - line.begin.x);
+}
+\end{c++code}
+
+Our new \cppcode{struct}, called \cppcode{Line}, consists of two \cppcode{Point}s that denote its begin and end points.
+We then define a function \cppcode{slope} that calculates the slope (\afz{steepness}) of this line.
+The part where we add \cppcode{0.0} is necessary to convert the term into a \cppcode{double},
+otherwise we would be doing integer division.
+You should be able to understand what happens:
+We divide the difference in y coordinates between start and end of the line by the difference in x coordinates, thus giving us the slope.
+
+As you can see, we have chosen to start the names of our new Types with a capital letter
+while everything else starts with a lowercase letter.
+This is just a convention and not all software written in \cpp, such as the standard library, follows it.
+We still recommend to use it because it makes it easy to spot if something is a type or, let's say, a variable, at a glance.
+You are of course free to use your own style, but no matter what you decide, be \stress{consistent}!
+A hallmark of bad code is being confusing, often because names are not very clear:
+Your \cpp compiler wouldn't care if you had named the \cppcode{Point} \cppcode{struct} \afz{\cppcode{NotAPoint}} instead,
+but anyone reading your code, including you (especially after a few weeks), would be quite confused.
+
+\paragraph{\cppcode{enum class}es}
+Naming is not only important for \stress{types}, but for \stress{values} as well:
+Sometimes, we want to have types that have a limited set of values, for example:
+\begin{itemize}
+\item 7 \stress{continents}: \texttt{Africa}, \texttt{Antarctica}, \texttt{Asia},
+    \texttt{Australia}, \texttt{Europe}, \texttt{North} \& \texttt{South America}
+\item 6 \stress{3D directions}: \texttt{forward}, \texttt{backward}, \texttt{right}, \texttt{left}, \texttt{up}, \texttt{down}
+\item 5 \stress{platonic solids}: \texttt{Tetrahedron}, \texttt{Cube}, \texttt{Octahedron},
+    \texttt{Dodecahedron} and \texttt{Icosahedron}
+\item 4 \stress{geographic directions}: \texttt{North}, \texttt{East}, \texttt{South} and \texttt{West}
+\item 3 primary \stress{colors} of your computer's monitor: \texttt{Red}, \texttt{Green}, \texttt{Blue}
+\end{itemize}
+
+While we could of course just use plain old \cppcode{int}s for them,
+it's not clear at all what a value of, say, 2 is supposed to mean;
+it's not even clear to which of these enumerations it belongs\dots
+
+You already know a better way: By defining one \cppcode{struct} for each of the above points,
+we can at least know if something is supposed to be a continent, but we still don't know which one.
+
+Luckily, \cpp offers a solution: \introducepl{}{Enum_class}:
+Just as we can define a new type with the \cppcode{struct} keyword,
+we can also use the \cppcode{enum class} keyword to define a new type.
+The difference is that instead of listing members,
+we simply list (a.k.a.\@ \cppcode{enum}erate) and name all the possible values
+that this type can hold:
+
+\begin{c++code}
+enum class GeographicDirection { NORTH, EAST, SOUTH, WEST };
+enum class MoveDirection { UP, DOWN, LEFT, RIGHT, FORWARD, BACKWARD };
+enum class Color { RED, GREEN, BLUE };
+
+bool is_blue(Color color) {
+    return color == Color::BLUE;
+}
+
+MoveDirection on_map(GeographicDirection direction) {
+    if (direction == GeographicDirection::NORTH) {
+        return MoveDirection::UP;
+    } else if (direction == GeographicDirection::EAST) {
+        return MoveDirection::RIGHT;
+    } else if (direction == GeographicDirection::SOUTH) {
+        return MoveDirection::DOWN;
+    } else {
+        return MoveDirection::LEFT;
+    }
+}
+\end{c++code}
+
+Unlike \cppcode{struct}s, we can't define members; we simply enumerate all possible values
+when we define our new \cppcode{enum class}.
+To use them, we write the enumeration type, followed by two colons (you will see these double colons again soon!),
+followed by the enumeration value.
+
+\begin{exerciseblock}{Circle}
+Now, to your first task in this chapter:
+Write a \cppcode{struct} called \cppcode{Circle} that represents a circle with a radius and a \stress{center} (midpoint).
+A point can either lie \stress{inside} the circle, on the \stress{perimeter}, or on the \stress{outside}.
+Write an \cppcode{enum class} for these three possibilities.
+Then, write a function that takes a \cppcode{Point}, a \cppcode{Circle} and your \cppcode{enum class}
+and returns \cppcode{true} if (and only if) the \cppcode{Point}'s position relative to the \cppcode{Circle} matches the value of the \cppcode{enum class} parameter.
+(Hint: What can we say about the distance between the circle's center and any point inside the circle?
+You don't need to calculate any square roots.)
+
+Our solution can be found unter
+\href{run:./examples/structs/circle.cpp}
+{\texttt{examples/structs/circle.cpp}}
+\end{exerciseblock}
+
+\begin{additionalexerciseblock}{More geometry}
+If you're mathematically inclined, you can also add more geometric types such as lines, triangles, etc.
+Then, you can write \cppcode{intersect} functions\footnote{one function for each pair of geometric objects,
+see chapter \ref{subsec:typefunc:func:paramtypes}.}
+that return true if and only if the two objects intersect.
+You could also add functions to calculate the area and minimum / maximum x and y coordinates.
+
+Write a function that lets the user input two geometric types.
+Then, print all information about them that you can calculate, such as intersections and areas.
+\end{additionalexerciseblock}
