@@ -48,6 +48,18 @@ With \cppTwenty, you can now write:
 for (auto vec {get_vec()}; auto el : vec) { std::cout << (el < vec.size()); }
 \end{c++code}
 
+What about \cppcode{while}- and \cppcode{do
+    while}-loops then?
+For the first, you could always use a \cLang-style-\cppcode{for}-loop
+and leave the third part empty:\\
+\cppcode{for (VARIABLE_DEFINITION; CONDITION;) ...}.
+
+For \cppcode{do
+    while}-loops,
+it wouldn't have made sense either way,
+as the definition needs to be before the loops starts,
+but the condition follows after the loop body.
+
 
 \subsection{\ignoreLine{}\cppcode{switch}\cppcode{case}}
 \label{subsec:ControlStructs:Deciders:switch}
