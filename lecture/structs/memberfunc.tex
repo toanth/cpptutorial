@@ -234,7 +234,7 @@ int main() {
     // x = 10;
     foo(x); // not a problem, we can modify copies
     // bar(x); // wouldn't compile
-    baz(x); //not a problem, const references are ok
+    baz(x); // not a problem, const references are ok
     auto non_const_x {x};
     bar(non_const_x);
     // we can create const references of non-const variables
