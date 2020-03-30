@@ -46,7 +46,9 @@ If you needed the value that you iterate over somewhere in the loop
 you still needed to define the variable outside the loop.
 With \cppTwenty, you can now write:
 \begin{c++code}
-for (auto vec {get_vec()}; auto el : vec) { std::cout << (el < vec.size()); }
+for (auto vec {get_vec()}; auto el : vec) {
+    std::cout << (el < vec.size());
+}
 \end{c++code}
 
 What about \cppcode{while}- and \cppcode{do
