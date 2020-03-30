@@ -1,11 +1,8 @@
 \section{Ordered Containers}
 \label{sec:operators:containers}
-\todo{talk about std::priority\_queue first, use an example such as scheduling.
-This way, we can talk about every ordered stl container.
-Also, it's much easier to understand why a priority\_queue needs operator< and why
-it would make sense to use a different comparator.}{}
 
 \todo{Introduce iterators for \cppcode{std::vector}}{Maybe somewhere else?}
+
 Now that we know how to overload the \cppcode{<} operator, we are ready to use five new
 \introducepl{}{container} from the standard library.
 But first, we should understand why can't simply use \cppcode{std::vector} everywhere.
@@ -24,7 +21,7 @@ A previous task has been to implement sorting for a \cppcode{std::vector}.
 Now, we are going to use this to efficiently find elements in a \stress{sorted} \cppcode{std::vector v}:
 
 Write a function \cppcode{binary_search} that takes a \cppcode{double element},
-a \cppcode{std::vector} of \cppcode{double}s (by \cppcode{const} reference),
+a sorted \cppcode{std::vector} of \cppcode{double}s (by \cppcode{const} reference),
 a \cppcode{begin_index} and an \cppcode{end_index}.
 At the first invocation, \cppcode{begin_index} should be zero, and \cppcode{end_index} should be \cppcode{v.size()}%
 \footnote{which is \stress{not} a valid index, so don't call \cppcode{v.at} on it},
@@ -151,7 +148,7 @@ Between the angle brackets, we have to write three arguments: The element type (
 the type of the underlying container%
 \footnote{internally, \cppcode{std::priority_queue} uses another container to store its elements}
 (usually \cppcode{std::vector} of the element type), and then the comparator.
-The sorting function we have just written is not just short,
+The sorting function we have just written is not only short,
 it's actually much faster than \cppcode{insertion_sort} for larger containers.
 
 Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
@@ -160,7 +157,7 @@ Sometimes, though, we need to access other elements as well.
 
 
 \subsection{\cppcode{std::set} and \cppcode{std::multi_set}}
-Meet \cppcode{std::set}, which allows us to \stress{insert}, \cppcode{erase}, and \cppcode{find} elements
+Meet \cppcode{std::set}, which allows us to \cppcode{insert}, \cppcode{erase}, and \cppcode{find} elements
 pretty \stress{fast}, even if we have \stress{many} elements stored in the \cppcode{std::set}.
 
 Here's how to use it:
@@ -177,7 +174,7 @@ int main() {
 \end{c++code}
 
 The elements inside a \cppcode{std::set} are sorted in ascending order,
-so \cppcode{s} look like this at the end: $\{0.0, 0.1, 0.2, 0.3\}$.
+so \cppcode{s} looks like this at the end: $\{0.0, 0.1, 0.2, 0.3\}$.
 Just like a mathematical \stress{set}, it can't contain duplicates.
 Just like \cppcode{std::vector}, we can use pretty much any type as the type of the \cppcode{std::set}'s elements,
 but we have to tell \cpp how to \stress{compare} them, either through the \cppcode{<} operator
@@ -189,7 +186,7 @@ We'll learn another way to accomplish the same and \stress{iterate} over element
 but for now, it's enough to use \cppcode{for}-\texttt{each}-loops.
 With \cppver{20}, you can use the \cppcode{contains} method to learn whether a \cppcode{std::set} contains a value.
 In all versions, you can also use the \cppcode{count} method:
-It returns the number of elements equal to its argument that in the container.
+It returns the number of elements in the container that are \stress{equivalent} to its argument.
 
 For a \cppcode{std::set}, this method may seem really strange:
 After all, there are no duplicates, so it will always return either 0 or 1.
@@ -197,10 +194,10 @@ But there is another container, called \cppcode{std::multiset},
 that is exactly like \cppcode{std::set}, except that it \stress{can} contain equivalent elements.
 A this context, two elements are equivalent if neither compares less than the other;
 they could still be pretty different, depending on your comparator.
-You have to \cppcode{#include <multiset>} (instead of \cppcode{#include <set>}) to use it.
+You have to \mintedstring{inc}{#include <set>}\cppstring{inc} for this container, too.
 
 \begin{c++code}
-#include <multiset>
+#include <set>
 #include <iostream>
 
 struct Point {
@@ -209,18 +206,18 @@ struct Point {
 };
 
 struct PointComparator {
-    bool operator()(Point a, Point b) {
-        return a.x < b.y;
+    bool operator()(Point a, Point b) const {
+        return a.x < b.x;
     }
 };
 
 int main() {
     auto points {std::multiset<Point, PointComparator> {}};
-    for (auto i {0}; i < 10; ++i) {
-        for (auto j {0}; j < i; ++j) {
-            points.insert(Point {i, j});
+    for (auto x {0}; x < 10; ++x) {
+        for (auto y {0}; y < x; ++y) {
+            points.insert(Point {x, y});
         }
-        std::cout << points.count(Point {i, -1}) << std::endl;
+        std::cout << points.count(Point {x, -1}) << std::endl;
     }
     return 0;
 }
@@ -229,4 +226,8 @@ int main() {
 Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent according to our \cppcode{PointComparator},
 this prints the integers from 0 to 9.
 If we had used a \cppcode{std::set} instead of a \cppcode{std::multiset}, \cppcode{points} would only contain
-the first \cppcode{Point} of any \cppcode{x} coordinate that we tried to insert.
+the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
+
+\todo{Think of an exercise that does not involve iterators, but shows the strengths of std::set.
+It should actually make sense to use a set instead of a vector}
+{Maybe something like the total number of prime factors for a range of integers?}
