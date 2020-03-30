@@ -96,4 +96,19 @@ A \cppcode{std::string} is not a number%
 \footnote{if it is not completely obvious why,
 the explanation about this partly is in chapter \ref{chap:struct} and partly much further down this book},
 but a single character of the string can be represented as such.
-As you might have learned back when we talked about \cppcode{std::string} in chapter \ref{sec:chap:structs:stltypes}
+As you might have learned back when we talked about \cppcode{std::string} in chapter
+\ref{par:struct:stltypes:more_vector_string:string},
+a character has the type \cppcode{char},
+so we can change the example code to:
+\begin{c++code}
+auto command {char {}}; // now a char
+std::cin >> command;
+if (command == '+') {
+    ...
+} else if (command == '-') {
+    ...
+} /* more else ifs */
+else {
+    std::cout << "not recognized"s << std::endl;
+}
+\end{c++code}
