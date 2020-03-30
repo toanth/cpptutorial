@@ -32,7 +32,7 @@ void reverse(std::vector<int> &vec_ref) {
     auto lower_index {0};
     auto upper_index {vec_ref.size() - 1};
     while (lower_index < upper_index) {
-        auto copy = vec_ref.at(lower_index);
+        auto copy               = vec_ref.at(lower_index);
         vec_ref.at(lower_index) = vec_ref.at(upper_index);
         vec_ref.at(upper_index) = copy;
 
@@ -64,7 +64,7 @@ void selection_sort(std::vector<int> &vec) {
         auto swap {smallest_index_starting_at(vec, index)};
         auto copy {vec.at(index)};
         vec.at(index) = vec.at(swap);
-        vec.at(swap) = copy;
+        vec.at(swap)  = copy;
 
         index = index + 1;
     }

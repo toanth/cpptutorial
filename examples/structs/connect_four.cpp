@@ -94,7 +94,7 @@ class Board {
 
             column_index = pos.column;
             won = won || update_run(Position {row_index, column_index}, player, column_run);
-            i = i + 1;
+            i   = i + 1;
         }
         return won;
     }
