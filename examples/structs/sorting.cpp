@@ -88,7 +88,7 @@ int main() {
     std::cout << "the vector now is sorted"s << std::endl;
 
     auto index {0};
-    while(index < vec.size()) {
+    while (index < vec.size()) {
         std::cout << vec.at(index) << " ";
         index = index + 1;
     }
@@ -98,7 +98,7 @@ int main() {
     std::cout << "the vector is now reversed"s << std::endl;
 
     index = 0;
-    while(index < vec.size()) {
+    while (index < vec.size()) {
         std::cout << vec.at(index) << " ";
         index = index + 1;
     }

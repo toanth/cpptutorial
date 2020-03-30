@@ -357,7 +357,7 @@ void input_board_side_length(int &width, int &height, int max_value) {
 }
 
 int input_winning_run_length(int max_value) {
-    while(true) {
+    while (true) {
         std::cout << "Enter how many consecutive pieces are necessary to win: "s;
         std::cout << "(should not be greater than "s << max_value << ")"s << std::endl;
         auto length {0};
