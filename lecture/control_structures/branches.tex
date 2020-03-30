@@ -70,15 +70,16 @@ but the condition follows after the loop body.
 In the \afz{Basic Calculator}-exercise in chapter \ref{sec:intro:control},
 you were tasked to execute code given an input character.
 Your code probably looked something like this:
-\cppcode{c++code}
+\begin{c++code}
+auto command {""s};
 std::cin >> command;
 if (command == "+"s) {
-	...
+    ...
 } else if (command == "-"s) {
-	...
+    ...
 } /* more else ifs */
 else {
-	std::cout << "not recognized"s << std::endl;
+    std::cout << "not recognized"s << std::endl;
 }
 \end{c++code}
 
