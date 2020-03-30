@@ -218,12 +218,12 @@ void foo(int x_copy) {
     std::cout << x_copy << std::endl;
 }
 
-void bar(int& x_reference) {
+void bar(int &x_reference) {
     x_reference = x_reference + 1;
     std::cout << x_reference << std::endl;
 }
 
-void baz(const int& x_reference) {
+void baz(const int &x_reference) {
     std::cout << x_reference + 1 << std::endl;
 }
 

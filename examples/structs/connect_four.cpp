@@ -343,7 +343,7 @@ Difficulty set_difficulty(int value) {
     return difficulty;
 }
 
-void input_board_side_length(int& width, int& height, int max_value) {
+void input_board_side_length(int &width, int &height, int max_value) {
     while (true) {
         std::cout << "Enter the width and height of the board: (they "s;
         std::cout << "should not be greater than "s << max_value << ")"s << std::endl;
