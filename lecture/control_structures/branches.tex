@@ -112,3 +112,52 @@ else {
     std::cout << "not recognized"s << std::endl;
 }
 \end{c++code}
+
+With that out of the way,
+we can now look into an example of the new syntax:
+\begin{c++code}
+auto command {char {}}; // now a char
+std::cin >> command;
+switch (command) {
+case '+': {
+    ...;
+    break;
+}
+case '-': {
+    ...;
+    break;
+}
+/* more cases */
+default: {
+    std::cout << "not recognized"s << std::endl;
+}
+};
+\end{c++code}
+
+So what do we see?
+We have 3 new keywords: \cppcode{switch}, \cppcode{case }, \cppcode{default },
+and we use \cppcode{break} in a new context.
+So what do they mean?
+
+\paragraph{\cppcode{switch}}
+The whole block is encased by the \cppcode{switch} statement,
+which takes an \introduce{}{expression}%
+\footnote{something that gives you a value, e.g. a variable or a computation}
+and starts a block: \cppcode{switch (EXPRESSION) { ... }}.
+
+\paragraph{\cppcode{case }}
+Each of the \cppcode{case } statements takes a value
+that it compares the result of the expression against%
+\footnote{actually, the procedure is a lot more involved. See the performance chapter for more}.
+If they are equal, the code block following it is executed,
+and if not they are skipped.
+Each value can only appear once in a switch statement.
+
+\paragraph{\cppcode{default }}
+In the example given above,
+you had special behavior for the values that actually represent operators.
+But you needn't list all other values if you want to do something with them
+(the invalid inputs in our example).
+You just use \cppcode{default: } instead of a \cppcode{case VALUE: } statement,
+and it is executed whenever no case is found.
+
