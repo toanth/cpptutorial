@@ -351,6 +351,44 @@ Then, we call the \cppcode{Fraction} constructor, which makes sure we have a val
 assign this new \cppcode{Fraction} to our parameter, and finally \cppcode{return} the \cppcode{std::istream} by reference.
 
 \paragraph{More operators?}
+We don't just want to input \cppcode{Fraction}s from \cppcode{std::cin}, we also want to
+initialize them with some constant numbers in our code.
+We could just write \cppcode{Fraction {1}} every time we want to create a \cppcode{Fraction} of value 1,
+but \cpp offers us another option: \Introducepl{}{user-def-literal}!
+Literals are \afz{hard-coded} values in the source code, such as \cppcode{1}, \cppcode{0.0}, \cppcode{'x'}
+and \cppcode{"Hi"}.
+
+We can define suffixes that turn them into constructor calls of our types, and you already know one example:
+Every time we use \cppcode{namespace std::literals} and write an \cppcode{s} after a string literal like \cppcode{"-"},
+this turns the literal into a \cppcode{std::string}%
+\footnote{We'll talk about the type of string literals much later}.
+We can then use the overloaded operators of \cppcode{std::string}, such as \cppcode{+} and \cppcode{==},
+to write compact and (hopefully) clear code.
+
+But back to literals and \cppcode{Fraction}s.
+Let's define a suffix that turns an \cppcode{int} into a \cppcode{Fraction}:
+All user-defined literal operators outside of the \cpp standard library must start with an underscore \cppcode{_},
+so we'll name our operator \cppcode{_f} for fraction:
+\begin{c++code}
+Fraction operator"" _f(unsigned long long int value) {
+    auto as_int {static_cast<int>(value)};
+    return Fraction {as_int, 1};
+}
+
+int main() {
+    auto fraction {42_f};
+    return 0;
+}
+\end{c++code}
+
+The \cppcode{operator""} starts our literal operator declaration, the \cppcode{_f} is the name of the literal,
+and the argument \cppcode{unsigned long long int} means that we apply the literal operator to \cppcode{int}s.
+We'll see the \cppcode{unsigned long long int} type again in a few chapters; it's not important for now.
+We use the \cppcode{static_cast} line to turn the \cppcode{value} argument into a plain \cppcode{int};
+you can forget about that for now.
+Admittedly, defining \cppcode{_f} for fractions is not \stress{that} useful,
+but we'll see great usages of user-defined literals very soon!
+
 It's possible to overload even more operators, but we won't need them for our \cppcode{Fraction}.
 Because most of them are rarely overloaded, it will take a while until we introduce them in chapter \todo{???}{}.
 
