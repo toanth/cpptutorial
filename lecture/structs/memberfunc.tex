@@ -252,7 +252,7 @@ you should mark the reference as \cppcode{const}.
 
 This leaves us with two confusing questions:
 If we can't change a \cppcode{const} reference, why do we create a reference (instead of a copy) in the first place?
-What exactly is the difference between \cppcode{int foo(const int&)} and \cppcode{int foo(int)}?
+What exactly is the difference between \cppcode{int foo(const int &)} and \cppcode{int foo(int)}?
 
 To answer the second question first, the main difference is \stress{performance}%
 \footnote{There are also a few types that \stress{can't} be copied, but we'll meet them much later}.
@@ -270,7 +270,7 @@ keyword in a different place: After the closing parenthesis of the method's argu
 
 If we define \cppcode{area} as a free function, it would look like this:
 \begin{c++code}
-double area(const Circle& circle) {
+double area(const Circle &circle) {
     return circle.radius * circle.radius * 4.14159;
 }
 \end{c++code}
@@ -285,7 +285,7 @@ struct Circle {
     double area() const { return radius * radius * 3.14159; }
 
     int get_radius() const { return radius; }
-    int& get_radius() { return radius; }
+    int &get_radius() { return radius; }
 };
 \end{c++code}
 
