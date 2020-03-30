@@ -1,6 +1,6 @@
 /*! \file better_tictactoe.cpp
-* \brief A greatly improved version of simple_tictctoe.cpp, featuring a better opponent.
-*/
+ * \brief A greatly improved version of simple_tictctoe.cpp, featuring a better opponent.
+ */
 
 #include <iostream>
 #include <vector>

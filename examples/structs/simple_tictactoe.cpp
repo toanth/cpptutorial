@@ -1,6 +1,6 @@
 /*! \file simple_tictactoe.cpp
-* \brief A simple game of Tic-Tac-Toe, played against an opponent which moves randomly.
-*/
+ * \brief A simple game of Tic-Tac-Toe, played against an opponent which moves randomly.
+ */
 
 // The usual includes. Don't forget them.
 #include <iostream>

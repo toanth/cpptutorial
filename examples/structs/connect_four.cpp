@@ -1,6 +1,6 @@
 /*! \file connect_four.cpp
-* \brief A feature-rich connect four game, based on the improved tic-tac-toe solution.
-*/
+ * \brief A feature-rich connect four game, based on the improved tic-tac-toe solution.
+ */
 
 #include <iostream>
 #include <vector>
