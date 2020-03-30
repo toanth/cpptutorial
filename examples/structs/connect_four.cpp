@@ -399,7 +399,7 @@ Settings change_settings() {
     input_board_side_length(new_settings.board_width, new_settings.board_height, 9);
 
     new_settings.winning_run_length =
-         input_winning_run_length(std::min(new_settings.board_width, new_settings.board_height));
+        input_winning_run_length(std::min(new_settings.board_width, new_settings.board_height));
 
     std::cout << std::endl << std::endl;
     return new_settings;
