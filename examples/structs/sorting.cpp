@@ -14,7 +14,7 @@ bool is_sorted(std::vector<int> vec) {
     if (vec.empty()) return true;
 
     auto compare_against {vec.at(0)};
-    auto index{0};
+    auto index {0};
     while (index < vec.size()) {
         // not sorted here
         if (compare_against > vec.at(index)) return false;
