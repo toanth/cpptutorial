@@ -8,6 +8,7 @@ You already know some very important \cppcode{class}es, such as \cppcode{std::st
 But now, we'll get know one equally important \cppcode{class}: \cppcode{std::vector}!
 
 \subsection{\cppcode{std::vector}}
+\label{subsec:struct:stltypes:vector}
 
 Very often, we need more than just a few variables, often we don't even know beforehand how many we are going to need.
 For this, we'll use \cppcode{std::vector}. Let's look at an example:
@@ -113,6 +114,7 @@ As usual, we too have written a solution, called
 
 
 \subsection{More about \cppcode{std::vector} and \cppcode{std::string}}
+\label{subsec:struct:stltypes:more_vector_string}
 
 Sometimes, we already know the size and maybe even content of our vector beforehand,
 but it's so huge that we can't comfortably specify all elements when declaring the \cppcode{std::vector}.
@@ -136,6 +138,8 @@ If you want to know if a given \cppcode{std::vector} \cppcode{v} is empty, you c
 but it's easier to just use the method \cppcode{v.empty()}.
 
 \paragraph{\cppcode{std::string}}
+\label{par:struct:stltypes:more_vector_string:string}
+
 Now some \stress{good news}: Everything we have said about \cppcode{std::vector}
 is actually also true for \cppcode{std::string}!
 Additionally, we'll learn two new methods of \cppcode{std::string} and one important free function:
@@ -172,6 +176,8 @@ std::cout << hello + " "s + "world"s << std::endl;
 \end{c++code}
 
 \paragraph{More \cppcode{std::vector}s}
+\label{par:struct:stltypes:more_vector_string:vector}
+
 Now, we're ready to learn more about \cppcode{std::vector}:
 So far, we've mainly used \cppcode{std::vector}s of \cppcode{int}s, but actually, we can put nearly anything in there
 except for references (which makes sense because conceptually, they aren't values but only names for already existing values).
@@ -223,6 +229,7 @@ From now on, we will not write the angle brackets in declarations\footnote{for t
 but remember that \cppcode{std::vector<int>} and \cppcode{std::vector<double>} are two very different types.
 
 \subsection{random numbers}
+\label{subsec:struct:stltypes:random}
 
 Computers are, by their very nature, meant to do calculations in a \introduce{}{determinism} way:
 Running the same program twice with the same input should always produce the same result.
