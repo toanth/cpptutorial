@@ -1,6 +1,6 @@
 /*! \file connect_four.cpp
-* \brief A feature-rich connect four game, based on the improved tic-tac-toe solution.
-*/
+ * \brief A feature-rich connect four game, based on the improved tic-tac-toe solution.
+ */
 
 #include <iostream>
 #include <vector>
@@ -49,9 +49,7 @@ class Board {
         auto i {0};
         while (i < num_rows()) {
             auto pos {Position {num_rows() - 1 - i, column}};
-            if (field_at(pos) == FieldState::EMPTY) {
-                return pos;
-            }
+            if (field_at(pos) == FieldState::EMPTY) { return pos; }
             i = i + 1;
         }
         // return an invalid position
@@ -65,9 +63,7 @@ class Board {
         if (is_valid_position(pos)) {
             if (field_at(pos) == player) {
                 run = run + 1;
-                if (run >= winning_run_length()) {
-                    return true;
-                }
+                if (run >= winning_run_length()) { return true; }
             } else {
                 run = 0;
             }
@@ -98,7 +94,7 @@ class Board {
 
             column_index = pos.column;
             won = won || update_run(Position {row_index, column_index}, player, column_run);
-            i = i + 1;
+            i   = i + 1;
         }
         return won;
     }
@@ -108,25 +104,22 @@ class Board {
     }
 
     // This constructor is unnecessary if you already know about *this
-    Board(std::vector<std::vector<FieldState>> fields, int winning_run_length)
-        : fields_ {fields}, winning_run_length_ {winning_run_length} {}
+    Board(std::vector<std::vector<FieldState>> fields, int winning_run_length) :
+            fields_ {fields}, winning_run_length_ {winning_run_length} {}
 
 public:
-    Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4)
-        : fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)),
-            winning_run_length_ {winning_run_length} {}
+    Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4) :
+            fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)), winning_run_length_ {
+                                                                                winning_run_length} {}
 
     int num_rows() const { return fields_.size(); }
 
     int num_columns() const { return fields_.at(0).size(); }
 
-    int winning_run_length() const {
-        return winning_run_length_;
-    }
+    int winning_run_length() const { return winning_run_length_; }
 
     bool is_valid_position(Position pos) const {
-        return pos.row >= 0 && pos.row < num_rows()
-            && is_valid_column(pos.column);
+        return pos.row >= 0 && pos.row < num_rows() && is_valid_column(pos.column);
     }
 
     bool is_empty(Position pos) const {
@@ -350,7 +343,7 @@ Difficulty set_difficulty(int value) {
     return difficulty;
 }
 
-void input_board_side_length(int& width, int& height, int max_value) {
+void input_board_side_length(int &width, int &height, int max_value) {
     while (true) {
         std::cout << "Enter the width and height of the board: (they "s;
         std::cout << "should not be greater than "s << max_value << ")"s << std::endl;
@@ -364,7 +357,7 @@ void input_board_side_length(int& width, int& height, int max_value) {
 }
 
 int input_winning_run_length(int max_value) {
-    while(true) {
+    while (true) {
         std::cout << "Enter how many consecutive pieces are necessary to win: "s;
         std::cout << "(should not be greater than "s << max_value << ")"s << std::endl;
         auto length {0};
@@ -406,7 +399,7 @@ Settings change_settings() {
     input_board_side_length(new_settings.board_width, new_settings.board_height, 9);
 
     new_settings.winning_run_length =
-         input_winning_run_length(std::min(new_settings.board_width, new_settings.board_height));
+        input_winning_run_length(std::min(new_settings.board_width, new_settings.board_height));
 
     std::cout << std::endl << std::endl;
     return new_settings;

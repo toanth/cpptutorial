@@ -14,7 +14,7 @@ bool is_sorted(std::vector<int> vec) {
     if (vec.empty()) return true;
 
     auto compare_against {vec.at(0)};
-    auto index{0};
+    auto index {0};
     while (index < vec.size()) {
         // not sorted here
         if (compare_against > vec.at(index)) return false;
@@ -32,7 +32,7 @@ void reverse(std::vector<int> &vec_ref) {
     auto lower_index {0};
     auto upper_index {vec_ref.size() - 1};
     while (lower_index < upper_index) {
-        auto copy = vec_ref.at(lower_index);
+        auto copy               = vec_ref.at(lower_index);
         vec_ref.at(lower_index) = vec_ref.at(upper_index);
         vec_ref.at(upper_index) = copy;
 
@@ -64,7 +64,7 @@ void selection_sort(std::vector<int> &vec) {
         auto swap {smallest_index_starting_at(vec, index)};
         auto copy {vec.at(index)};
         vec.at(index) = vec.at(swap);
-        vec.at(swap) = copy;
+        vec.at(swap)  = copy;
 
         index = index + 1;
     }
@@ -84,13 +84,11 @@ int main() {
 
     std::cout << std::boolalpha << "vector is sorted? "s << is_sorted(vec) << std::endl;
 
-    if(!is_sorted(vec)) {
-        selection_sort(vec);
-    }
+    if (!is_sorted(vec)) { selection_sort(vec); }
     std::cout << "the vector now is sorted"s << std::endl;
 
     auto index {0};
-    while(index < vec.size()) {
+    while (index < vec.size()) {
         std::cout << vec.at(index) << " ";
         index = index + 1;
     }
@@ -100,7 +98,7 @@ int main() {
     std::cout << "the vector is now reversed"s << std::endl;
 
     index = 0;
-    while(index < vec.size()) {
+    while (index < vec.size()) {
         std::cout << vec.at(index) << " ";
         index = index + 1;
     }
