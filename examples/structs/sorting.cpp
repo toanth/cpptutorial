@@ -84,9 +84,7 @@ int main() {
 
     std::cout << std::boolalpha << "vector is sorted? "s << is_sorted(vec) << std::endl;
 
-    if(!is_sorted(vec)) {
-        selection_sort(vec);
-    }
+    if (!is_sorted(vec)) { selection_sort(vec); }
     std::cout << "the vector now is sorted"s << std::endl;
 
     auto index {0};

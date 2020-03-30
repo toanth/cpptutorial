@@ -49,9 +49,7 @@ class Board {
         auto i {0};
         while (i < num_rows()) {
             auto pos {Position {num_rows() - 1 - i, column}};
-            if (field_at(pos) == FieldState::EMPTY) {
-                return pos;
-            }
+            if (field_at(pos) == FieldState::EMPTY) { return pos; }
             i = i + 1;
         }
         // return an invalid position
@@ -65,9 +63,7 @@ class Board {
         if (is_valid_position(pos)) {
             if (field_at(pos) == player) {
                 run = run + 1;
-                if (run >= winning_run_length()) {
-                    return true;
-                }
+                if (run >= winning_run_length()) { return true; }
             } else {
                 run = 0;
             }
@@ -108,25 +104,22 @@ class Board {
     }
 
     // This constructor is unnecessary if you already know about *this
-    Board(std::vector<std::vector<FieldState>> fields, int winning_run_length)
-        : fields_ {fields}, winning_run_length_ {winning_run_length} {}
+    Board(std::vector<std::vector<FieldState>> fields, int winning_run_length) :
+            fields_ {fields}, winning_run_length_ {winning_run_length} {}
 
 public:
-    Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4)
-        : fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)),
-            winning_run_length_ {winning_run_length} {}
+    Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4) :
+            fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)), winning_run_length_ {
+                                                                                winning_run_length} {}
 
     int num_rows() const { return fields_.size(); }
 
     int num_columns() const { return fields_.at(0).size(); }
 
-    int winning_run_length() const {
-        return winning_run_length_;
-    }
+    int winning_run_length() const { return winning_run_length_; }
 
     bool is_valid_position(Position pos) const {
-        return pos.row >= 0 && pos.row < num_rows()
-            && is_valid_column(pos.column);
+        return pos.row >= 0 && pos.row < num_rows() && is_valid_column(pos.column);
     }
 
     bool is_empty(Position pos) const {
