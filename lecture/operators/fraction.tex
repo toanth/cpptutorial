@@ -41,11 +41,11 @@ public:
     Fraction(int numerator, int denominator = 1)
         : numerator_ {numerator}, denominator_ {denominator} {}
 
-    int numerator() { return numerator_; }
+    int numerator() const { return numerator_; }
 
-    int denominator() { return denominator_; }
+    int denominator() const { return denominator_; }
 
-    std::string to_string() {
+    std::string to_string() const {
         return std::to_string(numerator_) + "/"s + std::to_string(denominator_);
     }
 
@@ -145,7 +145,7 @@ public:
         }
         reduce();
     }
-    Fraction inverse() {
+    Fraction inverse() const {
         if (numerator_ == 0) {
             std::terminate();
         }
@@ -160,10 +160,10 @@ public:
     Fraction& operator/=(Fraction other) {
         return operator*=(other.inverse());
     }
-    int numerator() {
+    int numerator() const {
         return numerator_;
     }
-    int denominator() {
+    int denominator() const {
         return denominator_;
     }
 };
@@ -240,7 +240,7 @@ The first one implements the prefix \cppcode{++} operator and is pretty straight
 notice that we \cppcode{return} a reference.
 
 The second method implements the postfix \cppcode{++} operator;
-to distinguish it, we give it an \cppcode{int} parameter.
+to distinguish it from the prefix version, we give it an \cppcode{int} parameter.
 Because we don't use this parameter, we don't even bother to give it a name.
 Then, we copy ourselves, increment ourselves, and return the copy.
 Notice that we return by \stress{value} instead of by reference.
@@ -274,7 +274,7 @@ Implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
 using only \cppcode{operator<}, without using \cppcode{operator==}.
 \end{exerciseblock}
 
-The code you have just written is basically he same for every \cppcode{class} with overloaded comparison operators.
+The code you have just written is basically the same for every \cppcode{class} with overloaded comparison operators.
 There should really be a better way than to write this every time we want to implement comparison operators:
 
 \begin{c++20block}{spaceship operator}
@@ -287,7 +287,7 @@ Fortunately, we now only need to write this \stress{one} comparison operator to 
 class Fraction {
     // code as before...
 
-     std::strong_ordering operator<=>(Fraction other) {
+     std::strong_ordering operator<=>(Fraction other) const {
         return left.numerator() * right.denominator()
             <=> right.numerator() * left.denominator();
     }
