@@ -213,6 +213,10 @@ the type of the underlying container%
 The sorting function we have just written is not only short,
 it's actually much faster than \cppcode{insertion_sort} for larger containers.
 
+\begin{exerciseblock}{Comparator for \cppcode{Board}s}
+\todo{Colatz-Conjectir-Aufgabe!}
+\end{exerciseblock}
+
 Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
 except for the element returned by \cppcode{top}.
 Sometimes, though, we need to access other elements as well.
@@ -289,6 +293,49 @@ Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent
 this prints the integers from 0 to 9.
 If we had used a \cppcode{std::set} instead of a \cppcode{std::multiset}, \cppcode{points} would only contain
 the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
+
+\begin{exerciseblock}{Collatz Conjecture}
+Consider the following algorithm:
+We take a positive \cppcode{int} \cppcode{n} as input.
+\cppcode{while} \cppcode{n} is greater than 1, if \cppcode{n} is even, we set \cppcode{n} to \cppcode{n / 2},
+else (\cppcode{n} is odd), we set \cppcode{n} to \cppcode{n * 3 + 1}.
+The \stress{collatz conjecture} states that this algorithm will terminate for every \cppcode{n},
+i.e.\@ \cppcode{n} always becomes 1 after a finite number of steps.
+
+We want to test this for a few numbers.
+Implement a function called \cppcode{collatz} which runs this algorithm \cppcode{for} all positive integers below
+one hundred million.
+Notice that if we reach an \cppcode{int} that we have already seen when testing another number,
+we know that we will eventually get down to one, so we can \cppcode{continue} with the next number.
+Insert every value of \cppcode{n} this algorithm produces into a \cppcode{std::set}
+to remember that you have already checked this number.
+\end{exerciseblock}
+
+\begin{exerciseblock}{Monte Carlo Search}
+Hopefully, you still have you solution to the \stress{Connect Four} exercise lying around.
+If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
+
+We want to improve the \cppcode{Opponent} by making it play better without literally\footnote{yes, literally} taking ages
+like the invincible difficulty from the additional exercises of the Tic-Tac-Toe task.
+One problem with that approach was that it didn't remember if it had already calculated the result for a given
+position, and would compute is over and over again if it could reach the position through multiple sequences of moves.
+We can fix this problem easily: In a \cppcode{std::set}, we remember what the result of each position was.
+
+Another problem of our previous approach was that it tried to calculate all possible sequences of moves.
+But in this task, we'll keep it simple: \cppcode{while} the \cppcode{Opponent} hasn't thought about its next move
+for more than half a second\footnote{\cppcode{500ms}}, we do the following:
+
+On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the human player) until the games ends.
+For every position we encounter, we insert it into a \cppcode{std::set}, together with two \cppcode{int}s:
+The number of times we reached this position, and two times the total score
+($2 * \text{number of wins} + \text{number of draws}$) we got from this position.
+You should create a \cppcode{struct} called \cppcode{Node} with this information and a way to compare two
+\cppcode{Node}s by their \stress{board} position:
+An empty \cppcode{FieldState} corresponds to 0, an \cppcode{X} corresponds to 1 and an \cppcode{O} corresponds to
+ 1We assign the values 0 to 2 to the different \cppcode{FieldState}s.
+ Iterate over all elements of the boards, and if they differ,
+\cppcode{return} if the field
+\end{exerciseblock}
 
 \todo{Think of an exercise that does not involve iterators, but shows the strengths of std::set.
 It should actually make sense to use a set instead of a vector}
