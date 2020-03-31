@@ -159,5 +159,16 @@ you had special behavior for the values that actually represent operators.
 But you needn't list all other values if you want to do something with them
 (the invalid inputs in our example).
 You just use \cppcode{default: } instead of a \cppcode{case VALUE: } statement,
-and it is executed whenever no case is found.
+and it is executed whenever no case is given for the value.
+
+\paragraph{\cppcode{break}}
+Thinking back to the loops you know that \cppcode{break } stops the execution of the loop.
+So what does it do here? Let's find out:
+\begin{exerciseblock}{\cppcode{break} in \cppcode{switch}-statements}
+Just try to experiment a little:
+Write a loop over a couple values, and mix cases with values and a default case.
+Then add some debug printing and use \cppcode{break} statements to figure out what happens.
+Read on when you've come to a conclusion.
+\href{run:./examples/control_structures/switch_break.cpp}{\texttt{examples/control\_structures/switch\_break.cpp}}
+\end{exerciseblock}
 
