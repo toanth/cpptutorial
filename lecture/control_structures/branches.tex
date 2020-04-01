@@ -172,3 +172,43 @@ Read on when you've come to a conclusion.
 \href{run:./examples/control_structures/switch_break.cpp}{\texttt{examples/control\_structures/switch\_break.cpp}}
 \end{exerciseblock}
 
+As you hopefully found out,
+\cppcode{break} stops the execution of \cppcode{switch}-statement at the place it is written.
+But, probably more interesting,
+if you \stress{do not} use a \cppcode{break} statement,
+it just keeps on going.
+
+So what does this behavior mean for us, the programmers?
+There is basically one simple rule:
+Don't ever use a \cppcode{case }-statement that is followed by code without a \cppcode{break}-statement.
+What does this \afz{\stress{that is followed by code}}-part mean?
+Sometimes want to use the exactly same code for multiple cases,
+so you may write this code:
+\begin{c++code}
+case ONE: // placeholder names
+case TWO:
+case THREE: {
+    // common code here
+}
+\end{c++code}
+Here the intention is clear,
+and you wrote the code only once.
+If you needed to copy the common code multiple times,
+you will at one point make subtle errors that you cannot spot.
+Again: \stress{Never repeat yourself!}.
+
+This way, you avoid all kinds of problems,
+for example: If you have such a case of \introduce{}{implicit-fallthrough},
+you fall into code that probably wasn't written with the possibility of this case in mind.
+This can lead to some hard to spot bugs.
+
+Luckily, as in many cases, our compiler can help us here.
+If you use our recommended compiler flags (\console{-Wall -Wextra -std=c++17}%
+\footnote{or \console{-std=c++20} if future-you already has a conforming compiler}) with \console{g++},
+it issues a warning.
+\console{clang++} on the other hand does support this warning,
+but sadly does not activate it with our flags.
+If you want this as an additional safety net,
+add the flag \console{-Wimplicit-fallthrough}.
+You should use your code or our solution to test what kind of message is issued in this case.
+And, another reminder: \stress{Never ignore your compiler warnings!}.
