@@ -547,3 +547,40 @@ break_outer_loop:;
     return 0;
 }
 \end{c++code}
+
+\begin{exerciseblock}%
+{The Collatz Conjecture}
+In 1937%
+\footnote{thanks \href{https://en.wikipedia.org/wiki/Collatz_conjecture}{\texttt{wikipedia}} for all this information},
+the mathematician Lother Collatz posed an interesting question
+that seems to be solvable with computers.
+For an arbitrary integer number $n$, he defined a series of numbers,
+each entry depending on its predecessor:
+\begin{equation*}
+n_{i+1}=\begin{cases}
+    n_{i} \text{odd} & 3n_i+1\\
+    n_{i} \text{even} & n_i / 2
+\end{cases}
+\end{equation*}
+
+Collatz wondered if this series will reach the number $1$ for all integer numbers%
+\footnote{which are a lot\dots}.
+
+We might not be able to do our computations as far as others have done
+(all numbers smaller than $87\times{}2^{60}$ are checked as of writing),
+but at least we can try!%
+\footnote{Because of a problem called overflow that we briefly mentioned,
+no values over $113382$ should seriously be tested.
+Everything over that breaks.}
+\footnote{All values up to a million is probably a good start.
+For a billion values,
+an algorithmically and programmatically optimized version of
+the problem took about 8 seconds on the authors' workstation,
+the unoptimized version took nearly 5 minutes. You've been warned!}
+
+Write a function that checks this conjecture for all numbers starting from $1$ to a given number.
+You probably want to use different types of loops, and \cppcode{break} or \cppcode{continue} might come in handy, too.
+You can find our solution under
+\href{run:./examples/control_structures/collatz.cpp}%
+{\texttt{examples/control\_structures/collatz.cpp}}
+\end{exerciseblock}
