@@ -125,6 +125,29 @@ which sometimes%
 \footnote{e.g. for matrices}
 is extended to \cppcode{k} or even \cppcode{l}.
 
+\begin{exerciseblock}{Calculating the Minimum and Maximum}
+Given this section is all about loops,
+the exercises will be pretty much the same.
+We will always compute the minimun and the maximum of a vector.
+In each program, we will write a \cppcode{minimum} and a \cppcode{maximum} function
+that takes a \cppcode{std::vector<int>}
+and returns the \cppcode{minimum} or \cppcode{maximum} as an \cppcode{int}.
+This means that you only need to write the \cppcode{main} function once,
+but only need to change the two other functions for the next exercises.
+
+You should therefore add a couple tests,
+e.g. an empty \cppcode{std::vector<int>}%
+\footnote{what's the minimum/maximum of nothing? \cppcode{0} probably suffices, but it is not great\dots Why?},
+a sorted \cppcode{std::vector<int>},
+one that contains just one value multiple times.
+You probably find a lot more possibilities.
+
+So with that out of the way, happy coding.
+Our solution can be found unter
+\href{run:./examples/control_structures/minmax_cfor.cpp}%
+{\texttt{examples/control\_structures/minmax\_cfor.cpp}}.
+\end{exerciseblock}
+
 \subsubsection{\cppEleven-style \cppcode{for}-loop}
 \label{subsubsec:ControlStructs:Loops:for:new}
 
@@ -198,6 +221,15 @@ You maybe wondering:
 How do we enable our own types to support this?
 We will discuss this question when we get a deeper understanding of iterators in a future chapter, see \todo{set link}{iterators}.
 
+\begin{exerciseblock}{Calculating the Minimum and Maximum}
+So, here is the same exercise, yet again.
+Write \cppcode{minimum} and \cppcode{maximum} function,
+this time using the ranged-\cppcode{for}-loop.
+
+Our solution can be found unter
+\href{run:./examples/control_structures/minmax_ranged_for.cpp}%
+{\texttt{examples/control\_structures/minmax\_ranged\_for.cpp}}.
+\end{exerciseblock}
 
 
 
@@ -207,6 +239,17 @@ We will discuss this question when we get a deeper understanding of iterators in
 Again there are two flavors of \cppcode{while}-loops,
 one that checks the condition before the execution of the body of the loop,
 and one that does afterwards.
+
+\begin{exerciseblock}{Calculating the Minimum and Maximum}
+This exercise is as short as this section\dots
+Use a \cppcode{while}-loop!
+
+
+Our solution can be found unter
+\href{run:./examples/control_structures/minmax_while.cpp}%
+{\texttt{examples/control\_structures/minmax\_while.cpp}}.
+\end{exerciseblock}
+
 
 \subsubsection{The normal \cppcode{while}-loop}
 \label{subsubsec:ControlStructs:Loops:while:normal}
@@ -262,6 +305,17 @@ int main() {
     std::cout << the_line; // no endl needed as it's in the string
 }
 \end{c++code}
+
+\begin{exerciseblock}{Calculating the Minimum and Maximum}
+This time, the calculation is not as easy as the last times.
+You can not run over the end of the loop,
+and you need to think about how often the loop is executed at least\dots
+
+Our solution can be found unter
+\href{run:./examples/control_structures/minmax_do_while.cpp}%
+{\texttt{examples/control\_structures/minmax\_do\_while.cpp}}.
+\end{exerciseblock}
+
 
 \subsection{Special Loop Keywords}
 \label{subsec:ControlStructs:Loops:keywords}
