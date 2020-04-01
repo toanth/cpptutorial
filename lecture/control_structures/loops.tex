@@ -571,8 +571,10 @@ We might not be able to do our computations as far as others have done
 but at least we can try!%
 \footnote{Because of a problem called overflow that we briefly mentioned,
 no values over $113382$ should seriously be tested.
-Everything over that breaks.}
-\footnote{All values up to a million is probably a good start.
+Everything over that breaks.
+Even if you ignore overflows,
+(by checking if you are \cppcode{<= 1})
+you probably should not exceed a million.
 For a billion values,
 an algorithmically and programmatically optimized version of
 the problem took about 8 seconds on the authors' workstation,
