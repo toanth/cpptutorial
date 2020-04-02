@@ -229,12 +229,16 @@ pretty \stress{fast}, even if we have \stress{many} elements stored in the \cppc
 Here's how to use it:
 \begin{c++code}
 #include <set>
+#include <iostream>
 
 int main() {
     // same as std::set<double> {0.2, 0.0, 0.1, 0.7};
     auto s {std::set {0.2, 0.0, 0.1, 0.7}};
     s.insert(0.3);
     s.erase(0.7);
+    for (auto elem : s) {
+        std::cout << s << std::endl;
+    }
     return 0;
 }
 \end{c++code}
@@ -294,22 +298,47 @@ this prints the integers from 0 to 9.
 If we had used a \cppcode{std::set} instead of a \cppcode{std::multiset}, \cppcode{points} would only contain
 the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
 
-\begin{exerciseblock}{Collatz Conjecture}
-Consider the following algorithm:
-We take a positive \cppcode{int} \cppcode{n} as input.
-\cppcode{while} \cppcode{n} is greater than 1, if \cppcode{n} is even, we set \cppcode{n} to \cppcode{n / 2},
-else (\cppcode{n} is odd), we set \cppcode{n} to \cppcode{n * 3 + 1}.
-The \stress{collatz conjecture} states that this algorithm will terminate for every \cppcode{n},
-i.e.\@ \cppcode{n} always becomes 1 after a finite number of steps.
+\begin{exerciseblock}{Students}
+Imagine we are writing a program that allows students to enroll in university courses.
+We can identify each student through their unique matriculation number (an \cppcode{int}).
+For each course, we want to know which students are taking part in it, (i.e.\@ print all students),
+whether a particular student is enrolled in it,
+and we also want to add or remove students from the course.
+If we try to add a student who's already taking part in the course or try to remove a student who isn't,
+we want to print an error message to the user instead.
 
-We want to test this for a few numbers.
-Implement a function called \cppcode{collatz} which runs this algorithm \cppcode{for} all positive integers below
-one hundred million.
-Notice that if we reach an \cppcode{int} that we have already seen when testing another number,
-we know that we will eventually get down to one, so we can \cppcode{continue} with the next number.
-Insert every value of \cppcode{n} this algorithm produces into a \cppcode{std::set}
-to remember that you have already checked this number.
+It should be pretty clear that using a \cppcode{std::set} is a good way to remember
+which students take part in the course.
+Write a simple \cppcode{class} called \cppcode{Course} that implements this functionality.
 \end{exerciseblock}
+\begin{exerciseblock}{Grades}
+Now, we also want to store a \cppcode{Grade} for each student in the course;
+there are different grades: \cppcode{NOT_YET_GRADED}, \cppcode{A}, \cppcode{B}, \cppcode{C}, \cppcode{D} and \cppcode{F}.
+One possible way\footnote{we'll learn a better way \stress{very} soon} to implement this
+is by writing another \cppcode{struct} \cppcode{StudentCourseGrade} that contains the matriculation number and the grade.
+To use it in the \cppcode{std::set}, we need to write either a custom \cppcode{<} operator
+or provide a comparator.
+It's important that we compare only the matriculation number, so there still can't be any duplicate students,
+and searching for a student can be done by constructing a \cppcode{StudentCourseGrade} with any grade.
+\end{exerciseblock}
+
+\subsection{\cppcode{std::map} \& \cppcode{std::multimap}}
+\label{sec:operators:containers:map}
+
+Instead of writing a new \cppcode{struct} with two elements and a comparator that only compares the first one,
+we can use a different \cppcode{class} that's nonetheless very similar to \cppcode{std::set}:
+\cppcode{std::map}.
+
+A \cppcode{std::map} takes two important type parameters: The \stress{key} and the \cppcode{value}.
+We sort and access elements through their key, and can then use the value.
+\begin{c++code}
+#include <map>
+int main() {
+    auto map {std::map<int, std::string> {}};
+    map.insert({0, "a"s});
+    return 0;
+}
+\end{c++code}
 
 \begin{exerciseblock}{Monte Carlo Search}
 Hopefully, you still have you solution to the \stress{Connect Four} exercise lying around.
