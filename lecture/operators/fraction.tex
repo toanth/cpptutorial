@@ -317,7 +317,7 @@ To allow us to output \cppcode{Fraction}s, all we have to do is to create anothe
 
 \begin{c++code}
 std::ostream& operator<<(std::ostream& os, Fraction fraction) {
-    return os << fraction.numerator() << "/"s << fraction.denominator();
+    return os << fraction.to_string();
 }
 \end{c++code}
 
