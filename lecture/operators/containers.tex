@@ -63,8 +63,6 @@ let's move on to containers!
 \subsection{What about \cppcode{std::vector}?}
 \label{sec:operators:containers:vector}
 
-\todo{Introduce iterators for \cppcode{std::vector}}{Maybe somewhere else?}
-
 Now that we know how to overload the \cppcode{<} operator, we are also ready to use five new
 \introducepl{}{container} from the standard library.
 But first, we should understand why we can't simply use \cppcode{std::vector} everywhere.
@@ -213,10 +211,6 @@ the type of the underlying container%
 The sorting function we have just written is not only short,
 it's actually much faster than \cppcode{insertion_sort} for larger containers.
 
-\begin{exerciseblock}{Comparator for \cppcode{Board}s}
-\todo{Colatz-Conjectir-Aufgabe!}
-\end{exerciseblock}
-
 Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
 except for the element returned by \cppcode{top}.
 Sometimes, though, we need to access other elements as well.
@@ -325,47 +319,190 @@ and searching for a student can be done by constructing a \cppcode{StudentCourse
 \subsection{\cppcode{std::map} \& \cppcode{std::multimap}}
 \label{sec:operators:containers:map}
 
-Instead of writing a new \cppcode{struct} with two elements and a comparator that only compares the first one,
-we can use a different \cppcode{class} that's nonetheless very similar to \cppcode{std::set}:
+Instead of writing a new \cppcode{struct} with two elements and a \cppcode{<} operator that only compares the first elements,
+we can use another \cppcode{class} very similar to \cppcode{std::set}:
 \cppcode{std::map}.
 
-A \cppcode{std::map} takes two important type parameters: The \stress{key} and the \cppcode{value}.
+A \cppcode{std::map} takes two important type parameters: The \stress{key} and the \cppcode{value}:
+For each \stress{key}, we remember exactly one \cppcode{value}.
 We sort and access elements through their key, and can then use the value.
 \begin{c++code}
 #include <map>
+#include <iostream>
+
 int main() {
     auto map {std::map<int, std::string> {}};
-    map.insert({0, "a"s});
+    map.insert({-27, "Augustus"});
+    map.insert({14, "Tiberius"s});
+    map.insert({37, "Caligula"s});
+    map.insert({41, "Claudius"s});
+    map.insert({54, "Nero"s});
+    map.insert({68, "Galba"s});
+    map.erase(68);
+    map.insert_or_assign(69, "Otho"s);
+    map.insert_or_assign(69, "Vitellius"s);
+    map.insert_or_assign(69, "Vespasian"s);
+    for (auto& elem : map) {
+        std::cout << elem.second << std::endl;
+    }
     return 0;
 }
 \end{c++code}
 
-\begin{exerciseblock}{Monte Carlo Search}
-Hopefully, you still have you solution to the \stress{Connect Four} exercise lying around.
+When we iterate over a \cppcode{std::map}m the element type is a \cppcode{struct} called \cppcode{std::pair}:
+We can use its member variable \cppcode{first} to access the key, and its member variable \cppcode{second} to access the value.
+This is also why we wrap key and value in a pair of curly braces in the \cppcode{insert} method.
+Just as in a \cppcode{std::set}, if a value for the \stress{key} is already present, nothing happens.
+If we use the \cppcode{insert_or_assign}\footnote{added in \cppver{17}}, though, all the value gets changed to the new one.
+
+Unlike \cppcode{std::set}, a \cppcode{std::map} has an \cppcode{at} method, but unlike a \cppcode{std::vector},
+it always takes the \stress{key} type as parameter:
+For a \cppcode{std::map} from \cppcode{std::string} to \cppcode{double}, we can write code like the following:
+
+\begin{c++code}
+#include <map>
+#include <iostream>
+#include <string>
+using namespace std::literals;
+
+int main() {
+    auto weights {std::map<std::string, double> {}};
+    weights.insert({"African Elephant"s, 6000.0});
+    weights.insert({"Tyrannosaurus Rex"s, 12000.0});
+    weights.insert({"Blue Whale"s, 173000.0});
+    weights.insert({"Pygmy Mouse"s, 0.01});
+    if (weights.count(""))
+    std::cout << weights.at("Pygmy Mouse") << std::endl;
+
+    return 0;
+}
+\end{c++code}
+
+So, in a way, a \cppcode{std::vector} is like a faster version of \cppcode{std::map} where the keys
+are the integers from 0 to \cppcode{size() - 1}.
+In a \cppcode{std::map}, you can have as many duplicate values as you like, but the keys have to be unique.
+As you might have guessed, a \cppcode{std::multimap} (also in the \cppcode{<map>} header) can contain multiple identical keys,
+but it doesn't provide the \cppcode{at} method.
+
+\begin{exerciseblock}{Statistics}
+In this exercise, we want to count how often words appear in a document.
+For a \cppcode{std::string} called \cppcode{word}, you can use \cppcode{while (std::cin >> word)} to read the input
+word by word.
+After you have read the entire input, print the words and how often they occurred.
+
+You probably want to test your program on a file instead of the user's input.
+The easiest way to do this is to \mintedstring{incfstream}{#include <fstream>}\cppcode{incfstream} and
+then create a \cppcode{std::ifstream} by using the file name as constructor argument.
+Then, you can use this object just like \cppcode{std::cin}.
+If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
+\cppcode{auto output {std::ofstream {"output.txt"s}}};
+\end{exerciseblock}
+
+Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
+After the next short chapter, where you will learn about \stl algorithms,
+you have finished the first part of this tutorial!
+
+\begin{exerciseblock}{Better}
+% \begin{exerciseblock}{Better \afz{AI}, Part One \textminus Transpositions}
+Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
 If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
 
 We want to improve the \cppcode{Opponent} by making it play better without literally\footnote{yes, literally} taking ages
 like the invincible difficulty from the additional exercises of the Tic-Tac-Toe task.
-One problem with that approach was that it didn't remember if it had already calculated the result for a given
-position, and would compute is over and over again if it could reach the position through multiple sequences of moves.
-We can fix this problem easily: In a \cppcode{std::set}, we remember what the result of each position was.
+One problem with that approach\footnote{called minimax algorithm}
+was that it didn't remember if it had already calculated the result for a given
+position, and would compute it over and over again if it could reach the position through multiple sequences of moves%
+\footnote{This is called a \stress{transposition}}.
+We can fix this problem easily: In a \cppcode{std::map}, we remember what the result of each position was.
 
-Another problem of our previous approach was that it tried to calculate all possible sequences of moves.
-But in this task, we'll keep it simple: \cppcode{while} the \cppcode{Opponent} hasn't thought about its next move
-for more than half a second\footnote{\cppcode{500ms}}, we do the following:
+For this, you need a way to compare two board positions - the result doesn't matter,
+as long as you are consistent and always make one position compare less than the other.
+Luckily, this is very easy to do:
+Because \cppcode{FieldState}s are automatically comparable\footnote{\cpp simply compares the order
+in which they were defined in the \cppcode{enum class} definition}),
+so are \cppcode{sdt::vector}s of them\footnote{Their contents are compared lexicographically},
+and \cppcode{std::vector}s of those.
 
-On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the human player) until the games ends.
-For every position we encounter, we insert it into a \cppcode{std::set}, together with two \cppcode{int}s:
-The number of times we reached this position, and two times the total score
-($2 * \text{number of wins} + \text{number of draws}$) we got from this position.
-You should create a \cppcode{struct} called \cppcode{Node} with this information and a way to compare two
-\cppcode{Node}s by their \stress{board} position:
-An empty \cppcode{FieldState} corresponds to 0, an \cppcode{X} corresponds to 1 and an \cppcode{O} corresponds to
- 1We assign the values 0 to 2 to the different \cppcode{FieldState}s.
- Iterate over all elements of the boards, and if they differ,
-\cppcode{return} if the field
+If you let the \cppcode{Opponent} run for too long, the \cppcode{std::map} will get bigger and bigger,
+until you eventually run out of RAM, which should slow down your \cppcode{Opponent} (and computer).
+But even if this wasn't a problem, our \cppcode{Opponent} still wouldn't be fast enough to solve most games
+- the number of different positions is simply too huge.
 \end{exerciseblock}
 
-\todo{Think of an exercise that does not involve iterators, but shows the strengths of std::set.
-It should actually make sense to use a set instead of a vector}
-{Maybe something like the total number of prime factors for a range of integers?}
+\begin{exerciseblock}{Better}
+% \begin{exerciseblock}{Better \afz{AI}, Part Two - Randomization}
+Our improved solution is still far too slow to use it for a normal game of \cppcode{Connect Four}.
+So, how can we improve it?
+
+One major problem of our previous approach was that it tried to calculate the result for all positions.
+But in this task, we'll keep it simple (and loose our never-loosing property):
+\cppcode{while} the \cppcode{Opponent} hasn't thought about its next move
+for more than \cppcode{500ms}, it does the following:
+
+On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the human player) until the games ends.
+For every position we encounter, we can insert it as the key into our \cppcode{std::map}
+and use a \cppcode{struct} called \cppcode{Ratio} as our value.
+It consists of two \cppcode{int}s:
+\cppcode{n}, the number of times we reached this position, and \cppcode{q}, two times the total score
+($2 * \text{number of wins} + \text{number of draws}$) we got from this position.
+You can then pick your move by choosing one with the best score ratio $q / n$ (remember not to use integer division).
+
+While you could store these statistics for all positions that you see during your play-through,
+you only need them for the moves you can play in your \afz{real} position.
+This means that it's possible to just store the \cppcode{Ratio}s in a \cppcode{std::vector},
+indexed by the index of the move that led to the position with this \cppcode{Ratio}.
+We don't need to use a \cppcode{std::map} or \cppcode{Board} comparison operator at all anymore.
+\end{exerciseblock}
+
+The next exercise isn't relevant to this chapter, but it's a cool and pretty general AI that is actually used
+for many problems, not just games.
+Of course, our simple version won't be able to compete with a real-world chess engine such as \stress{Stockfish}%
+\footnote{at chess\dots Everywhere else, \stress{Stockfish} wouldn't have a clue},
+but we're still only in the first part of our tutorial!
+
+\todo{Move this additional exercise block to somewhere after STL algorithms have been introduced?}
+{Maybe even after pointers, object orientation, etc?}
+
+\begin{additionalexerciseblock}{Better}
+% \begin{additionalexerciseblock}{Better \afz{AI}, Part Three - Monte Carlo Tree Search}
+The general idea is to spend more time thinking about moves that have so far seemed to produce better results.
+
+Define a \cppcode{struct} called \cppcode{Node} with the following members:
+\begin{itemize}
+    \item A \cppcode{Board} (the current position),
+    \item a \cppcode{Ratio} (the score ratio so far), called \cppcode{res},
+    \item a \cppcode{std::vector} of all possible \cppcode{Move}s in this position that we haven't tried yet
+    (initially, this simply means all \cppcode{valid_moves}), called \cppcode{untried},
+    \item and a \cppcode{std::vector} of \cppcode{Node}s called \cppcode{children};
+    this \cppcode{std::vector} is initially empty.
+\end{itemize}
+
+We start with a \cppcode{Node} for the \afz{real} \cppcode{Board} position, called the \cppcode{root}.
+Initially, this is our \cppcode{current} \cppcode{Node}.
+
+As long as there are no \cppcode{untried} \cppcode{Move}s for our \cppcode{current} \cppcode{Node}
+and the game is not over (i.e.\@ we have \cppcode{children}),
+we choose one of the \cppcode{children} as our new \cppcode{current} \cppcode{Node} and repeat.
+
+If \cppcode{untried} is not empty, however, we simply \cppcode{pop_back} its last element
+and create a new \cppcode{Node} for it, which we also insert into our \cppcode{children}.
+Then, we do one random play-through as in the previous exercise.
+Take care to update not only the new child's \cppcode{Ratio},
+but also every \cppcode{Ratio} of the \cppcode{Node}s we have chosen from \cppcode{root} to \cppcode{current}.
+
+We repeat all these steps until \cppcode{500ms} have passed.
+Then, of all the \cppcode{root}'s children, we choose one with the best score \cppcode{Ratio} as our \cppcode{Move}.
+
+Great, almost done!
+The secret behind this algorithm lies in how we choose the new \cppcode{current} \cppcode{Node}:
+Rather than simply picking one of the \cppcode{children} at random, we use the following formula
+to assign a value to a child \cppcode{Node} \cppcode{child}:
+$\cppcode{child.q} / \cppcode{child.n} + 2 * \sqrt(\frac{log(\cppcode{current.n})}{\cppcode{child.n}})$.
+You don't need to understand why it's this exact equation, but you should be able to see
+that it consists of two parts: The first part tells our \cppcode{Opponent} to think about \cppcode{Move}s
+that have yielded good results in our simulation, while the second part tells it to prefer thinking about \cppcode{Move}s
+that it hasn't been thinking about often so far.
+When you implement this, remember not to use integer division, and
+\mintedstring{inclcmath}{#include <cmath>}\cppstring{inclcmath} so you can use the functions \cppcode{std::sqrt}
+and \cppcode{std::log2}, both of which take an \cppcode{int} and return a \cppcode{double}.
+\end{additionalexerciseblock}

@@ -362,7 +362,8 @@ We can define suffixes that turn them into constructor calls of our types, and y
 Every time we use \cppcode{namespace std::literals} and write an \cppcode{s} after a string literal like \cppcode{"-"},
 this turns the literal into a \cppcode{std::string}%
 \footnote{We'll talk about the type of string literals much later}.
-We can then use the overloaded operators of \cppcode{std::string}, such as \cppcode{+} and \cppcode{==},
+We can then use the overloaded operators of \cppcode{std::string}, such as \cppcode{+}, \cppcode{==} and \cppcode{<}%
+\footnote{This compares strings lexicographically, i.e.\@ as in a telephone book},
 to write compact and (hopefully) clear code.
 
 But back to literals and \cppcode{Fraction}s.
