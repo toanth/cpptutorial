@@ -12,7 +12,7 @@ In \cpp, we can actually use even more operators, some of which we have already 
 \paragraph{An operator called \cppcode{?:}?}
 One operator we haven't used so far is the \cppcode{?:} operator, which is the only operator in \cpp that takes 3 arguments:
 First, a condition (of type \cppcode{bool}), then 2 values of the same type.
-If the condition is true, this operator returns the first value, else the second.
+\stress{If} the condition is true, this operator returns the first value, \stress{else} the second.
 You can think of it like an \cppcode{if (...){...} else{...}} statement, except that it produces a result which you can immediately use.
 Using \cppcode{if} and \cppcode{else}, we would often repeat ourselves, for example:
 \begin{c++code}
@@ -38,13 +38,14 @@ some_function(some_condition ? a : b, many_more_arguments);
 Don't overuse this feature, though, as it can also make your code less readable.
 
 \paragraph{More arithmetic operators}
-First, let us explain why \mintedstring{mod}{%}\cppstring{mod} isn't actually the \stress{modulo} operator:
+First, let us nitpick and explain why \mintedstring{mod}{%}\cppstring{mod} isn't actually the \stress{modulo} operator:
 For any positive integer $n$, the mathematical operation $\mod n$ always returns a value in the range $[0, n-1]$.
 For the \mintedstring{mod}{%}\cppstring{mod} operator, this isn't true:
-A negative value on the left side will also make the result negative; for any positive \cppcode{int} \cppcode{i},
+A negative value on the \stress{left} side will also make the result negative; for any positive \cppcode{int} \cppcode{i},
 \mintedstring{minusimodn}{-i % n}\cppstring{minusimodn} is the same as
 \mintedstring{imodn}{-1 * (i % n)}\cppstring{imodn}.
 On the other hand, whether the right hand side is a positive value \cppcode{n} or a negative value \cppcode{-n} doesn't matter.
+We'll keep calling it the modulo operator to avoid confusion, but remember that it may behave unexpectedly for negative values.
 
 Now, we get to the promised new operators:
 You already know that there are 5 binary arithmetic operators in \cpp:
@@ -55,7 +56,7 @@ Similarly, there is the unary \cppcode{+} operator.
 It is rarely used because mathematically, \cppcode{+i} is just the same as \cppcode{i}.
 
 Very often, especially in loops, we have seen code like the following:\\
-\cppcode{i = i + j};
+\cppcode{i = i + j}.
 This is such a common pattern that \cpp provides a shortcut:
 From now on, we will simply write \cppcode{i += j} if we want to increase a variable \cppcode{i} by \cppcode{j};
 similar operators\footnote{known as \stress{compound assignment operators}} are defined for the other 4 arithmetic operators:
@@ -80,6 +81,9 @@ std::cout << i++ << std::endl;
 // is the same as:
 std::cout << i << std::endl;
 ++i;
+// which is the same as:
+std::cout << i << std::endl;
+i += 1;
 // which has the same effect as:
 std::cout << i << std::endl;
 i++;

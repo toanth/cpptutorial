@@ -2,7 +2,7 @@
 \section{\cppcode{Fraction}}
 
 So far, we've used the first 4 arithmetic operators only on \cppcode{int}s and \cppcode{double}s
-and \cppcode{modulo} only on \cppcode{int}s.
+and \stress{modulo} only on \cppcode{int}s.
 
 This leads us to a problem:
 Suppose that we, unsatisfied with the approximate nature of \cppcode{double}s,
@@ -13,17 +13,17 @@ This way, we can directly represent fractions like $1 / 5$, not just approximati
 
 For the arithmetic operations, we could then define \cppcode{public} methods:
 \cppcode{add}, \cppcode{subtract}, \cppcode{multiply} and \cppcode{divide}.
-We could even do the same for comparison operations: \cppcode{is_equal}, \cppcode{is_less_than_or_equal}, and so on.
-Where for a \cppcode{double} called \cppcode{x}, we would write \cppcode{x * x + 1 == 0},
+We could even do the same for comparison operations: \cppcode{is_equal_to}, \cppcode{is_less_than_or_equal_to}, and so on.
+Where for a \cppcode{double} called \cppcode{x}, we would write \cppcode{x * x + 1 <= 0},
 we would now call \cppcode{Fraction}'s methods:\\
-\cppcode{x.multiply(x).add(1).is_equal(0)}.
+\cppcode{x.multiply(x).add(1).is_less_than_or_equal_to(0)}.
 
 Unfortunately, this gets hard to read really quickly.
 For some other languages, there'd be nothing we could do about it.
 Fortunately, though, we are using \cpp:
 
 Just like we can \stress{overload} normal \todo{functions}{link to overload sub-chapter},
-we can also create overloaded versions of most operators.
+we can also create overloaded versions of nearly all operators.
 
 Using this neat feature, let's see how a first draft or our \cppcode{Fraction} idea might look:
 
@@ -109,7 +109,8 @@ Great, now let's run our program!
 The output is \cppoutput{2/4} and \cppoutput{42/1}.
 Clearly, we should reduce our fraction by dividing both numerator and denominator by their \stress{greatest common divisor}.
 
-To find it, we implement \todo{\stress{Euclid's algorithm}{Link wikipedia!}} and call it \cppcode{gcd}.
+To find it, we implement \href{https://en.wikipedia.org/wiki/Euclidean_algorithm}{\stress{Euclid's algorithm}}
+ and call it \cppcode{gcd}.
 We also want to make sure that the denominator is always positive,
 so two \cppcode{Fraction}s are equal exactly if both their members are equal.
 The \cppcode{reduce} method makes sure our \cppcode{Fraction} always satisfies these constraints.
@@ -136,7 +137,6 @@ class Fraction {
             numerator_ *= -1;
         }
     }
-
 public:
     Fraction(int numerator, int denominator = 1)
             : numerator_ {numerator}, denominator_ {denominator} {
@@ -146,9 +146,6 @@ public:
         reduce();
     }
     Fraction inverse() const {
-        if (numerator_ == 0) {
-            std::terminate();
-        }
         return Fraction {denominator_, numerator_};
     }
     Fraction& operator*= (Fraction other) {
@@ -166,8 +163,14 @@ public:
     int denominator() const {
         return denominator_;
     }
+    std::string to_string() const {
+        auto res {std::to_string(numerator())};
+        if (denominator() != 1) {
+            res += "/"s + std::to_string(denominator());
+        }
+        return res;
+    }
 };
-
 Fraction operator*(Fraction left, Fraction right) {
     return left *= right;
 }
@@ -177,7 +180,7 @@ Fraction operator/(Fraction left, Fraction right) {
 \end{c++code}
 
 First, notice how we \mintedstring{inc}{#include <exception>}\cppstring{inc} and then call \cppcode{std::terminate}
-in the constructor and the \cppcode{inverse} method if we would be creating an invalid Fraction (where the denominator is zero).
+in the constructor if we would be creating an invalid Fraction (where the denominator is zero).
 \cppcode{std::terminate} simply \stress{terminates} the execution of our program.
 This is hardly the best way to deal with errors, but it will do for now until we learn about \stress{exceptions} in a few chapters.
 
@@ -187,7 +190,7 @@ We define an \cppcode{operator*=}. We implement it as a member function of our \
 do the necessary arithmetic, reduce our fraction, and \cppcode{return *this;}.
 
 In every method, we can use \cppcode{*this} to refer to the \cppcode{Fraction} object on which this method was called.
-We'll see the \cppcode{*} before \cppcode{this} again later in this chapter; don't worry about it now.
+We'll see the \cppcode{*} before \cppcode{this} again in the next chapter; don't worry about it now.
 You should, however, see that we \cppcode{return} by reference from this function.
 This allows us to use the result again:
 If we didn't \cppcode{return} anything, code like \cppcode{(fraction *= 2).numerator()} wouldn't work,
@@ -296,9 +299,9 @@ class Fraction {
 The return type, \cppcode{std::strong_ordering}, specifies that we can indeed always compare two \cppcode{Fraction}s
 and that they are equal only if their members are equal.
 We'll talk more about \cppcode{<=>} in a later part of this book, for now it's enough to remember that its return value
-is less than 0 exactly if the left side is less than the right side;
-the returned value is greater than 0 exactly if the left side is greater than the right side,
-and it's equal to zero exactly if they are both equal:\\
+compares less than 0 exactly if the left side is less than the right side;
+the returned value compares greater than 0 exactly if the left side is greater than the right side,
+and it compares equal to zero exactly if they are both equal:\\
 \cppcode{a < b} is the same as \cppcode{a <=> b < 0}.
 
 You compiler can use your definition of \cppcode{operator<=>} to create the other 6 comparison operators automagically,
@@ -321,9 +324,9 @@ std::ostream& operator<<(std::ostream& os, Fraction fraction) {
 }
 \end{c++code}
 
-This operator takes the output stream \footnote{by reference, because we output everything to the same place.
+This operator takes the output stream\footnote{by reference, because we output everything to the same place.
 It wouldn't make sense to copy the \cppcode{std::ostream}.} and the \cppcode{Fraction}.
-It then outputs the numerator, the \afz{/} sign and the denominator.
+It then outputs the fraction using the \cppcode{to_string} method we have written earlier.
 Note again that we return the \cppcode{std::ostream} (by reference; see above)
 because we want to chain \cppcode{<<} operators.
 
@@ -363,7 +366,7 @@ Every time we use \cppcode{namespace std::literals} and write an \cppcode{s} aft
 this turns the literal into a \cppcode{std::string}%
 \footnote{We'll talk about the type of string literals much later}.
 We can then use the overloaded operators of \cppcode{std::string}, such as \cppcode{+}, \cppcode{==} and \cppcode{<}%
-\footnote{This compares strings lexicographically, i.e.\@ as in a telephone book},
+\footnote{This compares strings lexicographically, i.e.\@ as in a dictionary},
 to write compact and (hopefully) clear code.
 
 But back to literals and \cppcode{Fraction}s.
@@ -387,8 +390,8 @@ and the argument \cppcode{unsigned long long int} means that we apply the litera
 We'll see the \cppcode{unsigned long long int} type again in a few chapters; it's not important for now.
 We use the \cppcode{static_cast} line to turn the \cppcode{value} argument into a plain \cppcode{int};
 you can forget about that for now.
-Admittedly, defining \cppcode{_f} for fractions is not \stress{that} useful,
-but we'll see great usages of user-defined literals very soon!
+Admittedly, defining custom literal operators isn't too often useful,
+but we'll see some great usages really soon!
 
 It's possible to overload even more operators, but we won't need them for our \cppcode{Fraction}.
 Because most of them are rarely overloaded, it will take a while until we introduce them in chapter \todo{???}{}.

@@ -51,7 +51,7 @@ int main() {
 The \cppcode{count} method converts our milliseconds duration into the number of milliseconds,
 which is what we are interested in, after all.
 
-Here, you can also see a sensible use of user-defined literal operators:
+Here, you can also see a good use of user-defined literal operators:
 We can convert the \cppcode{int} value of \cppcode{10} to a duration of 10 seconds by writing \cppcode{10s},
 similarly, we can use the suffixes \cppcode{ms} for milliseconds, \cppcode{us} for microseconds, \cppcode{h} for hours,
 etc.
@@ -175,25 +175,17 @@ void schedule() {
 
 Obviously, we need a way to compare elements in the \cppcode{std::priority_queue} to decide which one is the greatest.
 For this, and everywhere else in the \cpp standard library where we want to order elements, \cppcode{<} is enough;
-we don't need to provide the other comparison operators.
-But we don't always want to (or are even able to) add this \cppcode{<} operator to a \cppcode{class}.
-Quite often, we also want to order elements in the \cppcode{priority_queue} in some other way.
-For example, we often want \cppcode{top} to retrieve the smallest instead of the greatest element.
+we don't need to provide the other comparison operators%
+\footnote{It's also possible to use a different feature known as \stress{comparator}s, but we'll introduce that later}.
 
-To fix these problems, \cppcode{std::priority_queue} allows us to specify a \stress{comparator}:
-We can write \cppcode{class}es with an overloaded call operator (\cppcode{operator()}) that takes
-two elements and returns \cppcode{true} if we consider the first argument to be smaller.
-
-So, to make a \cppcode{std::priority_queue}'s \cppcode{top} give you the smallest element,
-we use a comparator that returns \cppcode{true} if the first element is \cppcode{greater} than second.
-\cppcode{std::greater<>} is exactly what we are looking for, we get it by including \cppcode{<functional>}:
+We can use a \cppcode{std::priority_queue} to sort a \cppcode{std::vector} in descending order;
+this is much faster than our \cppcode{insertion_sort} function for larger \cppcode{std::vector}s:
 
 \begin{c++code}
 #include <queue>
-#include <functional>
 
 void heap_sort(std::vector<int>& vec) {
-    auto prio_q {std::priority_queue<int, std::vector<int>, std::greater<>> {}};
+    auto prio_q {std::priority_queue<int> {}};
     for (auto elem : vec) {
         prio_q.push(elem);
     }
@@ -203,13 +195,6 @@ void heap_sort(std::vector<int>& vec) {
     }
 }
 \end{c++code}
-
-Between the angle brackets, we have to write three arguments: The element type (here \cppcode{int}),
-the type of the underlying container%
-\footnote{internally, \cppcode{std::priority_queue} uses another container to store its elements}
-(usually \cppcode{std::vector} of the element type), and then the comparator.
-The sorting function we have just written is not only short,
-it's actually much faster than \cppcode{insertion_sort} for larger containers.
 
 Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
 except for the element returned by \cppcode{top}.
@@ -241,8 +226,7 @@ The elements inside a \cppcode{std::set} are sorted in ascending order,
 so \cppcode{s} looks like this at the end: $\{0.0, 0.1, 0.2, 0.3\}$.
 Just like a mathematical \stress{set}, it can't contain duplicates.
 Just like \cppcode{std::vector}, we can use pretty much any type as the type of the \cppcode{std::set}'s elements,
-but we have to tell \cpp how to \stress{compare} them, either through the \cppcode{<} operator
-or by providing a \stress{comparator}.
+but we have to tell \cpp how to \stress{compare} them, which we do through the \cppcode{<} operator.
 
 There's one important difference to \cppcode{std::vector}:
 There is no \cppcode{at} method; we can't access an element through its \stress{index}.
@@ -256,8 +240,8 @@ For a \cppcode{std::set}, this method may seem really strange:
 After all, there are no duplicates, so it will always return either 0 or 1.
 But there is another container, called \cppcode{std::multiset},
 that is exactly like \cppcode{std::set}, except that it \stress{can} contain equivalent elements.
-A this context, two elements are equivalent if neither compares less than the other;
-they could still be pretty different, depending on your comparator.
+In this context, two elements are equivalent if neither compares less than the other;
+they could still be pretty different, depending on your \cppcode{<} operator.
 You have to \mintedstring{inc}{#include <set>}\cppstring{inc} for this container, too.
 
 \begin{c++code}
@@ -269,14 +253,12 @@ struct Point {
     int y;
 };
 
-struct PointComparator {
-    bool operator()(Point a, Point b) const {
-        return a.x < b.x;
-    }
-};
+bool operator()(Point a, Point b) const {
+    return a.x < b.x;
+}
 
 int main() {
-    auto points {std::multiset<Point, PointComparator> {}};
+    auto points {std::multiset<Point> {}};
     for (auto x {0}; x < 10; ++x) {
         for (auto y {0}; y < x; ++y) {
             points.insert(Point {x, y});
@@ -295,7 +277,7 @@ the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
 \begin{exerciseblock}{Students}
 Imagine we are writing a program that allows students to enroll in university courses.
 We can identify each student through their unique matriculation number (an \cppcode{int}).
-For each course, we want to know which students are taking part in it, (i.e.\@ print all students),
+For each course, we want to know which students are taking part in it (i.e.\@ print all students),
 whether a particular student is enrolled in it,
 and we also want to add or remove students from the course.
 If we try to add a student who's already taking part in the course or try to remove a student who isn't,
@@ -305,15 +287,19 @@ It should be pretty clear that using a \cppcode{std::set} is a good way to remem
 which students take part in the course.
 Write a simple \cppcode{class} called \cppcode{Course} that implements this functionality.
 \end{exerciseblock}
+
 \begin{exerciseblock}{Grades}
 Now, we also want to store a \cppcode{Grade} for each student in the course;
-there are different grades: \cppcode{NOT_YET_GRADED}, \cppcode{A}, \cppcode{B}, \cppcode{C}, \cppcode{D} and \cppcode{F}.
+there are 7 different grades:  \cppcode{NOT_IN_COURSE}, \cppcode{NOT_YET_GRADED},
+\cppcode{A}, \cppcode{B}, \cppcode{C}, \cppcode{D} and \cppcode{F}.
 One possible way\footnote{we'll learn a better way \stress{very} soon} to implement this
 is by writing another \cppcode{struct} \cppcode{StudentCourseGrade} that contains the matriculation number and the grade.
-To use it in the \cppcode{std::set}, we need to write either a custom \cppcode{<} operator
-or provide a comparator.
+To use it in the \cppcode{std::set}, we can write a custom \cppcode{<} operator.
 It's important that we compare only the matriculation number, so there still can't be any duplicate students,
 and searching for a student can be done by constructing a \cppcode{StudentCourseGrade} with any grade.
+
+Update your \cppcode{Course} so it provides a \cppcode{get_grade} method that takes a matriculation number
+returns the grade of the student with this number.
 \end{exerciseblock}
 
 \subsection{\cppcode{std::map} \& \cppcode{std::multimap}}
@@ -323,16 +309,18 @@ Instead of writing a new \cppcode{struct} with two elements and a \cppcode{<} op
 we can use another \cppcode{class} very similar to \cppcode{std::set}:
 \cppcode{std::map}.
 
-A \cppcode{std::map} takes two important type parameters: The \stress{key} and the \cppcode{value}:
-For each \stress{key}, we remember exactly one \cppcode{value}.
+A \cppcode{std::map} takes two important type parameters: The \stress{key} and the \stress{value}:
+For each \stress{key}, we remember exactly one \stress{value}.
 We sort and access elements through their key, and can then use the value.
 \begin{c++code}
 #include <map>
 #include <iostream>
+#include <string>
+using namespace std::literals;
 
 int main() {
     auto map {std::map<int, std::string> {}};
-    map.insert({-27, "Augustus"});
+    map.insert({-27, "Augustus"s});
     map.insert({14, "Tiberius"s});
     map.insert({37, "Caligula"s});
     map.insert({41, "Claudius"s});
@@ -349,15 +337,16 @@ int main() {
 }
 \end{c++code}
 
-When we iterate over a \cppcode{std::map}m the element type is a \cppcode{struct} called \cppcode{std::pair}:
-We can use its member variable \cppcode{first} to access the key, and its member variable \cppcode{second} to access the value.
+When we iterate over a \cppcode{std::map}, the element type is a \cppcode{struct} called \cppcode{std::pair}:
+We can use its member variable \cppcode{first} to access the \stress{key},
+and its member variable \cppcode{second} to access the \stress{value}.
 This is also why we wrap key and value in a pair of curly braces in the \cppcode{insert} method.
 Just as in a \cppcode{std::set}, if a value for the \stress{key} is already present, nothing happens.
-If we use the \cppcode{insert_or_assign}\footnote{added in \cppver{17}}, though, all the value gets changed to the new one.
+If we use the \cppcode{insert_or_assign}\footnote{added in \cppver{17}} method, though, the value gets changed to the new one.
 
 Unlike \cppcode{std::set}, a \cppcode{std::map} has an \cppcode{at} method, but unlike a \cppcode{std::vector},
-it always takes the \stress{key} type as parameter:
-For a \cppcode{std::map} from \cppcode{std::string} to \cppcode{double}, we can write code like the following:
+it always takes the \stress{key} type as parameter
+You should always check if something is indeed in the \cppcode{std::map} before you try to get it using \cppcode{at}:
 
 \begin{c++code}
 #include <map>
@@ -367,13 +356,12 @@ using namespace std::literals;
 
 int main() {
     auto weights {std::map<std::string, double> {}};
-    weights.insert({"African Elephant"s, 6000.0});
-    weights.insert({"Tyrannosaurus Rex"s, 12000.0});
-    weights.insert({"Blue Whale"s, 173000.0});
-    weights.insert({"Pygmy Mouse"s, 0.01});
-    if (weights.count(""))
-    std::cout << weights.at("Pygmy Mouse") << std::endl;
-
+    weights.insert({"L. africana"s, 5000.0});
+    weights.insert({"T. rex"s, 10'000.0});
+    weights.insert({"B. musculus"s, 100'000.0});
+    weights.insert({"M. minutoides"s, 0.01});
+    // Will crash the program; could have checked the count method first
+    std::cout << weights.at("T. mater"s) << std::endl;
     return 0;
 }
 \end{c++code}
@@ -381,8 +369,9 @@ int main() {
 So, in a way, a \cppcode{std::vector} is like a faster version of \cppcode{std::map} where the keys
 are the integers from 0 to \cppcode{size() - 1}.
 In a \cppcode{std::map}, you can have as many duplicate values as you like, but the keys have to be unique.
-As you might have guessed, a \cppcode{std::multimap} (also in the \cppcode{<map>} header) can contain multiple identical keys,
-but it doesn't provide the \cppcode{at} method.
+As you might have guessed, a \cppcode{std::multimap}
+(you also need to \mintedstring{incmap}{#include <map>}\cppstring{incmap})
+can contain multiple identical keys, but it doesn't provide the \cppcode{at} method.
 
 \begin{exerciseblock}{Statistics}
 In this exercise, we want to count how often words appear in a document.
@@ -399,11 +388,8 @@ If you want to write the output to a file, you can exchange \cppcode{std::cout} 
 \end{exerciseblock}
 
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
-After the next short chapter, where you will learn about \stl algorithms,
-you have finished the first part of this tutorial!
 
-\begin{exerciseblock}{Better}
-% \begin{exerciseblock}{Better \afz{AI}, Part One \textminus Transpositions}
+\begin{exerciseblock}{{Better \afz{AI}, Part One - Transpositions}}
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
 If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
 
@@ -425,19 +411,19 @@ and \cppcode{std::vector}s of those.
 
 If you let the \cppcode{Opponent} run for too long, the \cppcode{std::map} will get bigger and bigger,
 until you eventually run out of RAM, which should slow down your \cppcode{Opponent} (and computer).
-But even if this wasn't a problem, our \cppcode{Opponent} still wouldn't be fast enough to solve most games
+But even if this wasn't a problem\footnote{we could simply stop inserting new elements if the \cppcode{size} gets too big},
+our \cppcode{Opponent} still wouldn't be fast enough to solve most games
 - the number of different positions is simply too huge.
 \end{exerciseblock}
 
-\begin{exerciseblock}{Better}
-% \begin{exerciseblock}{Better \afz{AI}, Part Two - Randomization}
+\begin{exerciseblock}{{Better \afz{AI}, Part Two - Randomization}}
 Our improved solution is still far too slow to use it for a normal game of \cppcode{Connect Four}.
 So, how can we improve it?
 
 One major problem of our previous approach was that it tried to calculate the result for all positions.
 But in this task, we'll keep it simple (and loose our never-loosing property):
 \cppcode{while} the \cppcode{Opponent} hasn't thought about its next move
-for more than \cppcode{500ms}, it does the following:
+for more than \cppcode{500ms}, we do the following:
 
 On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the human player) until the games ends.
 For every position we encounter, we can insert it as the key into our \cppcode{std::map}
@@ -460,14 +446,10 @@ Of course, our simple version won't be able to compete with a real-world chess e
 \footnote{at chess\dots Everywhere else, \stress{Stockfish} wouldn't have a clue},
 but we're still only in the first part of our tutorial!
 
-\todo{Move this additional exercise block to somewhere after STL algorithms have been introduced?}
-{Maybe even after pointers, object orientation, etc?}
-
-\begin{additionalexerciseblock}{Better}
-% \begin{additionalexerciseblock}{Better \afz{AI}, Part Three - Monte Carlo Tree Search}
+\begin{additionalexerciseblock}{{Better \afz{AI}, Part Three - Monte Carlo Tree Search}}
 The general idea is to spend more time thinking about moves that have so far seemed to produce better results.
 
-Define a \cppcode{struct} called \cppcode{Node} with the following members:
+Define a \cppcode{struct} called \cppcode{Node} with the following member variables:
 \begin{itemize}
     \item A \cppcode{Board} (the current position),
     \item a \cppcode{Ratio} (the score ratio so far), called \cppcode{res},
@@ -481,7 +463,7 @@ We start with a \cppcode{Node} for the \afz{real} \cppcode{Board} position, call
 Initially, this is our \cppcode{current} \cppcode{Node}.
 
 As long as there are no \cppcode{untried} \cppcode{Move}s for our \cppcode{current} \cppcode{Node}
-and the game is not over (i.e.\@ we have \cppcode{children}),
+and the game is not over (i.e.\@ there are \cppcode{children}),
 we choose one of the \cppcode{children} as our new \cppcode{current} \cppcode{Node} and repeat.
 
 If \cppcode{untried} is not empty, however, we simply \cppcode{pop_back} its last element
@@ -496,13 +478,18 @@ Then, of all the \cppcode{root}'s children, we choose one with the best score \c
 Great, almost done!
 The secret behind this algorithm lies in how we choose the new \cppcode{current} \cppcode{Node}:
 Rather than simply picking one of the \cppcode{children} at random, we use the following formula
-to assign a value to a child \cppcode{Node} \cppcode{child}:
-$\cppcode{child.q} / \cppcode{child.n} + 2 * \sqrt(\frac{log(\cppcode{current.n})}{\cppcode{child.n}})$.
+to assign a value to each \cppcode{child} and pick one with the highest value:
+
+$\cppcode{child.res.q} / \cppcode{child.res.n} + 2 * \sqrt{\frac{\log_2(\cppcode{current.res.n})}{\cppcode{child.res.n}}}$
+
 You don't need to understand why it's this exact equation, but you should be able to see
 that it consists of two parts: The first part tells our \cppcode{Opponent} to think about \cppcode{Move}s
 that have yielded good results in our simulation, while the second part tells it to prefer thinking about \cppcode{Move}s
 that it hasn't been thinking about often so far.
 When you implement this, remember not to use integer division, and
 \mintedstring{inclcmath}{#include <cmath>}\cppstring{inclcmath} so you can use the functions \cppcode{std::sqrt}
-and \cppcode{std::log2}, both of which take an \cppcode{int} and return a \cppcode{double}.
+and \cppcode{std::log2}, both of which take an \cppcode{int} or \cppcode{double} and return a \cppcode{double}.
 \end{additionalexerciseblock}
+
+After the next short chapter, where you will learn about \stl algorithms,
+you have finished the first part of this tutorial!
