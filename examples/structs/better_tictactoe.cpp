@@ -1,14 +1,20 @@
+/*! \file better_tictactoe.cpp
+ * \brief A greatly improved version of simple_tictctoe.cpp, featuring a better opponent.
+ */
+
 #include <iostream>
 #include <vector>
 #include <random>
 #include <string>
 using namespace std::literals;
 
-
+// We assume you have read and understood the simple solution,
+// so we only explain new stuff in these comments.
 
 enum class FieldState { EMPTY, O, X };
 
-
+// A handy function that takes a symbol of a player and returns
+// the symbol of another player.
 FieldState other_player(FieldState a_player) {
     if (a_player == FieldState::O) {
         return FieldState::X;
@@ -22,7 +28,9 @@ struct Position {
     int row;
     int column;
 
-    std::string to_string() {
+    // later, we'll learn another way to write output functions.
+    // All our indices start at 0, but we don't tell this to the user.
+    std::string to_string() const {
         return "("s + std::to_string(row + 1) + ", "s + std::to_string(column + 1) + ")"s;
     }
 };
@@ -35,15 +43,39 @@ struct Move {
 };
 
 
-
+// Because we were careful not to use the "hard-coded" value of three (except for the constructor),
+// we don't have to change any code in this class.
 class Board {
     std::vector<std::vector<FieldState>> fields_;
 
 
+    FieldState field_at(Position pos) const { return fields_.at(pos.row).at(pos.column); }
     FieldState &field_at(Position pos) { return fields_.at(pos.row).at(pos.column); }
 
-    void update_win_var(Position pos, FieldState player, bool &maybe_won) {
+    void update_win_var(Position pos, FieldState player, bool &maybe_won) const {
         maybe_won = maybe_won && field_at(pos) == player;
+    }
+
+    bool game_won_at(Position pos) const {
+        auto player {field_at(pos)};
+        auto win_row {true};
+        auto win_column {true};
+        auto win_main_diagonal {pos.row == pos.column};
+        auto win_other_diagonal {pos.row == sidelength() - 1 - pos.column};
+        auto current_position {pos};
+        auto i {0};
+        while (i < sidelength()) {
+            current_position = Position {pos.row, i};
+            update_win_var(current_position, player, win_row);
+            current_position = Position {i, pos.column};
+            update_win_var(current_position, player, win_column);
+            current_position = Position {i, i};
+            update_win_var(current_position, player, win_main_diagonal);
+            current_position = Position {i, sidelength() - 1 - i};
+            update_win_var(current_position, player, win_other_diagonal);
+            i = i + 1;
+        }
+        return win_row || win_column || win_main_diagonal || win_other_diagonal;
     }
 
     Board(std::vector<std::vector<FieldState>> fields) : fields_ {fields} {}
@@ -51,19 +83,19 @@ class Board {
 public:
     Board(int sidelength = 3) : fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)) {}
 
-    int sidelength() { return fields_.size(); }
+    int sidelength() const { return fields_.size(); }
 
-    bool is_valid_position(Position pos) {
+    bool is_valid_position(Position pos) const {
         return pos.row >= 0 && pos.row < sidelength() && pos.column >= 0 && pos.column < sidelength();
     }
 
-    bool is_empty(Position pos) {
+    bool is_empty(Position pos) const {
         return is_valid_position(pos) && field_at(pos) == FieldState::EMPTY;
     }
 
-    bool is_move_valid(Move move) { return is_empty(move.pos); }
+    bool is_move_valid(Move move) const { return is_empty(move.pos); }
 
-    std::vector<Move> valid_moves(FieldState player) {
+    std::vector<Move> valid_moves(FieldState player) const {
         auto result {std::vector<Move> {}};
         if (player == FieldState::EMPTY) { return result; }
         auto i {0};
@@ -87,38 +119,16 @@ public:
         return false;
     }
 
-    bool game_drawed() { return valid_moves(FieldState::O).empty(); }
+    bool game_drawed() const { return valid_moves(FieldState::O).empty(); }
 
-    bool game_won_at(Position pos) {
-        auto player {field_at(pos)};
-        auto win_row {true};
-        auto win_column {true};
-        auto win_main_diagonal {pos.row == pos.column};
-        auto win_other_diagonal {pos.row == sidelength() - 1 - pos.column};
-        auto current_position {pos};
-        auto i {0};
-        while (i < sidelength()) {
-            current_position = Position {pos.row, i};
-            update_win_var(current_position, player, win_row);
-            current_position = Position {i, pos.column};
-            update_win_var(current_position, player, win_column);
-            current_position = Position {i, i};
-            update_win_var(current_position, player, win_main_diagonal);
-            current_position = Position {i, sidelength() - 1 - i};
-            update_win_var(current_position, player, win_other_diagonal);
-            i = i + 1;
-        }
-        return win_row || win_column || win_main_diagonal || win_other_diagonal;
-    }
-
-    bool game_won_after(Move next_move) {
+    bool game_won_after(Move next_move) const {
         if (!is_move_valid(next_move)) { return false; }
         auto board_copy {Board {fields_}};
-        board_copy.field_at(next_move.pos) = next_move.player;
+        board_copy.change_state(next_move);
         return board_copy.game_won_at(next_move.pos);
     }
 
-    void print() {
+    void print() const {
         auto i {0};
         std::cout << std::endl << std::endl;
         while (i < sidelength()) {
@@ -154,24 +164,24 @@ public:
     }
 };
 
+// An enum class is more readable than a simple int to represent the difficulty level.
 enum class Difficulty { EASY, MEDIUM, HARD, INVINCIBLE };
 
 class Opponent {
     std::mt19937 random_engine_;
-    FieldState player_;
-    Difficulty difficulty_;
+    const FieldState player_;
+    const Difficulty difficulty_;
 
-public:
-    Opponent(Difficulty difficulty, FieldState player = FieldState::X) :
-            random_engine_ {std::random_device {}()}, player_ {player}, difficulty_ {difficulty} {}
-
-    Move make_random_move(Board &board, std::vector<Move> &moves) {
+    // This is essentially the same method as in the simple solution,
+    // but by taking the moves as parameters, we use it in additional situations.
+    Move make_random_move(Board board, std::vector<Move> moves) {
         int max_val {static_cast<int>(moves.size() - 1)};
         auto dist {std::uniform_int_distribution<int> {0, max_val}};
         return moves.at(dist(random_engine_));
     }
 
-    Move find_winning_move(Board &board, std::vector<Move> &moves) {
+    // If we can win in this move, we do so. Else, we make a random move.
+    Move find_winning_move(Board board, std::vector<Move> moves) {
         auto i {0};
         while (i < moves.size()) {
             if (board.game_won_after(moves.at(i))) { return moves.at(i); }
@@ -180,9 +190,16 @@ public:
         return make_random_move(board, moves);
     }
 
-    Move make_hard_move(Board &board, std::vector<Move> &moves) {
+    // If we can win in this move, we do so.
+    // We simulate each possible move and test if the human player could win
+    // by calling find_winning_move.
+    // We store all moves that did not allow the human to win in a std::vector.
+    // If there's any such move, we pick one at random.
+    // Else, we pick random move from all possible moves, and the human player can win.
+    Move make_hard_move(Board board, std::vector<Move> moves) {
         auto result {find_winning_move(board, moves)};
         if (board.game_won_after(result)) { return result; }
+
         auto non_loosing_moves {std::vector<Move> {}};
         auto i {0};
         while (i < moves.size()) {
@@ -203,9 +220,15 @@ public:
         }
     }
 
+    // We declare the enum class inside Opponent because we don't use it outside of this class
     enum class Result { WIN, LOOSE, DRAW };
 
-    Move make_best_move(Board &board, std::vector<Move> &moves) {
+    // This function implements a simple (and slow) minimax algorithm:
+    // For each move, we simulate the human player by analyzing all possible moves
+    // and picking the one we like least.
+    // To analyze a human move, we analyze all possible moves we can do in this situation
+    // by analyzing all possible human moves, etc.
+    Move make_best_move(Board board, std::vector<Move> moves) {
         auto i {0};
         auto winning_moves {std::vector<Move> {}};
         auto drawing_moves {std::vector<Move> {}};
@@ -232,13 +255,19 @@ public:
         }
     }
 
-    Result eval_max(Board &board) {
+    // We simulate ourselves in a given position by analyzing all possible moves
+    // and picking one that gives us the best outcome:
+    // If we can win the game, we're happy and return.
+    // We first assume that we are going to loose, but as soon as we find a drawing move,
+    // that's our new best outcome. We have to keep looking because we might find a winning move.
+    Result eval_max(Board board) const {
         auto best_res {Result::LOOSE};
         auto moves {board.valid_moves(player_)};
         auto i {0};
         while (i < moves.size()) {
             Board board_copy {board};
             if (board_copy.game_won_after(moves.at(i))) { return Result::WIN; }
+
             board_copy.change_state(moves.at(i));
             if (board_copy.game_drawed()) {
                 best_res = Result::DRAW;
@@ -255,13 +284,16 @@ public:
         return best_res;
     }
 
-    Result eval_min(Board &board) {
+    // We simulate the human player in a given position by analyzing all possible moves
+    // and picking one that gives us the worst outcome.
+    Result eval_min(Board board) const {
         auto worst_res {Result::WIN};
         auto moves {board.valid_moves(other_player(player_))};
         auto i {0};
         while (i < moves.size()) {
             Board board_copy {board};
             if (board_copy.game_won_after(moves.at(i))) { return Result::LOOSE; }
+
             board_copy.change_state(moves.at(i));
             if (board_copy.game_drawed()) {
                 worst_res = Result::DRAW;
@@ -278,8 +310,13 @@ public:
         return worst_res;
     }
 
+public:
+    Opponent(Difficulty difficulty, FieldState player = FieldState::X) :
+            random_engine_ {std::random_device {}()}, player_ {player}, difficulty_ {difficulty} {}
 
-    Move next_move(Board &board) {
+    // The only public method (aside from the constructor);
+    // we make a move according to some strategy defined by the difficulty level
+    Move next_move(Board board) {
         std::vector<Move> possible_moves {board.valid_moves(player_)};
         if (difficulty_ == Difficulty::EASY) {
             return make_random_move(board, possible_moves);
@@ -304,19 +341,19 @@ Position input_position() {
 }
 
 
-Move input_move(Board &board, FieldState human_symbol) {
+Move input_move(Board board, FieldState human_symbol) {
     while (true) {
-        auto pos {input_position()};
-        if (board.is_empty(pos)) {
-            return Move {pos, human_symbol};
+        auto move {Move {input_position(), human_symbol}};
+        if (board.is_move_valid(move)) {
+            return move;
         } else {
             std::cout << "Invalid move, please try again!" << std::endl;
         }
     }
 }
 
-
-void print_message(Board &board, std::string message) {
+// Improved formatting of game ending messages.
+void print_message(Board board, std::string message) {
     board.print();
     auto bar {std::string(message.size() + 7, '-')};
     bar.at(0)              = ' ';
@@ -327,7 +364,7 @@ void print_message(Board &board, std::string message) {
     std::cout << bar << std::endl << std::endl << std::endl;
 }
 
-void print_draw_message(Board &board) {
+void print_draw_message(Board board) {
     print_message(board, "The game is over. No one won."s);
 }
 
@@ -358,7 +395,8 @@ void play_game(Board board, Opponent opponent, FieldState human_symbol) {
     print_draw_message(board);
 }
 
-
+// By taking the difficulty as int instead of inputting it in this function,
+// we can use this in different functions where we handle invalid input differently
 Difficulty set_difficulty(int value) {
     auto difficulty {Difficulty::EASY};
     std::cout << "Setting the difficulty to "s;
@@ -391,7 +429,7 @@ int input_board_side_length(int max_value) {
     }
 }
 
-
+// A simple struct to keep all changeable settings in one place.
 struct Settings {
     Difficulty difficulty;
     bool human_start;
@@ -442,4 +480,5 @@ int main() {
         board.change_state(first_move);
     }
     play_game(board, computer, settings.human_symbol);
+    return 0;
 }

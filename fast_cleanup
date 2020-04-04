@@ -1,0 +1,25 @@
+#! /bin/sh
+
+find . -type f -name '*.aux' -exec rm -f {} ';'
+find . -type f -name '*.bbl' -exec rm -f {} ';'
+find . -type f -name '*.bcf' -exec rm -f {} ';'
+find . -type f -name '*.log' -exec rm -f {} ';'
+find . -type f -name '*.blg' -exec rm -f {} ';'
+find . -type f -name '*.nav' -exec rm -f {} ';'
+find . -type f -name '*.out' -exec rm -f {} ';'
+find . -type f -name '*.fdb_latexmk' -exec rm -f {} ';'
+find . -type f -name '*.fls' -exec rm -f {} ';'
+find . -type f -name '*.run.xml' -exec rm -f {} ';'
+find . -type f -name '*.snm' -exec rm -f {} ';'
+find . -type f -name '*.synctex.gz' -exec rm -f {} ';'
+find . -type f -name '*.synctex.gz(busy)' -exec rm -f {} ';'
+find . -type f -name '*.toc' -exec rm -f {} ';'
+find . -type f -name '*.vrb' -exec rm -f {} ';'
+#find . -type d -name '_minted-*' -exec rm -rf {} ';'
+find . -type f -name '*.o' -exec rm -f {} \;
+find . -type f -name '*.html' -exec rm -f {} \;
+find . -type f -name '*.glo' -exec rm -f {} \;
+find . -type f -name '*.ist' -exec rm -f {} \;
+find . -type f -name '*.glg' -exec rm -f {} \;
+find . -type f -name '*.gls' -exec rm -f {} \;
+

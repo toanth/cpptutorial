@@ -6,6 +6,9 @@ The main purpose of user-defined types such as \cppcode{struct}s is to represent
 
 But usually, defining these concepts only through their internal representation (such as a Point consisting of two \cppcode{int}s)
 is not a very good idea.
+
+\subsection{Member Functions}
+\label{subsec:struct:memberfunc:memberfunc}
 When we define a new type, it is often helpful to ask "What do we want to do with this type?", and write functions that do exactly this.
 In many cases, these functions are very closely linked to the newly created type, and \cpp allows us to define them together with the type:
 
@@ -31,7 +34,7 @@ struct Circle {
 };
 \end{c++code}
 
-Our \cppcode{struct} \cppcode{Circle} now has two \introducepl{}{method}, also called \introducepl{}{memfunc}:
+Our \cppcode{struct} \cppcode{Circle} now has two \introducepl{}{memfunc}, also called \introducepl{}{method}:
 The \cppcode{area} and \cppcode{set_radius} functions are a \stress{part} of the \cppcode{Circle}.
 The effect is that we can now call them on a \cppcode{circle} object using the dot (\cppcode{.})
 the same way we accessed \stress{member variables} in the last sub-chapter:
@@ -96,7 +99,9 @@ int main() {
 Some syntactic differences, but essentially the same, right?
 Unfortunately, the answer to this question is \afz{no}.
 
-\paragraph{References}
+\subsection{References}
+\label{subsec:struct:memberfunc:refs}
+
 There is one important problem in our implementation of \cppcode{set_radius} as a free function:
 The radius of \cppcode{bigger_circle} is actually still 1, so it isn't bigger than \cppcode{unit_circle} at all,
 and our program returns 1 instead of 0!\\
@@ -134,8 +139,9 @@ this parameter is simply another \stress{name} that refers to the same variable 
 Changing \cppcode{the_circle} will now actually change \cppcode{bigger_circle}
 because there simply isn't any variable called \cppcode{the_circle}.
 There is only the function argument (\cppcode{bigger_circle}), but we've given it a name so we can use it in the function.
-This code now does exactly the same as the first version using member functions, and again, there's nothing magical about it:
-Internally, the implicit object parameter of the member function uses the same mechanism as our reference.
+This code now does exactly the same as the first version using member functions.
+Given the fact that both member functions as well as free functions with references use a similar internal implementation,
+this behavior shouldn't be too surprising.
 
 Just to reiterate the point about references: They can be used everywhere we can use a variable, so this code:
 
@@ -169,4 +175,143 @@ But when we use this reference to initialize the variable \cppcode{problem},
 \cppcode{i} no longer exists (because the function has already finished executing)!
 This creates \introduce{}{UB}, and you have no way of knowing what value will end up being stored in \cppcode{problem}.
 Fortunately, your compiler will usually warn you if you try something like this, but it's best to keep this in mind nonetheless.
-We'll talk more about the whole concept of a variable's \stress{lifetimes} later.
+We'll talk more about the whole concept of a variable's \stress{lifetime} later.
+
+
+\subsection{\cppcode{const}}
+\label{subsec:struct:memberfunc:const}
+Let's talk a bit about good software engineering:
+
+Code should be easy to understand and not contain any \afz{surprises}:
+Imagine that the \cppcode{area} method from above, aside from returning the current area,
+also changed the radius to some other value like -2.
+Likely, your code using the \cppcode{Cirlce} would start to behave in mysterious and seemingly unpredictable ways.
+
+When tracking down the source of these problems (this is knows as \introduce{}{debugging}),
+it might take you a while to find the culprit.
+This problem is very much amplified for larger pieces of code, where \cppcode{struct}s can have many different methods
+that might get called from many different places in your code.
+Even worse, in reality, you'll often be using code that you haven't written yourself,
+so you have no way of knowing what a function will do without reading it in its entirety and also
+reading every function this function calls, every function called by those functions, and so on.
+
+Wouldn't it be nice if you could see at a glance that some function is \stress{not} responsible for
+creating problems?
+One of the best features of \cpp is its notion of \cppcode{const}ness:
+We can mark any variable or reference as \cppcode{const} by writing \cppcode{const} before the type,
+which will prevent us from changing its value.
+
+For a simple variable declared inside a function, this is not too important:
+We might already be able to see that it is not modified in this function, so we don't really depend
+on it being marked \cppcode{const}.
+
+The main advantage becomes clear when we take a function argument \cppcode{x} by reference:
+The function can directly change \cppcode{x}, and we have to understand everything that happens during the execution
+of the function if we want to be certain what the value of \cppcode{x} is afterwards.
+
+\begin{c++code}
+#include <iostream>
+
+// foo takes a copy of x, so const is not really needed here
+void foo(int x_copy) {
+    x_copy = x_copy + 1;
+    std::cout << x_copy << std::endl;
+}
+
+void bar(int &x_reference) {
+    x_reference = x_reference + 1;
+    std::cout << x_reference << std::endl;
+}
+
+void baz(const int &x_reference) {
+    std::cout << x_reference + 1 << std::endl;
+}
+
+int main() {
+    // also possible: const int x {0};
+    const auto x {0};
+    // the next line wouldn't compile
+    // x = 10;
+    foo(x); // not a problem, we can modify copies
+    // bar(x); // wouldn't compile
+    baz(x); // not a problem, const references are ok
+    auto non_const_x {x};
+    bar(non_const_x);
+    // we can create const references of non-const variables
+    baz(non_const_x);
+    return 0;
+}
+\end{c++code}
+
+Because \cppcode{x} is marked as \cppcode{const}, we can't change it in the \cppcode{main} function,
+and we can't form a non-\cppcode{const} reference to it (which would allow us to change it in another function).
+The reverse \stress{is} possible: We can always create \cppcode{const} references to non-const variables,
+which you should simply interpret as a promise to never change the variable through this reference.
+So, whenever you write a function that takes an argument by reference, but doesn't change it,
+you should mark the reference as \cppcode{const}.
+
+This leaves us with two confusing questions:
+If we can't change a \cppcode{const} reference, why do we create a reference (instead of a copy) in the first place?
+What exactly is the difference between \cppcode{int foo(const int &)} and \cppcode{int foo(int)}?
+
+To answer the second question first, the main difference is \stress{performance}%
+\footnote{There are also a few types that \stress{can't} be copied, but we'll meet them much later}.
+We'll give this topic a whole chapter later, but for now, we simply don't care too much and
+take function arguments by value unless we want to change them, in which case we use a non-\cppcode{const}
+reference.
+
+Additionally, we sometimes don't have a choice about using copies:
+Member functions don't copy the object they are being called on, so every method could potentially
+change every member variable.
+This is where \cppcode{const} is most useful.
+
+Because the object on which a method is called is not an explicit parameter, we have to write the \cppcode{const}
+keyword in a different place: After the closing parenthesis of the method's arguments.
+
+If we define \cppcode{area} as a free function, it would look like this:
+\begin{c++code}
+double area(const Circle &circle) {
+    return circle.radius * circle.radius * 4.14159;
+}
+\end{c++code}
+
+As a member function, we would get the following:
+
+\begin{c++code}
+struct Circle {
+    Point center;
+    int radius;
+
+    double area() const { return radius * radius * 3.14159; }
+
+    int get_radius() const { return radius; }
+    int &get_radius() { return radius; }
+};
+\end{c++code}
+
+In this example, we can also see that it is possible to \stress{overload} functions
+based on the \cppcode{const}ness of their arguments:
+
+\begin{c++code}
+int main() {
+    auto non_const_circle {Circle {Point {0, 0}, 1}};
+    non_const_circle.get_radius() = 2;
+    const auto const_circle {Circle {Point {0, 0}, 0}};
+    return const_circle.get_radius();
+}
+\end{c++code}
+
+The second version of \cppcode{get_radius} \cppcode{return}s a non-\cppcode{const}
+reference to a member variable, so we couldn't make this method \cppcode{const}:
+It's possible to use the returned reference to change a member, thereby changing the whole \cppcode{Circle}.
+The first version, however, \cppcode{return}s a copy of the radius, so it can be made \cppcode{const};
+changing the copy will leave the original \cppcode{Circle} unaffected.
+\cpp will only allow you to call \cppcode{const} methods on \cppcode{const} objects,
+but it will prefer non-\cppcode{const} methods for non-\cppcode{const} objects if both versions exist.
+Of course, the same holds for all (\cppcode{const}) function parameter references.
+
+Remember: Mark all methods as \cppcode{const} unless you actually change the object on which you call it.
+If you take a function argument by reference, the same rule applies: Use \cppcode{const} if you can!
+
+In the next sub-chapter, we'll learn another important software-engineering principle,
+which also helps us to keep to keep objects \cppcode{const}ant.
