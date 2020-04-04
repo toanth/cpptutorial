@@ -24,7 +24,7 @@ We can convert a duration to this format using \cppcode{std::chrono::duration_ca
 using namespace std::literals;
 
 int fibonacci(int n) {
-    return n <= 1 ? n : fibonacci(n-1) + fibonacci(n-2);
+    return n <= 1 ? n : fibonacci(n - 1) + fibonacci(n - 2);
 }
 
 int main() {
@@ -37,12 +37,14 @@ int main() {
         auto r {fibonacci(i)};
         auto after_call {std::chrono::steady_clock::now()};
 
-        times.push_back(std::chrono::duration_cast<std::chrono::milliseconds>(after_call - before_call));
+        times.push_back(std::chrono::duration_cast<std::chrono::milliseconds>(
+            after_call - before_call));
         res.push_back(r);
     }
     for (auto i {0}; i < times.size(); ++i) {
-        std::cout << "fibonacci("s << i << ") took "s << times.at(i).count()
-            << " milliseconds, the result is "s << res.at(i) << std::endl;
+        std::cout << "fibonacci("s << i << ") took "s
+                  << times.at(i).count() << " milliseconds, the result is "s
+                  << res.at(i) << std::endl;
     }
     std::cout << "We got up to fibinacci("s << times.size() << ")"s << std::endl;
     return 0;
@@ -89,7 +91,7 @@ so we know that, if \cppcode{element} is contained within \cppcode{v}, its index
 \cppcode{begin_index}, but less than \cppcode{end_index}.
 
 Inside the function, if \cppcode{begin_index == end_index}, we know that \cppcode{element} is not in \cppcode{v},
-so you should return \cppcode{-1}.
+so you should return \cppcode{}.
 
 Else, if \cppcode{v.at(begin_index) == element}, return \cppcode{begin_index}, the index of \cppcode{element}.
 
@@ -134,7 +136,7 @@ struct Program {
 };
 
 bool operator<(Program a, Program b) {
-    return a.priority < b. priority;
+    return a.priority < b.priority;
 }
 \end{c++code}
 
@@ -184,12 +186,10 @@ this is much faster than our \cppcode{insertion_sort} function for larger \cppco
 \begin{c++code}
 #include <queue>
 
-void heap_sort(std::vector<int>& vec) {
+void heap_sort(std::vector<int> &vec) {
     auto prio_q {std::priority_queue<int> {}};
-    for (auto elem : vec) {
-        prio_q.push(elem);
-    }
-    for (auto& elem : vec) {
+    for (auto elem : vec) { prio_q.push(elem); }
+    for (auto &elem : vec) {
         elem = prio_q.top();
         prio_q.pop();
     }
@@ -215,9 +215,7 @@ int main() {
     auto s {std::set {0.2, 0.0, 0.1, 0.7}};
     s.insert(0.3);
     s.erase(0.7);
-    for (auto elem : s) {
-        std::cout << s << std::endl;
-    }
+    for (auto elem : s) { std::cout << s << std::endl; }
     return 0;
 }
 \end{c++code}
@@ -260,9 +258,7 @@ bool operator()(Point a, Point b) const {
 int main() {
     auto points {std::multiset<Point> {}};
     for (auto x {0}; x < 10; ++x) {
-        for (auto y {0}; y < x; ++y) {
-            points.insert(Point {x, y});
-        }
+        for (auto y {0}; y < x; ++y) { points.insert(Point {x, y}); }
         std::cout << points.count(Point {x, -1}) << std::endl;
     }
     return 0;
@@ -330,9 +326,7 @@ int main() {
     map.insert_or_assign(69, "Otho"s);
     map.insert_or_assign(69, "Vitellius"s);
     map.insert_or_assign(69, "Vespasian"s);
-    for (auto& elem : map) {
-        std::cout << elem.second << std::endl;
-    }
+    for (auto &elem : map) { std::cout << elem.second << std::endl; }
     return 0;
 }
 \end{c++code}
@@ -375,7 +369,7 @@ can contain multiple identical keys, but it doesn't provide the \cppcode{at} met
 
 \begin{exerciseblock}{Statistics}
 In this exercise, we want to count how often words appear in a document.
-For a \cppcode{std::string} called \cppcode{word}, you can use \cppcode{while (std::cin >> word)} to read the input
+For a \cppcode{std::string} called \cppcode{word}, you can use \cppcode{while (std::cin >> word) } to read the input
 word by word.
 After you have read the entire input, print the words and how often they occurred.
 
@@ -384,7 +378,9 @@ The easiest way to do this is to \mintedstring{incfstream}{#include <fstream>}\c
 then create a \cppcode{std::ifstream} by using the file name as constructor argument.
 Then, you can use this object just like \cppcode{std::cin}.
 If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
-\cppcode{auto output {std::ofstream {"output.txt"s}}};
+\cppcode{auto output {
+    std::ofstream { "output.txt"s }
+}};
 \end{exerciseblock}
 
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.

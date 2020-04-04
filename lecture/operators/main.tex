@@ -6,14 +6,18 @@
 \end{gistblock}
 
 \paragraph{arithmetic \& assignment}
-Mathematical symbols like \cppcode{+}, \cppcode{<} and so forth are also known as \stress{operator}s.
+Mathematical symbols like \cppcode{}, \cppcode{<} and so forth are also known as \stress{operator}s.
 In \cpp, we can actually use even more operators, some of which we have already encountered so far.
 
 \paragraph{An operator called \cppcode{?:}?}
 One operator we haven't used so far is the \cppcode{?:} operator, which is the only operator in \cpp that takes 3 arguments:
 First, a condition (of type \cppcode{bool}), then 2 values of the same type.
 \stress{If} the condition is true, this operator returns the first value, \stress{else} the second.
-You can think of it like an \cppcode{if (...){...} else{...}} statement, except that it produces a result which you can immediately use.
+You can think of it like an \cppcode{if (...) {
+    ...
+} else {
+    ...
+}} statement, except that it produces a result which you can immediately use.
 Using \cppcode{if} and \cppcode{else}, we would often repeat ourselves, for example:
 \begin{c++code}
 if (some_condition) {
@@ -42,18 +46,18 @@ First, let us nitpick and explain why \mintedstring{mod}{%}\cppstring{mod} isn't
 For any positive integer $n$, the mathematical operation $\mod n$ always returns a value in the range $[0, n-1]$.
 For the \mintedstring{mod}{%}\cppstring{mod} operator, this isn't true:
 A negative value on the \stress{left} side will also make the result negative; for any positive \cppcode{int} \cppcode{i},
-\mintedstring{minusimodn}{-i % n}\cppstring{minusimodn} is the same as
-\mintedstring{imodn}{-1 * (i % n)}\cppstring{imodn}.
-On the other hand, whether the right hand side is a positive value \cppcode{n} or a negative value \cppcode{-n} doesn't matter.
+\mintedstring{minusimodn}{}\cppstring{minusimodn} is the same as
+\mintedstring{imodn}{}\cppstring{imodn}.
+On the other hand, whether the right hand side is a positive value \cppcode{n} or a negative value \cppcode{} doesn't matter.
 We'll keep calling it the modulo operator to avoid confusion, but remember that it may behave unexpectedly for negative values.
 
 Now, we get to the promised new operators:
 You already know that there are 5 binary arithmetic operators in \cpp:
-\cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} and \mintedstring{moduloop}{%}\cppstring{moduloop}.
+\cppcode{}, \cppcode{}, \cppcode{*}, \cppcode{/} and \mintedstring{moduloop}{%}\cppstring{moduloop}.
 Additionally, there is also the \stress{unary minus}:
-\cppcode{-1} turns the positive number $1$ into the negative number $-1$.
-Similarly, there is the unary \cppcode{+} operator.
-It is rarely used because mathematically, \cppcode{+i} is just the same as \cppcode{i}.
+\cppcode{} turns the positive number $1$ into the negative number $-1$.
+Similarly, there is the unary \cppcode{} operator.
+It is rarely used because mathematically, \cppcode{} is just the same as \cppcode{i}.
 
 Very often, especially in loops, we have seen code like the following:\\
 \cppcode{i = i + j}.
