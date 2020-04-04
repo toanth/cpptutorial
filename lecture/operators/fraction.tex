@@ -1,4 +1,3 @@
-
 \section{\cppcode{Fraction}}
 
 So far, we've used the first 4 arithmetic operators only on \cppcode{int}s and \cppcode{double}s
@@ -190,6 +189,9 @@ This allows us to use the result again:
 If we didn't \cppcode{return} anything, code like \cppcode{(fraction *= 2).numerator()} wouldn't work,
 and if we returned by value, \cppcode{(fraction *= 3) /= 4} would only divide a copy of the new fraction by 4,
 so there would be no difference to \cppcode{(fraction *= 3) / 4}.
+In \cpp, (compound) assignment operators should always return a reference to the assigned object
+so that is can be used immediately afterwards in the same expression:
+\cppcode{x = y = z++} inrements \cppcode{z} by one and also assigns the resulting value to \cppcode{x} and \cppcode{y}.
 
 One great thing about our change is that we don't have to implement the multiplication operation again.
 We can use \cppcode{operator*=} for \cppcode{operator*}:
