@@ -13,10 +13,11 @@ void test_collatz(int maxvalue) {
     for (auto i {1}; i < maxvalue; i = i + 1) {
         auto testvalue {i};
         while (testvalue > 1) { // use overlow-"safer" variant
-            if (odd(testvalue))
+            if (odd(testvalue)) {
                 testvalue = testvalue * 3 + 1;
-            else
+            } else {
                 testvalue = testvalue / 2;
+            }
         }
     }
 }

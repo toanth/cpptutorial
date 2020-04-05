@@ -9,14 +9,14 @@
 \usepackage{Settings}
 
 \newcommand{\cpp}{\texttt{C++}\xspace}
-\newcommand{\cppNinetyEight}[0]{\texttt{C++$_{98}$}\xspace}
-\newcommand{\cppOFour}[0]{\texttt{C++$_{04}$}\xspace}
-\newcommand{\cppEleven}[0]{\texttt{C++$_{11}$}\xspace}
-\newcommand{\cppFourteen}[0]{\texttt{C++$_{14}$}\xspace}
-\newcommand{\cppSeventeen}[0]{\texttt{C++$_{17}$}\xspace}
-\newcommand{\cppTwenty}[0]{\texttt{C++$_{20}$}\xspace}
-\newcommand{\cppver}[1]{\texttt{C++}{#1}\xspace}
 \newcommand{\cLang}{\texttt {C}\xspace}
+\newcommand{\cppver}[1]{\texttt{C++}{#1}\xspace}
+\newcommand{\cppNinetyEight}[0]{\cppver{98}\xspace}
+\newcommand{\cppOFour}[0]{\cppver{04}\xspace}
+\newcommand{\cppEleven}[0]{\cppver{11}\xspace}
+\newcommand{\cppFourteen}[0]{\cppver{14}\xspace}
+\newcommand{\cppSeventeen}[0]{\cppver{17}\xspace}
+\newcommand{\cppTwenty}[0]{\cppver{20}\xspace}
 \newcommand{\cout}{\cppcode{std::cout}\xspace}
 \newcommand{\newlineChar}{\texttt{\afz{{\textbackslash}n}}\xspace} %TODO: Correct quotation marks, background
 
@@ -37,6 +37,7 @@
 \clearpage
 \input{lecture/preface/overview}
 \clearpage
+\label{sec:toc}
 \tableofcontents
 \clearpage
 

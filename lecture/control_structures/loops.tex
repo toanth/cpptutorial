@@ -5,25 +5,24 @@ For recursion, just look back to chapter \ref{subsec:typefunc:func:recursion},
 but for more info on loops, read on.
 
 On the topic of loops,
-there are two different flavors%
-\footnote{We're avoiding the term \afz{type} here to avoid confusion, but a lot of people will talk about a certain \afz{type of loop}}:
-Fo you want to do something \cppcode{for} some elements in a range that you know beforehand,
+there are two different flavors:
+Do you want to do something \cppcode{for} some elements in a range that you know beforehand,
 or \cppcode{while} a certain condition holds?
-As you already saw, those different flavors are technically interchangeable,
+As you have already seen, those different flavors are technically interchangeable,
 but it makes your code much cleaner to use the correct flavor of loop.
 
-\subsection{The \cppcode{for}-Loops}
+\subsection{The \cppcode{for} Loops}
 \label{subsec:ControlStructs:Loops:for}
-Actually, there are two kinds of \cppcode{for}-loops:
-The old style \cppcode{for}-loop where the programmer needed to state the values that control the execution of the loop,
-and the \cppEleven-style \stress{for each}-loop that can lift this burden from the programmer.
+Actually, there are two kinds of \cppcode{for} loops:
+The old style \cppcode{for} loop where the programmer needs to state the values that control the execution of the loop,
+and the \cppEleven-style \stress{for each} loop that can lift this burden from the programmer.
 
 So, let's discuss the old loop first:
 
-\subsubsection{The Old-Style \cppcode{for}-Loop}
+\subsubsection{The Old-Style \cppcode{for} Loop}
 \label{subsubsec:ControlStructs:Loops:for:old}
 
-When the \cLang-Programming-Language was initially created,
+When the \cLang Programming Language was initially created,
 ranges were mostly defined in terms of numbers.
 To define a range over numbers that allows for some degree of control,
 they enabled three fields of customization:
@@ -32,16 +31,16 @@ they enabled three fields of customization:
     \item the continuation condition (often a value to compare against) and
     \item a statement that changes the value between each iteration of the loop
 \end{enumerate}
-With this in mind, the structure of the \cppcode{for}-loop is easy to understand and remember:
+With this in mind, the structure of the \cppcode{for} loop is easy to understand and remember:
 
 \cppcode{for (STARTING_VALUE; CONDITION; VALUE_CHANGE) { ... }}
 
-So, let's go through those steps and build a working for loop.
-For our example, we'll create a vector with some values that we want to sum up.
-So, obviously, we start with what we already know, a working implementation of this exercise using a \cppcode{while}-loop:
+So, let's go through those steps and build a working \cppcode{for} loop.
+For our example, we'll create a \cppcode{std::vector} with some values that we want to sum up.
+So, obviously, we start with what we already know, a working implementation of this exercise using a \cppcode{while} loop:
 \begin{c++code}
 // ...
-auto values {std::vector<int> {1, 2, 3, 4}};
+auto values {std::vector {1, 2, 3, 4}};
 auto index {0};
 auto sum {0};
 while (index < values.size()) {
@@ -57,13 +56,16 @@ So, first things first: Can you recognize the line that contains our starting va
 Correct: It's the line which creates the index with its initial value $0$.
 When you think back to the introduction in chapter \ref{sec:intro:control},
 we have already used this pattern in the example there to output all elements from 0 to \cppcode{value}.
-The starting value itself is pretty easy:
-you write a usual statement that creates a new variable or assigns an already existing one.
-Usually, we want to create a new variable, though:
-A loop opens a new scope, so when we only need the variable within the loop,
-we can also just use it in the loop.
-This helps us avoid errors.
-By now, you should be able to guess how our starting value looks like: \\
+
+We can assign the starting value to an already existing variable, but usually,
+we want to create a new variable.
+A loop opens a new \stress{scope}, so variables declared within this loop stop existing when we leave the loop.
+Variables declared within the loop \stress{body} (between the curly braces) are recreated every time we execute the loop body.
+This helps us avoid errors in a similar way as the \cppcode{const} keyword:
+If a variable within a loop holds a weird value, the reason must lie in the code inside the loop as well.
+So, we always want to create things\footnote{Later, we will also learn how to create \stress{functions} on the spot}
+at the lowest possible scope.
+By now, you should be able to guess how we can set our starting value: \\
 \cppcode{for (auto index {VALUE}; CONDITION; VALUE_CHANGE) { ... }}\\
 or
 \cppcode{for (index = VALUE; CONDITION; VALUE_CHANGE) { ... }}\\
@@ -71,33 +73,33 @@ should you also want to use the \cppcode{index} outside of the loop.
 
 With this example, we introduced the \cppcode{index},
 which contains the position in the range we are currently in.
-Because \cppcode{for}-loops are actually a lot older than computers
+Because \cppcode{for} loops are actually a lot older than computers
 and were invented by mathematicians%
-\footnote{which are even more lazy than programmers}
+\footnote{who are even lazier than programmers},
 the index is usually abbreviated to the simple letter \cppcode{i}.
 
 \paragraph{The Condition}
 As in the \cppcode{while} loop,
 the \cppcode{for} loop's condition has to be \cppcode{true}
-for the loop to continue, not to stop.
-There will be no example here, as every condition you can think of%
-\footnote{and express in \cpp\dots}
-can also be a valid \cppcode{CONDITION}.
+for the loop to continue with another iteration.
+There will be no example here, as every condition you can think of (and express in \cpp\dots)
+is also a valid \cppcode{CONDITION} in a \cppcode{for} or \cppcode{while} loop.
 
 \paragraph{How to Change the Value}
-Given that we\footnote{usually} have multiple elements in our range,
+Because we usually have multiple elements in our range,
 we need some way to get to the next element, and therefore to the next index.
 Given the fact that we often need to use the index within the loop,
-this will usually be done at the end of the loop,
-so this is where the \cppcode{VALUE_CHANGE}-statement is executed.
+we will usually want to do this at the end of the loop,
+so this is where the \cppcode{VALUE_CHANGE} statement is executed.
 It will often simply be an addition of $1$ to the index:\\
-\cppcode{for (STARTING_VALUE; CONDITION; index = index + 1) { ... }}
+\cppcode{for (STARTING_VALUE; CONDITION; index = index + 1) { ... }}.
+In the next chapter, we'll learn about even shorter versions of this index increment.
 
 So, armed with this new knowledge,
 let's reimplement the aforementioned sum:
 \begin{c++code}
 // ...
-auto values {std::vector<int> {1, 2, 3, 4}};
+auto values {std::vector {1, 2, 3, 4}};
 // auto index {0}; moved down
 auto sum {0};
 for (auto index {0}; index < values.size(); index = index + 1) {
@@ -111,7 +113,7 @@ std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
 
 
 \paragraph{Nesting of Loops}
-As you might have guessed, it is ok and quite common to nest loops:
+Of course, it's ok and actually quite common to nest loops:
 \begin{c++code}
 // ...
 auto sum {0};
@@ -121,50 +123,33 @@ for (auto i {0}; i < 10; i = i + 1) {
 // ...
 \end{c++code}
 Again, lazy mathematicians just decided that the successor of \cppcode{i} should be \cppcode{j},
-which sometimes%
-\footnote{e.g. for matrices}
-is extended to \cppcode{k} or even \cppcode{l}.
+which is sometimes%
+\footnote{e.g.\@ for matrices}
+extended to \cppcode{k} or even \cppcode{l}.
 
-\begin{exerciseblock}{Calculating the Minimum and Maximum}
-Given this section is all about loops,
-the exercises will be pretty much the same.
-We will always compute the minimun and the maximum of a vector.
-In each program, we will write a \cppcode{minimum} and a \cppcode{maximum} function
-that takes a \cppcode{std::vector<int>}
-and returns the \cppcode{minimum} or \cppcode{maximum} as an \cppcode{int}.
-This means that you only need to write the \cppcode{main} function once,
-but only need to change the two other functions for the next exercises.
-
-You should therefore add a couple tests,
-e.g. an empty \cppcode{std::vector<int>}%
-\footnote{what's the minimum/maximum of nothing? \cppcode{0} probably suffices, but it is not great\dots Why?},
-a sorted \cppcode{std::vector<int>},
-one that contains just one value multiple times.
-You probably find a lot more possibilities.
-
-So with that out of the way, happy coding.
-Our solution can be found unter
-\href{run:./examples/control_structures/minmax_cfor.cpp}%
-{\texttt{examples/control\_structures/minmax\_cfor.cpp}}.
-
-For a more interesting%
-\footnote{probably, unless you enjoy doing the same thing multiple times}
-exercise see the end of the chapter,
-where we discuss the Collatz-conjecture.
+\begin{exerciseblock}{Dates}
+According to our modern calendars, the first of January, 1 A.D.\footnote{there is no year zero}\@
+was a Monday.
+Write a program that prints the date and weekday for each of the 365 days of Year 1.
+Start a new line for each month.
+It will help to first create a \cppcode{std::vector} of \cppcode{int}s that describes how many days each month has.
+You can find our solution at \href{run:./examples/control_structures/dates.cpp}%
+{\texttt{examples/control\_structures/dates.cpp}}.
 \end{exerciseblock}
 
-\subsubsection{\cppEleven-style \cppcode{for}-loop}
+
+\subsubsection{\cppEleven-style \cppcode{for} loop}
 \label{subsubsec:ControlStructs:Loops:for:new}
 
-As you saw, we will often want to loop over all elements in a vector%
+As you have seen, we often want to loop over all elements in a \cppcode{std::vector}%
 \footnote{or similar container of elements}.
 To be able to write more concise code,
 a new construct with quite a lot of names was introduced:
 It goes by at least three names:
-\cppEleven-style \cppcode{for}-loop, ranged \cppcode{for}-loop or \cppcode{for}each-loop.
+\cppEleven-style \cppcode{for} loop, ranged \cppcode{for} loop or \cppcode{for}-each loop.
 
-It is quite easy to use,
-and should therefore be preferred over the old \cLang-style \cppcode{for}-loop.
+It's less general, but much easier to use than the \cLang-style \cppcode{for} loop,
+and should therefore be preferred over it whenever you simply wish to iterate over each element in a container.
 You just have to state the type of the element, a name and a container to loop over:
 \cppcode{for (TYPE NAME : CONTAINER) { CODE }}.
 As usual, instead of explicitly stating a type,
@@ -178,45 +163,46 @@ paragraph \nameref{par:ControlStructs:Deciders:if:forloop}
 As an example, let's again reimplement the sum from before in section \ref{subsubsec:ControlStructs:Loops:for:old}:
 \begin{c++code}
 // ...
-auto values {std::vector<int> {1, 2, 3, 4}};
+auto values {std::vector {1, 2, 3, 4}};
 auto sum {0};
 for (auto number : values) { sum = sum + number; }
 std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
 // ...
 \end{c++code}
 As you can see, the loop got even shorter,
-and it is even more clear what happens.
+and it's even clearer what happens.
 
 There is a catch, though.
-Let's assume we want to set all elements in a vector to a new value,
+Let's assume we want to set all elements in a \cppcode{std::vector} to a new value,
 so we write this code:
 \begin{c++code}
 auto numbers {std::vector {1, 2, 3, 4, 5}};
-auto newval = 6;
+auto newval {6};
 for (auto number : numbers) number = 6;
 \end{c++code}
 Can you spot the problem?
 
-Correct, the elements in the vector have not changed,
+Correct, the elements in the \cppcode{std::vector} have not changed,
 we only changed the \stress{copy} called \cppcode{number}.
 To fix this problem, we need references%
 \footnote{again\dots Be prepared, references will save your day quite a few times in the future}.
 So correctly, our code needs to look like this:
 \begin{c++code}
 auto numbers {std::vector {1, 2, 3, 4, 5}};
-auto newval = 6;
+auto newval {6};
 for (auto &ref_to_number : numbers) number = 6;
 \end{c++code}
 
-As with normal \cppcode{for}-loops, we can nest these loops,
-thus shortening our loops again.
-So here's an example of iterating over nested vectors,
+As with normal \cppcode{for} loops, we can nest these loops,
+thus shortening our code again.
+So here's an example of iterating over nested \cppcode{std::vector}s,
 setting all \cppcode{int}egers to 0.
 \begin{c++code}
 auto nested {std::vector {std::vector {1, 2, 3}, std::vector {4, 5, 6, 7, 8}}};
-for (auto &inner : nested)
-    // element can be abbreviated to el
-    for (auto &element : inner) element = 0;
+for (auto &inner : nested) {
+    // we'll often abbreviate element to el
+    for (auto &el : inner) el = 0;
+}
 // results in
 // std::vector {std::vector {0, 0, 0}, std::vector {0, 0, 0, 0, 0}}
 \end{c++code}
@@ -226,27 +212,16 @@ You maybe wondering:
 How do we enable our own types to support this?
 We will discuss this question when we get a deeper understanding of iterators in a future chapter, see \todo{set link}{iterators}.
 
-\begin{exerciseblock}{Calculating the Minimum and Maximum}
-So, here is the same exercise, yet again.
-Write \cppcode{minimum} and \cppcode{maximum} function,
-this time using the ranged-\cppcode{for}-loop.
 
-Here's the solution
-\href{run:./examples/control_structures/minmax_ranged_for.cpp}%
-{\texttt{examples/control\_structures/minmax\_ranged\_for.cpp}}.
-\end{exerciseblock}
-
-
-
-\subsection{The \cppcode{while}-loops}
+\subsection{The \cppcode{while} Loops}
 \label{subsec:ControlStructs:Loops:while}
 
-Again there are two flavors of \cppcode{while}-loops,
+Again there are two flavors of \cppcode{while} loops,
 one that checks the condition before the execution of the body of the loop,
 and one that does afterwards.
 
 
-\subsubsection{The normal \cppcode{while}-loop}
+\subsubsection{The normal \cppcode{while} Loop}
 \label{subsubsec:ControlStructs:Loops:while:normal}
 
 This is like the third time\footnote{or so\dots} we're speaking about this type of loop,
@@ -255,45 +230,33 @@ so really quickly:
 }}
 Done.
 
-\begin{exerciseblock}{Calculating the Minimum and Maximum}
-This exercise is as short as this section\dots
-Use a \cppcode{while}-loop!
-
-
-As you probably already guessed, this is the path to the solution
-\href{run:./examples/control_structures/minmax_while.cpp}%
-{\texttt{examples/control\_structures/minmax\_while.cpp}}.
-\end{exerciseblock}
-
-\subsubsection{The \cppcode{do { ... } while ();}-loop}
+\subsubsection{The \cppcode{do { ... } while ();} Loop}
 \label{subsubsec:ControlStructs:Loops:while:do_while}
 
 Basically, the headline is a spoiler for the syntax,
-and what it does isn't to difficult to grasp either:
+and what it does isn't too difficult to grasp either:
 Check the condition after each iteration of the loop,
 instead of prior to it.
 In particular,
 this means that the loop's body is executed at least once before the condition is checked the first time.
 
 There is one catch, though:
-The scope of the loops body, so the part between the curly brackets,
-does \stress{not} extend to the condition.
+The scope of the loops body does \stress{not} extend to the condition.
 So, if you want to use a value computed in the loop,
 you will need to create the variable before starting the loop.
 
-The interesting part here is: Why would anyone do such thing?\\
 To be quite honest, this loop isn't used often,
-but sometimes you need to make some tricky computations to get to the conditions,
+but sometimes you need to make some tricky computations to get to the conditions
 that depend on the body of the loop.
 A classical example is reading input:
 
 Let's write a simple function that echos the input to the output,
 using a function called \cppcode{std::getchar()}%
 \mintedstring{include}{#include <cstdio>}\footnote{You'll have to \cppstring{include}}.
-It just gives us the next character from the terminal input and writes into a \cppcode{char}%
-\footnote{actually, this function is a bit more involved, as it comes from \cLang.
-As this language lacks proper error handling, \cLang-magic happens here. We'll just ignore that here,
-but be careful when using it to read from files\dots}
+It just gives us the next character from the terminal input and writes into a \cppcode{char}.%
+\footnote{Actually, this function is a bit more involved, as it comes from \cLang.
+As this language lacks most of \cpp's error handling capabilities, \cLang magic happens here.
+We'll just ignore that here, but be careful when using it to read from files\dots}
 \begin{c++code}
 #include <iostream>
 #include <string>
@@ -302,73 +265,118 @@ using namespace std::literals;
 
 int main() {
     auto the_line {""s};
-    auto buffer {char {}};
+    auto character {char {}};
     do {
-        buffer = std::getchar();
-        the_line += buffer;
-    } while (buffer != '\n');
-    std::cout << the_line; // no endl needed as it's in the string
+        character = std::getchar();
+        the_line += character;
+    } while (character != '\n');
+    std::cout << the_line; // no std::endl needed as it's in the string
 }
 \end{c++code}
 
-\begin{exerciseblock}{Calculating the Minimum and Maximum}
-This time, the calculation is not as easy as the last times.
-You need to think about how often the loop is executed\dots
+\begin{exerciseblock}{Calculating the Maximum}
+Given that this section was all about loops,
+ours exercise will be pretty much the same.
+You will always compute the maximum of a \cppcode{std::vector} of \cppcode{int}s.
+But to do so, you should write four different functions:
+\cppcode{max_cfor}, \cppcode{max_ranged_for}, \cppcode{max_while} and \cppcode{max_do_while}.
+As you might have realized from their names, you should use a different loop for each function.
+If you want, you can also implement a version using recursion, but no loops%
+\footnote{This function might be slow and will probably crash
+if your \cppcode{std::vector} contains too many elements}.
+\todo{write recursive definition of recursion}{}.
 
-If this is a tad too tricky, have a peek into the solution:
-\href{run:./examples/control_structures/minmax_do_while.cpp}%
-{\texttt{examples/control\_structures/minmax\_do\_while.cpp}}.
+You should also add a couple tests,
+e.g.\@ an empty \cppcode{std::vector<int>}%
+\footnote{what's the maximum of nothing? \cppcode{0} probably suffices, but it is not great\dots Why?},
+a sorted \cppcode{std::vector<int>},
+one that contains just one value multiple times.
+You can probably find a lot more possibilities.
+
+So with that out of the way, happy coding.
+Our solution can be found at
+\href{run:./examples/control_structures/maximum.cpp}%
+{\texttt{examples/control\_structures/maximum.cpp}}.
+
+For a more interesting%
+\footnote{probably, unless you enjoy doing the same thing multiple times}
+exercise see the end of the Loops sub-chapter,
+where we discuss the Collatz-conjecture.
 \end{exerciseblock}
-
 
 \subsection{Special Loop Keywords}
 \label{subsec:ControlStructs:Loops:keywords}
 
 Sometimes, you want to control the execution of a loop in finer detail.
 For example, you might want to stop the execution of the loop altogether,
-e.g. because you prematurely finished your work,
+e.g.\@ because you prematurely finished your work,
 or you might decide that you skip the remainder of this loop body's execution.
 \cpp, like most languages, offers special language support for these purposes.
 
 \subsubsection{\cppcode{continue}}
 \label{subsubsec:ControlStructs:Loops:keywords:continue}
 
-Let's suppose we want to set all elements in a vector that are less than zero to zero,
-and all elements greater than five to seven%.
-\footnote{because why be consistent?}
+
+Let's suppose that we use a \cppcode{std::vector} of \cppcode{Point}s to represent a \cppcode{Shape}:
+\begin{c++code}
+struct Point {
+    int x;
+    int y;
+};
+
+struct Shape {
+    std::vector<Point> vertices;
+};
+\end{c++code}
+
+Now, we want to write a function that takes a \cppcode{std::vector} of \cppcode{Shape}s
+and counts how many of them are rectangles\footnote{did you miss them yet?} with an area of 12.
 The obvious solution to this problem would be the following loop:
 \begin{c++code}
-auto vec {std::vector {-10, -5, 0, 5, 10}};
-for (auto &el : vec)
-    if (el < 0)
-        el = 0;
-    else if (el > 5)
-        el = 7;
+int count axes_aligned_rectangles(std::vector<Shape> shapes)
+    auto result {0};
+    for (auto shape : shapes) {
+        // test for being a quadrangle
+        if (shape.vertices.size() == 4) {
+            if (/*test for being rectangular*/) {
+                if (/*test area*/) {
+                    result = result + 1;
+                }
+            }
+        }
+    }
+}
 \end{c++code}
-But maybe, we want to do something else with the values between zero and five,
-so we'd need even more \cppcode{if} and \cppcode{else} statements.
+Clearly, this leads to a crazy amount of indentation.
+Additionally, the code to test if a quadrangle is a rectangle might be rather long,
+so it would be hard to see if there's an \cppcode{else} for any of the \cppcode{if} conditions.
 \cppcode{continue} can help us here,
 as it just skips the rest of this iteration of the loop:
 \begin{c++code}
-auto vec = std::vector {-10, -5, 0, 5, 10};
-for (auto &el : vec) {
-    if (el < 0) {
-        el = 0;
+auto result {0};
+for (auto shape : shapes) {
+    if (shape.vertices.size() != 4) {
         continue;
     }
-    if (el > 5) {
-        el = 7;
+    bool rectangular {/*complicated test*/};
+    if (!rectangular) {
         continue;
-    };
-    // use el normally here
+    }
+    if (/*calculate area*/ == 12) {
+        result = result + 1;
+    }
 }
 \end{c++code}
+
+For an old-style \cppcode{for} loop, the \cppcode{VALUE_CHANGE} statement will be executed
+when you use \cppcode{continue}, so for both flavors of \cppcode{for} loops,
+\cppcode{continue} will go to the next iteration as if the current one had finished.
 
 \subsubsection{\cppcode{break}}
 \label{subsubsec:ControlStructs:Loops:keywords:break}
 
-So we just learned that \cppcode{continue} will be used to skip parts of a single iteration,
-there is also a way to finish the loop prematurely.
+So we just learned that \cppcode{continue} can be used to skip parts of a single iteration,
+but there is also a way to exit the entire loop prematurely.
 We just use the statement \cppcode{break;}.
 This is especially handy when it comes to searching stuff in a range:
 \begin{c++code}
@@ -380,7 +388,7 @@ for (auto el : vec) {
         break; // terminates the loop in iteration 3
     }
 }
-contains_3; // is now true!
+std::cout << contains_3; // is now true!
 \end{c++code}
 This can come in handy to save some computational time.
 
@@ -389,16 +397,17 @@ To replace \cppcode{break}, we need a more involved procedure%
 \footnote{to pascal programmers: yes, this \stress{is} a pun}.
 Can you think of one?
 
-We often can move the loop out into another function,
-and can return the value we were looking for.
+We can often move the loop into another function,
+and can \cppcode{return} the value we were looking for.
 This actually is considered good style,
 because it is usually much more understandable,
 so you should try to use functions if possible.
 In our case, this would look something like this:
 \begin{c++code}
 bool contains(std::vector<int> vec, int value) {
-    for (auto el : vec)
+    for (auto el : vec) {
         if (el == value) return true;
+    }
     return false;
 }
 int some_other_function() {
@@ -408,64 +417,68 @@ int some_other_function() {
 \end{c++code}
 
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
-\subsubsection{The one legitimate usage of \cppcode{goto}}
+\subsubsection{One legitimate usage of \cppcode{goto}}
 \label{subsubsec:ControlStructs:Loops:keywords:goto}
 \addtocontents{toc}{\protect\setcounter{tocdepth}{3}}
 
 And there it is,
-the most hated \cLang and \cpp feature%
-\footnote{probably. \cpp isn't the most liked programming language on this planet, far from it.}.
+the most controversial \cLang and \cpp feature%
+\footnote{probably - There are a fair number of unpopular \afz{features}}.
 It is hated enough that we decided to hide this whole section from the table of contents%
-\footnote{you did check, did you?}.
-But what exactly does it do, why is it so controversial, and if it is controversial where would we still use it?
+\footnote{did you \href{sec:toc}{check}?}.
+But what exactly does it do, why is it so controversial, and if it is controversial, where would we still use it?
 
 \cppcode{goto} is actually pretty easily explained:
 You can leave special markers in your code, called \introducepl{}{label},
 and use \introduce{}{goto} to continue to execute at exactly that marker,
-or, more precisely the statement following that marker.
-This means that you need an (empty) statement following the label,
-you can't just go to the end of a block.
+or, more precisely, the statement following that marker.%
+\footnote{This means that you need an (empty) statement following the label,
+you can't just go to the end of a block.}
 A label is a normal name followed by a colon.
 \begin{c++code}
 // ...
-infinite_loop:;     // the label (with empty statement following it)
+infinite_loop:;     // the label (with an empty statement following it)
 goto infinite_loop; // jump up a line
                     // can't be reached
 \end{c++code}
 You can do this basically arbitrarily,
-except you can't leave the function that you're currently executing with a goto.
-But leaving an \cppcode{if}, a loop or a scope?
+except you can't leave the function that you're currently executing with a \cppcode{goto}.
+But leaving an \cppcode{if} or loop?
 No problem.
 
-You might start to see why this feature is considered bad practice and often completely forbidden.
+You might start to see why this feature is often considered bad practice and sometimes completely forbidden.
 But there's more:
 When you see code written without \cppcode{goto}s,
 the structure of the code is usually pretty clear from the indentions,
-but when you start jumping around in your code,
-all this structure is pointless.
+but jumping around in your code \cppcode{break}s this structure.
 And not even the performance is good:
 Contrary to what you may have heard,
 modern compilers like to understand code to optimize it well%
-\footnote{This actually is a good rule of thumb to remember about performance.}.
+\footnote{This is actually a good rule of thumb to remember about performance.}.
 So if you come across a neat optimization using \cppcode{goto}s,
-think twice\footnote{or more} if you actually need it.
+think twice\footnote{or more} and \stress{measure} the running time to decide if you actually need it.
 
-So now that you've understood that we've entrusted you with a very sharp and double-edged sword,
+So now that you've understood that we've entrusted you with a sharp and double-edged sword,
 we can now discuss what this is actually used for.
 
-When you saw the combination of nested loops and \cppcode{continue} as well as \cppcode{break},
+When you saw the combination of nested loops, \cppcode{continue} and \cppcode{break},
 you might have wondered whether you can use these keywords to leave multiple loops.
-The answer, sadly, is that you can't, and therefore in \cpp you have to use \cppcode{goto}s.
-But how do we do that correctly?
+The answer, sadly, is that you can't, and therefore in \cpp you have to use \cppcode{goto}s
+or - and this is often considered the better approach - wrap the nested loops in a function,
+from which you can \cppcode{return}.
+But how do we use \cppcode{goto}s for this?
 
 Let's first reimplement a normal \cppcode{continue} and \cppcode{break} in terms of \cppcode{goto},
 then we extend it to multiple nested loops.
 
 \begin{exerciseblock}{reimplement \cppcode{continue}}
-Try to reimplement this simple \cpp program without the \cppcode{continue} statement:
+Try to reimplement this simple \cpp program using \cppcode{goto}, without the \cppcode{continue} statement:
 \begin{c++code}
 #include <vector>
 #include <iostream>
+#include <string>
+using namespace std::literals;
+
 int main() {
     auto vec {std::vector {1, 2, 3, 4, 5}};
     for (auto &el : vec) {
@@ -473,7 +486,7 @@ int main() {
         el = 3;
     }
     // printing
-    for (auto el : vec) std::cout << el << " ";
+    for (auto el : vec) std::cout << el << " "s;
     std::cout << std::endl;
 }
 \end{c++code}
@@ -481,10 +494,13 @@ As usual, a solution can be found here:
 \href{run:./examples/control_structures/continue.cpp}{\texttt{examples/control\_structures/continue.cpp}}
 \end{exerciseblock}
 \begin{exerciseblock}{reimplement \cppcode{break}}
-Try to reimplement this simple \cpp program without the \cppcode{break} statement:
+Try to reimplement this simple \cpp program using \cppcode{goto}, without the \cppcode{break} statement:
 \begin{c++code}
 #include <vector>
 #include <iostream>
+#include <string>
+using namespace std::literals;
+
 int main() {
     auto vec {std::vector {1, 2, 3, 4, 5}};
     for (auto &el : vec) {
@@ -492,7 +508,7 @@ int main() {
         el = 3;
     }
     // printing
-    for (auto el : vec) std::cout << el << " ";
+    for (auto el : vec) std::cout << el << " "s;
     std::cout << std::endl;
 }
 \end{c++code}
@@ -511,13 +527,8 @@ we can use the same pattern,
 just jumping through two loops.
 Here's a simple example:
 We want to find the first vector that contains a 3, but no 5 coming before it%
-\footnote{yes this example is constructed for the sake of demonstration,
+\footnote{yes, this example is constructed for the sake of demonstration,
 not because it is so realistic}.
-The example will cheat at one point where we could have used \cppcode{break} to leave the inner loop,
-but instead used our \cppcode{continue}-reimplementation for the sake of the example.
-And we could have used a function to avoid this problem altogether.
-Therefore, this whole example is not really the best code,
-but we still want to show some code using \cppcode{goto} reasonably.
 
 \begin{c++code}
 int main() {
@@ -526,8 +537,7 @@ int main() {
     for (auto inner : vec) {
         for (auto el : inner) {
             if (el == 5) {
-                // could have used break here
-                goto continue_outer_loop;
+                break;
             } else if (el == 3) {
                 // if this was a function,
                 // we could just return inner;
@@ -536,7 +546,6 @@ int main() {
                 goto break_outer_loop;
             }
         }
-    continue_outer_loop:;
     }
 break_outer_loop:;
 
@@ -547,37 +556,45 @@ break_outer_loop:;
     return 0;
 }
 \end{c++code}
+We could have used a function to avoid using \cppcode{goto};
+there is hardly ever a situation where you don't have good alternatives.
+So, a good rule of thumb is not to use \cppcode{goto} at all.%
+\footnote{Still, \cppcode{goto} isn't evil in itself.
+It's more the misuse of this feature and the misunderstanding of a 1968 letter called
+\href{https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf}{\afz{Go To Statement Considered Harmful}}
+that has given it its bad reputation.}
+
 
 \begin{exerciseblock}%
 {The Collatz Conjecture}
 In 1937%
-\footnote{thanks \href{https://en.wikipedia.org/wiki/Collatz_conjecture}{\texttt{wikipedia}} for all this information},
-the mathematician Lother Collatz posed an interesting question
-that seems to be solvable with computers.
+\footnote{thanks, \href{https://en.wikipedia.org/wiki/Collatz_conjecture}{\texttt{wikipedia}}, for all this information},
+the mathematician Lother Collatz posed an interesting question.
 For an arbitrary integer number $n$, he defined a series of numbers,
 each entry depending on its predecessor:
 \begin{equation*}
-n_{i+1}=\begin{cases}
-    n_{i} \text{odd} & 3n_i+1\\
-    n_{i} \text{even} & n_i / 2
+n_{i+1}=
+\begin{cases}
+     3n_i+1 & \text{for } n_{i} \text{ odd}\\
+     n_i / 2 & \text{for } n_{i} \text{ even}
 \end{cases}
 \end{equation*}
 
-Collatz wondered if this series will reach the number $1$ for all integer numbers%
+Collatz wondered if this series will reach the number $1$ for all positive integer numbers%
 \footnote{which are a lot\dots}.
 
 We might not be able to do our computations as far as others have done
 (all numbers smaller than $87\times{}2^{60}$ are checked as of writing),
 but at least we can try!%
-\footnote{Because of a problem called overflow that we briefly mentioned,
-no values over $113382$ should seriously be tested.
+\footnote{Because of a problem called \stress{overflow} (that we have briefly mentioned before),
+no values over $113382$ should be tested seriously.
 Everything over that breaks.
-Even if you ignore overflows,
-(by checking if you are \cppcode{<= 1})
-you probably should not exceed a million.
+Even if you ignore overflows
+(by checking if you are \cppcode{<= 1} instead of \cppcode{==}; this could give you false positives}),
+you should probably not try values over 10 million.
 For a billion values,
-an algorithmically and programmatically optimized version of
-the problem took about 8 seconds on the authors' workstation,
+an optimized version of
+our solution took about 8 seconds on the authors' workstation,
 the unoptimized version took nearly 5 minutes. You've been warned!}
 
 Write a function that checks this conjecture for all numbers starting from $1$ to a given number.

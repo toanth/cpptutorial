@@ -4,7 +4,9 @@ int main() {
     auto vec {std::vector {1, 2, 3, 4, 5}};
     for (auto &el : vec) {
         // go to line 13, terminating the loop
-        if (el > 3) goto behind_the_loop;
+        if (el > 3) {
+            goto behind_the_loop;
+        }
 
         // will not be executed after the goto was taken once
         el = 3;

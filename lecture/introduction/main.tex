@@ -447,7 +447,10 @@ while (condition) {
 }
 \end{c++code}
 It should be pretty self-explanatory how this loop works:
-We execute the code between the curly braces (this is called the \introduce{}{body}) until \cppcode{condition} is \cppcode{false}.
+If \cppcode{condition} is \cppcode{true},
+we execute the code between the curly braces (this is called the \introduce{}{body}).
+Then, we check \cppcode{condition} again, and if it is still \cppcode{true},
+we execute the body again and again, until \cppcode{condition} finally becomes \cppcode{false}.
 
 If \cppcode{condition} will never become \cppcode{false}, we have written an \introduce{}{infinite_loop}.
 If you should ever be stuck in such a loop,
