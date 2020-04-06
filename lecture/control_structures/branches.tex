@@ -1,38 +1,38 @@
-\section{Decision Makers}
+\section{Making Decisions}
 \label{sec:ControlStructs:Deciders}
 
 You've seen in the \nameref{sec:ControlStructs:Loops} section
 that you can repeat sections of code depending on a condition,
-and you also know from the \nameref{sec:intro}
-that you can select code paths given a condition using \cppcode{if}-clauses.
-In this section we're gonna discuss some additions to \cppcode{if}-clauses,
+and you also know from the \nameref{chap:intro}
+that you can select code paths using \cppcode{if}-clauses.
+In this section, we're gonna discuss some additions to \cppcode{if}-clauses,
 and a special construct that can sometimes be a more elegant substitute.
 
 \subsection{More about \cppcode{if}-Clauses}
 \label{subsec:ControlStructs:Deciders:if}
 Let's quickly recap what we already know about \cppcode{if}:
-It has a condition, and given the condition is \cppcode{true},
+It has a condition, and \stress{if} the condition is \cppcode{true},
 it will execute a block of code following after the condition.
-We can also follow with an \cppcode{else} and yet another block of code,
+We can also follow with an \cppcode{else} and yet another block of code
 that is always executed when the first block isn't.
-This means we have to possibilities:
+This means we have two possibilities:
 \cppcode{if (CONDITION) { ... }} and
 \cppcode{if (CONDITION) {
     ...
 } else {
     ...
 }}. As with loops,
-if the block only contains one statement we can leave out the curly braces.
+if the block only contains one statement we could leave out the curly braces.
 
 When we discussed loops,
-we learned that \cLang{}-style-\cppcode{for}-loops have a built-in area to define variables in
-that can be used for the loop.
+we learned that \cLang{}-style-\cppcode{for}-loops have a built-in area where you can define variables
+that can be used in the loop.
 With \cppSeventeen{}, this was also introduced for \cppcode{if}-clauses:
-We now can add a variable definition%
+We can now add a variable definition%
 \footnote{or any other statement, actually.
 This, sadly, makes \cppcode{if (false; true) {}} valid \cpp}
 before the condition,
-separated by semicolon: \cppcode{if (VARIABLE_DEFINITION; CONDITION) ...}
+separated by a semicolon: \cppcode{if (VARIABLE_DEFINITION; CONDITION) ...}
 This can come in quite handy if you need to make a decision based on a value multiple times,
 but want to\footnote{or can} compute the value only once.
 
@@ -57,10 +57,9 @@ For the first, you could always use a \cLang-style-\cppcode{for}-loop
 and leave the third part empty:\\
 \cppcode{for (VARIABLE_DEFINITION; CONDITION;) ...}.
 
-For \cppcode{do
-    while}-loops,
-it wouldn't have made sense either way,
-as the definition would need to be before the loops starts,
+For \cppcode{do while}-loops,
+it wouldn't have made sense either way
+as the definition would need to be written before the loops starts,
 but the condition follows after the loop body.
 
 
@@ -74,22 +73,22 @@ Your code probably looked something like this:
 auto command {""s};
 std::cin >> command;
 if (command == "+"s) {
-    ...
+    // some code...
 } else if (command == "-"s) {
-    ...
+    // more code...
 } /* more else ifs */
 else {
     std::cout << "not recognized"s << std::endl;
 }
 \end{c++code}
 
-This is pretty repitive,
+This is pretty repetitive,
 but luckily, \cpp can help us here.
 This problem turn up quite often,
 especially with numbers.
 
 Even though numbers are the most common case,
-it still is sad that the \cpp solution only works with those.
+it still is quite sad that the \cpp solution only works with those.
 So before we get to the new \introduce{}{syntax},
 we need to transform our code first.
 A \cppcode{std::string} is not a number%
@@ -104,9 +103,9 @@ so we can change the example code to:
 auto command {char {}}; // now a char
 std::cin >> command;
 if (command == '+') {
-    ...
+    // ...
 } else if (command == '-') {
-    ...
+    // ...
 } /* more else ifs */
 else {
     std::cout << "not recognized"s << std::endl;
@@ -120,11 +119,11 @@ auto command {char {}}; // now a char
 std::cin >> command;
 switch (command) {
 case '+': {
-    ...;
+    // ...
     break;
 }
 case '-': {
-    ...;
+    // ...
     break;
 }
 /* more cases */
@@ -134,37 +133,34 @@ default: {
 };
 \end{c++code}
 
-So what do we see?
-We have 3 new keywords: \cppcode{switch}, \cppcode{case }, \cppcode{default },
-and we use \cppcode{break} in a new context.
-So what do they mean?
+So, what do we see?
+We have used 3 new keywords: \cppcode{switch}, \cppcode{case} and \cppcode{default}.
+We have also used \cppcode{break} in a new context.
+But what does all of this mean?
 
 \paragraph{\cppcode{switch}}
 The whole block is encased by the \cppcode{switch} statement,
-which takes an \introduce{}{expression}%
-\footnote{something that gives you a value, e.g. a variable or a computation}
-and starts a block: \cppcode{switch (EXPRESSION) { ... }}.
+which, like the \cppcode{if} statement,
+takes an expression and starts a block: \cppcode{switch (EXPRESSION) { ... }}.
 
-\paragraph{\cppcode{case }}
-Each of the \cppcode{case } statements takes a value
-that it compares the result of the expression against%
-\footnote{actually, the procedure is a lot more involved. See the performance chapter for more}.
+\paragraph{\cppcode{case}}
+Each of the \cppcode{case} statements takes a value
+that it compares the result of the expression against.
 If they are equal, the code block following it is executed,
 and if not they are skipped.
 Each value can only appear once in a switch statement.
 
-\paragraph{\cppcode{default }}
+\paragraph{\cppcode{default}}
+If none of the \cppcode{case} labels match, the \cppcode{default} label will be selected.
 In the example given above,
-you had special behavior for the values that actually represent operators.
-But you needn't list all other values if you want to do something with them
-(the invalid inputs in our example).
-You just use \cppcode{default: } instead of a \cppcode{case VALUE: } statement,
-and it is executed whenever no case is given for the value.
+we have written special code for all the values that actually represent operators.
+But for all other values (the invalid inputs in our example), we simply want to tell our users
+that they hit the wrong keys on their keyboard.
 
 \paragraph{\cppcode{break}}
-Thinking back to the loops you know that \cppcode{break} stops the execution of the loop.
+Thinking back to the loops, you know that \cppcode{break} stops the execution of the loop.
 So what does it do here? Let's find out:
-\begin{exerciseblock}{\cppcode{break} in \cppcode{switch}-statements}
+\begin{exerciseblock}{\cppcode{break} in \cppcode{switch} statements}
 Just try to experiment a little:
 Write a loop over a couple values, and mix cases with values and a default case.
 Then add some debug printing and use \cppcode{break} statements to figure out what happens.
@@ -173,16 +169,50 @@ Read on when you've come to a conclusion.
 \end{exerciseblock}
 
 As you hopefully found out,
-\cppcode{break} stops the execution of \cppcode{switch}-statement at the place it is written.
+\cppcode{break} stops the execution of \cppcode{switch} statement at the place it is written.
 But, probably more interesting,
 if you \stress{do not} use a \cppcode{break} statement,
 it just keeps on going.
 
 So what does this behavior mean for us, the programmers?
-There is basically one simple rule:
-Don't ever use a \cppcode{case }-statement that is followed by code without a \cppcode{break}-statement.
-What does this \afz{\stress{that is followed by code}}-part mean?
-Sometimes want to use the exactly same code for multiple cases,
+Basically, there is one simple rule:
+Don't write a \cppcode{case} statement followed by code without a \cppcode{break}%
+\footnote{or \cppcode{return}. Or, if you're in a loop, \cppcode{continue}.} statement at the end.
+Very often, these \introducepl{}{implicit-fallthrough} are caused by programmers forgetting to write the \cppcode{break;}
+at the end.
+Luckily, as in many cases, our compiler can help us here.
+If you use our recommended compiler flags \console{-Wall} and \console{-Wextra} with \console{g++},
+it issues a warning.
+\console{clang++}, on the other hand, supports this warning,
+but sadly does not activate it with our flags.
+If you want this as an additional safety net,
+add the flag \console{-Wimplicit-fallthrough}.%
+\footnote{You can use this flag on \console{g++} too, so at least that's consistent.}
+Therefore: \stress{Never ignore your compiler warnings!}.
+
+But if you actually want to keep executing the code after the next \cppcode{case} label,
+you should write \cppcode{[[fallthrough]];} directly before this next \cppcode{case} label
+to prevent any compiler warnings\footnote{starting with \cppSeventeen}:
+\begin{c++code}
+auto operator {char {}};
+std::cin >> operator;
+switch (operator) {
+    case '+':
+    case '-': {
+        std::cout << "This operator can take one argument"s << std::endl;
+    }
+    [[fallthrough]];
+    case '*':
+    case '/':
+        std::cout << "This operator can take two arguments"s << std::endl;
+        break;
+    }
+    default: {
+        std::cout << "not recognized"s << std::endl;
+    }
+}
+\end{c++code}
+Sometimes, we want to use the exact same code for multiple cases,
 so you may write this code:
 \begin{c++code}
 case ONE: // placeholder names
@@ -191,25 +221,32 @@ case THREE: {
     // common code here
 }
 \end{c++code}
-Here the intention is clear,
-and you wrote the code only once.
+Here, the intention is clear and you wrote the code only once. No \cppcode{[[fallthrough]];} needed.
 If you needed to copy the common code multiple times,
-you will at one point make subtle errors that you cannot spot.
+you would sooner or later make subtle errors that are hard spot.
+If you decided to change this code, it would be extremely easy to forget to change it everywhere.
 Again: \stress{Never repeat yourself!}.
 
-This way, you avoid all kinds of problems,
-for example: If you have such a case of \introduce{}{implicit-fallthrough},
-you fall into code that probably wasn't written with the possibility of this case in mind.
-This can lead to some hard to spot bugs.
+Similarly to \cppcode{if} statements, you can also define a variable
+directly before the condition of the \cppcode{switch} statement.
+\cppcode{switch} statements are most often used together with \cppcode{enum class}es, for example:
 
-Luckily, as in many cases, our compiler can help us here.
-If you use our recommended compiler flags (\console{-Wall -Wextra -std=c++17}%
-\footnote{or \console{-std=c++20} if future-you already has a conforming compiler}) with \console{g++},
-it issues a warning.
-\console{clang++} on the other hand does support this warning,
-but sadly does not activate it with our flags.
-If you want this as an additional safety net,
-add the flag \console{-Wimplicit-fallthrough}%
-\footnote{at least, you can use this flag on \console{c++} too, so at least that's consistent}.
-You should use your code or our solution to test what kind of message is issued in this case.
-And, another reminder: \stress{Never ignore your compiler warnings!}.
+\begin{c++code}
+switch (auto board {input_board()}; board.game_state()) {
+    case DRAW: {
+        std::cout << "The game is over. No one won."s << std::endl;
+        break;
+    }
+    case WON: {
+        std::cout << "You won!"s << std::endl;
+        break;
+    }
+    case LOST: {
+        std::cout << "You lost."s << std::endl;
+        break;
+    }
+    default: {
+        play_game(board);
+    }
+}
+\end{c++code}

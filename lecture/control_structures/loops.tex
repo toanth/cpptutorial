@@ -80,8 +80,9 @@ the index is usually abbreviated to the simple letter \cppcode{i}.
 
 \paragraph{The Condition}
 As in the \cppcode{while} loop,
-the \cppcode{for} loop's condition has to be \cppcode{true}
-for the loop to continue with another iteration.
+the \cppcode{for} loop's condition is an \introduce{}{expression}%
+\footnote{something that gives you a value, e.g. a variable or a computation}
+that has to be \cppcode{true} for the loop to continue with another iteration.
 There will be no example here, as every condition you can think of (and express in \cpp\dots)
 is also a valid \cppcode{CONDITION} in a \cppcode{for} or \cppcode{while} loop.
 
@@ -277,7 +278,7 @@ int main() {
 
 \begin{exerciseblock}{Calculating the Maximum}
 Given that this section was all about loops,
-ours exercise will be pretty much the same.
+our exercise will be pretty much the same.
 You will always compute the maximum of a \cppcode{std::vector} of \cppcode{int}s.
 But to do so, you should write four different functions:
 \cppcode{max_cfor}, \cppcode{max_ranged_for}, \cppcode{max_while} and \cppcode{max_do_while}.

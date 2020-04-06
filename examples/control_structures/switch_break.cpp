@@ -22,6 +22,7 @@ int main() {
         }
         default: {
             // default case does not need to be last case
+            // (but it's a common thing to do)
 
             // yes you can use the variable that you switch over in the block
             std::cout << "default case with "s << el << std::endl;
