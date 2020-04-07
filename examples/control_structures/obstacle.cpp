@@ -1,0 +1,101 @@
+#include <vector>
+#include <random>
+#include <iostream>
+#include <string>
+using namespace std;
+
+enum class Field { EMPTY, OBSTACLE};
+
+
+struct Coordinates {
+    int row;
+    int column;
+};
+
+
+class Board {
+    std::vector<std::vector<Field>> fields_;
+    std::mt19937 rand_;
+
+public:
+    Board(int width_ = 21, int height_ = 11)
+            : fields_ {std::vector (height_, std::vector(width_, Field::EMPTY))},
+             rand_ {std::random_device {}()} {
+        for (int row {0}; row < height(); row = row + 1) {
+            fields_.at(row).at(0) = Field::OBSTACLE;
+            fields_.at(row).at(width() - 1) = Field::OBSTACLE;
+        }
+        for (int column {0}; column < width(); column = column + 1) {
+            fields_.at(0).at(column) = Field::OBSTACLE;
+            fields_.at(height() - 1).at(column) = Field::OBSTACLE;
+        }
+
+        for (auto i {3}; i < height() - 3; i = i + 1) {
+            fields_.at(i).at(width() / 2) = Field::OBSTACLE;
+        }
+        for (auto i {3}; i < width() - 3; i = i + 1) {
+            fields_.at(height() / 2).at(i) = Field::OBSTACLE;
+        }
+        for (auto i {0}; i < 10; ++i) {
+            auto pos {get_empty_field()};
+            fields_.at(pos.row).at(pos.column) = Field::OBSTACLE;
+        }
+    }
+
+    Coordinates get_empty_field() {
+        auto row_dist {std::uniform_int_distribution {1, height() - 2}};
+        auto column_dist {std::uniform_int_distribution {1, width() - 2}};
+        auto point {Coordinates {}};
+        do {
+            point.row = row_dist(rand_);
+            point.column = column_dist(rand_);
+        } while (field_at(point) != Field::EMPTY);
+        return point;
+    }
+
+    int width() const {
+        return fields_.at(0).size();
+    }
+    int height() const {
+        return fields_.size();
+    }
+
+    Field field_at(Coordinates pos) const {
+        return fields_.at(pos.row).at(pos.column);
+    }
+};
+
+
+void print_board(Board board, Coordinates character, Coordinates goal) {
+    for (auto row {0}; row < board.height(); row = row + 1) {
+        for (auto column {0}; column < board.width(); column = column + 1) {
+            if (character.row == row && character.column == column) {
+                std::cout << "X"s;
+                continue;
+            } else if (goal.row == row && goal.column == column) {
+                std::cout << "O"s;
+                continue;
+            }
+            switch (board.field_at(Coordinates {row, column})) {
+            case Field::EMPTY: {
+                std::cout << " "s;
+                break;
+            }
+            case Field::OBSTACLE: {
+                std::cout << "#"s;
+                break;
+            }
+            }
+        }
+        std::cout << std::endl;
+    }
+}
+
+int main() {
+    auto board {Board {}};
+    auto character {board.get_empty_field()};
+    auto goal {board.get_empty_field()};
+    print_board(board, character, goal);
+
+    return 0;
+}
