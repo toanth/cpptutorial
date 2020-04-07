@@ -21,13 +21,15 @@ public:
     Board(int width_ = 21, int height_ = 11)
             : fields_ {std::vector (height_, std::vector(width_, Field::EMPTY))},
              rand_ {std::random_device {}()} {
-        for (int row {0}; row < height(); row = row + 1) {
-            fields_.at(row).at(0) = Field::OBSTACLE;
-            fields_.at(row).at(width() - 1) = Field::OBSTACLE;
+        for (auto& row : fields_) {
+            row.at(0) = Field::OBSTACLE;
+            row.at(width() - 1) = Field::OBSTACLE;
         }
-        for (int column {0}; column < width(); column = column + 1) {
-            fields_.at(0).at(column) = Field::OBSTACLE;
-            fields_.at(height() - 1).at(column) = Field::OBSTACLE;
+        for (auto& field : fields_.at(0)) {
+            field = Field::OBSTACLE;
+        }
+        for (auto& field : fields_.at(height() - 1)) {
+            field = Field::OBSTACLE;
         }
 
         for (auto i {3}; i < height() - 3; i = i + 1) {

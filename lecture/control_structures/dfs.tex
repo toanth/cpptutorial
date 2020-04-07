@@ -2,7 +2,7 @@
 \label{sec:ControlStructs:Recursion}
 
 Now that we know nearly everything about control structures, it's time to make use of our new knowledge.
-But first, we have to answer a seemingly simple question:
+In the process, we get to answer a seemingly simple question:
 Is there a fundamental difference between Loops and Recursion?
 To get a feel for this problem, let's do something fun and write a small game!
 
@@ -27,13 +27,15 @@ public:
     Board(int width_ = 21, int height_ = 11)
             : fields_ {std::vector (height_, std::vector(width_, Field::EMPTY))},
              rand_ {std::random_device {}()} {
-        for (int row {0}; row < height(); row = row + 1) {
-            fields_.at(row).at(0) = Field::OBSTACLE;
-            fields_.at(row).at(width() - 1) = Field::OBSTACLE;
+        for (auto& row : fields_) {
+            row.at(0) = Field::OBSTACLE;
+            row.at(width() - 1) = Field::OBSTACLE;
         }
-        for (int column {0}; column < width(); column = column + 1) {
-            fields_.at(0).at(column) = Field::OBSTACLE;
-            fields_.at(height() - 1).at(column) = Field::OBSTACLE;
+        for (auto& field : fields_.at(0)) {
+            field = Field::OBSTACLE;
+        }
+        for (auto& field : fields_.at(height() - 1)) {
+            field = Field::OBSTACLE;
         }
 
         for (auto i {3}; i < height() - 3; i = i + 1) {
@@ -68,15 +70,19 @@ void draw_board(const Board& board, Coordinates character, Coordinates goal) {
 }
 \end{c++code}
 
-If you can't understand what's happening, you can have another look at our \href{sec:structs}{structs} chapter.
+If you can't understand what's happening, you can have another look at our \href{sec:structs:private}{structs} chapter.
+We omitted testing for valid coordinates and sizes here to keep this example short and to the point.
 
 \begin{exerciseblock}{Random Obstacles}
 Implement the \cppcode{get_empty_field} method:
-Pick random \cppcode{Coordinates} until they represent an empty \cppcode{Field}.
-Then, use this to create a \cppcode{Board} and two \cppcode{Coordinates} to represent our character and goal.
+Pick random \cppcode{Coordinates} until they represent an empty \cppcode{Field}.%
+\footnote{Because there are many empty fields in this example, this method should succeed pretty quickly.
+In general, though, this is not a good strategy.}
+Then, use this to create a \cppcode{Board} and two \cppcode{Coordinates} of empty fields
+to represent our character and goal.
 Implement and call the \cppcode{draw_board} function with them:
-For an empty field, you can print a space and for an obstacle, print a \mintedstring{hash}{#}\cppstring{hash}%
-\footnote{You can use a \cppcode{switch} statement for this}.
+For an empty field, you can print a space and for an obstacle, print a \mintedstring{hash}{#}\cppstring{hash}.%
+\footnote{You can use a \cppcode{switch} statement for this}
 Print an \cppcode{X} for the character and an \cppcode{O} for the goal;
 if they are both at the same position, only print the character.%
 \footnote{\cppcode{continue} could come in handy.}
