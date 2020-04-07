@@ -60,8 +60,8 @@ public:
     Field field_at(Coordinates pos) const {
         return fields_.at(pos.row).at(pos.column);
     }
-    Coordinates get_empty_field() {
-        // Implement this method!
+    Coordinates random_empty_field() {
+        // Implement this member function!
     }
 };
 
@@ -74,7 +74,7 @@ If you can't understand what's happening, you can have another look at our \href
 We omitted testing for valid coordinates and sizes here to keep this example short and to the point.
 
 \begin{exerciseblock}{Random Obstacles}
-Implement the \cppcode{get_empty_field} method:
+Implement the \cppcode{random_empty_field} method:
 Pick random \cppcode{Coordinates} until they represent an empty \cppcode{Field}.%
 \footnote{Because there are many empty fields in this example, this method should succeed pretty quickly.
 In general, though, this is not a good strategy.}
@@ -91,4 +91,41 @@ You can find our solution at \href{run:./examples/control_structures/obstacle.cp
 {\texttt{examples/control\_structures/obstacle.cpp}}.
 \todo{When talking about references, introduce this simple rule:
 Always take classes by const reference, everything else by value per default!}{}
+\end{exerciseblock}
+
+Now, we want to find a way to move our character to the goal.
+For this, we write a function called \cppcode{next_move} that takes a \cppcode{Board} by reference and
+\cppcode{Coordinates} of the goal and our character.
+In this function, our character decides in which direction it is going next:
+For each of the four directions, we recursively call \cppcode{next_move} with our character having moved one field
+in this direction.
+Of course, we can only move on an empty field, so we need to check this before our recursive call.
+If we've hit the goal, we can \cppcode{return} \cppcode{true}.
+If one of the recursive calls \cppcode{return}ed \cppcode{true}, we can also instantly \cppcode{return} \cppcode{true}.
+Else, there is nowhere to go, so we \cppcode{return} \cppcode{false}.
+This means that we will make a different decision in an earlier call of \cppcode{next_move}.
+
+It's important to avoid endlessly going in circles, so at the start of the \cppcode{next_move} function,
+we mark our current \cppcode{Field} as \cppcode{EXPLORING}.
+We'll also mark a field from which we returned \cppcode{false} as \cppcode{NOT_TAKEN}.
+We need to add these values to our \cppcode{enum class Field} and update the \cppcode{print_board} function to
+represent fields we are exploring by a \cppcode{+} and fields that are not taken by a \cppcode{/}.
+Remember, we can only go on \cppcode{EMPTY} fields.
+
+\begin{exerciseblock}{Recursive DFS}
+Implement this \cppcode{next_move} function.
+At the start of the function, print the current \cppcode{Board} and goal and character positions.
+Then, ask the user to input something - this makes the program wait until the user has had enough time to look at the
+current position.
+
+Whenever a field is marked as being \cppcode{NOT_TAKEN}, the character will \afz{jump back}
+to a field next to a previously explored field.
+This is not a bug, don't be confused - we are only \stress{thinking} about which path we should take to reach the goal
+and not yet actually going.
+
+It will help to create an \cppcode{enum class} \cppcode{Direction} and a method \cppcode{neighbor}
+of \cppcode{Coordinates} that takes a \cppcode{Direction} and returns the coordinates of the next field in this direction.
+
+This exercise might be a bit harder to implement, but you can always take a look at our solution called
+\href{run:./examples/control_structures/dfs_recursive.cpp}{\texttt{examples/control\_structures/dfs\_recursive.cpp}}.
 \end{exerciseblock}
