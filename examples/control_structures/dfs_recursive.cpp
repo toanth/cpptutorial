@@ -59,12 +59,12 @@ public:
             fields_.at(height() / 2).at(i) = Field::OBSTACLE;
         }
         for (auto i {0}; i < 10; ++i) {
-            auto pos {get_empty_field()};
+            auto pos {random_empty_field()};
             fields_.at(pos.row).at(pos.column) = Field::OBSTACLE;
         }
     }
 
-    Coordinates get_empty_field() {
+    Coordinates random_empty_field() {
         auto row_dist {std::uniform_int_distribution {1, height() - 2}};
         auto column_dist {std::uniform_int_distribution {1, width() - 2}};
         auto point {Coordinates {}};
@@ -147,8 +147,8 @@ bool next_move(Board& board, Coordinates character, Coordinates goal) {
 
 int main() {
     auto board {Board {}};
-    auto character {board.get_empty_field()};
-    auto goal {board.get_empty_field()};
+    auto character {board.random_empty_field()};
+    auto goal {board.random_empty_field()};
     print_board(board, character, goal);
     auto success {next_move(board, character, goal)};
     print_board(board, character, goal);
