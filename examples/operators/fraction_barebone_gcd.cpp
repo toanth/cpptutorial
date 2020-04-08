@@ -1,3 +1,7 @@
+/*! \file fraction_barebone_gcd.cpp
+ * \brief second fraction sample code with gcd and reduce
+ */
+
 #include <exception>
 
 int gcd(int a, int b) {

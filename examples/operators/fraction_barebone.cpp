@@ -1,3 +1,7 @@
+/*! \file fraction_barebone.cpp
+ * \brief first fraction sample code showing only the class barebone
+ */
+
 #include <iostream>
 #include <string>
 using namespace std::literals;
