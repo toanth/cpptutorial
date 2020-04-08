@@ -335,7 +335,7 @@ Now, we want to write a function that takes a \cppcode{std::vector} of \cppcode{
 and counts how many of them are rectangles\footnote{did you miss them yet?} with an area of 12.
 The obvious solution to this problem would be the following loop:
 \begin{c++code}
-int count axes_aligned_rectangles(std::vector<Shape> shapes)
+int count axes_aligned_rectangles(std::vector<Shape> shapes) {
     auto result {0};
     for (auto shape : shapes) {
         // test for being a quadrangle
