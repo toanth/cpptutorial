@@ -2,6 +2,11 @@
  * \brief second fraction sample code with gcd and reduce, completed to a whole program
  */
 
+#include <iostream>
+#include <string>
+using namespace std::literals;
+
+// new header
 #include <exception>
 
 int gcd(int a, int b) {
