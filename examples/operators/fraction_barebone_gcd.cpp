@@ -55,3 +55,12 @@ Fraction operator*(Fraction left, Fraction right) {
 Fraction operator/(Fraction left, Fraction right) {
     return left /= right;
 }
+
+
+int main() {
+    Fraction x {2};
+    Fraction y {1, 4};
+    std::cout << (x * y).to_string() << std::endl;
+    std::cout << (x * 21).to_string() << std::endl;
+    return 0;
+}
