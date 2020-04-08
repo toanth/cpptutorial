@@ -131,8 +131,13 @@ To perform the actual addition, you need bring both \cppcode{Fraction}s to the s
 \hint{\cppcode{gcd} could come in handy}, then simply add the numerators.
 Don't forget to \cppcode{reduce} the fraction afterwards.
 
-After you have implemented \cppcode{operator+=}, the remaining three \cppcode{operator}s should all
-be very straightforward functions consisting only of a single \cppcode{return} statement.
+After you have implemented \cppcode{operator+=}, the remaining three \cppcode{operator}s
+(binary \ignoreLine{}\cppcode{+}, \cppcode{-=} and binary \cppcode{-})
+should all be very straightforward functions consisting only of a single \cppcode{return} statement.
+
+Our full solution can be found at
+\href{run:examples/operators/fraction_addition.cpp}%
+{\texttt{examples/operators/fraction\_addition.cpp}}.
 \end{exerciseblock}
 
 To implement both increment operators, we add two member functions:
