@@ -1,0 +1,30 @@
+image: TBD
+before_script:
+    - ./fast-cleanup
+
+
+build_job:
+    stage: build
+    script: 
+        - ./build
+    artifacts:
+        when: on_success
+        paths:
+            - "reports/"
+        expire_in: 1 week
+    cache:
+        paths:
+            - _minted-*
+
+format_job:
+    stage: lint
+    script:
+        - ./format-cleanup
+    after_script:
+        - git --no-pager diff -- '*.c' '*.h' '*.cpp' '*.hpp' '*.cc' '*.tex'
+    when: always
+
+stages:
+    - build
+    - lint
+
