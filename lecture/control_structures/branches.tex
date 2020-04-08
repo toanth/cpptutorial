@@ -57,7 +57,8 @@ For the first, you could always use a \cLang-style-\cppcode{for}-loop
 and leave the third part empty:\\
 \cppcode{for (VARIABLE_DEFINITION; CONDITION;) ...}.
 
-For \cppcode{do while}-loops,
+For \cppcode{do
+    while}-loops,
 it wouldn't have made sense either way
 as the definition would need to be written before the loops starts,
 but the condition follows after the loop body.
@@ -134,7 +135,7 @@ default: {
 \end{c++code}
 
 So, what do we see?
-We have used 3 new keywords: \cppcode{switch}, \cppcode{case} and \cppcode{default}.
+We have used 3 new keywords: \cppcode{switch}, \cppcode{case } and \cppcode{default }.
 We have also used \cppcode{break} in a new context.
 But what does all of this mean?
 
@@ -143,15 +144,15 @@ The whole block is encased by the \cppcode{switch} statement,
 which, like the \cppcode{if} statement,
 takes an expression and starts a block: \cppcode{switch (EXPRESSION) { ... }}.
 
-\paragraph{\cppcode{case}}
-Each of the \cppcode{case} statements takes a value
+\paragraph{\cppcode{case }}
+Each of the \cppcode{case } statements takes a value
 that it compares the result of the expression against.
 If they are equal, the code block following it is executed,
 and if not they are skipped.
 Each value can only appear once in a switch statement.
 
-\paragraph{\cppcode{default}}
-If none of the \cppcode{case} labels match, the \cppcode{default} label will be selected.
+\paragraph{\cppcode{default }}
+If none of the \cppcode{case } labels match, the \cppcode{default } label will be selected.
 In the example given above,
 we have written special code for all the values that actually represent operators.
 But for all other values (the invalid inputs in our example), we simply want to tell our users
@@ -176,7 +177,7 @@ it just keeps on going.
 
 So what does this behavior mean for us, the programmers?
 Basically, there is one simple rule:
-Don't write a \cppcode{case} statement followed by code without a \cppcode{break}%
+Don't write a \cppcode{case } statement followed by code without a \cppcode{break}%
 \footnote{or \cppcode{return}. Or, if you're in a loop, \cppcode{continue}.} statement at the end.
 Very often, these \introducepl{}{implicit-fallthrough} are caused by programmers forgetting to write the \cppcode{break;}
 at the end.
@@ -190,26 +191,26 @@ add the flag \console{-Wimplicit-fallthrough}.%
 \footnote{You can use this flag on \console{g++} too, so at least that's consistent.}
 Therefore: \stress{Never ignore your compiler warnings!}.
 
-But if you actually want to keep executing the code after the next \cppcode{case} label,
-you should write \cppcode{[[fallthrough]];} directly before this next \cppcode{case} label
+But if you actually want to keep executing the code after the next \cppcode{case } label,
+you should write \cppcode{[[fallthrough]];} directly before this next \cppcode{case } label
 to prevent any compiler warnings\footnote{starting with \cppSeventeen}:
 \begin{c++code}
-auto operator {char {}};
+auto operator{char {}};
 std::cin >> operator;
 switch (operator) {
-    case '+':
-    case '-': {
-        std::cout << "This operator can take one argument"s << std::endl;
-    }
+case '+':
+case '-': {
+    std::cout << "This operator can take one argument"s << std::endl;
+}
     [[fallthrough]];
-    case '*':
-    case '/':
-        std::cout << "This operator can take two arguments"s << std::endl;
-        break;
-    }
-    default: {
-        std::cout << "not recognized"s << std::endl;
-    }
+case '*':
+case '/':
+    std::cout << "This operator can take two arguments"s << std::endl;
+    break;
+}
+default: {
+    std::cout << "not recognized"s << std::endl;
+}
 }
 \end{c++code}
 Sometimes, we want to use the exact same code for multiple cases,
@@ -233,20 +234,20 @@ directly before the condition of the \cppcode{switch} statement.
 
 \begin{c++code}
 switch (auto board {input_board()}; board.game_state()) {
-    case DRAW: {
-        std::cout << "The game is over. No one won."s << std::endl;
-        break;
-    }
-    case WON: {
-        std::cout << "You won!"s << std::endl;
-        break;
-    }
-    case LOST: {
-        std::cout << "You lost."s << std::endl;
-        break;
-    }
-    default: {
-        play_game(board);
-    }
+case DRAW: {
+    std::cout << "The game is over. No one won."s << std::endl;
+    break;
+}
+case WON: {
+    std::cout << "You won!"s << std::endl;
+    break;
+}
+case LOST: {
+    std::cout << "You lost."s << std::endl;
+    break;
+}
+default: {
+    play_game(board);
+}
 }
 \end{c++code}

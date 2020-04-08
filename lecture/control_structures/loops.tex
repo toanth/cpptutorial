@@ -341,9 +341,7 @@ int count axes_aligned_rectangles(std::vector<Shape> shapes)
         // test for being a quadrangle
         if (shape.vertices.size() == 4) {
             if (/*test for being rectangular*/) {
-                if (/*test area*/) {
-                    result = result + 1;
-                }
+                if (/*test area*/) { result = result + 1; }
             }
         }
     }
@@ -357,16 +355,10 @@ as it just skips the rest of this iteration of the loop:
 \begin{c++code}
 auto result {0};
 for (auto shape : shapes) {
-    if (shape.vertices.size() != 4) {
-        continue;
-    }
+    if (shape.vertices.size() != 4) { continue; }
     bool rectangular {/*complicated test*/};
-    if (!rectangular) {
-        continue;
-    }
-    if (/*calculate area*/ == 12) {
-        result = result + 1;
-    }
+    if (!rectangular) { continue; }
+    if (/*calculate area*/ == 12) { result = result + 1; }
 }
 \end{c++code}
 
@@ -439,7 +431,7 @@ you can't just go to the end of a block.}
 A label is a normal name followed by a colon.
 \begin{c++code}
 // ...
-infinite_loop:;     // the label (with an empty statement following it)
+infinite_loop:; // the label (with an empty statement following it)
 goto infinite_loop; // jump up a line
                     // can't be reached
 \end{c++code}
