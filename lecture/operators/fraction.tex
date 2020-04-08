@@ -116,7 +116,13 @@ operator functions member function and to always \cppcode{return} by reference f
 Then, you should use them to implement the \afz{normal} arithmetic operators, from which you should return by value.
 
 \begin{exerciseblock}{Addition and Subtraction}
-We want to add addition and subtraction.
+We want to add addition and subtraction to our small class.
+You can find the code of the example above,
+and some additions%
+\footnote{that's why the line numbers start at 9\dots}
+that are needed to get the code running at
+\href{run:examples/operators/fraction_barebone_gcd.cpp}%
+{\texttt{examples/operators/fraction\_barebone\_gcd.cpp}}
 First, implement the \stress{unary}
 \ignoreLine{}\cppcode{-}
 operator as a free function \cppcode{Fraction operator-(Fraction f)}.
