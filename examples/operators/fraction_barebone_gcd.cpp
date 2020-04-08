@@ -50,6 +50,7 @@ public:
         if (denominator_ == 0) { std ::terminate(); }
         return *this;
     }
+    // inverse implemented in terms of invert()
     Fraction inverse() const { return Fraction {*this}.invert(); }
 
     Fraction &operator*=(Fraction other) {
@@ -58,6 +59,7 @@ public:
         reduce();
         return *this;
     }
+    // /= implemented in terms of *= and inverse()
     Fraction &operator/=(Fraction other) { return operator*=(other.inverse()); }
 };
 
