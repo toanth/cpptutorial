@@ -91,7 +91,8 @@ so we know that, if \cppcode{element} is contained within \cppcode{v}, its index
 \cppcode{begin_index}, but less than \cppcode{end_index}.
 
 Inside the function, if \cppcode{begin_index == end_index}, we know that \cppcode{element} is not in \cppcode{v},
-so you should return \cppcode{-1}.
+so you should return
+\ignoreLine{}\cppcode{-1}.
 
 Else, if \cppcode{v.at(begin_index) == element}, return \cppcode{begin_index}, the index of \cppcode{element}.
 
@@ -378,7 +379,7 @@ The easiest way to do this is to \mintedstring{incfstream}{#include <fstream>}\c
 then create a \cppcode{std::ifstream} by using the file name as constructor argument.
 Then, you can use this object just like \cppcode{std::cin}.
 If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
-\cppcode{auto output {std::ofstream {"output.txt"s }}};
+\ignoreLine{}\cppcode{auto output {std::ofstream {"output.txt"s}}};
 \end{exerciseblock}
 
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
