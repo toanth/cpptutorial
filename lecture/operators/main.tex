@@ -46,18 +46,19 @@ First, let us nitpick and explain why \mintedstring{mod}{%}\cppstring{mod} isn't
 For any positive integer $n$, the mathematical operation $\mod n$ always returns a value in the range $[0, n-1]$.
 For the \mintedstring{mod}{%}\cppstring{mod} operator, this isn't true:
 A negative value on the \stress{left} side will also make the result negative; for any positive \cppcode{int} \cppcode{i},
-\mintedstring{minusimodn}{-i % n}\cppstring{minusimodn} is the same as
-\mintedstring{imodn}{-1 * (i % n)}\cppstring{imodn}.
-On the other hand, whether the right hand side is a positive value \cppcode{n} or a negative value \cppcode{-n} doesn't matter.
+\ignoreLine{}\mintedstring{minusimodn}{-i % n}\cppstring{minusimodn} is the same as
+\ignoreLine{}\mintedstring{imodn}{-1 * (i % n)}\cppstring{imodn}.
+On the other hand, whether the right hand side is a positive value \cppcode{n} or a negative value
+\ignoreLine{}\cppcode{-n} doesn't matter.
 We'll keep calling it the modulo operator to avoid confusion, but remember that it may behave unexpectedly for negative values.
 
 Now, we get to the promised new operators:
 You already know that there are 5 binary arithmetic operators in \cpp:
-\cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} and \mintedstring{moduloop}{%}\cppstring{moduloop}.
+\ignoreLine{}\cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} and \mintedstring{moduloop}{%}\cppstring{moduloop}.
 Additionally, there is also the \stress{unary minus}:
-\cppcode{-1} turns the positive number $1$ into the negative number $-1$.
-Similarly, there is the unary \cppcode{+} operator.
-It is rarely used because mathematically, \cppcode{+i} is just the same as \cppcode{i}.
+\ignoreLine{}\cppcode{-1} turns the positive number $1$ into the negative number $-1$.
+Similarly, there is the unary \ignoreLine{}\cppcode{+} operator.
+It is rarely used because mathematically, \ignoreLine{}\cppcode{+i} is just the same as \cppcode{i}.
 
 Very often, especially in loops, we have seen code like the following:\\
 \cppcode{i = i + j}.
