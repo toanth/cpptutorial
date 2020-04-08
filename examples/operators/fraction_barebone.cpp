@@ -16,7 +16,6 @@ public:
             numerator_ {numerator}, denominator_ {denominator} {}
 
     int numerator() const { return numerator_; }
-
     int denominator() const { return denominator_; }
 
     std::string to_string() const {

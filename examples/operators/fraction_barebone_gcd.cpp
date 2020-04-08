@@ -36,6 +36,7 @@ public:
 
     int numerator() const { return numerator_; }
     int denominator() const { return denominator_; }
+
     std::string to_string() const {
         auto res {std::to_string(numerator())};
         if (denominator() != 1) { res += "/"s + std::to_string(denominator()); }
@@ -59,6 +60,8 @@ public:
     }
     Fraction &operator/=(Fraction other) { return operator*=(other.inverse()); }
 };
+
+
 Fraction operator*(Fraction left, Fraction right) {
     return left *= right;
 }
