@@ -1,0 +1,54 @@
+#include <exception>
+
+int gcd(int a, int b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+
+class Fraction {
+    int numerator_;
+    int denominator_;
+
+    void reduce() {
+        auto divide_by {gcd(numerator_, denominator_)};
+        numerator_ /= divide_by;
+        denominator_ /= divide_by;
+        if (denominator_ < 0) {
+            denominator_ *= -1;
+            numerator_ *= -1;
+        }
+    }
+
+public:
+    Fraction(int numerator, int denominator = 1) :
+            numerator_ {numerator}, denominator_ {denominator} {
+        if (denominator == 0) { std::terminate(); }
+        reduce();
+    }
+    Fraction inverse() const {
+        return Fraction {denominator_, numerator_};
+    }
+    Fraction &operator*=(Fraction other) {
+        numerator_ *= other.numerator_;
+        denominator_ *= other.denominator_;
+        reduce();
+        return *this;
+    }
+    Fraction &operator/=(Fraction other) {
+        return operator*=(other.inverse());
+    }
+    int numerator() const { return numerator_; }
+    int denominator() const { return denominator_; }
+    std::string to_string() const {
+        auto res {std::to_string(numerator())};
+        if (denominator() != 1) {
+            res += "/"s + std::to_string(denominator());
+        }
+        return res;
+    }
+};
+Fraction operator*(Fraction left, Fraction right) {
+    return left *= right;
+}
+Fraction operator/(Fraction left, Fraction right) {
+    return left /= right;
+}
