@@ -7,71 +7,11 @@ Is there a fundamental difference between Loops and Recursion?
 To get a feel for this problem, let's do something fun and write a small game!
 
 First, we need to create a board with some obstacles, a playable character and a goal:
-
-\begin{c++code}
-#include <vector>
-#include <random>
-
-enum class Field { EMPTY, OBSTACLE};
-
-struct Coordinates {
-    int row;
-    int column;
-};
-
-class Board {
-    std::vector<std::vector<Field>> fields_;
-    std::mt19937 rand_;
-
-public:
-    Board(int width_ = 21, int height_ = 11)
-            : fields_ {std::vector (height_, std::vector(width_, Field::EMPTY))},
-             rand_ {std::random_device {}()} {
-        for (auto& row : fields_) {
-            row.at(0) = Field::OBSTACLE;
-            row.at(width() - 1) = Field::OBSTACLE;
-        }
-        for (auto& field : fields_.at(0)) {
-            field = Field::OBSTACLE;
-        }
-        for (auto& field : fields_.at(height() - 1)) {
-            field = Field::OBSTACLE;
-        }
-
-        for (auto i {3}; i < height() - 3; i = i + 1) {
-            fields_.at(i).at(width() / 2) = Field::OBSTACLE;
-        }
-        for (auto i {3}; i < width() - 3; i = i + 1) {
-            fields_.at(height() / 2).at(i) = Field::OBSTACLE;
-        }
-        for (auto i {0}; i < 10; ++i) {
-            auto pos {get_empty_field()};
-            fields_.at(pos.row).at(pos.column) = Field::OBSTACLE;
-        }
-    }
-
-    int width() const {
-        return fields_.at(0).size();
-    }
-    int height() const {
-        return fields_.size();
-    }
-
-    Field field_at(Coordinates pos) const {
-        return fields_.at(pos.row).at(pos.column);
-    }
-    Coordinates random_empty_field() {
-        // Implement this member function!
-    }
-};
-
-void draw_board(const Board& board, Coordinates character, Coordinates goal) {
-    // Implement this function!
-}
-\end{c++code}
+\cppfile{examples/control_structures/board.cpp}
 
 If you can't understand what's happening, you can have another look at our \href{sec:structs:private}{structs} chapter.
 We omitted testing for valid coordinates and sizes here to keep this example short and to the point.
+You also find this code at \href{run:./examples/control_structures/board.cpp}{\texttt{examples/control\_structures/board.cpp}}.
 
 \begin{exerciseblock}{Random Obstacles}
 Implement the \cppcode{random_empty_field} method:
@@ -93,6 +33,7 @@ You can find our solution at \href{run:./examples/control_structures/obstacle.cp
 Always take classes by const reference, everything else by value per default!}{}
 \end{exerciseblock}
 
+\subsection{Recursive DFS}
 Now, we want to find a way to move our character to the goal.
 For this, we write a function called \cppcode{next_move} that takes a \cppcode{Board} by reference and
 \cppcode{Coordinates} of the goal and our character.
@@ -129,3 +70,64 @@ of \cppcode{Coordinates} that takes a \cppcode{Direction} and returns the coordi
 This exercise might be a bit harder to implement, but you can always take a look at our solution called
 \href{run:./examples/control_structures/dfs_recursive.cpp}{\texttt{examples/control\_structures/dfs\_recursive.cpp}}.
 \end{exerciseblock}
+
+The algorithm you have just written is called DFS, which stands for \stress{depth-first search}.
+Run your solution a couple of times. What do you observe?
+
+Our character doesn't usually walk straight to the goal.
+Instead, it runs around blindly until it happens to reach the goal.
+The good news is that if it is possible to reach the goal, our character will eventually reach it.
+The bad news is that the path is far from optimal.
+
+Fortunately, we can do better, but unfortunately,
+we first have to reimplement our solution using loops, without recursion.
+
+\subsection{Non-recursive DFS}
+When our character realized that it was stuck, it would \cppcode{return false} and thereby
+jump back to an earlier recursive call, where it would choose another direction.
+If we want to do this without recursion, we need to remember the earlier positions.
+So, we'll start with a \cppcode{std::vector} containing the character's position.
+Then, as long as the \cppcode{std::vector} is not empty, we'll call the \cppcode{pop_back} method
+to remove its last element, mark it as \cppcode{EXPLORING},
+and add all \cppcode{EMPTY} neighbors again using \cppcode{push_back}.
+This way, just as in the recursive version, we'll blindly continue in one direction by \cppcode{pop_back}ing
+the last element we just \cppcode{push_back}ed until we either reach the goal or can't \cppcode{push_back}
+any more neighbors.
+In this case, we'll \cppcode{pop_back} one of the earlier added neighbors:
+
+\begin{c++code}
+bool dfs(Board& board, Coordinates character, Coordinates goal) {
+    auto directions {std:vector {Direction::WEST, Direction::SOUTH,
+            Direction::EAST, Direction::NORTH}};
+    auto stack {std::vector {character}};
+    while(!stack.empty()) {
+        auto current {stack.back()};
+        stack.pop_back();
+        board.field_at(current) = Field::EXPLORING;
+        auto input {""s};
+        std::cout << "Enter something to show the next move"s << std::endl;
+        std::cin >> input;
+        print_board(board, character, goal);
+        if (current.row == goal.row && current.column == goal.column) {
+            return true;
+        }
+        for (auto dir : directions) {
+            if (board.field_at(current.neighbor(dir)) == Field::EMPTY){
+                stack.push_back(current.neighbor(dir));
+            }
+        }
+    }
+    return false;
+}
+\end{c++code}
+
+\begin{additionalexerciseblock}{Fully explored fields}
+Unlike our recursive version, the \cppcode{dfs} function does not set any fields to \cppcode{NOT_TAKEN}.
+We are not going to need this, but it might still be interesting to learn how we can do this without recursion.
+
+If you want, you can try to change the code above so that a field is set to \cppcode{NOT_TAKEN} when its last
+neighbor is popped from the \cppcode{stack}.
+(Hint: You might want to move the statement \cppcode{stack.pop_back()} to a different location.)
+\end{additionalexerciseblock}
+
+\subsection{\cppcode{std::stack}, \cppcode{std::queue} \& BFS}
