@@ -191,28 +191,11 @@ add the flag \console{-Wimplicit-fallthrough}.%
 \footnote{You can use this flag on \console{g++} too, so at least that's consistent.}
 Therefore: \stress{Never ignore your compiler warnings!}.
 
-But if you actually want to keep executing the code after the next \cppcode{case } label,
-you should write \cppcode{[[fallthrough]];} directly before this next \cppcode{case } label
-to prevent any compiler warnings\footnote{starting with \cppSeventeen}:
-\begin{c++code}
-auto operator{char {}};
-std::cin >> operator;
-switch (operator) {
-case '+':
-case '-': {
-    std::cout << "This operator can take one argument"s << std::endl;
-}
-    [[fallthrough]];
-case '*':
-case '/':
-    std::cout << "This operator can take two arguments"s << std::endl;
-    break;
-}
-default: {
-    std::cout << "not recognized"s << std::endl;
-}
-}
-\end{c++code}
+As with most potentially dangerous features in \cpp,
+there is a way to turn these warnings off on a case-by-case\footnote{\dots} basis.
+But it is used quite infrequently
+so we will introduce it later in chapter{chap:annotations}.
+
 Sometimes, we want to use the exact same code for multiple cases,
 so you may write this code:
 \begin{c++code}
@@ -222,7 +205,7 @@ case THREE: {
     // common code here
 }
 \end{c++code}
-Here, the intention is clear and you wrote the code only once. No \cppcode{[[fallthrough]];} needed.
+Here, the intention is clear and you wrote the code only once.
 If you needed to copy the common code multiple times,
 you would sooner or later make subtle errors that are hard spot.
 If you decided to change this code, it would be extremely easy to forget to change it everywhere.
