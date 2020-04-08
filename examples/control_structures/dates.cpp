@@ -11,19 +11,20 @@ struct Month {
 int main() {
     // We could use gigantic if-else cascades instead of std::vectors, but this way it's much clearer.
 
-    auto months {std::vector<Month> {
-        {31, "January"s},
-        {28, "February"s},
-        {31, "March"s},
-        {30, "April"s},
-        {31, "May"s},
-        {30, "June"s},
-        {31, "July"s},
-        {31, "August"s},
-        {30, "September"s},
-        {31, "October"s},
-        {30, "November"s},
-        {31, "December"s}
+    // clang-format off
+    auto months {std::vector {
+        Month {31, "January"s},
+        Month {28, "February"s},
+        Month {31, "March"s},
+        Month {30, "April"s},
+        Month {31, "May"s},
+        Month {30, "June"s},
+        Month {31, "July"s},
+        Month {31, "August"s},
+        Month {30, "September"s},
+        Month {31, "October"s},
+        Month {30, "November"s},
+        Month {31, "December"s}
     }};
 
     auto weekdays {std::vector {
@@ -35,6 +36,7 @@ int main() {
         "Saturday"s,
         "Sunday"s
     }};
+    // clang-format on
 
     auto day {0};
     for (auto month : months) {
