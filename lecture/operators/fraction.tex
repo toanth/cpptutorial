@@ -13,7 +13,8 @@ This way, we can directly represent fractions like $1 / 5$, not just approximati
 For the arithmetic operations, we could then define \cppcode{public} methods:
 \cppcode{add}, \cppcode{subtract}, \cppcode{multiply} and \cppcode{divide}.
 We could even do the same for comparison operations: \cppcode{is_equal_to}, \cppcode{is_less_than_or_equal_to}, and so on.
-Where for a \cppcode{double} called \cppcode{x}, we would write \cppcode{x * x + 1 <= 0},
+Where for a \cppcode{double} called \cppcode{x},
+we would write \ignoreLine{}\cppcode{x * x + 1 <= 0},
 we would now call \cppcode{Fraction}'s methods:\\
 \cppcode{x.multiply(x).add(1).is_less_than_or_equal_to(0)}.
 
@@ -116,7 +117,9 @@ Then, you should use them to implement the \afz{normal} arithmetic operators, fr
 
 \begin{exerciseblock}{Addition and Subtraction}
 We want to add addition and subtraction.
-First, implement the \stress{unary} \cppcode{-} operator as a free function \cppcode{Fraction operator-(Fraction f)}.
+First, implement the \stress{unary}
+\ignoreLine{}\cppcode{-}
+operator as a free function \cppcode{Fraction operator-(Fraction f)}.
 Then, implement \cppcode{operator+=} in a similar fashion to our \cppcode{operator*=}.
 To perform the actual addition, you need bring both \cppcode{Fraction}s to the same denominator
 \hint{\cppcode{gcd} could come in handy}, then simply add the numerators.
@@ -214,7 +217,8 @@ should you ever work on a project which doesn't yet use \cppver{20}.
 \paragraph{in and out}
 Our \cppcode{Fraction} is almost finished, but a few important features are still missing.
 
-We'd like to output a \cppcode{Fraction} simply by writing code like \cppcode{std::cout << Fraction {1, 2}}.
+We'd like to output a \cppcode{Fraction} simply by writing code like
+\ignoreLine{}\cppcode{std::cout << Fraction {1, 2}}.
 We can now understand what we have done when we shifted something into \cppcode{std::cout}:
 \cppcode{std::cout} is simply an object of type \cppcode{std::ostream}, for which the \stress{shift} operator \cppcode{<<} is overloaded.
 To allow us to output \cppcode{Fraction}s, all we have to do is to create another overload:
@@ -257,7 +261,8 @@ assign this new \cppcode{Fraction} to our parameter, and finally \cppcode{return
 \paragraph{More operators?}
 We don't just want to input \cppcode{Fraction}s from \cppcode{std::cin}, we also want to
 initialize them with some constant numbers in our code.
-We could just write \cppcode{Fraction {1}} every time we want to create a \cppcode{Fraction} of value 1,
+We could just write \ignoreLine{}\cppcode{Fraction {1}}
+every time we want to create a \cppcode{Fraction} of value 1,
 but \cpp offers us another option: \Introducepl{}{user-def-literal}!
 Literals are \afz{hard-coded} values in the source code, such as \cppcode{1}, \cppcode{0.0}, \cppcode{'x'}
 and \cppcode{"Hi"}.
@@ -266,7 +271,8 @@ We can define suffixes that turn them into constructor calls of our types, and y
 Every time we use \cppcode{namespace std::literals} and write an \cppcode{s} after a string literal like \cppcode{"-"},
 this turns the literal into a \cppcode{std::string}%
 \footnote{We'll talk about the type of string literals much later}.
-We can then use the overloaded operators of \cppcode{std::string}, such as \cppcode{+}, \cppcode{==} and \cppcode{<}%
+We can then use the overloaded operators of \cppcode{std::string},
+\ignoreLine{}such as \cppcode{+}, \cppcode{==} and \cppcode{<}%
 \footnote{This compares strings lexicographically, i.e.\@ as in a dictionary},
 to write compact and (hopefully) clear code.
 
