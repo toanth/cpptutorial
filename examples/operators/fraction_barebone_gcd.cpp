@@ -43,11 +43,11 @@ public:
         return res;
     }
 
-    Fraction& invert() {
-        auto copy = denominator_;
+    Fraction &invert() {
+        auto copy    = denominator_;
         denominator_ = numerator_;
-        numerator_ = copy;
-        if (denominator_ == 0) {std :: terminate(); }
+        numerator_   = copy;
+        if (denominator_ == 0) { std ::terminate(); }
         return *this;
     }
     Fraction inverse() const { return Fraction {*this}.invert(); }
