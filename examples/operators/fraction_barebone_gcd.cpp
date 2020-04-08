@@ -33,7 +33,16 @@ public:
         if (denominator == 0) { std::terminate(); }
         reduce();
     }
-    Fraction inverse() const { return Fraction {denominator_, numerator_}; }
+
+    Fraction& invert() {
+        auto copy = denominator_;
+        denominator_ = numerator_;
+        numerator_ = copy;
+        if (denominator_ == 0) {std :: terminate(); }
+        return *this;
+    }
+    Fraction inverse() const { return Fraction {*this}.invert(); }
+
     Fraction &operator*=(Fraction other) {
         numerator_ *= other.numerator_;
         denominator_ *= other.denominator_;
