@@ -6,14 +6,18 @@
 \end{gistblock}
 
 \paragraph{arithmetic \& assignment}
-Mathematical symbols like \cppcode{+}, \cppcode{<} and so forth are also known as \stress{operator}s.
+Mathematical symbols like \cppcode{}, \cppcode{<} and so forth are also known as \stress{operator}s.
 In \cpp, we can actually use even more operators, some of which we have already encountered so far.
 
 \paragraph{An operator called \cppcode{?:}?}
 One operator we haven't used so far is the \cppcode{?:} operator, which is the only operator in \cpp that takes 3 arguments:
 First, a condition (of type \cppcode{bool}), then 2 values of the same type.
 \stress{If} the condition is true, this operator returns the first value, \stress{else} the second.
-You can think of it like an \cppcode{if (...){...}else {...}} statement, except that it produces a result which you can immediately use.
+You can think of it like an \cppcode{if (...) {
+    ...
+} else {
+    ...
+}} statement, except that it produces a result which you can immediately use.
 Using \cppcode{if} and \cppcode{else}, we would often repeat ourselves, for example:
 \begin{c++code}
 if (some_condition) {
