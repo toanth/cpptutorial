@@ -43,15 +43,12 @@ public:
         return res;
     }
 
+    // invert implemented in terms of inverse()
     Fraction &invert() {
-        auto copy    = denominator_;
-        denominator_ = numerator_;
-        numerator_   = copy;
-        if (denominator_ == 0) { std ::terminate(); }
-        return *this;
+        // use that operator= also returns a Fraction&
+        return *this = inverse();
     }
-    // inverse implemented in terms of invert()
-    Fraction inverse() const { return Fraction {*this}.invert(); }
+    Fraction inverse() const { return Fraction {denominator_, numerator_}; }
 
     Fraction &operator*=(Fraction other) {
         numerator_ *= other.numerator_;
