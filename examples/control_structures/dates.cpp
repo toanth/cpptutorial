@@ -42,8 +42,8 @@ int main() {
     for (auto month : months) {
         for (auto first_of_month {day}; day - first_of_month < month.length; day = day + 1) {
             // Feel free to handle low numbers separately so you can print 1st instead of 1th.
-            std::cout << weekdays.at(day % 7) << " the " << day - first_of_month + 1
-                << "th of " << month.name << std::endl;
+            std::cout << weekdays.at(day % 7) << " the " << day - first_of_month + 1 << "th of "
+                      << month.name << std::endl;
         }
         std::cout << std::endl;
     }
