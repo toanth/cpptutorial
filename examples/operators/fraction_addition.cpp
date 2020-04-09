@@ -49,7 +49,7 @@ public:
         return *this = inverse();
     }
     Fraction inverse() const { return Fraction {denominator_, numerator_}; }
-    Fraction operator-() const { return Fraction {-f.numerator(), f.denominator()}; }
+    Fraction operator-() const { return Fraction {-numerator(), denominator()}; }
 
 
     Fraction &operator*=(Fraction other) {
