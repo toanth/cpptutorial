@@ -136,7 +136,7 @@ operator as a member function \cppcode{Fraction operator-()}.
 This operator does not need an additional argument as all the information comes from the object itself.
 Then, implement \cppcode{operator+=} in a similar fashion to our \cppcode{operator*=}.
 To perform the actual addition, you need bring both \cppcode{Fraction}s to the same denominator
-\hint{\cppcode{gcd} could come in handy}, then simply add the numerators.
+then simply add the resulting numerators.
 Don't forget to \cppcode{reduce} the fraction afterwards.
 
 After you have implemented \cppcode{operator+=}, the remaining three \cppcode{operator}s
