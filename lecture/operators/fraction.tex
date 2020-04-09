@@ -78,7 +78,7 @@ The \cppcode{reduce} method makes sure our \cppcode{Fraction} always satisfies t
 Because it shouldn't be possible to create an unreduced \cppcode{Fraction}, we can make \cppcode{reduce} \cppcode{private}.
 Here's our new code:
 
-\inputcpp[firstline=9,lastline=72]{examples/operators/fraction_barebone_gcd.cpp}
+\inputcpp[firstline=9,lastline=69]{examples/operators/fraction_barebone_gcd.cpp}
 
 First, notice how we \mintedstring{inc}{#include <exception>}\cppstring{inc} and then call \cppcode{std::terminate}
 in the constructor if we would be creating an invalid Fraction (where the denominator is zero).
