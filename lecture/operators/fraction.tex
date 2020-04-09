@@ -156,7 +156,7 @@ class Fraction {
 
     Fraction &operator++() { return *this += 1; }
     Fraction operator++(int) {
-        Fraction copy(*this);
+        auto copy{*this};
         ++*this;
         return copy;
     }
