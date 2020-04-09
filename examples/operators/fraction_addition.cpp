@@ -62,14 +62,13 @@ public:
     Fraction &operator/=(Fraction other) { return operator*=(other.inverse()); }
 
     // add += and -=
-    Fraction&operator+=(Fraction other) {
+    Fraction &operator+=(Fraction other) {
         // this will be reduced by the constructor
-        return *this = Fraction{numerator() * other.denominator() + denominator() * other.numerator(), denominator() * other.denominator()};
+        return *this = Fraction {numerator() * other.denominator() + denominator() * other.numerator(),
+                   denominator() * other.denominator()};
     }
 
-    Fraction&operator-=(Fraction other) {
-        return *this += (-other);
-    }
+    Fraction &operator-=(Fraction other) { return *this += (-other); }
 };
 
 Fraction operator*(Fraction left, Fraction right) {
