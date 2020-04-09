@@ -163,12 +163,12 @@ class Fraction {
 };
 \end{c++code}
 The first one implements the prefix \cppcode{++} operator and is pretty straightforward;
-notice that we \cppcode{return} a reference.
+notice that we, again, \cppcode{return} a reference.
 
 The second method implements the postfix \cppcode{++} operator;
 to distinguish it from the prefix version, we give it an \cppcode{int} parameter.
 Because we don't use this parameter, we don't even bother to give it a name.
-Then, we copy ourselves, increment ourselves, and return the copy.
+Then, we copy ourselves, increment ourselves using our prefix \cppcode{++} operator, and return the copy.
 Notice that we return by \stress{value} instead of by reference.
 Again, the reason is that we would be referencing an object which only lives inside our method
 and ceases to exist once we \cppcode{return} from it.
