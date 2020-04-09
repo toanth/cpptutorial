@@ -78,7 +78,7 @@ The \cppcode{reduce} method makes sure our \cppcode{Fraction} always satisfies t
 Because it shouldn't be possible to create an unreduced \cppcode{Fraction}, we can make \cppcode{reduce} \cppcode{private}.
 Here's our new code:
 
-\inputcpp[firstline=9,lastline=69]{examples/operators/fraction_barebone_gcd.cpp}
+\inputcpp[firstline=9,lastline=69]{examples/operators/fraction_addition_barebone.cpp}
 
 First, notice how we \mintedstring{inc}{#include <exception>}\cppstring{inc} and then call \cppcode{std::terminate}
 in the constructor if we would be creating an invalid Fraction (where the denominator is zero).
@@ -128,8 +128,8 @@ You can find the code of the example above,
 and some additions%
 \footnote{that's why the line numbers start at 9\dots}
 that are needed to get the code running at
-\href{run:examples/operators/fraction_barebone_gcd.cpp}%
-{\texttt{examples/operators/fraction\_barebone\_gcd.cpp}}
+\href{run:examples/operators/fraction_addition_barebone.cpp}%
+{\texttt{examples/operators/fraction\_addition\_barebone.cpp}}
 First, implement the \stress{unary}
 \ignoreLine{}\cppcode{-}
 operator as a member function \cppcode{Fraction operator-()}.
