@@ -169,6 +169,9 @@ The second method implements the postfix \cppcode{++} operator;
 to distinguish it from the prefix version, we give it an \cppcode{int} parameter.
 Because we don't use this parameter, we don't even bother to give it a name.
 Then, we copy ourselves, increment ourselves using our prefix \cppcode{++} operator, and return the copy.
+To have consistent behavior,
+you should always implement postfix increment and decrement operators
+in terms of their respective prefix operator as shown here.
 Notice that we return by \stress{value} instead of by reference.
 Again, the reason is that we would be referencing an object which only lives inside our method
 and ceases to exist once we \cppcode{return} from it.
