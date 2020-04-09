@@ -19,7 +19,7 @@ public:
     int denominator() const { return denominator_; }
 
     std::string to_string() const {
-        return std::to_string(numerator_) + "/"s + std::to_string(denominator_);
+        return std::to_string(numerator()) + "/"s + std::to_string(denominator());
     }
 };
 
