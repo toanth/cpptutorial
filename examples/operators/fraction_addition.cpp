@@ -49,6 +49,8 @@ public:
         return *this = inverse();
     }
     Fraction inverse() const { return Fraction {denominator_, numerator_}; }
+    Fraction operator-() const { return Fraction {-f.numerator(), f.denominator()}; }
+
 
     Fraction &operator*=(Fraction other) {
         numerator_ *= other.numerator_;
@@ -87,11 +89,6 @@ public:
         return *this += (-other);
     }
 };
-
-// must be member-function to allow -= to find it...
-Fraction operator-(Fraction f) {
-    return Fraction {-f.numerator(), f.denominator()};
-}
 
 Fraction operator*(Fraction left, Fraction right) {
     return left *= right;
