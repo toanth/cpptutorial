@@ -150,18 +150,8 @@ Our full solution can be found at
 
 To implement both increment operators, we add two member functions:
 
-\begin{c++code}
-class Fraction {
-    // as before, including your operators...
+\inputcpp[firstline=73, lastline=80]{examples/operators/fraction_increment_barebone.cpp}
 
-    Fraction &operator++() { return *this += 1; }
-    Fraction operator++(int) {
-        auto copy{*this};
-        ++*this;
-        return copy;
-    }
-};
-\end{c++code}
 The first one implements the prefix \cppcode{++} operator and is pretty straightforward;
 notice that we, again, \cppcode{return} a reference.
 
