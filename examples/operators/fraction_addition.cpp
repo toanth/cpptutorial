@@ -63,26 +63,8 @@ public:
 
     // add += and -=
     Fraction&operator+=(Fraction other) {
-        auto risky = true;
-        if (risky) {
         // this will be reduced by the constructor
         return *this = Fraction{numerator() * other.denominator() + denominator() * other.numerator(), denominator() * other.denominator()};
-        }
-
-        // not so overflow-risky implementation
-        auto denom_gcd = gcd(denominator(), other.denominator());
-        auto new_num = numerator() * (other.denominator() / denom_gcd) + other.numerator() * (denominator() / denom_gcd);
-        auto new_denom = denominator() * (other.denominator() / denom_gcd);
-
-        auto fast = true;
-        if (fast) {
-            numerator_ = new_num;
-            denominator_ = new_denom;
-            // already reduced by construction
-            return *this;
-        }
-        // slower (because gcd will be computed again) but concise
-        return *this = Fraction{new_num, new_denom};
     }
 
     Fraction&operator-=(Fraction other) {
