@@ -101,6 +101,13 @@ In \cpp, (compound) assignment operators should always return a reference to the
 so that is can be used immediately afterwards in the same expression:
 \cppcode{x = y = z++} inrements \cppcode{z} by one and also assigns the resulting value to \cppcode{x} and \cppcode{y}.
 
+Something that's worth pointing out is shown with the functions \cppcode{inverse()} and \cppcode{invert()}.
+Sometimes it is reasonable and quite elegant to implement the self-altering member function
+in terms of a function returning a newly created object.
+As we learned before, the operators that come with \cpp all%
+\footnote{except the exceptions discussed later}
+return a reference, so it is quite elegant to just \cppcode{return *this = EXPRESSION;}.
+
 One great thing about our change is that we don't have to implement the multiplication operation again.
 We can use \cppcode{operator*=} for \cppcode{operator*}:
 We simply take the first argument of \cppcode{operator*} by value, thereby creating a copy of it.
