@@ -1,7 +1,7 @@
 #include <vector>
 #include <random>
 
-enum class Field { EMPTY, OBSTACLE};
+enum class Field { EMPTY, OBSTACLE };
 
 struct Coordinates {
     int row;

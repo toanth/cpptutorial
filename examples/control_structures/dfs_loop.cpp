@@ -124,61 +124,97 @@ void print_board(Board board, Coordinates character, Coordinates goal) {
     }
 }
 
-bool next_move(Board& board, Coordinates character, Coordinates goal) {
-    board.field_at(character) = Field::EXPLORING;
+bool path_between(Board& board, Coordinates current_pos, Coordinates goal) {
+    board.field_at(current_pos) = Field::EXPLORING;
     auto input {""s};
     std::cout << "Enter something to show the next move"s << std::endl;
     std::cin >> input;
-    print_board(board, character, goal);
-    if (character.row == goal.row && character.column == goal.column) {
+    print_board(board, current_pos, goal);
+    if (current_pos.row == goal.row && current_pos.column == goal.column) {
         return true;
     }
     auto directions {std::vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};
     for (auto dir : directions) {
-        if (board.field_at(character.neighbor(dir)) == Field::EMPTY) {
-            if (next_move(board, character.neighbor(dir), goal)) {
+        if (board.field_at(current_pos.neighbor(dir)) == Field::EMPTY) {
+            if (path_between(board, current_pos.neighbor(dir), goal)) {
                 return true;
             }
         }
     }
-    board.field_at(character) = Field::NOT_TAKEN;
+    board.field_at(current_pos) = Field::NOT_TAKEN;
     return false;
 }
 
-bool dfs(Board& board, Coordinates character, Coordinates goal) {
-    auto directions {std:vector {Direction::WEST, Direction::SOUTH, Direction::EAST, Direction::NORTH}};
-    auto stack {std::vector {character}};
+bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest) {
+    auto directions {std::vector {Direction::WEST, Direction::SOUTH,
+            Direction::EAST, Direction::NORTH}};
+    auto stack {std::vector {start}};
     while(!stack.empty()) {
         auto current {stack.back()};
         stack.pop_back();
+        if (board.field_at(current) != Field::EMPTY) { continue; }
         board.field_at(current) = Field::EXPLORING;
         auto input {""s};
         std::cout << "Enter something to show the next move"s << std::endl;
         std::cin >> input;
-        print_board(board, character, goal);
-        if (current.row == goal.row && current.column == goal.column) {
+        print_board(board, start, dest);
+        if (current.row == dest.row && current.column == dest.column) {
             return true;
         }
         for (auto dir : directions) {
-            if (board.field_at(current.neighbor(dir)) == Field::EMPTY){
-                stack.push_back(current.neighbor(dir));
-            }
+            stack.push_back(current.neighbor(dir));
         }
     }
     return false;
 }
+
+
+struct Entry {
+    Coordinates predecessor;
+    Coordinates pos;
+};
+
+auto dfs(Board board, Coordinates character, Coordinates goal) {
+    auto next_fields {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
+    auto directions {std:vector {Direction::WEST, Direction::SOUTH,
+            Direction::EAST, Direction::NORTH}};
+    auto stack {std::vector {Entry {character, character}}};
+    while(!stack.empty()) {
+        auto current {stack.back()};
+        stack.pop_back();
+        if (board.field_at(current.pos) != Field::EMPTY) { continue; }
+
+        board.field_at(current.pos) = Field::EXPLORING;
+        next_fields.at(current.predecessor.row).at(current.predecessor.column) = current.pos;
+
+        if (current.pos.row == goal.row && current.pos.column == goal.column) {
+            return next_fields;
+        }
+        for (auto dir : directions) {
+            stack.push_back(Entry {current.pos, current.pos.neighbor(dir)});
+        }
+    }
+    return next_fields;
+}
+
 
 int main() {
     auto board {Board {}};
     auto character {board.random_empty_field()};
     auto goal {board.random_empty_field()};
     print_board(board, character, goal);
-    // auto success {next_move(board, character, goal)};
-    auto success {dfs(board, character, goal)};
-    print_board(board, character, goal);
-    if (!success) {
+    // path_between_non_recursive(board, character, goal);
+    auto path {dfs(board, character, goal)};
+    if (path.at(character.row).at(character.column).row < 0) {
         std::cout << "It's not possible to reach the goal"s << std::endl;
+    } else {
+        while (!(character.row == goal.row && character.column == goal.column)) {
+            auto input {""s};
+            std::cout << "Enter something to show the next move"s << std::endl;
+            std::cin >> input;
+            character = path.at(character.row).at(character.column);
+            print_board(board, character, goal);
+        }
     }
-
     return 0;
 }

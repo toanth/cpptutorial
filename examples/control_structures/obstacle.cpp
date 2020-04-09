@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-enum class Field { EMPTY, OBSTACLE};
+enum class Field { EMPTY, OBSTACLE };
 
 
 struct Coordinates {

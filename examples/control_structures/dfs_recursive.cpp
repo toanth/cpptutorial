@@ -124,24 +124,24 @@ void print_board(Board board, Coordinates character, Coordinates goal) {
     }
 }
 
-bool next_move(Board& board, Coordinates character, Coordinates goal) {
+bool path_between(Board& board, Coordinates current_pos, Coordinates goal) {
     auto input {""s};
     std::cout << "Enter something to show the next move"s << std::endl;
     std::cin >> input;
-    print_board(board, character, goal);
-    if (character.row == goal.row && character.column == goal.column) {
+    print_board(board, current_pos, goal);
+    if (current_pos.row == goal.row && current_pos.column == goal.column) {
         return true;
     }
-    board.field_at(character) = Field::EXPLORING;
+    board.field_at(current_pos) = Field::EXPLORING;
     auto directions {std::vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};
     for (auto dir : directions) {
-        if (board.field_at(character.neighbor(dir)) == Field::EMPTY) {
-            if (next_move(board, character.neighbor(dir), goal)) {
+        if (board.field_at(current_pos.neighbor(dir)) == Field::EMPTY) {
+            if (path_between(board, current_pos.neighbor(dir), goal)) {
                 return true;
             }
         }
     }
-    board.field_at(character) = Field::NOT_TAKEN;
+    board.field_at(current_pos) = Field::NOT_TAKEN;
     return false;
 }
 
@@ -150,7 +150,7 @@ int main() {
     auto character {board.random_empty_field()};
     auto goal {board.random_empty_field()};
     print_board(board, character, goal);
-    auto success {next_move(board, character, goal)};
+    auto success {path_between(board, character, goal)};
     print_board(board, character, goal);
     if (!success) {
         std::cout << "It's not possible to reach the goal"s << std::endl;
