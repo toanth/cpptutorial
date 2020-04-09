@@ -92,5 +92,9 @@ int main() {
     Fraction y {1, 4};
     std::cout << (x * y).to_string() << std::endl;
     std::cout << (x * 21).to_string() << std::endl;
+    x += y;
+    std::cout << x.to_string() << std::endl;
+    x -= y + y - 1;
+    std::cout << x.to_string() << std::endl;
     return 0;
 }
