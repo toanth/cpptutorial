@@ -206,18 +206,10 @@ There should really be a better way than to write this every time we want to imp
 \cppver{20} introduced a new comparison operator, often called the \introduce{}{spaceship}:
 Fortunately, we now only need to write this \stress{one} comparison operator to rule them all:
 
-\begin{c++code}
-#include <compare>
+\inputcpp[firstline=15, lastline=16]{examples/operators/fraction_compare_cpp20.cpp}
+\dots
+\inputcpp[firstline=95, lastline=99]{examples/operators/fraction_compare_cpp20.cpp}
 
-class Fraction {
-    // code as before...
-
-    std::strong_ordering operator<=>(Fraction other) const {
-        return left.numerator() * right.denominator() <=>
-               right.numerator() * left.denominator();
-    }
-};
-\end{c++code}
 The return type, \cppcode{std::strong_ordering}, specifies that we can indeed always compare two \cppcode{Fraction}s
 and that they are equal only if their members are equal.
 We'll talk more about \cppcode{<=>} in a later part of this book, for now it's enough to remember that its return value
