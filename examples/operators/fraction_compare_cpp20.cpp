@@ -91,10 +91,13 @@ public:
         return copy;
     }
 
+    // clang-format off
     // has to be part of the class
     std::strong_ordering operator<=>(Fraction other) {
-        return numerator() * other.denominator() <=> other.numerator() * denominator();
+        return numerator() * other.denominator() <=>
+               other.numerator() * denominator();
     }
+    // clang-format on
 };
 
 Fraction operator*(Fraction left, Fraction right) {
