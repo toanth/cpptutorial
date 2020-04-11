@@ -179,17 +179,7 @@ Our solution can be found here
 \paragraph{Comparing \cppcode{Fraction}s}
 Of course, doing arithmetic isn't the only thing our \cppcode{Fraction} needs to be able to support.
 Another important feature is being able to \stress{compare} two Fractions:
-\begin{c++code}
-bool operator==(Fraction left, Fraction right) {
-    return left.numerator() == right.numerator() &&
-           left.denominator() == right.denominator();
-}
-
-bool operator<(Fraction left, Fraction right) {
-    return left.numerator() * right.denominator() <
-           right.numerator() * left.denominator();
-}
-\end{c++code}
+\inputcpp[firstline=104, lastline=111]{examples/operators/fraction_compare_barebone.cpp}
 
 \begin{exerciseblock}{Missing comparisons}
 Implement \cppcode{operator!=} by using \cppcode{operator==}.
