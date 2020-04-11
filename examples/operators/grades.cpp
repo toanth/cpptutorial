@@ -1,5 +1,5 @@
 /*! \file students.cpp
- * \brief implement a short class that allows inserting students into courses
+ * \brief additionally allow grading students
  */
 
 #include <iostream>
