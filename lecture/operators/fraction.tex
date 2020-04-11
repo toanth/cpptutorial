@@ -196,7 +196,9 @@ Implement \cppcode{operator!=} by using \cppcode{operator==}.
 
 For \stress{greater} flexibility, we also want the remaining comparison operators.
 Implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
-using only \cppcode{operator<}, without using \cppcode{operator==}.
+using only \cppcode{operator<}, without using \cppcode{operator==}%
+\footnote{Actually, you can even implement \cppcode{==} in terms of operator \cppcode{<}.
+This will become important when you start using a feature called comparators.}.
 \end{exerciseblock}
 
 The code you have just written is basically the same for every \cppcode{class} with overloaded comparison operators.
