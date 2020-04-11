@@ -138,5 +138,12 @@ int main() {
     std::cout << std::boolalpha << "x == y? "s << (x == y) << " "s
               << " x < y? "s << (x < y) << " "s
               << " y < x? "s << (y < x) << std::endl;
+
+    std::cout << std::boolalpha << "x == y? "s << (x == y) << " "s
+              << " x != y? "s << (x != y) << " "s
+              << " x < y? "s << (x < y) << " "s
+              << " x <= y? "s << (x <= y) << " "s
+              << " x >= y? "s << (x >= y) << " "s
+              << " x > y? "s << (y > x) << std::endl;
     return 0;
 }
