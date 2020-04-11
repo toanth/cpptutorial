@@ -426,6 +426,15 @@ then create a \cppcode{std::ifstream} by using the file name as constructor argu
 Then, you can use this object just like \cppcode{std::cin}.
 If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
 \ignoreLine{}\cppcode{auto output {std::ofstream {"output.txt"s}}};
+
+Given that there are two (pretty strongly correlated) exercises here,
+there are two solutions:
+\href{run:examples/operators/wordcount.cpp}%
+{\texttt{examples/operators/wordcount.cpp}}
+to read from the terminal input and
+\href{run:examples/operators/wordcount_file.cpp}%
+{\texttt{examples/operators/wordcount\_file.cpp}}
+to read from a file.
 \end{exerciseblock}
 
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
