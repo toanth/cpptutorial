@@ -166,7 +166,7 @@ int main() {
               << " x > y? "s << (y > x) << std::endl;
 
     auto four {4_f};
-    auto three_quarters {(3_f / 4)}; // fancy maths
+    auto three_quarters {3_f / 4}; // quick mats
     std::cout << four << " "s << three_quarters << std::endl;
     std::cout << "type in new value!"s << std::endl;
     std::cin >> four;
