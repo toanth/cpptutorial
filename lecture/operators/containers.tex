@@ -278,7 +278,9 @@ Imagine we are writing a program that allows students to enroll in university co
 We can identify each student through their unique matriculation number (an \cppcode{int}).
 For each course, we want to know which students are taking part in it (i.e.\@ print all students),
 whether a particular student is enrolled in it,
-and we also want to add or remove students from the course.
+and we also want to add%
+\footnote{using the \cppcode{insert(ELEMENT)}-member function} or remove%
+\footnote{using the \cppcode{erase(ELEMENT)}-member function} students from the course.
 If we try to add a student who's already taking part in the course or try to remove a student who isn't,
 we want to print an error message to the user instead.
 
