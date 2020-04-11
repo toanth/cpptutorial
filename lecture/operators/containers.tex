@@ -322,7 +322,7 @@ auto iterator = students.find(Student {5});
 std::cout << (*iterator).name << std::endl;
 \end{c++code}
     \item You can not dereference iterators that are not pointing to an element, but there will be no warning.
-    Most likely your program will just crash, but sometimes just garbage happens.
+    Usually your program will crash, but sometimes weird stuff happens.
     A typical such iterator will be returned if \cppcode{find} does not find anything.
     So make sure you check.
 \end{enumerate}
