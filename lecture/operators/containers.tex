@@ -384,7 +384,7 @@ Just as in a \cppcode{std::set}, if a value for the \stress{key} is already pres
 If we use the \cppcode{insert_or_assign}\footnote{added in \cppver{17}} method, though, the value gets changed to the new one.
 
 Unlike \cppcode{std::set}, a \cppcode{std::map} has an \cppcode{at} method, but unlike a \cppcode{std::vector},
-it always takes the \stress{key} type as parameter
+it always takes the \stress{key} type as parameter.
 You should always check if something is indeed in the \cppcode{std::map} before you try to get it using \cppcode{at}:
 
 \begin{c++code}
