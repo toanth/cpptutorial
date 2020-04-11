@@ -103,5 +103,9 @@ int main() {
     std::cout << x.to_string() << std::endl;
     x -= y + y - 1;
     std::cout << x.to_string() << std::endl;
+
+    std::cout << x.to_string() << " "s << y.to_string() << ":"s;
+    std::cout << (++x).to_string() << " "s << (y++).to_string() << std::endl;
+
     return 0;
 }
