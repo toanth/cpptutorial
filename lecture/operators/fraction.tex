@@ -190,6 +190,13 @@ Implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
 using only \cppcode{operator<}, without using \cppcode{operator==}%
 \footnote{Actually, you can even implement \cppcode{==} in terms of operator \cppcode{<}.
 This will become important when you start using a feature called comparators.}.
+
+\href{run:examples/operators/fraction_compare_barebone.cpp}%
+{\texttt{examples/operators/fraction\_compare\_barebone.cpp}}
+is our sample implementation, whereas
+\href{run:examples/operators/fraction_compare.cpp}%
+{\texttt{examples/operators/fraction\_compare.cpp}}
+is our solution.
 \end{exerciseblock}
 
 The code you have just written is basically the same for every \cppcode{class} with overloaded comparison operators.
