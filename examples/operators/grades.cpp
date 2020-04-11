@@ -146,6 +146,12 @@ public:
         }
         std::cout << "] students" << std::endl;
     }
+
+    Grade get_grade(int matriculation_number) {
+        if (!is_enrolled(Student {matriculation_number, ""s})) return Grade::NOT_IN_COURSE;
+        if (!is_graded(matriculation_number)) return Grade::NOT_YET_GRADED;
+        return find_grade(matriculation_number).get_grade();
+    }
 };
 
 int main() {
@@ -168,6 +174,11 @@ int main() {
 
     // Snape, Snape, Severus Snape
     defense_against_the_dark_arts.grade(StudentCourseGrade {5, Grade::F});
+
+    std::cout << defense_against_the_dark_arts.get_grade(harry.get_matriculation_number()) << " "
+              << defense_against_the_dark_arts.get_grade(hermine.get_matriculation_number()) << " "
+              << defense_against_the_dark_arts.get_grade(ginny.get_matriculation_number()) << std::endl;
+
     defense_against_the_dark_arts.grade(StudentCourseGrade {2, Grade::A});
     defense_against_the_dark_arts.print_all_students();
 }
