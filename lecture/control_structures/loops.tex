@@ -223,7 +223,7 @@ one that checks the condition before the execution of the body of the loop,
 and one that does afterwards.
 
 
-\subsubsection{The normal \cppcode{while} Loop}
+\subsubsection{The Normal \cppcode{while} Loop}
 \label{subsubsec:ControlStructs:Loops:while:normal}
 
 This is like the third time\footnote{or so\dots} we're speaking about this type of loop,
@@ -335,15 +335,13 @@ Now, we want to write a function that takes a \cppcode{std::vector} of \cppcode{
 and counts how many of them are rectangles\footnote{did you miss them yet?} with an area of 12.
 The obvious solution to this problem would be the following loop:
 \begin{c++code}
-int count axes_aligned_rectangles(std::vector<Shape> shapes)
+int count axes_aligned_rectangles(std::vector<Shape> shapes) {
     auto result {0};
     for (auto shape : shapes) {
         // test for being a quadrangle
         if (shape.vertices.size() == 4) {
             if (/*test for being rectangular*/) {
-                if (/*test area*/) {
-                    result = result + 1;
-                }
+                if (/*test area*/) { result = result + 1; }
             }
         }
     }
@@ -357,16 +355,10 @@ as it just skips the rest of this iteration of the loop:
 \begin{c++code}
 auto result {0};
 for (auto shape : shapes) {
-    if (shape.vertices.size() != 4) {
-        continue;
-    }
+    if (shape.vertices.size() != 4) { continue; }
     bool rectangular {/*complicated test*/};
-    if (!rectangular) {
-        continue;
-    }
-    if (/*calculate area*/ == 12) {
-        result = result + 1;
-    }
+    if (!rectangular) { continue; }
+    if (/*calculate area*/ == 12) { result = result + 1; }
 }
 \end{c++code}
 
@@ -427,7 +419,7 @@ And there it is,
 the most controversial \cLang and \cpp feature%
 \footnote{probably - There are a fair number of unpopular \afz{features}}.
 It is hated enough that we decided to hide this whole section from the table of contents%
-\footnote{did you \href{sec:toc}{check}?}.
+\footnote{did you \hyperlink{toc}{check}?}.
 But what exactly does it do, why is it so controversial, and if it is controversial, where would we still use it?
 
 \cppcode{goto} is actually pretty easily explained:
@@ -439,7 +431,7 @@ you can't just go to the end of a block.}
 A label is a normal name followed by a colon.
 \begin{c++code}
 // ...
-infinite_loop:;     // the label (with an empty statement following it)
+infinite_loop:; // the label (with an empty statement following it)
 goto infinite_loop; // jump up a line
                     // can't be reached
 \end{c++code}
