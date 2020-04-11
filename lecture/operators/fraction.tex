@@ -233,11 +233,7 @@ We can now understand what we have done when we shifted something into \cppcode{
 \cppcode{std::cout} is simply an object of type \cppcode{std::ostream}, for which the \stress{shift} operator \cppcode{<<} is overloaded.
 To allow us to output \cppcode{Fraction}s, all we have to do is to create another overload:
 
-\begin{c++code}
-std::ostream &operator<<(std::ostream &os, Fraction fraction) {
-    return os << fraction.to_string();
-}
-\end{c++code}
+\inputcpp[firstline=123, lastline=126]{examples/operators/fraction.cpp}
 
 This operator takes the output stream\footnote{by reference, because we output everything to the same place.
 It wouldn't make sense to copy the \cppcode{std::ostream}.} and the \cppcode{Fraction}.
@@ -252,15 +248,7 @@ because otherwise we might accidentally create an invalid \cppcode{Fraction} suc
 The only way to set them is through the constructor, which happens to check for these cases.
 So, we'll use that to input our \cppcode{Fraction}.
 
-\begin{c++code}
-std::istream &operator>>(std::istream &is, Fraction &fraction) {
-    auto numerator {0};
-    auto denominator {0};
-    is >> numerator >> denominator;
-    fraction = Fraction {numerator, denominator};
-    return is;
-}
-\end{c++code}
+\inputcpp[firstline=127, lastline=134]{examples/operators/fraction.cpp}
 
 Similarly to \cppcode{operator<<}, we take and \cppcode{return} the \cppcode{std::istream} by reference.
 Because we want to change the \cppcode{Fraction}, we also take it by reference instead of creating a copy.
@@ -290,17 +278,11 @@ But back to literals and \cppcode{Fraction}s.
 Let's define a suffix that turns an \cppcode{int} into a \cppcode{Fraction}:
 All user-defined literal operators outside of the \cpp standard library must start with an underscore \cppcode{_},
 so we'll name our operator \cppcode{_f} for fraction:
-\begin{c++code}
-Fraction operator"" _f(unsigned long long int value) {
-    auto as_int {static_cast<int>(value)};
-    return Fraction {as_int, 1};
-}
 
-int main() {
-    auto fraction {42_f};
-    return 0;
-}
-\end{c++code}
+\inputcpp[firstline=136, lastline=140]{examples/operators/fraction.cpp}
+The usage is pretty simple then:
+\inputcpp[firstline=168, lastline=170]{examples/operators/fraction.cpp}
+
 
 The \cppcode{operator""} starts our literal operator declaration, the \cppcode{_f} is the name of the literal,
 and the argument \cppcode{unsigned long long int} means that we apply the literal operator to \cppcode{int}s.
