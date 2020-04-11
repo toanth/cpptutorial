@@ -1,5 +1,5 @@
 /*! \file fraction_barebone_gcd.cpp
- * \brief second fraction sample code with gcd and reduce, completed to a whole program
+ * \brief the solution to the exercise to add +, +=, - and -=
  */
 
 #include <iostream>

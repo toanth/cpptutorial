@@ -1,5 +1,5 @@
 /*! \file fraction_barebone.cpp
- * \brief first fraction sample code showing only the class barebone
+ * \brief first fraction sample code showing only the most important parts
  */
 
 #include <iostream>
