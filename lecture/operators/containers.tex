@@ -292,6 +292,38 @@ Our magical solution can be found at
 {\texttt{examples/operators/student.cpp}}
 \end{exerciseblock}
 
+We now have a way to tell whether an element is in the set,
+but currently we have no way realistic%
+\footnote{except looping over the whole set and looking for the key.
+But this defies the point of having a set that avoids this pitfall\dots}
+to get a certain element from the set given the key.
+Let's say we wanted to find the name of the \cppcode{Student} with
+\cppcode{get_matriculation_number() == 5}%
+\footnote{Harry Potter!} from our last solution.
+
+At a few places in this book,
+we've hinted to the existance of something called iterators.
+Without going into too much detail, iterators are handles to elements in a container.
+They can also be used to iterate over said container, hence the name.
+If you've looked into a \cpp-documentation%
+\footnote{\href{https://en.cppreference.com/w/cpp/container/set}{\texttt{cppreference.com}} is about the best you can find.}
+you will find a \cppcode{find}-method,
+which, according to \url{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.
+For now, there are two things you need to know about iterators:
+\begin{enumerate}
+    \item to get the value an iterator has stored, or to use \cpp-speak to \introduce{}{dereference} an iterator, use the \ignoreLine{}\cppcode{*}-operator.
+    You will mostly need to use parenthesis around this statement. Here's an example
+\begin{cppcode}
+std::set<Student> students{Student{5, "Harry Potter"s}, Student{7, "Hermine Granger"s}};
+auto iterator = students.find(Student{5}); // we only compare by matriculation number
+std::cout << (*iterator).name << std::endl;
+\end{cppcode}
+    \item You can not dereference iterators that are not pointing to an element, but there will be no warning.
+    Most likely your program will just crash, but sometimes just garbage happens.
+    A typical such iterator will be returned if \cppcode{find} does not find anything.
+    So make sure you check.
+\end{enumerate}
+
 \begin{exerciseblock}{Grades}
 Now, we also want to store a \cppcode{Grade} for each student in the course;
 there are 7 different grades:  \cppcode{NOT_IN_COURSE}, \cppcode{NOT_YET_GRADED},
