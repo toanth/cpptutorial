@@ -101,16 +101,14 @@ Fraction operator-(Fraction left, Fraction right) {
 }
 
 bool operator==(Fraction left, Fraction right) {
-    return left.numerator() == right.numerator() &&
-           left.denominator() == right.denominator();
+    return left.numerator() == right.numerator() && left.denominator() == right.denominator();
 }
 bool operator!=(Fraction left, Fraction right) {
     return !(left == right);
 }
 
 bool operator<(Fraction left, Fraction right) {
-    return left.numerator() * right.denominator() <
-           right.numerator() * left.denominator();
+    return left.numerator() * right.denominator() < right.numerator() * left.denominator();
 }
 bool operator>(Fraction left, Fraction right) {
     return right < left;
