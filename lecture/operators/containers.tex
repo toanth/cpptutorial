@@ -313,11 +313,14 @@ For now, there are two things you need to know about iterators:
 \begin{enumerate}
     \item to get the value an iterator has stored, or to use \cpp-speak to \introduce{}{dereference} an iterator, use the \ignoreLine{}\cppcode{*}-operator.
     You will mostly need to use parenthesis around this statement. Here's an example
-\begin{cppcode}
-std::set<Student> students{Student{5, "Harry Potter"s}, Student{7, "Hermine Granger"s}};
-auto iterator = students.find(Student{5}); // we only compare by matriculation number
+\begin{c++code}
+std::set<Student> students {
+    Student {5, "Harry Potter"s}, Student {7, "Hermine Granger"s}};
+
+// we only compare by matriculation number
+auto iterator = students.find(Student {5});
 std::cout << (*iterator).name << std::endl;
-\end{cppcode}
+\end{c++code}
     \item You can not dereference iterators that are not pointing to an element, but there will be no warning.
     Most likely your program will just crash, but sometimes just garbage happens.
     A typical such iterator will be returned if \cppcode{find} does not find anything.
