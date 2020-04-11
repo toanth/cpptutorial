@@ -205,6 +205,12 @@ int main() {
     auto goal {board.random_empty_field()};
     print_board(board, character, goal);
     // path_between_bfs(board, character, goal)};
+
+    // copy the board so we can print the final path
+    auto board_copy{board};
+    // copy the characters starting position
+    auto start {character};
+
     auto path {bfs(board, goal, character)};
     if (path.at(character.row).at(character.column).row < 0) {
         std::cout << "It's not possible to reach the goal"s << std::endl;
@@ -215,7 +221,13 @@ int main() {
             std::cin >> input;
             character = path.at(character.row).at(character.column);
             print_board(board, character, goal);
+
+            // remember this position
+            board_copy.field_at(character) = Field::EXPLORING;
         }
     }
+
+    std::cout << "the whole path is:" << std::endl;
+    print_board(board_copy, start, goal);
     return 0;
 }
