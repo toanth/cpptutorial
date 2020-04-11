@@ -100,7 +100,6 @@ Fraction operator-(Fraction left, Fraction right) {
     return left -= right;
 }
 
-// clang-format off
 bool operator==(Fraction left, Fraction right) {
     return left.numerator() == right.numerator() &&
            left.denominator() == right.denominator();
@@ -122,7 +121,6 @@ bool operator<=(Fraction left, Fraction right) {
 bool operator>=(Fraction left, Fraction right) {
     return !(left < right);
 }
-// clang-format on
 
 int main() {
     Fraction x {2};
