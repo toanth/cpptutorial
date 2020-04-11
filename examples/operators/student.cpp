@@ -13,20 +13,16 @@ private:
 
     // just some additional data
     std::string name_;
+
 public:
-
     Student(int matriculation_number, std::string name) :
-        matriculation_number_{matriculation_number}, name_{name} {}
+            matriculation_number_ {matriculation_number}, name_ {name} {}
 
-    int get_matriculation_number() {
-        return matriculation_number_;
-    }
-    std::string get_name() {
-        return name_;
-    }
+    int get_matriculation_number() { return matriculation_number_; }
+    std::string get_name() { return name_; }
 };
 
-std::ostream &operator<<(std::ostream& stream, Student s) {
+std::ostream &operator<<(std::ostream &stream, Student s) {
     return stream << "Student("s << s.get_matriculation_number() << ", "s << s.get_name() << ")"s;
 }
 
@@ -39,6 +35,7 @@ bool operator<(Student a, Student b) {
 class Course {
 private:
     std::set<Student> enrolled_students_;
+
 public:
     bool is_enrolled(Student s) {
         // find if set contains a value, C++17-style
@@ -47,14 +44,14 @@ public:
         return enrolled_students_.count(s) > 0;
     }
     void add_student(Student s) {
-        if(is_enrolled(s)) {
+        if (is_enrolled(s)) {
             std::cout << s << " has already been enrolled" << std::endl;
-        }else {
-           enrolled_students_.insert(s);
+        } else {
+            enrolled_students_.insert(s);
         }
     }
     void remove_student(Student s) {
-        if(!is_enrolled(s)) {
+        if (!is_enrolled(s)) {
             std::cout << "Could not remove "s << s << " because he/she was never enrolled"s << std::endl;
         } else {
             enrolled_students_.erase(s);
@@ -62,9 +59,7 @@ public:
     }
     void print_all_students() {
         std::cout << "This course contains these: ["s;
-        for(auto student : enrolled_students_) {
-            std::cout << student << ", "s;
-        }
+        for (auto student : enrolled_students_) { std::cout << student << ", "s; }
         std::cout << "] students" << std::endl;
     }
 };
@@ -72,9 +67,9 @@ public:
 
 int main() {
     auto defense_against_the_dark_arts {Course {}};
-    auto harry{Student{5, "Harry Potter"s}};
-    auto hermine{Student {2, "Hermine Granger"s}};
-    auto ginny{Student {15, "Ginny Weasley"}};
+    auto harry {Student {5, "Harry Potter"s}};
+    auto hermine {Student {2, "Hermine Granger"s}};
+    auto ginny {Student {15, "Ginny Weasley"}};
     defense_against_the_dark_arts.add_student(harry);
     defense_against_the_dark_arts.add_student(hermine);
 
@@ -84,5 +79,4 @@ int main() {
     defense_against_the_dark_arts.add_student(harry);
     // error message
     defense_against_the_dark_arts.remove_student(ginny);
-
 }
