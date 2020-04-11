@@ -54,7 +54,7 @@ public:
         // use that operator= also returns a Fraction&
         return *this = inverse();
     }
-    Fraction inverse() const { return Fraction {denominator(), denominator()}; }
+    Fraction inverse() const { return Fraction {denominator(), numerator()}; }
     Fraction operator-() const { return Fraction {-numerator(), denominator()}; }
 
 
