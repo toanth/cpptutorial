@@ -282,7 +282,7 @@ Unfortunately, we can't efficiently remove the first element of a big \cppcode{s
 (and we can't do this at all for a \cppcode{std::stack}).
 Fortunately, again, there is a container that can do this: \cppcode{std::queue}.
 
-After we insert the line \mintedstring{includequeue}{#include queue}\cppstring{includequeue} at the top of our program,
+After we insert the line \mintedstring{includequeue}{#include <queue>}\cppstring{includequeue} at the top of our program,
 we can use this new container: It provides all the methods of \cppcode{std::stack} except \cppcode{top},
 but \cppcode{pop} will always remove the first element.
 You get this first element through the \cppcode{front} method.
