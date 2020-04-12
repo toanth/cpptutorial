@@ -219,7 +219,8 @@ and if not, we mark that we now reached it and add all neighbours.
 This will stay the same, but we change the order in which we look onto cells:
 We can always store the length of the shortest path we already found to a cell.
 By always checking the node with the shortest path instead of simply the next one%
-\footnote{use a \cppcode{std::priority_queue} here},
+\footnote{use a \cppcode{std::priority_queue} here, but remember that we need ascending sorting.
+You can make this work by implementing \cppcode{operator<} to return \cppcode{>}.},
 we compute shortest paths.
 A hint: if you found the shortest path to a cell,
 set it to \cppcode{EXPLORING} so you do not try to access those again.
