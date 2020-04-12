@@ -7,6 +7,10 @@ build_job:
     stage: build
     script: 
         - ./build
+        - mkdir reports
+        - cp -fp cpptutorial.pdf reports/.
+        - cp -RPp examples reports/.
+        - zip -r reports/whole.zip cpptutorial.pdf examples
     artifacts:
         when: on_success
         paths:
