@@ -58,7 +58,8 @@ It's important to avoid endlessly going in circles, so at the start of the \cppc
 we mark our current \cppcode{Field} as \cppcode{EXPLORING}.
 We'll also mark a field from which we returned \cppcode{false} as \cppcode{NOT_TAKEN}.
 We need to add these values to our \cppcode{enum class Field} and update the \cppcode{print_board} function to
-represent fields we are exploring by a \cppcode{+} and fields that are not taken by a \cppcode{/}.
+represent fields we are exploring by a
+\ignoreLine{}\cppcode{+} and fields that are not taken by a \cppcode{/}.
 Remember, we can only go on \cppcode{EMPTY} fields.
 
 \begin{exerciseblock}{Recursive DFS}
@@ -184,7 +185,7 @@ Instead of returning a \cppcode{bool}, we now create a 2-dimensional \cppcode{st
 of \cppcode{Coordinates} with the same width and height as the board and call it \cppcode{predecessors}.
 For each field, it stores the \cppcode{Coordinates} of the previous field on the path.
 Initially, we don't know anything about the path, so we set all entries if the \cppcode{std::vector}
-to the invalid \cppcode{Coordinates {-1, -1}}.
+to the invalid \ignoreLine{}\cppcode{Coordinates {-1, -1}}.
 Every time we \cppcode{pop_back} the coordinates of a new field from the \cppcode{stack},
 we set the corresponding value in the \cppcode{predecessors} \cppcode{std::vector}
 to the \cppcode{current} \cppcode{predecessor}.
