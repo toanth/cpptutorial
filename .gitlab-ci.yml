@@ -1,4 +1,4 @@
-image: TBD
+image: fedora
 before_script:
     - ./fast-cleanup
 
