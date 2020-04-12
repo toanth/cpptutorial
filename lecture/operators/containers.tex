@@ -221,6 +221,8 @@ We can always store the length of the shortest path we already found to a cell.
 By always checking the node with the shortest path instead of simply the next one%
 \footnote{use a \cppcode{std::priority_queue} here},
 we compute shortest paths.
+A hint: if you found the shortest path to a cell,
+set it to \cppcode{EXPLORING} so you do not try to access those again.
 
 This algorithms was invented by Edsger W. Dijkstra (hence the name),
 and \href{https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm}{wikipedia}
