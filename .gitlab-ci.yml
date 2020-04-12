@@ -11,9 +11,9 @@ build_job:
         - cp -fp cpptutorial.pdf reports/.
         - cp -RPp examples reports/.
         - zip -r reports/whole.zip cpptutorial.pdf examples
-    rules:
-        -   if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^ci.*/'
-            when: always
+#    rules:
+#        -   if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^ci.*/'
+#            when: always
     artifacts:
         when: on_success
         paths:
