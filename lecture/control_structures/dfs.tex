@@ -117,9 +117,9 @@ So, we don't want to change the real \cppcode{Board}, which is why we take it by
 \begin{c++code}
 bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest) {
     auto directions {std::vector {Direction::WEST, Direction::SOUTH,
-            Direction::EAST, Direction::NORTH}};
+        Direction::EAST, Direction::NORTH}};
     auto stack {std::vector {start}};
-    while(!stack.empty()) {
+    while (!stack.empty()) {
         auto current {stack.back()};
         stack.pop_back();
         if (board.field_at(current) != Field::EMPTY) { continue; }
@@ -191,17 +191,19 @@ to the \cppcode{current} \cppcode{predecessor}.
 When we've found the goal, we \cppcode{return} the \cppcode{std::vector} of \cppcode{predecessors}.
 \begin{c++code}
 auto dfs(Board board, Coordinates start, Coordinates dest) {
-    auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
+    auto predecessors {std::vector(board.height(),
+        std::vector(board.width(), Coordinates {-1, -1}))};
     auto directions {std::vector {Direction::WEST, Direction::SOUTH,
-            Direction::EAST, Direction::NORTH}};
+        Direction::EAST, Direction::NORTH}};
     auto stack {std::vector {Entry {start, start}}};
-    while(!stack.empty()) {
+    while (!stack.empty()) {
         auto current {stack.back()};
         stack.pop_back();
         if (board.field_at(current.pos) != Field::EMPTY) { continue; }
 
         board.field_at(current.pos) = Field::EXPLORING;
-        predecessors.at(current.pos.row).at(current.pos.column) = current.predecessor;
+        predecessors.at(current.pos.row).at(current.pos.column) =
+            current.predecessor;
 
         if (current.pos.row == dest.row && current.pos.column == dest.column) {
             return predecessors;
@@ -250,7 +252,7 @@ Notice that we are only appending elements to the end of the \cppcode{stack} or 
 similar to what you could do with a real-life stack of, say, plates.
 \cppcode{std::vector} is generally very fast, and it's perfectly fine to use it here,
 but we can do a little bit better still.
-If we \mintedstring{includestack}{#include<stack>}\cppstring{includestack}, we can use another container
+If we \mintedstring{includestack}{#include <stack>}\cppstring{includestack}, we can use another container
 from the standard library, called \cppcode{std::stack}.
 Like a \cppcode{std::vector}, we can append and remove elements from the end,
 but these functions have slightly different names:
@@ -338,18 +340,21 @@ of \cppcode{bool}s called \cppcode{visited} where we store for each \stress{cell
 This probably becomes much clearer when you see the code, so here it is:
 
 \begin{c++code}
-Board(int width_in_cells = 20, int height_in_cells = 7)
-        : fields_ {std::vector (2*height_in_cells+1, std::vector(2*width_in_cells+1, Field::OBSTACLE))},
-         rand_ {std::random_device {}()} {
+Board(int width_in_cells = 20, int height_in_cells = 7) :
+        fields_ {std::vector(2 * height_in_cells + 1,
+            std::vector(2 * width_in_cells + 1, Field::OBSTACLE))},
+        rand_ {std::random_device {}()} {
 
     for (int row = 1; row < height(); row += 2) {
         for (int column = 1; column < width(); column += 2) {
             fields_.at(row).at(column) = Field::EMPTY;
         }
     }
-    auto directions {std::vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};
+    auto directions {std::vector {Direction::NORTH, Direction::EAST,
+        Direction::SOUTH, Direction::WEST}};
     // remember all visited cells
-    auto visited {std::vector(height_in_cells, std::vector(width_in_cells, false))};
+    auto visited {
+        std::vector(height_in_cells, std::vector(width_in_cells, false))};
     auto stack {std::stack<Coordinates> {}};
     stack.push(Coordinates {0, width_in_cells / 2});
 
@@ -364,12 +369,14 @@ Board(int width_in_cells = 20, int height_in_cells = 7)
             }
         }
 
-        if(neighbors.empty()) {
+        if (neighbors.empty()) {
             stack.pop();
         } else {
-            std::uniform_int_distribution<int> dir_dist {0, static_cast<int>(neighbors.size()) - 1};
+            std::uniform_int_distribution<int> dir_dist {
+                0, static_cast<int>(neighbors.size()) - 1};
             Coordinates next {neighbors.at(dir_dist(rand_))};
-            fields_.at(current.row+next.row+1).at(current.column+next.column+1) = Field::EMPTY;
+            fields_.at(current.row + next.row + 1).at(current.column + next.column + 1) =
+                Field::EMPTY;
             stack.push(next);
         }
     }
