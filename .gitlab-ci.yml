@@ -1,6 +1,6 @@
 image: fedora
 before_script:
-    - ./fast-cleanup
+    - ./fast_cleanup
 
 
 build_job:
