@@ -132,7 +132,7 @@ struct Entry {
     Coordinates pos;
 };
 
-auto dfs(Board board, Coordinates start, Coordinates dest) {
+std::vector<std::vector<Coordinates>> dfs(Board board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
     auto
     directions {std: vector {Direction::WEST, Direction::SOUTH, Direction::EAST, Direction::NORTH}};
@@ -154,7 +154,7 @@ auto dfs(Board board, Coordinates start, Coordinates dest) {
     return predecessors;
 }
 
-auto bfs(Board board, Coordinates start, Coordinates dest) {
+std::vector<std::vector<Coordinates>> bfs(Board board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
     auto
     directions {std: vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};

@@ -150,7 +150,7 @@ struct Entry {
     Coordinates pos;
 };
 
-auto dfs(Board board, Coordinates character, Coordinates goal) {
+std::vector<std::vector<Coordinates>> dfs(Board board, Coordinates character, Coordinates goal) {
     auto next_fields {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
     auto
     directions {std: vector {Direction::WEST, Direction::SOUTH, Direction::EAST, Direction::NORTH}};
