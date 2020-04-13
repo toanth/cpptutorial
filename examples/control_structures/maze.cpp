@@ -6,18 +6,16 @@
 #include <stack>
 using namespace std;
 
-enum class Field { EMPTY, OBSTACLE, EXPLORING};
+enum class Field { EMPTY, OBSTACLE, EXPLORING };
 
-enum class Direction {
-    NORTH, EAST, SOUTH, WEST
-};
+enum class Direction { NORTH, EAST, SOUTH, WEST };
 
 struct Coordinates {
     int row;
     int column;
 
     Coordinates neighbor(Direction dir) const {
-        switch(dir) {
+        switch (dir) {
         case Direction::NORTH: {
             return {row - 1, column};
         }
@@ -40,12 +38,12 @@ class Board {
     std::mt19937 rand_;
 
 public:
-    Board(int width_in_cells = 20, int height_in_cells = 7)
-            : fields_ {std::vector (2*height_in_cells+1, std::vector(2*width_in_cells+1, Field::OBSTACLE))},
-             rand_ {std::random_device {}()} {
+    Board(int width_in_cells = 20, int height_in_cells = 7) :
+            fields_ {std::vector(2 * height_in_cells + 1, std::vector(2 * width_in_cells + 1, Field::OBSTACLE))},
+            rand_ {std::random_device {}()} {
 
-        for (int row = 1; row < height(); row += 2) {
-            for (int column = 1; column < width(); column += 2) {
+        for (int row = 1; row < height(); row = row + 2) {
+            for (int column = 1; column < width(); column = column + 2) {
                 fields_.at(row).at(column) = Field::EMPTY;
             }
         }
@@ -62,8 +60,7 @@ public:
             std::vector<Coordinates> neighbors {};
             for (auto dir : directions) {
                 auto next {current.neighbor(dir)};
-                if (next.row < 0 || next.row >= height_in_cells
-                        || next.column < 0 || next.column >= width_in_cells) {
+                if (next.row < 0 || next.row >= height_in_cells || next.column < 0 || next.column >= width_in_cells) {
                     continue;
                 }
                 if (!visited.at(next.row).at(next.column)) {
@@ -71,12 +68,12 @@ public:
                 }
             }
 
-            if(neighbors.empty()) {
+            if (neighbors.empty()) {
                 stack.pop();
             } else {
                 std::uniform_int_distribution<int> dir_dist {0, static_cast<int>(neighbors.size()) - 1};
                 Coordinates next {neighbors.at(dir_dist(rand_))};
-                fields_.at(current.row + next.row+1).at(current.column + next.column+1) = Field::EMPTY;
+                fields_.at(current.row + next.row + 1).at(current.column + next.column + 1) = Field::EMPTY;
                 stack.push(next);
             }
         }
@@ -87,25 +84,17 @@ public:
         auto column_dist {std::uniform_int_distribution {1, width() - 2}};
         auto point {Coordinates {}};
         do {
-            point.row = row_dist(rand_);
+            point.row    = row_dist(rand_);
             point.column = column_dist(rand_);
         } while (field_at(point) != Field::EMPTY);
         return point;
     }
 
-    int width() const {
-        return fields_.at(0).size();
-    }
-    int height() const {
-        return fields_.size();
-    }
+    int width() const { return fields_.at(0).size(); }
+    int height() const { return fields_.size(); }
 
-    Field field_at(Coordinates pos) const {
-        return fields_.at(pos.row).at(pos.column);
-    }
-    Field& field_at(Coordinates pos) {
-        return fields_.at(pos.row).at(pos.column);
-    }
+    Field field_at(Coordinates pos) const { return fields_.at(pos.row).at(pos.column); }
+    Field &field_at(Coordinates pos) { return fields_.at(pos.row).at(pos.column); }
 };
 
 
@@ -147,24 +136,22 @@ struct Entry {
 
 auto bfs(Board board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
-    auto directions {std:vector {Direction::NORTH, Direction::EAST,
-            Direction::SOUTH, Direction::WEST}};
+    auto
+    directions {std: vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};
     auto queue {std::queue<Entry> {}};
     queue.push(Entry {start, start});
-    while(!queue.empty()) {
+    while (!queue.empty()) {
         auto current {queue.front()};
         queue.pop();
         if (board.field_at(current.pos) != Field::EMPTY) { continue; }
 
-        board.field_at(current.pos) = Field::EXPLORING;
+        board.field_at(current.pos)                             = Field::EXPLORING;
         predecessors.at(current.pos.row).at(current.pos.column) = current.predecessor;
 
         if (current.pos.row == dest.row && current.pos.column == dest.column) {
             return predecessors;
         }
-        for (auto dir : directions) {
-            queue.push(Entry {current.pos, current.pos.neighbor(dir)});
-        }
+        for (auto dir : directions) { queue.push(Entry {current.pos, current.pos.neighbor(dir)}); }
     }
     return predecessors;
 }

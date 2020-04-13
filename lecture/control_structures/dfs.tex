@@ -58,7 +58,8 @@ It's important to avoid endlessly going in circles, so at the start of the \cppc
 we mark our current \cppcode{Field} as \cppcode{EXPLORING}.
 We'll also mark a field from which we returned \cppcode{false} as \cppcode{NOT_TAKEN}.
 We need to add these values to our \cppcode{enum class Field} and update the \cppcode{print_board} function to
-represent fields we are exploring by a \cppcode{+} and fields that are not taken by a \cppcode{/}.
+represent fields we are exploring by a
+\ignoreLine{}\cppcode{+} and fields that are not taken by a \cppcode{/}.
 Remember, we can only go on \cppcode{EMPTY} fields.
 
 \begin{exerciseblock}{Recursive DFS}
@@ -117,9 +118,9 @@ So, we don't want to change the real \cppcode{Board}, which is why we take it by
 \begin{c++code}
 bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest) {
     auto directions {std::vector {Direction::WEST, Direction::SOUTH,
-            Direction::EAST, Direction::NORTH}};
+        Direction::EAST, Direction::NORTH}};
     auto stack {std::vector {start}};
-    while(!stack.empty()) {
+    while (!stack.empty()) {
         auto current {stack.back()};
         stack.pop_back();
         if (board.field_at(current) != Field::EMPTY) { continue; }
@@ -139,7 +140,7 @@ bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest
 }
 \end{c++code}
 You can find the whole code, including for the next paragraph, \stress{Finding a Path},
-at \href{run:./control_structures/dfs_loop.cpp}{\texttt{control\_structures/dfs\_loop.cpp}}.
+at \href{run:./examples/control_structures/dfs_loop.cpp}{\texttt{examples/control\_structures/dfs\_loop.cpp}}.
 \begin{additionalexerciseblock}{Fully explored fields}
 Unlike our recursive version, this \cppcode{path_between} function does not set any fields to \cppcode{NOT_TAKEN}.
 We are not going to need this, but it might still be interesting to learn how we can do this without recursion.
@@ -184,24 +185,26 @@ Instead of returning a \cppcode{bool}, we now create a 2-dimensional \cppcode{st
 of \cppcode{Coordinates} with the same width and height as the board and call it \cppcode{predecessors}.
 For each field, it stores the \cppcode{Coordinates} of the previous field on the path.
 Initially, we don't know anything about the path, so we set all entries if the \cppcode{std::vector}
-to the invalid \cppcode{Coordinates {-1, -1}}.
+to the invalid \ignoreLine{}\cppcode{Coordinates {-1, -1}}.
 Every time we \cppcode{pop_back} the coordinates of a new field from the \cppcode{stack},
 we set the corresponding value in the \cppcode{predecessors} \cppcode{std::vector}
 to the \cppcode{current} \cppcode{predecessor}.
 When we've found the goal, we \cppcode{return} the \cppcode{std::vector} of \cppcode{predecessors}.
 \begin{c++code}
 auto dfs(Board board, Coordinates start, Coordinates dest) {
-    auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
+    auto predecessors {std::vector(board.height(),
+        std::vector(board.width(), Coordinates {-1, -1}))};
     auto directions {std::vector {Direction::WEST, Direction::SOUTH,
-            Direction::EAST, Direction::NORTH}};
+        Direction::EAST, Direction::NORTH}};
     auto stack {std::vector {Entry {start, start}}};
-    while(!stack.empty()) {
+    while (!stack.empty()) {
         auto current {stack.back()};
         stack.pop_back();
         if (board.field_at(current.pos) != Field::EMPTY) { continue; }
 
         board.field_at(current.pos) = Field::EXPLORING;
-        predecessors.at(current.pos.row).at(current.pos.column) = current.predecessor;
+        predecessors.at(current.pos.row).at(current.pos.column) =
+            current.predecessor;
 
         if (current.pos.row == dest.row && current.pos.column == dest.column) {
             return predecessors;
@@ -237,7 +240,7 @@ if (path.at(character.row).at(character.column).row < 0) {
     }
 }
 \end{c++code}
-You can run the \href{run:./control_structures/dfs_loop.cpp}{code} a couple of times if you want.
+You can run the \href{run:./examples/control_structures/dfs_loop.cpp}{code} a couple of times if you want.
 What do you think of our character's path?
 
 \subsection{\cppcode{std::stack}, \cppcode{std::queue}, BFS \& Pac-Man}
@@ -250,7 +253,7 @@ Notice that we are only appending elements to the end of the \cppcode{stack} or 
 similar to what you could do with a real-life stack of, say, plates.
 \cppcode{std::vector} is generally very fast, and it's perfectly fine to use it here,
 but we can do a little bit better still.
-If we \mintedstring{includestack}{#include<stack>}\cppstring{includestack}, we can use another container
+If we \mintedstring{includestack}{#include <stack>}\cppstring{includestack}, we can use another container
 from the standard library, called \cppcode{std::stack}.
 Like a \cppcode{std::vector}, we can append and remove elements from the end,
 but these functions have slightly different names:
@@ -282,7 +285,7 @@ Unfortunately, we can't efficiently remove the first element of a big \cppcode{s
 (and we can't do this at all for a \cppcode{std::stack}).
 Fortunately, again, there is a container that can do this: \cppcode{std::queue}.
 
-After we insert the line \mintedstring{includequeue}{#include queue}\cppstring{includequeue} at the top of our program,
+After we insert the line \mintedstring{includequeue}{#include <queue>}\cppstring{includequeue} at the top of our program,
 we can use this new container: It provides all the methods of \cppcode{std::stack} except \cppcode{top},
 but \cppcode{pop} will always remove the first element.
 You get this first element through the \cppcode{front} method.
@@ -338,18 +341,21 @@ of \cppcode{bool}s called \cppcode{visited} where we store for each \stress{cell
 This probably becomes much clearer when you see the code, so here it is:
 
 \begin{c++code}
-Board(int width_in_cells = 20, int height_in_cells = 7)
-        : fields_ {std::vector (2*height_in_cells+1, std::vector(2*width_in_cells+1, Field::OBSTACLE))},
-         rand_ {std::random_device {}()} {
+Board(int width_in_cells = 20, int height_in_cells = 7) :
+        fields_ {std::vector(2 * height_in_cells + 1,
+            std::vector(2 * width_in_cells + 1, Field::OBSTACLE))},
+        rand_ {std::random_device {}()} {
 
     for (int row = 1; row < height(); row += 2) {
         for (int column = 1; column < width(); column += 2) {
             fields_.at(row).at(column) = Field::EMPTY;
         }
     }
-    auto directions {std::vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};
+    auto directions {std::vector {Direction::NORTH, Direction::EAST,
+        Direction::SOUTH, Direction::WEST}};
     // remember all visited cells
-    auto visited {std::vector(height_in_cells, std::vector(width_in_cells, false))};
+    auto visited {
+        std::vector(height_in_cells, std::vector(width_in_cells, false))};
     auto stack {std::stack<Coordinates> {}};
     stack.push(Coordinates {0, width_in_cells / 2});
 
@@ -364,12 +370,14 @@ Board(int width_in_cells = 20, int height_in_cells = 7)
             }
         }
 
-        if(neighbors.empty()) {
+        if (neighbors.empty()) {
             stack.pop();
         } else {
-            std::uniform_int_distribution<int> dir_dist {0, static_cast<int>(neighbors.size()) - 1};
+            std::uniform_int_distribution<int> dir_dist {
+                0, static_cast<int>(neighbors.size()) - 1};
             Coordinates next {neighbors.at(dir_dist(rand_))};
-            fields_.at(current.row+next.row+1).at(current.column+next.column+1) = Field::EMPTY;
+            fields_.at(current.row + next.row + 1).at(current.column + next.column + 1) =
+                Field::EMPTY;
             stack.push(next);
         }
     }
