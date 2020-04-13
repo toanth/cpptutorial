@@ -1,4 +1,4 @@
-image: fedora
+image: tarirah/fedora-latex:latest
 before_script:
     - ./fast_cleanup
 
