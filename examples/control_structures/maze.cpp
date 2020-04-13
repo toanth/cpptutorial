@@ -42,8 +42,8 @@ public:
             fields_ {std::vector(2 * height_in_cells + 1, std::vector(2 * width_in_cells + 1, Field::OBSTACLE))},
             rand_ {std::random_device {}()} {
 
-        for (int row = 1; row < height(); row += 2) {
-            for (int column = 1; column < width(); column += 2) {
+        for (int row = 1; row < height(); row = row + 2) {
+            for (int column = 1; column < width(); column = column + 2) {
                 fields_.at(row).at(column) = Field::EMPTY;
             }
         }
