@@ -196,7 +196,7 @@ bool operator==(Entry left, Entry right) {
 }
 
 
-auto dfs(Board board, Coordinates start, Coordinates dest) {
+std::vector<std::vector<Coordinates>> dfs(Board board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
     auto
     directions {std: vector {Direction::WEST, Direction::SOUTH, Direction::EAST, Direction::NORTH}};
@@ -218,7 +218,7 @@ auto dfs(Board board, Coordinates start, Coordinates dest) {
     return predecessors;
 }
 
-auto bfs(Board board, Coordinates start, Coordinates dest) {
+std::vector<std::vector<Coordinates>> bfs(Board board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
     auto
     directions {std: vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};
@@ -255,7 +255,7 @@ bool operator<(DijkstraEntry left, DijkstraEntry right) {
 
 // make reference so we print the whole explored area
 // we can then show what is explored when
-auto dijkstra(Board &board, Coordinates start, Coordinates dest) {
+std::vector<std::vector<Coordinates>> dijkstra(Board &board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
     auto
     directions {std: vector {Direction::NORTH, Direction::EAST, Direction::SOUTH, Direction::WEST}};
