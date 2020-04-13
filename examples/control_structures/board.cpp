@@ -28,7 +28,7 @@ public:
         for (auto i {3}; i < width() - 3; i = i + 1) {
             fields_.at(height() / 2).at(i) = Field::OBSTACLE;
         }
-        for (auto i {0}; i < 10; ++i) {
+        for (auto i {0}; i < 10; i = i + 1) {
             auto pos {get_empty_field()};
             fields_.at(pos.row).at(pos.column) = Field::OBSTACLE;
         }
