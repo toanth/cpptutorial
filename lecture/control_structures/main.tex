@@ -13,21 +13,27 @@ There are four types of loop to repeat blocks of code:
 \begin{itemize}
     \item Two versions of the \cppcode{for} loop,
         the \nameref{subsubsec:ControlStructs:Loops:for:old}%
-        \footnote{\cppcode{for(auto index {INITIALIZATION}; CONDITION; VALUE_CHANGE)) {...}}}%
+        \footnote{\cppcode{for (auto index {INITIALIZATION}; CONDITION; VALUE_CHANGE)) { ... }}}%
         and the \nameref{subsubsec:ControlStructs:Loops:for:new}%
-        \footnote{\cppcode{for(auto &NAME: CONTAINER){...}}},
+        \footnote{\cppcode{for (auto &NAME : CONTAINER) { ... }}},
     \item the \cppcode{while} loop%
-        \footnote{\cppcode{while(CONDITION) {...}}} and
-    \item the \cppcode{do {...} while(CONDITION);} loop%
+        \footnote{\cppcode{while (CONDITION) { ... }}} and
+    \item the \cppcode{do { ... } while (CONDITION);} loop%
         \footnote{I wonder what the syntax might be for this\dots}
 \end{itemize}
 
 and two structures for branching, therefore deciding what to do:
 \begin{itemize}
-    \item \cppcode{if(CONDITION) {...}} to execute code if \cppcode{CONDITION} is true,
+    \item \cppcode{if (CONDITION) { ... }} to execute code if \cppcode{CONDITION} is true,
         optionally with an \cppcode{else} path or an initialization statement:
-        \cppcode{if(auto value = get_value(); value > 5) { ... } else { ... }}
-    \item \cppcode{switch(EXPRESSION) { case: ... }}
+        \cppcode{if (auto value = get_value(); value > 5) {
+    ...
+} else {
+    ...
+}}
+    \item \cppcode{switch (EXPRESSION) {
+case: ...
+}}
         to select one option depending on the result of the \cppcode{EXPRESSION}.
         There are pitfalls here, so better check its section
         (\ref{subsec:ControlStructs:Deciders:switch}).
