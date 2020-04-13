@@ -1,6 +1,46 @@
 \chapter{Control Structures}
 \label{chap:ControlStructs}
 
+\begin{gistblock}{Chapter Spotlight}
+This chapter is about control flow:
+how to decide what to do and how often.
+
+One thing common to almost very control structure discussed here is
+that they depend on a \cppcode{CONDITION},
+which evaluates to either \cppcode{true} or \cppcode{false}.
+
+There are four types of loop to repeat blocks of code:
+\begin{itemize}
+    \item Two versions of the \cppcode{for} loop,
+        the \nameref{subsubsec:ControlStructs:Loops:for:old}%
+        \footnote{\cppcode{for(auto index {INITIALIZATION}; CONDITION; VALUE_CHANGE)) {...}}}%
+        and the \nameref{subsubsec:ControlStructs:Loops:for:new}%
+        \footnote{\cppcode{for(auto &NAME: CONTAINER){...}}},
+    \item the \cppcode{while} loop%
+        \footnote{\cppcode{while(CONDITION) {...}}} and
+    \item the \cppcode{do {...} while(CONDITION);} loop%
+        \footnote{I wonder what the syntax might be for this\dots}
+\end{itemize}
+
+and two structures for branching, therefore deciding what to do:
+\begin{itemize}
+    \item \cppcode{if(CONDITION) {...}} to execute code if \cppcode{CONDITION} is true,
+        optionally with an \cppcode{else} path or an initialization statement:
+        \cppcode{if(auto value = get_value(); value > 5) { ... } else { ... }}
+    \item \cppcode{switch(EXPRESSION) { case: ... }}
+        to select one option depending on the result of the \cppcode{EXPRESSION}.
+        There are pitfalls here, so better check its section
+        (\ref{subsec:ControlStructs:Deciders:switch}).
+\end{itemize}
+
+The reminder of the chapter is about two very important algorithms,
+\stress{Depth First Search} and \stress{Breadth First Search}.
+The latter also shows that loops and recursion can be substituted against each other.
+
+And you can play pacman\footnote{you probably have to code it first, but still. Pacman!}.
+\end{gistblock}
+
+
 Hopefully, you have diligently worked on your exercises so far.
 In any case, this chapter will give you tools that should help a lot
 when writing almost any kind of \cpp code.
