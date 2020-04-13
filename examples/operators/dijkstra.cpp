@@ -16,7 +16,8 @@ enum class Field { EMPTY, OBSTACLE, EXPLORING };
 struct Cell {
     int cost;
     Field type;
-    Cell(int initial_cost = 1, Field initial_type = Field::EMPTY) : cost {initial_cost}, type {initial_type} {}
+    Cell(int initial_cost = 1, Field initial_type = Field::EMPTY) :
+            cost {initial_cost}, type {initial_type} {}
 };
 
 enum class Direction { NORTH, EAST, SOUTH, WEST };
@@ -58,8 +59,12 @@ public:
         for (auto &field : fields_.at(0)) { field.type = Field::OBSTACLE; }
         for (auto &field : fields_.at(height() - 1)) { field.type = Field::OBSTACLE; }
 
-        for (auto i {3}; i < height() - 3; ++i) { fields_.at(i).at(width() / 2).type = Field::OBSTACLE; }
-        for (auto i {3}; i < width() - 3; ++i) { fields_.at(height() / 2).at(i).type = Field::OBSTACLE; }
+        for (auto i {3}; i < height() - 3; ++i) {
+            fields_.at(i).at(width() / 2).type = Field::OBSTACLE;
+        }
+        for (auto i {3}; i < width() - 3; ++i) {
+            fields_.at(height() / 2).at(i).type = Field::OBSTACLE;
+        }
         for (auto i {0}; i < 10; ++i) {
             auto pos {random_empty_field()};
             fields_.at(pos.row).at(pos.column).type = Field::OBSTACLE;

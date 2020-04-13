@@ -56,7 +56,7 @@ public:
         } else {
             enrolled_students_.erase(s);
         }
-        }
+    }
     void print_all_students() {
         std::cout << "This course contains these students:\n["s;
         for (auto student : enrolled_students_) { std::cout << student << ", "s; }

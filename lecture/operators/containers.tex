@@ -375,8 +375,8 @@ std::cout << (*iterator).name << std::endl;
     there's a shorthand for it:
     The \cppcode{->} operator.
     \begin{c++code}
-    std::cout << iterator->name << std::endl;
-    \end{c++code}
+std::cout << iterator->name << std::endl;
+ \end{c++code}
     \item You can not dereference iterators that are not pointing to an element, but there will be no warning.
     Usually your program will crash, but sometimes weird stuff happens.
     Such an iterator will be returned if \cppcode{find} does not find anything
