@@ -1,0 +1,28 @@
+image: tarirah/fedora-latex:latest
+before_script:
+    - ./fast_cleanup
+
+
+build_job:
+    stage: build
+    script: 
+        - ./build
+        - mkdir reports
+        - cp -fp cpptutorial.pdf reports/.
+        - cp -RPp examples reports/.
+        - zip -r reports/whole.zip cpptutorial.pdf examples
+    rules:
+        -   if: '$CI_COMMIT_REF_NAME == "master" || $CI_COMMIT_REF_NAME =~ /^ci.*/'
+            when: always
+    artifacts:
+        when: on_success
+        paths:
+            - "reports/"
+        expire_in: 1 week
+    cache:
+        paths:
+            - _minted-*
+
+stages:
+    - build
+
