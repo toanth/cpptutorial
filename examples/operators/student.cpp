@@ -52,15 +52,15 @@ public:
     }
     void remove_student(Student s) {
         if (!is_enrolled(s)) {
-            std::cout << "Could not remove "s << s << " because he/she was never enrolled"s << std::endl;
+            std::cout << "Could not remove "s << s << " because he/she is not enrolled"s << std::endl;
         } else {
             enrolled_students_.erase(s);
         }
-    }
+        }
     void print_all_students() {
-        std::cout << "This course contains these: ["s;
+        std::cout << "This course contains these students:\n["s;
         for (auto student : enrolled_students_) { std::cout << student << ", "s; }
-        std::cout << "] students" << std::endl;
+        std::cout << "]" << std::endl;
     }
 };
 
@@ -68,10 +68,10 @@ public:
 int main() {
     auto defense_against_the_dark_arts {Course {}};
     auto harry {Student {5, "Harry Potter"s}};
-    auto hermine {Student {2, "Hermine Granger"s}};
+    auto hermione {Student {2, "Hermione Granger"s}};
     auto ginny {Student {15, "Ginny Weasley"}};
     defense_against_the_dark_arts.add_student(harry);
-    defense_against_the_dark_arts.add_student(hermine);
+    defense_against_the_dark_arts.add_student(hermione);
 
     defense_against_the_dark_arts.print_all_students();
 

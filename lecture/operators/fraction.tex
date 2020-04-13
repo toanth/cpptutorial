@@ -22,10 +22,9 @@ Unfortunately, this gets hard to read really quickly.
 For some other languages, there'd be nothing we could do about it.
 Fortunately, though, we are using \cpp:
 
-Just like we can \stress{overload} normal \todo{functions}{link to overload sub-chapter},
+Just like we can \stress{overload} normal \hyperref[subsec:typefunc:func:paramtypes]{functions},
 we can also create overloaded versions of nearly all operators.
-
-Using this neat feature, let's see how a first draft or our \cppcode{Fraction} idea might look:
+Using this neat feature, let's see how a first draft of our \cppcode{Fraction} idea might look:
 
 \inputcpp[firstline=5]{examples/operators/fraction_barebone.cpp}
 
@@ -101,15 +100,14 @@ In \cpp, (compound) assignment operators should always return a reference to the
 so that is can be used immediately afterwards in the same expression:
 \cppcode{x = y = z++} inrements \cppcode{z} by one and also assigns the resulting value to \cppcode{x} and \cppcode{y}.
 
-Something that's worth pointing out is shown with the functions \cppcode{inverse()} and \cppcode{invert()}.
-Sometimes it is reasonable and quite elegant to implement the self-altering member function
-in terms of a function returning a newly created object.
-As we learned before, the operators that come with \cpp all%
-\footnote{except the exceptions discussed later}
-return a reference, so it is quite elegant to just \cppcode{return *this = EXPRESSION;}.
+We want to point out that we used \cppcode{inverse()} to implement \cppcode{invert()};
+whenever you want to provide both a self-altering member function and one creating a new object,
+you can (and should) always implement one in terms of the other.
+As we learned before, assignment operators always return a reference,
+so it's quite elegant to just \cppcode{return *this = EXPRESSION;}.
 
 One great thing about our change is that we don't have to implement the multiplication operation again.
-We can use \cppcode{operator*=} for \cppcode{operator*}:
+As with \cppcode{invert} and \cppcode{inverse}, we can use \cppcode{operator*=} for \cppcode{operator*}:
 We simply take the first argument of \cppcode{operator*} by value, thereby creating a copy of it.
 We then multiply this copy by the second argument using \cppcode{operator*=} and return the result.
 Because the result is a new \cppcode{Fraction}, we \stress{don't} return by reference:
@@ -134,9 +132,9 @@ First, implement the \stress{unary}
 \ignoreLine{}\cppcode{-}
 operator as a member function \cppcode{Fraction operator-()}.
 This operator does not need an additional argument as all the information comes from the object itself.
-Then, implement \cppcode{operator+=} in a similar fashion to our \cppcode{operator*=}.
-To perform the actual addition, you need bring both \cppcode{Fraction}s to the same denominator
-then simply add the resulting numerators.
+Second, implement \cppcode{operator+=} in a similar fashion to our \cppcode{operator*=}.
+To perform the actual addition, you need bring both \cppcode{Fraction}s to the same denominator.
+Then, you can simply add the resulting numerators.
 Don't forget to \cppcode{reduce} the fraction afterwards.
 
 After you have implemented \cppcode{operator+=}, the remaining three \cppcode{operator}s
@@ -188,8 +186,12 @@ Implement \cppcode{operator!=} by using \cppcode{operator==}.
 For \stress{greater} flexibility, we also want the remaining comparison operators.
 Implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
 using only \cppcode{operator<}, without using \cppcode{operator==}%
-\footnote{Actually, you can even implement \cppcode{==} in terms of operator \cppcode{<}.
-This will become important when you start using a feature called comparators.}.
+\footnote{Actually, you could even implement \cppcode{==} in terms of operator \cppcode{<}.
+However, in \cpp, \cppcode{==} usually means \stress{exactly} the same,
+but it's sometimes possible that two objects don't compare less than each other
+even though they are not exactly the same.
+Think of a \cppcode{<} operator that only compares some members of a \cppcode{struct} and completely ignores others.
+We will see examples of this shortly}.
 
 \href{run:examples/operators/fraction_compare_barebone.cpp}%
 {\texttt{examples/operators/fraction\_compare\_barebone.cpp}}
@@ -211,7 +213,9 @@ Fortunately, we now only need to write this \stress{one} comparison operator to 
 \inputcpp[firstline=95, lastline=99]{examples/operators/fraction_compare_cpp20.cpp}
 
 The return type, \cppcode{std::strong_ordering}, specifies that we can indeed always compare two \cppcode{Fraction}s
-and that they are equal only if their members are equal.
+and that they are equal only if they are \stress{indistinguishable}:
+All \cppcode{public} methods always return the same\footnote{If our fraction weren't normalized,
+this wouldn't be true because $1/2 = 2/4$}.
 We'll talk more about \cppcode{<=>} in a later part of this book, for now it's enough to remember that its return value
 compares less than 0 exactly if the left side is less than the right side;
 the returned value compares greater than 0 exactly if the left side is greater than the right side,
@@ -276,11 +280,11 @@ to write compact and (hopefully) clear code.
 
 But back to literals and \cppcode{Fraction}s.
 Let's define a suffix that turns an \cppcode{int} into a \cppcode{Fraction}:
-All user-defined literal operators outside of the \cpp standard library must start with an underscore \cppcode{_},
+All user-defined literal operators outside of the \cpp standard library have to start with an underscore \cppcode{_},
 so we'll name our operator \cppcode{_f} for fraction:
 
 \inputcpp[firstline=136, lastline=140]{examples/operators/fraction.cpp}
-The usage is pretty simple then:
+The usage is pretty simple:
 \inputcpp[firstline=168, lastline=170]{examples/operators/fraction.cpp}
 
 

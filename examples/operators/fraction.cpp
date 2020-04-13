@@ -165,11 +165,11 @@ int main() {
               << " x >= y? "s << (x >= y) << " "s
               << " x > y? "s << (y > x) << std::endl;
 
-    auto four {4_f};
+    auto nine {9_f};
     auto three_quarters {3_f / 4}; // quick mats
-    std::cout << four << " "s << three_quarters << std::endl;
-    std::cout << "type in new value!"s << std::endl;
-    std::cin >> four;
-    std::cout << "four is now "s << four << std::endl;
+    std::cout << nine << " "s << three_quarters << std::endl;
+    std::cout << "type in a new value!"s << std::endl;
+    std::cin >> nine;
+    std::cout << "nine is now "s << nine << std::endl;
     return 0;
 }

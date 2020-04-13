@@ -92,8 +92,8 @@ public:
     }
 
     // clang-format off
-    // has to be part of the class
-    std::strong_ordering operator<=>(Fraction other) {
+    // should be a member function
+    std::strong_ordering operator<=>(Fraction other) const {
         return numerator() * other.denominator() <=>
                other.numerator() * denominator();
     }

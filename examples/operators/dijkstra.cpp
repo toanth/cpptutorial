@@ -1,3 +1,7 @@
+/*! \file disjkstra.cpp
+ * \brief Dijkstra's algorithm on a maze
+ */
+
 #include <vector>
 #include <random>
 #include <iostream>
@@ -8,39 +12,12 @@ using namespace std;
 
 enum class Field { EMPTY, OBSTACLE, EXPLORING };
 
-// now we can store a cost
+// now, we also need to store a cost
 struct Cell {
     int cost;
     Field type;
-    Cell(int initial_cost = 1) : cost {initial_cost}, type {Field::EMPTY} {}
-    Cell(int initial_cost, Field initial_type) : cost {initial_cost}, type {initial_type} {}
-
-    Cell &operator=(Field f) {
-        type = f;
-        return *this;
-    }
+    Cell(int initial_cost = 1, Field initial_type = Field::EMPTY) : cost {initial_cost}, type {initial_type} {}
 };
-bool operator==(Cell left, Cell right) {
-    return left.cost == right.cost && left.type == right.type;
-}
-bool operator==(Field left, Cell right) {
-    return left == right.type;
-}
-bool operator==(Cell left, Field right) {
-    return right == left;
-}
-bool operator!=(Cell left, Cell right) {
-    return !(left == right);
-}
-bool operator!=(Field left, Cell right) {
-    return !(left == right);
-}
-bool operator!=(Cell left, Field right) {
-    return !(left == right);
-}
-
-// use a very high number as a cost
-const Cell OBSTACLE {10'000'000, Field::OBSTACLE};
 
 enum class Direction { NORTH, EAST, SOUTH, WEST };
 
@@ -66,19 +43,6 @@ struct Coordinates {
     }
 };
 
-// to allow insertion of Coordinates into a set, or ordering them, add <
-bool operator<(Coordinates left, Coordinates right) {
-    if (left.row != right.row) return left.row < right.row;
-    return left.column < right.column;
-}
-bool operator!=(Coordinates left, Coordinates right) {
-    // we no need no == here
-    return (left < right) || (right < left);
-}
-bool operator==(Coordinates left, Coordinates right) {
-    return !(left != right);
-}
-
 
 class Board {
     std::vector<std::vector<Cell>> fields_;
@@ -88,17 +52,17 @@ public:
     Board(int width_ = 21, int height_ = 11) :
             fields_ {std::vector(height_, std::vector(width_, Cell {}))}, rand_ {std::random_device {}()} {
         for (auto &row : fields_) {
-            row.at(0)           = OBSTACLE;
-            row.at(width() - 1) = OBSTACLE;
+            row.at(0).type           = Field::OBSTACLE;
+            row.at(width() - 1).type = Field::OBSTACLE;
         }
-        for (auto &field : fields_.at(0)) { field = OBSTACLE; }
-        for (auto &field : fields_.at(height() - 1)) { field = OBSTACLE; }
+        for (auto &field : fields_.at(0)) { field.type = Field::OBSTACLE; }
+        for (auto &field : fields_.at(height() - 1)) { field.type = Field::OBSTACLE; }
 
-        for (auto i {3}; i < height() - 3; i = i + 1) { fields_.at(i).at(width() / 2) = OBSTACLE; }
-        for (auto i {3}; i < width() - 3; i = i + 1) { fields_.at(height() / 2).at(i) = OBSTACLE; }
+        for (auto i {3}; i < height() - 3; ++i) { fields_.at(i).at(width() / 2).type = Field::OBSTACLE; }
+        for (auto i {3}; i < width() - 3; ++i) { fields_.at(height() / 2).at(i).type = Field::OBSTACLE; }
         for (auto i {0}; i < 10; ++i) {
             auto pos {random_empty_field()};
-            fields_.at(pos.row).at(pos.column) = OBSTACLE;
+            fields_.at(pos.row).at(pos.column).type = Field::OBSTACLE;
         }
     }
 
@@ -109,7 +73,7 @@ public:
         do {
             point.row    = row_dist(rand_);
             point.column = column_dist(rand_);
-        } while (field_at(point) != Field::EMPTY);
+        } while (field_at(point).type != Field::EMPTY);
         return point;
     }
     Cell &random_empty_cell() { return field_at(random_empty_field()); }
@@ -166,8 +130,8 @@ bool path_between_bfs(Board board, Coordinates start, Coordinates dest) {
     while (!queue.empty()) {
         auto current {queue.front()};
         queue.pop();
-        if (board.field_at(current) != Field::EMPTY) { continue; }
-        board.field_at(current) = Field::EXPLORING;
+        if (board.field_at(current).type != Field::EMPTY) { continue; }
+        board.field_at(current).type = Field::EXPLORING;
         auto input {""s};
         std::cout << "Enter something to show the next move"s << std::endl;
         std::cin >> input;
@@ -183,18 +147,6 @@ struct Entry {
     Coordinates pos;
 };
 
-// to allow insertion of Entry into a set, or ordering them, add <
-bool operator<(Entry left, Entry right) {
-    if (left.predecessor != right.predecessor) return left.predecessor < right.predecessor;
-    return left.pos < right.pos;
-}
-bool operator!=(Entry left, Entry right) {
-    return (left < right) || (right < left);
-}
-bool operator==(Entry left, Entry right) {
-    return !(left != right);
-}
-
 
 auto dfs(Board board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
@@ -205,9 +157,9 @@ auto dfs(Board board, Coordinates start, Coordinates dest) {
     while (!stack.empty()) {
         auto current {stack.top()};
         stack.pop();
-        if (board.field_at(current.pos) != Field::EMPTY) { continue; }
+        if (board.field_at(current.pos).type != Field::EMPTY) { continue; }
 
-        board.field_at(current.pos)                             = Field::EXPLORING;
+        board.field_at(current.pos).type                        = Field::EXPLORING;
         predecessors.at(current.pos.row).at(current.pos.column) = current.predecessor;
 
         if (current.pos.row == dest.row && current.pos.column == dest.column) {
@@ -227,9 +179,9 @@ auto bfs(Board board, Coordinates start, Coordinates dest) {
     while (!queue.empty()) {
         auto current {queue.front()};
         queue.pop();
-        if (board.field_at(current.pos) != Field::EMPTY) { continue; }
+        if (board.field_at(current.pos).type != Field::EMPTY) { continue; }
 
-        board.field_at(current.pos)                             = Field::EXPLORING;
+        board.field_at(current.pos).type                        = Field::EXPLORING;
         predecessors.at(current.pos.row).at(current.pos.column) = current.predecessor;
 
         if (current.pos.row == dest.row && current.pos.column == dest.column) {
@@ -240,21 +192,23 @@ auto bfs(Board board, Coordinates start, Coordinates dest) {
     return predecessors;
 }
 
+
 struct DijkstraEntry {
     Coordinates predecessor;
     Coordinates pos;
     int cost;
 };
 
-// priority_queue sorts by largest first, but we need smallest first...
-// so we switch left and right
+// std::priority_queue sorts by largest first, but we need smallest first...
+// so we switch left and right.
+// Note that we only care about the cost, different entries with the same cost
+// do not compare less than each other, even though they are clearly different values
 bool operator<(DijkstraEntry left, DijkstraEntry right) {
-    if (left.cost != right.cost) return right.cost < left.cost;
-    return Entry {right.predecessor, right.pos} < Entry {left.predecessor, left.pos};
+    return right.cost < left.cost;
 }
 
-// make reference so we print the whole explored area
-// we can then show what is explored when
+// use a reference so we print the whole explored area
+// we can then show what is explored at what time
 auto dijkstra(Board &board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(), std::vector(board.width(), Coordinates {-1, -1}))};
     auto
@@ -264,9 +218,9 @@ auto dijkstra(Board &board, Coordinates start, Coordinates dest) {
     while (!queue.empty()) {
         auto current {queue.top()};
         queue.pop();
-        if (board.field_at(current.pos) != Field::EMPTY) { continue; }
+        if (board.field_at(current.pos).type != Field::EMPTY) { continue; }
 
-        board.field_at(current.pos)                             = Field::EXPLORING;
+        board.field_at(current.pos).type                        = Field::EXPLORING;
         predecessors.at(current.pos.row).at(current.pos.column) = current.predecessor;
 
         if (current.pos.row == dest.row && current.pos.column == dest.column) {
@@ -307,7 +261,7 @@ int main() {
             print_board(board, character, goal);
 
             // remember this position
-            board_copy.field_at(character) = Field::EXPLORING;
+            board_copy.field_at(character).type = Field::EXPLORING;
         }
     }
 

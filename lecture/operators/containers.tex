@@ -8,7 +8,9 @@ and then write programs that will take a long while to finish.
 So, let's first learn how to actually \stress{measure} how long a piece of code takes to run.
 
 To measure time, we need to \mintedstring{inc}{#include <chrono>}\cppstring{inc}.
-Then, we can create a \cppcode{std::chrono::time_point} using \cppcode{std::chrono::steady_clock::now()}.
+Then, we can create a\\
+\cppcode{std::chrono::time_point} using\\
+ \cppcode{std::chrono::steady_clock::now()}.
 Subtracting two time points gives us a \cppcode{std::chrono::duration}, which is what we are usually interested in.
 
 Just like \cppcode{std::vector}, \cppcode{std::chrono::duration} and \cppcode{std::chrono::time_point} take types in angle brackets; but we don't care about this now:
@@ -199,23 +201,19 @@ void heap_sort(std::vector<int> &vec) {
 }
 \end{c++code}
 
-Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
-except for the element returned by \cppcode{top}.
-Sometimes, though, we need to access other elements as well.
-
 \begin{exerciseblock}{Dijkstra's Algorithm}
 When we discussed Breadth First Search and Depth First Search \todo{add links}{} back in chapter \todo{link}{\ref{}},
 we learned that a BFS can be used to find shortest paths in a maze.
 But there is catch:
 This algorithm only works if all cells take the same \stress{cost}%
-\footnote{time, money, strength, \dots} to traverse.
+\footnote{time, money, strength, \dots} to traverse, which isn't always the case.
 The typical example is: Even if the route over the highway%
 \footnote{or even the \afz{German Autobahn}} is a tad longer,
 it is usually much faster.
 
 To account for that, we need to slightly alter our code.
 For the BFS, we checked if we already got to the node,
-and if not, we mark that we now reached it and add all neighbours.
+and if not, we mark that we now reached it and add all neighbors.
 This will stay the same, but we change the order in which we look onto cells:
 We can always store the length of the shortest path we already found to a cell.
 By always checking the node with the shortest path instead of simply the next one%
@@ -242,9 +240,13 @@ As usual, our solution can be found here:
 {\texttt{examples/operators/dijkstra.cpp}}
 \end{exerciseblock}
 
+Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
+except for the element returned by \cppcode{top}.
+Sometimes, though, we need to access other elements as well.
+
 \subsection{\cppcode{std::set} and \cppcode{std::multi_set}}
 Meet \cppcode{std::set}, which allows us to \cppcode{insert}, \cppcode{erase}, and \cppcode{find} elements
-pretty \stress{fast}, even if we have \stress{many} elements stored in the \cppcode{std::set}.
+pretty \stress{fast}, even if we have many elements stored in the \cppcode{std::set}.
 
 Here's how to use it:
 \begin{c++code}
@@ -306,50 +308,60 @@ int main() {
 }
 \end{c++code}
 
-Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent according to our \cppcode{PointComparator},
-this prints the integers from 0 to 9.
+Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent
+according to our \cppcode{<} operator, this prints the integers from 0 to 9.
 If we had used a \cppcode{std::set} instead of a \cppcode{std::multiset}, \cppcode{points} would only contain
 the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
 
 \begin{exerciseblock}{Students}
 Imagine we are writing a program that allows students to enroll in university courses.
-We can identify each student through their unique matriculation number (an \cppcode{int}).
+Each student has a \stress{name} and a unique \stress{matriculation number},
+which we can use to identify individual students.
 For each course, we want to know which students are taking part in it (i.e.\@ print all students),
 whether a particular student is enrolled in it,
 and we also want to add%
-\footnote{using the \cppcode{insert(ELEMENT)}-member function} or remove%
-\footnote{using the \cppcode{erase(ELEMENT)}-member function} students from the course.
+\footnote{using the \cppcode{insert(ELEMENT)} member function} or remove%
+\footnote{using the \cppcode{erase(ELEMENT)} member function} students from the course.
 If we try to add a student who's already taking part in the course or try to remove a student who isn't,
 we want to print an error message to the user instead.
 
+Write a simple \cppcode{class} called \cppcode{Course} that implements this functionality.
 It should be pretty clear that using a \cppcode{std::set} is a good way to remember
 which students take part in the course.
-Write a simple \cppcode{class} called \cppcode{Course} that implements this functionality.
+You are going to need an overloaded \cppcode{<} operator, which you can implement
+by comparing matriculation numbers.
+Because matriculation numbers are unique, you can ignore the students' names for the comparison operator.
 Our magical solution can be found at
 \href{run:examples/operators/student.cpp}%
 {\texttt{examples/operators/student.cpp}}
 \end{exerciseblock}
 
-We now have a way to tell whether an element is in the set,
-but currently we have no way realistic%
+Because we only use the matriculation number for the ordering of elements in the \cppcode{std::set},
+we call this the \stress{key}.
+Although we can now tell whether an element is in the set,
+we currently have no sensible way%
 \footnote{except looping over the whole set and looking for the key.
-But this defies the point of having a set that avoids this pitfall\dots}
-to get a certain element from the set given the key.
+But this defies the point of using a set to avoids this problem\dots}
+to get a certain element from the set given the \stress{key}.
 Let's say we wanted to find the name of the \cppcode{Student} with
 \cppcode{get_matriculation_number() == 5}%
 \footnote{Harry Potter!} from our last solution.
 
-At a few places in this book,
-we've hinted to the existance of something called iterators.
-Without going into too much detail, iterators are handles to elements in a container.
-They can also be used to iterate over said container, hence the name.
-If you've looked into a \cpp-documentation%
+For this, we are going to use an important concept called \introducepl{}{iterator}.
+We will discuss them in detail in the next chapter, but the basic concept is quite simple:
+Iterators are handles to elements in a container; like a reference,
+they allow you to access an element in a container from the outside.
+The main difference is that a reference always refers to the same element,
+but you can change to what element of the container an iterator refers.
+This means that they can also be used to iterate over said container, hence the name.
+\todo{If you've looked into a \cpp documentation%
 \footnote{\href{https://en.cppreference.com/w/cpp/container/set}{\texttt{cppreference.com}} is about the best you can find.}
 you will find a \cppcode{find}-method,
-which, according to \url{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.
+which, according to \url{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.}{Would introduce cppreference no sooner than in the next chapter, it contains too much that the reader can't understand at this point.}
 For now, there are two things you need to know about iterators:
 \begin{enumerate}
-    \item to get the value an iterator has stored, or to use \cpp-speak to \introduce{}{dereference} an iterator, use the \ignoreLine{}\cppcode{*}-operator.
+    \item to get the value an iterator has stored (or to use \cpp-speak: to \introduce{}{dereference} an iterator)
+    use the \ignoreLine{}\cppcode{*}-operator.
     You will mostly need to use parenthesis around this statement. Here's an example
 \begin{c++code}
 std::set<Student> students {
@@ -359,27 +371,23 @@ std::set<Student> students {
 auto iterator = students.find(Student {5});
 std::cout << (*iterator).name << std::endl;
 \end{c++code}
+    Because this pattern of accessing a member of a dereferenced iterator occurs so frequently,
+    there's a shorthand for it:
+    The \cppcode{->} operator.
+    \begin{c++code}
+    std::cout << iterator->name << std::endl;
+    \end{c++code}
     \item You can not dereference iterators that are not pointing to an element, but there will be no warning.
     Usually your program will crash, but sometimes weird stuff happens.
-    A typical such iterator will be returned if \cppcode{find} does not find anything.
-    So make sure you check.
+    Such an iterator will be returned if \cppcode{find} does not find anything
+    because there is no equivalent element in the container.
+    So make sure you check using \cppcode{count} first. In the next chapter, we'll learn a better way.
 \end{enumerate}
 
-\begin{exerciseblock}{Grades}
-Now, we also want to store a \cppcode{Grade} for each student in the course;
-there are 7 different grades:  \cppcode{NOT_IN_COURSE}, \cppcode{NOT_YET_GRADED},
-\cppcode{A}, \cppcode{B}, \cppcode{C}, \cppcode{D} and \cppcode{F}.
-One possible way\footnote{we'll learn a better way \stress{very} soon} to implement this
-is by writing another \cppcode{struct} \cppcode{StudentCourseGrade} that contains the matriculation number and the grade.
-To use it in the \cppcode{std::set}, we can write a custom \cppcode{<} operator.
-It's important that we compare only the matriculation number, so there still can't be any duplicate students,
-and searching for a student can be done by constructing a \cppcode{StudentCourseGrade} with any grade.
-
-Update your \cppcode{Course} so it provides a \cppcode{get_grade} method that takes a matriculation number
-returns the grade of the student with this number. Our (slightly more involved) solution can be found at
-\href{run:examples/operators/grades.cpp}%
-{\texttt{examples/operators/grades.cppcode}}.
-\end{exerciseblock}
+You might have noticed that the reason why we wanted to use \cppcode{find} in the first place
+was because we didn't really treat the \cppcode{students} only as a \stress{set}.
+We have also used an additional \stress{mapping} from matriculation numbers to the actual \cppcode{Student}s.
+In \cpp, there is an easier and more idiomatic way to achieve this mapping:
 
 \subsection{\cppcode{std::map} \& \cppcode{std::multimap}}
 \label{sec:operators:containers:map}
@@ -390,7 +398,7 @@ we can use another \cppcode{class} very similar to \cppcode{std::set}:
 
 A \cppcode{std::map} takes two important type parameters: The \stress{key} and the \stress{value}:
 For each \stress{key}, we remember exactly one \stress{value}.
-We sort and access elements through their key, and can then use the value.
+We sort and access elements through their key and can then use the value.
 \begin{c++code}
 #include <map>
 #include <iostream>
@@ -421,6 +429,31 @@ This is also why we wrap key and value in a pair of curly braces in the \cppcode
 Just as in a \cppcode{std::set}, if a value for the \stress{key} is already present, nothing happens.
 If we use the \cppcode{insert_or_assign}\footnote{added in \cppver{17}} method, though, the value gets changed to the new one.
 
+\begin{exerciseblock}{Statistics}
+In this exercise, we want to count how often words appear in a document.
+For a \cppcode{std::string} called \cppcode{word}, you can use \cppcode{while (std::cin >> word) } to read the input
+word by word.
+After you have read the entire input, print the words and how often they occurred.
+
+You probably want to test your program on a file instead of the user's input.
+The easiest%
+\footnote{aside from linux shell input redirections if you know them}
+way to do this is to \mintedstring{incfstream}{#include <fstream>}\cppstring{incfstream} and
+then create a \cppcode{std::ifstream} by using the file name as constructor argument.
+Then, you can use this object just like \cppcode{std::cin}.
+If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
+\ignoreLine{}\cppcode{auto output {std::ofstream {"output.txt"s}}};
+
+Given that there are two (pretty strongly correlated) exercises here,
+there are two solutions:
+\href{run:examples/operators/wordcount.cpp}%
+{\texttt{examples/operators/wordcount.cpp}}
+to read from the terminal input and
+\href{run:examples/operators/wordcount_file.cpp}%
+{\texttt{examples/operators/wordcount\_file.cpp}}
+to read from a file.
+\end{exerciseblock}
+
 Unlike \cppcode{std::set}, a \cppcode{std::map} has an \cppcode{at} method, but unlike a \cppcode{std::vector},
 it always takes the \stress{key} type as parameter.
 You should always check if something is indeed in the \cppcode{std::map} before you try to get it using \cppcode{at}:
@@ -450,29 +483,28 @@ As you might have guessed, a \cppcode{std::multimap}
 (you also need to \mintedstring{incmap}{#include <map>}\cppstring{incmap})
 can contain multiple identical keys, but it doesn't provide the \cppcode{at} method.
 
-\begin{exerciseblock}{Statistics}
-In this exercise, we want to count how often words appear in a document.
-For a \cppcode{std::string} called \cppcode{word}, you can use \cppcode{while (std::cin >> word) } to read the input
-word by word.
-After you have read the entire input, print the words and how often they occurred.
+\begin{exerciseblock}{Grades}
+We can now improve our \stress{Students} exercise:
+Because there are usually many courses at an university, it doesn't really make sense to let them store
+\cppcode{Student}s: The names-matriculation number pairs of \cppcode{Student}s
+of different \cppcode{Course}s might not match up,
+so it would be possible to store different students with the same matriculation numbers.
+We should really write a \cppcode{class University} that handles the mapping from matriculation numbers to students.
+Also, we probably want to know a bit more about our \cppcode{Student}s,
+like their date of birth and address.
+To store the \cppcode{Course}s, we can first create an \cppcode{enum class} of all different subjects
+and then create a \cppcode{std::map} from subject to the actual \cppcode{Course}.
+One downside of this approach is that the user can't add new courses, but that's ok for this exercise.
 
-You probably want to test your program on a file instead of the user's input.
-The easiest%
-\footnote{aside from linux shell input redirections if you know them}
-way to do this is to \mintedstring{incfstream}{#include <fstream>}\cppstring{incfstream} and
-then create a \cppcode{std::ifstream} by using the file name as constructor argument.
-Then, you can use this object just like \cppcode{std::cin}.
-If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
-\ignoreLine{}\cppcode{auto output {std::ofstream {"output.txt"s}}};
-
-Given that there are two (pretty strongly correlated) exercises here,
-there are two solutions:
-\href{run:examples/operators/wordcount.cpp}%
-{\texttt{examples/operators/wordcount.cpp}}
-to read from the terminal input and
-\href{run:examples/operators/wordcount_file.cpp}%
-{\texttt{examples/operators/wordcount\_file.cpp}}
-to read from a file.
+Now, we also want to store a \cppcode{Grade} for each student in a course;
+there are 7 different grades: \cppcode{NOT_IN_COURSE}, \cppcode{NOT_YET_GRADED},
+\cppcode{A}, \cppcode{B}, \cppcode{C}, \cppcode{D} and \cppcode{F}.
+One way to implement this is by giving each \cppcode{Course} a \cppcode{std::map}
+from the matriculation number to the grade.
+Update your \cppcode{Course} so it provides a \cppcode{get_grade} method that takes a matriculation number
+and returns the grade of the student with this number. Our solution can be found at
+\href{run:examples/operators/grades.cpp}%
+{\texttt{examples/operators/grades.cppcode}}.
 \end{exerciseblock}
 
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
