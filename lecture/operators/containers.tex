@@ -491,7 +491,9 @@ of different \cppcode{Course}s might not match up,
 so it would be possible to store different students with the same matriculation numbers.
 We should really write a \cppcode{class University} that handles the mapping from matriculation numbers to students.
 Also, we probably want to know a bit more about our \cppcode{Student}s,
-like their date of birth and address.
+like their date of birth and address.\footnote{We'll use \cppcode{std::string}s for them to keep the exercise simple,
+but in the real world, you should use special \cppcode{class}es such as the \cppver{20}
+\cppcode{std::chrono::year_month_day}.}
 To store the \cppcode{Course}s, we can first create an \cppcode{enum class} of all different subjects
 and then create a \cppcode{std::map} from subject to the actual \cppcode{Course}.
 One downside of this approach is that the user can't add new courses, but that's ok for this exercise.
