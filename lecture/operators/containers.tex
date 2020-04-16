@@ -542,24 +542,24 @@ until you eventually run out of RAM, which should slow down your \cppcode{Player
 But even if this wasn't a problem\footnote{we could simply stop inserting new elements if the \cppcode{size} gets too big},
 our \cppcode{Player} still wouldn't be fast enough to solve most games
 - the number of different positions is simply too huge.
-It might take a few seconds for the first move on a small 5x4 field.
-You'd have to be really patient to use it on a 5x5 field; don't even try it on anything bigger.
-A working (but slow) example can be found at \href{run:./examples/operators/ai1.cpp}
+It might take a fair number of seconds for the first move on a small 5x4 field;
+you'd have to be really patient to use it on a 5x5 field. Don't even try it on anything bigger.
+A working example can be found at \href{run:./examples/operators/ai1.cpp}
 {\texttt{examples/operators/ai1.cpp}}.
 \end{exerciseblock}
 
-Our new invincible player is \stress{much} faster then the old one, and we're going to improve it even
+Our new invincible player is \stress{much} faster then the old one and we're going to improve it even
 further in later chapters.
-Nevertheless, it will always remain far too slow to use it for a normal game of \cppcode{Connect Four}.
-So, how can we improve it?
+Nevertheless, it will never be fast enough for a normal game of \cppcode{Connect Four}.
+So, how can we do better?
 
 \begin{exerciseblock}{{Better AI, Part Two - Randomization}}
-One major problem of our previous approach was that it tried to calculate the result for all positions.
+One major problem of our previous approach was that it tried to calculate the result for \stress{all} positions.
 But in this task, we'll keep it simple (and loose our never-loosing property):
-\cppcode{while} the \cppcode{Opponent} hasn't thought about its next move
+\cppcode{while} the \cppcode{Player} hasn't thought about its next move
 for more than \cppcode{500ms}, we do the following:
 
-On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the human player) until the games ends.
+On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the opponent) until the games ends.
 For every position we encounter, we can insert it as the key into our \cppcode{std::map}
 and use a \cppcode{struct} called \cppcode{Ratio} as our value.
 It consists of two \cppcode{int}s:

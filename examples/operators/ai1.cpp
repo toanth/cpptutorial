@@ -108,7 +108,7 @@ public:
     // an int into a board, which we don't want.
     explicit Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4) :
             fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)),
-            winning_run_length_ {winning_run_length}, state_ {GameState::PLAYING} {}
+            state_ {GameState::PLAYING}, winning_run_length_ {winning_run_length} {}
 
     int num_rows() const { return fields_.size(); }
 
@@ -517,7 +517,15 @@ Settings change_settings() {
     std::cin >> input;
     new_settings.player2_difficulty = set_difficulty(input);
 
-    input_board_side_length(new_settings.board_width, new_settings.board_height, 9);
+    bool invincible_ai {new_settings.player1_difficulty == Difficulty::INVINCIBLE
+        || new_settings.player2_difficulty == Difficulty::INVINCIBLE};
+    if (invincible_ai) {
+        std::cout << "The invincible AI will take too long on large boards."s << std::endl;
+        new_settings.board_width = 5;
+        new_settings.board_height = 4;
+    }
+    auto max_board_sidelength {invincible_ai ? 5 : 9};
+    input_board_side_length(new_settings.board_width, new_settings.board_height, max_board_sidelength);
 
     new_settings.winning_run_length =
         input_winning_run_length(std::min(new_settings.board_width, new_settings.board_height));
@@ -530,10 +538,10 @@ Settings change_settings() {
 int main() {
     auto settings {Settings {Difficulty::HUMAN, Difficulty::MEDIUM, FieldState::X, 7, 6, 4}};
     auto input {0};
-    std::cout << "Please enter the difficulty level (between 1 and 4 or 0 for PvP) or another value "s
+    std::cout << "Please enter the difficulty level (between 1 and 3 or 0 for PvP) or another value "s
               << "to go to all settings:"s << std::endl;
     std::cin >> input;
-    if (input < 0 || input > 4) {
+    if (input < 0 || input > 3) { // only allow the invincible AI for smaller boards
         settings = change_settings();
     } else {
         settings.player2_difficulty = set_difficulty(input);

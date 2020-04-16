@@ -308,7 +308,7 @@ our \cppcode{random engine} to create the next \cppcode{int} between 1 and 6.
 If you wonder how we can call objects as if they were functions, don't worry;
 we'll cover that in the next chapter.
 
-Now, let's combine everything we've learned so far to create a few great games!
+Now, let's combine everything we've learned so far to create some games!
 
 \begin{exerciseblock}{Better \stress{Tic-Tac-Toe}}
 We'll start with \stress{Tic-Tac-Toe}, but there are many other games out there,
@@ -382,7 +382,7 @@ The \cppcode{play_game} function now takes two \cppcode{Player}s without caring 
 Maybe you think the usual \stress{Tic-Tac-Toe} is boring, so what about the same game on a board with a different size?
 Another great idea is to make the computer player more challenging:
 Instead of making a purely random move, you could check if any move would win the game and do so in that case.
-Even better, you could try not to make any move after which the human player could win, unless you have to.
+Even better, you could try not to make any move after which the opponent could win, unless you have to.
 For this, you'll need to act \stress{as if} you had already made the move in question,
 which would result in a new and slightly different \cppcode{Board}.
 
@@ -419,6 +419,11 @@ The only other functions you'll need to change are those that handle the input o
 Even better, the additional improvements for \stress{Tic-Tac-Toe} should work for \stress{Connect Four} as well%
 \footnote{But don't try to use the hardest difficulty, it will run for \stress{ages}}!
 
-Our solution, a modified version of the improved Tic-Tac-Toe-solution, can be found at
+Our solution, a modified version of the improved Tic-Tac-Toe solution, can be found at
 \href{run:./examples/structs/connect\_four.cpp}{\texttt{examples/structs/connect\_four.cpp}}.
 \end{exerciseblock}
+
+In a few chapters we're going to write a really challenging AI based on these exercises,
+so even if you don't want to solve the additional exercise right now, you'll get another
+opportunity soon.
+But first, we need to take a closer look at \stress{control structures}.
