@@ -66,7 +66,7 @@ class Board {
     bool update_run(Position pos, FieldState player, int &run) const {
         if (is_valid_position(pos)) {
             if (field_at(pos) == player) {
-                run = run + 1;
+                ++run;
                 if (run >= winning_run_length()) { return true; }
             } else {
                 run = 0;
@@ -106,6 +106,8 @@ class Board {
     }
 
 public:
+    // if this wasn't marked explicit, we could inadvertently convert
+    // an int into a board, which we don't want.
     explicit Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4) :
             fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)), winning_run_length_ {
                                                                                 winning_run_length} {}
@@ -306,7 +308,7 @@ class Player {
                 random_playthrough(board.after_move(moves.at(i)), results.at(i));
             }
         }
-         // find the maximum element. We'll learn a better way shorty.
+         // find the maximum element. We'll learn a better way shortly.
         auto max_index {0};
         for (auto i {0}; i < static_cast<int>(moves.size()); ++i) {
             if (results.at(max_index) < results.at(i)) {
@@ -364,15 +366,15 @@ void play_game(Board board, std::vector<Player> players) {
         }
     }
     while (true) {
-        // need to use reference:
+        // need to use a reference:
         // Else, we create a copy with the same random_engine -
         // the player would always choose the same "random" numbers
         for (auto& player: players) {
+            board.print();
             if (board.game_drawed()) {
                 print_message(board, "The game is over. No one won."s);
                 return;
             }
-            board.print();
             auto move {player.next_move(board)};
             if (player.get_difficulty() != Difficulty::HUMAN) {
                 std::cout << "Computer: I play "s << std::to_string(move.column + 1) << std::endl;

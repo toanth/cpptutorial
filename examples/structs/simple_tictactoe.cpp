@@ -1,5 +1,5 @@
 /*! \file simple_tictactoe.cpp
- * \brief A simple game of Tic-Tac-Toe, played against an opponent which moves randomly.
+ * \brief A simple game of Tic-Tac-Toe, played against an opponent that moves randomly.
  */
 
 // The usual includes. Don't forget them.
@@ -27,6 +27,12 @@ struct Move {
 };
 
 
+// A newly created Board is RUNNING.
+// After every move, it might change its state to DRAW or WON.
+// Note that WON means that one of the players won, not necessarily the human.
+enum class GameState { RUNNING, DRAW, WON };
+
+
 // This is the largest and most important class in our program.
 // It has a private 2-dimensional std::vector of fields;
 // the only way to change anything in this std::vector from the outside is through
@@ -35,6 +41,9 @@ class Board {
     // std::vector's indices start at 0, which is why we use 0 based indices everywhere.
     // We convert them to 1 based indices in the input and output functions.
     std::vector<std::vector<FieldState>> fields_;
+
+    // Can be read, but not changed from the outside.
+    GameState state_;
 
     // We have a const and a non-const version. The const version returns by value,
     // thereby creating a copy. The non-const version returns a reference, which would
@@ -74,14 +83,19 @@ class Board {
         return win_row || win_column || win_main_diagonal || win_other_diagonal;
     }
 
-    // This private constructor is helpful to make a copy of our Board
-    // from within a member function. We'll learn another way soon!
-    Board(std::vector<std::vector<FieldState>> fields) : fields_ {fields} {}
+    // Iff it's not possible to make another move, the game is a draw.
+    bool game_drawed() const { return valid_moves(FieldState::O).empty(); }
 
 public:
     // Constructor of our Board class. The defaulted sidelength parameter
     // would allow us to create Boards of different sizes; we do so in the extended solution.
-    Board(int sidelength = 3) : fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)) {}
+    Board(int sidelength = 3) : fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)),
+            state_ {GameState::RUNNING} {}
+
+    // The state can be read, but not changed through this method
+    GameState state() const {
+        return state_;
+    }
 
     // If we want to change the size later on, this saves us a lot of trouble.
     int sidelength() const { return fields_.size(); }
@@ -96,9 +110,8 @@ public:
 
     bool is_move_valid(Move move) const { return is_empty(move.pos); }
 
-    // This function, together with game_drawed and game_won_after,
-    // describes the rules of our game. They are the only functions that our
-    // Opponent cares about.
+    // This function, together with is_move_valid, game_drawed and game_won_at,
+    // describes the rules of our game.
     std::vector<Move> valid_moves(FieldState player) const {
         auto result {std::vector<Move> {}};
         if (player == FieldState::EMPTY) { return result; }
@@ -117,25 +130,20 @@ public:
 
     // This is the only public method that is not const.
     // It calls the non-const field_at method, which allows it to change the field state.
-    bool change_state(Move move) {
-        if (is_move_valid(move)) {
-            field_at(move.pos) = move.player;
-            return true;
+    bool make_move(Move move) {
+        if (!is_move_valid(move)) {
+            return false;
         }
-        return false;
+        field_at(move.pos) = move.player;
+        // make sure to count a game as won even there are no possible moves anymore
+        if (game_won_at(move.pos)) {
+            state_ = GameState::WON;
+        } else if (game_drawed()){
+            state_ = GameState::DRAW;
+        }
+        return true;
     }
 
-    bool game_drawed() const { return valid_moves(FieldState::O).empty(); }
-
-
-    // We make a copy of the board and simulate the move on it.
-    // Because this board remains unchanged, this method can be marked const
-    bool game_won_after(Move next_move) const {
-        if (!is_move_valid(next_move)) { return false; }
-        auto board_copy {Board {fields_}};
-        board_copy.change_state(next_move);
-        return board_copy.game_won_at(next_move.pos);
-    }
 
     void print() const {
         auto i {0};
@@ -175,7 +183,7 @@ public:
 
 // This is an "AI" that can in theory play almost any deterministic turned-based game.
 // However, in this simple solution, it only makes random moves.
-class Opponent {
+class ComputerPlayer {
     std::mt19937 random_engine_;
     // The symbol of this computer player. const because we never change it.
     const FieldState player_;
@@ -185,7 +193,7 @@ public:
     // so games will actually play out differently.
     // By initializing the random engine with a fixed values instead, you can make it
     // always play the same moves - this is great for debugging
-    Opponent(FieldState player = FieldState::X) :
+    ComputerPlayer(FieldState player = FieldState::X) :
             random_engine_ {std::random_device {}()}, player_ {player} {}
 
     // Return a random possible move.
@@ -227,29 +235,26 @@ void print_draw_message(Board board) {
 }
 
 
-void play_game(Board board, Opponent opponent, FieldState human_symbol) {
-    while (!board.game_drawed()) {
+void play_game(Board board, ComputerPlayer opponent, FieldState human_symbol) {
+    while (board.state() == GameState::RUNNING) {
         board.print();
-        auto move {input_move(board, human_symbol)};
-        if (board.game_won_after(move)) {
-            board.change_state(move);
+
+        board.make_move(input_move(board, human_symbol));
+        if (board.state() == GameState::WON) {
             board.print();
             std::cout << " ! ! !  V I C T O R Y  ! ! !"s << std::endl << std::endl;
             return;
-        }
-        board.change_state(move);
-        if (board.game_drawed()) {
+        } else if (board.state() == GameState::DRAW) {
             print_draw_message(board);
             return;
         }
-        move = opponent.next_move(board);
-        if (board.game_won_after(move)) {
-            board.change_state(move);
+
+        board.make_move(opponent.next_move(board));
+        if (board.state() == GameState::WON) {
             board.print();
             std::cout << " Y O U   L O S T"s << std::endl << std::endl;
             return;
         }
-        board.change_state(move);
     }
     print_draw_message(board);
 }
@@ -259,7 +264,7 @@ void play_game(Board board, Opponent opponent, FieldState human_symbol) {
 // deciding who makes the first move.
 int main() {
     auto board {Board {}};
-    auto computer {Opponent {FieldState::O}};
+    auto computer {ComputerPlayer {FieldState::O}};
     play_game(board, computer, FieldState::X);
     return 0;
 }

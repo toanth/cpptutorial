@@ -519,7 +519,9 @@ and there are lot of potential improvements - Turn into an exercise or an exampl
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
 If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
 
-We want to improve the \cppcode{Opponent} by making it play better without literally\footnote{yes, literally} taking ages
+Now is a good moment to revisit it again and improve it with what we've learned so far.
+In addition to minor stylistic improvements (such as using \cppcode{for} loops instead of \cppcode{while}),
+we want to improve the \cppcode{Player} by making it play better without literally\footnote{yes, literally} taking ages
 like the invincible difficulty from the additional exercises of the Tic-Tac-Toe task.
 One problem with that approach\footnote{called minimax algorithm}
 was that it didn't remember if it had already calculated the result for a given
@@ -535,20 +537,23 @@ in which they were defined in the \cppcode{enum class} definition}),
 so are \cppcode{sdt::vector}s of them\footnote{Their contents are compared lexicographically},
 and \cppcode{std::vector}s of those.
 
-If you let the \cppcode{Opponent} run for too long, the \cppcode{std::map} will get bigger and bigger,
-until you eventually run out of RAM, which should slow down your \cppcode{Opponent} (and computer).
+If you let the \cppcode{Player} run for too long, the \cppcode{std::map} will get bigger and bigger,
+until you eventually run out of RAM, which should slow down your \cppcode{Player} (and computer).
 But even if this wasn't a problem\footnote{we could simply stop inserting new elements if the \cppcode{size} gets too big},
-our \cppcode{Opponent} still wouldn't be fast enough to solve most games
+our \cppcode{Player} still wouldn't be fast enough to solve most games
 - the number of different positions is simply too huge.
-A working, but slow example can be found at \href{run:./examples/operators/ai1.cpp}
-{\texttt{examples/operators/ai1.cpp}}. You have to be really patient even on a 5x5 field,
-don't even try using it on anything bigger.
+It might take a few seconds for the first move on a small 5x4 field.
+You'd have to be really patient to use it on a 5x5 field; don't even try it on anything bigger.
+A working (but slow) example can be found at \href{run:./examples/operators/ai1.cpp}
+{\texttt{examples/operators/ai1.cpp}}.
 \end{exerciseblock}
 
-\begin{exerciseblock}{{Better AI, Part Two - Randomization}}
-Our improved solution is still far too slow to use it for a normal game of \cppcode{Connect Four}.
+Our new invincible player is \stress{much} faster then the old one, and we're going to improve it even
+further in later chapters.
+Nevertheless, it will always remain far too slow to use it for a normal game of \cppcode{Connect Four}.
 So, how can we improve it?
 
+\begin{exerciseblock}{{Better AI, Part Two - Randomization}}
 One major problem of our previous approach was that it tried to calculate the result for all positions.
 But in this task, we'll keep it simple (and loose our never-loosing property):
 \cppcode{while} the \cppcode{Opponent} hasn't thought about its next move
