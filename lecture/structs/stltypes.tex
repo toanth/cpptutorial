@@ -39,14 +39,16 @@ It's invalid to access any other elements, such as \cppcode{v.at(v.size())}, and
 
 One word about \cppcode{size()}: Its \cppcode{return} type isn't actually an \cppcode{int},
 but another type which we will discuss in detail later.
-For now, you should remember that it can't represent negative values%
+For now, you should remember that it is \stress{unsigned}: It can't represent negative values%
 \footnote{which is why it may seem like a good fit for size()}, it will treat them as \stress{huge} positive values instead.
 This is why it's dangerous to write code like \cppcode{vec.size() - 1}: If the \cppcode{std::vector} called \cppcode{vec}
 is empty, you get a huge positive value, which is probably not what you expected.
-For this reason, in \stress{cppver{20}}, all \texttt{stl} containers with a \cppcode{size} method (like \cppcode{std::vector})
-also provide a \cppcode{ssize} method, which returns something much more like the \cppcode{int} you know.
-We use \cppcode{size} everywhere to be compatible with \cppver{17}, but you should use \cppcode{ssize} instead if your
-compiler supports \cppver{20}.
+For this reason, in \stress{cppver{20}}, you can call the free function \cppcode{ssize}%
+\footnote{The first \cppcode{s} stands for \cppcode{signed}} instead
+for all \texttt{stl} containers with a \cppcode{size} method (like \cppcode{std::vector}).
+It returns something much more like the \cppcode{int} you know.
+We use \cppcode{container.size()} everywhere to be compatible with \cppver{17},
+but you should use \cppcode{std::ssize(container)} instead if your compiler supports \cppver{20}.
 
 \cppcode{std::vector} can actually do even more than what we have shown to you so far:
 The member function \cppcode{push_back} appends one element to the \cppcode{std::vector}
