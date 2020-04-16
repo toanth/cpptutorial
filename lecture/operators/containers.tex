@@ -509,9 +509,13 @@ and returns the grade of the student with this number. Our solution can be found
 {\texttt{examples/operators/grades.cpp}}.
 \end{exerciseblock}
 
+\todo{Move these exercises to the performance chapter.}{}
+
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
 
-\begin{exerciseblock}{{Better \afz{AI}, Part One - Transpositions}}
+\begin{exerciseblock}{{Better AI, Part One - Transpositions}}
+\todo{This exercise doesn't currently make much sense - It's still too slow for anything really useful,
+and there are lot of potential improvements - Turn into an exercise or an example about performance optimization.}
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
 If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
 
@@ -536,9 +540,12 @@ until you eventually run out of RAM, which should slow down your \cppcode{Oppone
 But even if this wasn't a problem\footnote{we could simply stop inserting new elements if the \cppcode{size} gets too big},
 our \cppcode{Opponent} still wouldn't be fast enough to solve most games
 - the number of different positions is simply too huge.
+A working, but slow example can be found at \href{run:./examples/operators/ai1.cpp}
+{\texttt{examples/operators/ai1.cpp}}. You have to be really patient even on a 5x5 field,
+don't even try using it on anything bigger.
 \end{exerciseblock}
 
-\begin{exerciseblock}{{Better \afz{AI}, Part Two - Randomization}}
+\begin{exerciseblock}{{Better AI, Part Two - Randomization}}
 Our improved solution is still far too slow to use it for a normal game of \cppcode{Connect Four}.
 So, how can we improve it?
 
@@ -551,8 +558,8 @@ On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (includi
 For every position we encounter, we can insert it as the key into our \cppcode{std::map}
 and use a \cppcode{struct} called \cppcode{Ratio} as our value.
 It consists of two \cppcode{int}s:
-\cppcode{n}, the number of times we reached this position, and \cppcode{q}, two times the total score
-($2 * \text{number of wins} + \text{number of draws}$) we got from this position.
+\cppcode{n}, the number of times we reached this position, and \cppcode{q}, the total score
+($\text{number of wins} - \text{number of losses}$) we got from this position.
 You can then pick your move by choosing one with the best score ratio $q / n$ (remember not to use integer division).
 
 While you could store these statistics for all positions that you see during your play-through,
@@ -560,57 +567,69 @@ you only need them for the moves you can play in your \afz{real} position.
 This means that it's possible to just store the \cppcode{Ratio}s in a \cppcode{std::vector},
 indexed by the index of the move that led to the position with this \cppcode{Ratio}.
 We don't need to use a \cppcode{std::map} or \cppcode{Board} comparison operator at all anymore.
+
+You can find our solution at \href{run:./examples/operators/ai2.cpp}{\texttt{examples/operators/ai2.cpp}}.
+It's already quite challenging, but we can do even better!
 \end{exerciseblock}
 
-The next exercise isn't relevant to this chapter, but it's a cool and pretty general AI that is actually used
-for many problems, not just games.
+The next exercise isn't relevant to this chapter, but it's a cool and pretty general AI
+that is actually used for many games in the real world.
+In 100 games against our previous AI, it won 85, 15 games were a draw.
 Of course, our simple version won't be able to compete with a real-world chess engine such as \stress{Stockfish}%
 \footnote{at chess\dots Everywhere else, \stress{Stockfish} wouldn't have a clue},
 but we're still only in the first part of our tutorial!
 
-\begin{additionalexerciseblock}{{Better \afz{AI}, Part Three - Monte Carlo Tree Search}}
+\begin{additionalexerciseblock}{{Better AI, Part Three - Monte Carlo Tree Search}}
 The general idea is to spend more time thinking about moves that have so far seemed to produce better results.
 
 Define a \cppcode{struct} called \cppcode{Node} with the following member variables:
 \begin{itemize}
-    \item A \cppcode{Board} (the current position),
-    \item a \cppcode{Ratio} (the score ratio so far), called \cppcode{res},
-    \item a \cppcode{std::vector} of all possible \cppcode{Move}s in this position that we haven't tried yet
-    (initially, this simply means all \cppcode{valid_moves}), called \cppcode{untried},
+    \item a \cppcode{Ratio} (the score ratio so far), called \cppcode{res} (initially \cppcode{{0, 0}}),
+    \item a \cppcode{std::vector} of all possible \cppcode{Move}s in this position, called \cppcode{moves},
     \item and a \cppcode{std::vector} of \cppcode{Node}s called \cppcode{children};
     this \cppcode{std::vector} is initially empty.
 \end{itemize}
 
 We start with a \cppcode{Node} for the \afz{real} \cppcode{Board} position, called the \cppcode{root}.
-Initially, this is our \cppcode{current} \cppcode{Node}.
 
-As long as there are no \cppcode{untried} \cppcode{Move}s for our \cppcode{current} \cppcode{Node}
-and the game is not over (i.e.\@ there are \cppcode{children}),
-we choose one of the \cppcode{children} as our new \cppcode{current} \cppcode{Node} and repeat.
+We use a recursive function called \cppcode{evaluate} that takes the \cppcode{current} \cppcode{Node}
+(initially, this is the \cppcode{root}), the current \cppcode{pos}ition (a \cppcode{Board})
+ and the \cppcode{current_player}.
 
-If \cppcode{untried} is not empty, however, we simply \cppcode{pop_back} its last element
-and create a new \cppcode{Node} for it, which we also insert into our \cppcode{children}.
-Then, we do one random play-through as in the previous exercise.
+As long as there aren't fewer \cppcode{children} than there are \cppcode{moves} for the \cppcode{current} \cppcode{Node}
+and the game is not over, we choose one of the \cppcode{children} as our new \cppcode{current} \cppcode{Node}
+and repeat by recursively calling ourselves with new parameters
+(new \cppcode{current} \cppcode{Node}, corresponding \cppcode{pos}ition and new \cppcode{current_player}).
+
+If at least one of the \cppcode{moves} does not have a corresponding entry in the \cppcode{children}, however,
+we simply create a new \cppcode{Node} for it, which we also insert into our \cppcode{children}.
+Then, we do one random play through as in the previous exercise.
 Take care to update not only the new child's \cppcode{Ratio},
 but also every \cppcode{Ratio} of the \cppcode{Node}s we have chosen from \cppcode{root} to \cppcode{current}.
 
-We repeat all these steps until \cppcode{500ms} have passed.
+We repeat all these steps (by calling \cppcode{evaluate} with the \cppcode{root}) until \cppcode{500ms} have passed.
 Then, of all the \cppcode{root}'s children, we choose one with the best score \cppcode{Ratio} as our \cppcode{Move}.
 
 Great, almost done!
-The secret behind this algorithm lies in how we choose the new \cppcode{current} \cppcode{Node}:
+The secret behind this algorithm lies in how we choose the new \cppcode{current} \cppcode{Node}
+when we recursively call \cppcode{evaluate}:
 Rather than simply picking one of the \cppcode{children} at random, we use the following formula
 to assign a value to each \cppcode{child} and pick one with the highest value:
 
-$\cppcode{child.res.q} / \cppcode{child.res.n} + 2 * \sqrt{\frac{\log_2(\cppcode{current.res.n})}{\cppcode{child.res.n}}}$
+$4 * \sqrt{\frac{\log_2(\cppcode{current.res.n})}{\cppcode{child.res.n}}} + \cppcode{child.res.q} / \cppcode{child.res.n}$
 
 You don't need to understand why it's this exact equation, but you should be able to see
-that it consists of two parts: The first part tells our \cppcode{Opponent} to think about \cppcode{Move}s
-that have yielded good results in our simulation, while the second part tells it to prefer thinking about \cppcode{Move}s
-that it hasn't been thinking about often so far.
+that it consists of two parts: The first part tells our \cppcode{Player} to prefer thinking about \cppcode{Move}s
+that it hasn't been thinking about often so far, while the second part tells it to think about \cppcode{Move}s
+that have yielded good results in our simulation.
+If the \cppcode{current_player} is another player, we have to subtract the second part instead:
+After all, we assume that our opponent wants to see us loose, so we should prefer thinking about moves that are bad for us.
 When you implement this, remember not to use integer division, and
 \mintedstring{inclcmath}{#include <cmath>}\cppstring{inclcmath} so you can use the functions \cppcode{std::sqrt}
 and \cppcode{std::log2}, both of which take an \cppcode{int} or \cppcode{double} and return a \cppcode{double}.
+
+Try to implement this yourself. If you are stuck, you can have a look at our solution at
+\href{run:./examples/operators/ai3.cpp}{\texttt{examples/operators/ai3.cpp}}.
 \end{additionalexerciseblock}
 
 After the next short chapter, where you will learn about \stl algorithms,
