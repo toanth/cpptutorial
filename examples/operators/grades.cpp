@@ -22,17 +22,12 @@ public:
     std::string get_address() const { return address_; }
     std::string get_birthday() const { return birthday_; }
 
-    void change_name(std::string new_name) {
-        name_ = new_name;
-    }
-    void change_address(std::string new_address) {
-        address_ = new_address;
-    }
+    void change_name(std::string new_name) { name_ = new_name; }
+    void change_address(std::string new_address) { address_ = new_address; }
 };
 
 std::ostream &operator<<(std::ostream &stream, Student s) {
-    return stream << "Student("s << s.get_name() << ", " << s.get_address() <<
-            ", " << s.get_birthday() << ")"s;
+    return stream << "Student("s << s.get_name() << ", " << s.get_address() << ", " << s.get_birthday() << ")"s;
 }
 
 // For this example, Grades should really be
@@ -74,13 +69,11 @@ public:
     }
 
     Grade get_grade(int matriculation_number) const {
-        if (!is_enrolled(matriculation_number)) {
-            return Grade::NOT_IN_COURSE;
-        }
+        if (!is_enrolled(matriculation_number)) { return Grade::NOT_IN_COURSE; }
         return grades_.at(matriculation_number);
     }
 
-    Course& add_student(int matriculation_number) {
+    Course &add_student(int matriculation_number) {
         if (is_enrolled(matriculation_number)) {
             std::cout << matriculation_number << " has already been enrolled" << std::endl;
         } else {
@@ -89,19 +82,20 @@ public:
         return *this;
     }
 
-    Course& grade(int matriculation_number, Grade grade) {
+    Course &grade(int matriculation_number, Grade grade) {
         if (!is_enrolled(matriculation_number)) {
-            std::cout << "no student with matriculation number "s
-                      << matriculation_number << " is enrolled in the course" << std::endl;
+            std::cout << "no student with matriculation number "s << matriculation_number
+                      << " is enrolled in the course" << std::endl;
         } else {
             grades_.at(matriculation_number) = grade;
         }
         return *this;
     }
 
-    Course& remove_student(int matriculation_number) {
+    Course &remove_student(int matriculation_number) {
         if (!is_enrolled(matriculation_number)) {
-            std::cout << "Could not remove "s << matriculation_number << " because he/she is not enrolled"s << std::endl;
+            std::cout << "Could not remove "s << matriculation_number
+                      << " because he/she is not enrolled"s << std::endl;
         } else {
             grades_.erase(matriculation_number);
         }
@@ -119,7 +113,6 @@ public:
         }
         std::cout << "]" << std::endl;
     }
-
 };
 
 enum class Subject { DEFENSE_AGAINST_THE_DARK_ARTS, TRANSFIGURATION, POTIONS };
@@ -137,14 +130,14 @@ public:
         next_matriculation_number_ = 1;
     }
 
-    Student& get_student(int matriculation_number) {
+    Student &get_student(int matriculation_number) {
         if (students_.count(matriculation_number) == 0) {
             std::cout << "There is no student with matriculation number " << matriculation_number << std::endl;
             std::terminate();
         }
         return students_.at(matriculation_number);
     }
-    const Student& get_student(int matriculation_number) const {
+    const Student &get_student(int matriculation_number) const {
         if (students_.count(matriculation_number) == 0) {
             std::cout << "There is no student with matriculation number " << matriculation_number << std::endl;
             std::terminate();
@@ -152,12 +145,8 @@ public:
         return students_.at(matriculation_number);
     }
 
-    Course& get_course(Subject subject) {
-        return courses_.at(subject);
-    }
-    const Course& get_course(Subject subject) const {
-        return courses_.at(subject);
-    }
+    Course &get_course(Subject subject) { return courses_.at(subject); }
+    const Course &get_course(Subject subject) const { return courses_.at(subject); }
 
     int add_student(Student student) {
         students_.insert({next_matriculation_number_, student});
@@ -168,10 +157,12 @@ public:
 
 int main() {
     auto hogwarts {University {}};
-    auto& dada {hogwarts.get_course(Subject::DEFENSE_AGAINST_THE_DARK_ARTS)};
-    auto harry {hogwarts.add_student(Student {"Harry James Potter"s, "Number Four, Privet Drive, Little Whinging"s, "31.06.1980"s})};
+    auto &dada {hogwarts.get_course(Subject::DEFENSE_AGAINST_THE_DARK_ARTS)};
+    auto harry {hogwarts.add_student(Student {
+        "Harry James Potter"s, "Number Four, Privet Drive, Little Whinging"s, "31.06.1980"s})};
     auto hermione {hogwarts.add_student(Student {"Hermione Jean Granger"s, "???", "19.09.1979"s})};
-    auto ginny {hogwarts.add_student(Student {"Ginevra Molly Weasley"s, "The Burrow"s, "11.08.1981"s})};
+    auto ginny {
+        hogwarts.add_student(Student {"Ginevra Molly Weasley"s, "The Burrow"s, "11.08.1981"s})};
     dada.add_student(harry);
     dada.add_student(hermione);
 
@@ -186,13 +177,12 @@ int main() {
     // Snape, Snape, Severus Snape
     dada.grade(harry, Grade::F);
 
-    std::cout << dada.get_grade(harry) << " "
-              << dada.get_grade(hermione) << " "
+    std::cout << dada.get_grade(harry) << " " << dada.get_grade(hermione) << " "
               << dada.get_grade(ginny) << std::endl;
 
     dada.grade(hermione, Grade::A);
     dada.print_all_students();
     std::cout << "The potion grade of "s << hogwarts.get_student(harry).get_name() << " is "
-        << hogwarts.get_course(Subject::POTIONS).get_grade(harry) << std::endl;
+              << hogwarts.get_course(Subject::POTIONS).get_grade(harry) << std::endl;
     return 0;
 }

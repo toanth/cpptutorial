@@ -89,13 +89,11 @@ class Board {
 public:
     // Constructor of our Board class. The defaulted sidelength parameter
     // would allow us to create Boards of different sizes; we do so in the extended solution.
-    Board(int sidelength = 3) : fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)),
-            state_ {GameState::RUNNING} {}
+    Board(int sidelength = 3) :
+            fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)), state_ {GameState::RUNNING} {}
 
     // The state can be read, but not changed through this method
-    GameState state() const {
-        return state_;
-    }
+    GameState state() const { return state_; }
 
     // If we want to change the size later on, this saves us a lot of trouble.
     int sidelength() const { return fields_.size(); }
@@ -131,14 +129,12 @@ public:
     // This is the only public method that is not const.
     // It calls the non-const field_at method, which allows it to change the field state.
     bool make_move(Move move) {
-        if (!is_move_valid(move)) {
-            return false;
-        }
+        if (!is_move_valid(move)) { return false; }
         field_at(move.pos) = move.player;
         // make sure to count a game as won even there are no possible moves anymore
         if (game_won_at(move.pos)) {
             state_ = GameState::WON;
-        } else if (game_drawed()){
+        } else if (game_drawed()) {
             state_ = GameState::DRAW;
         }
         return true;

@@ -50,7 +50,7 @@ class Board {
     // find the Position of the lowest empty field of a given column.
     // returns an invalid Position if the column is already full
     Position lowest_empty(int column) const {
-        for (auto i  {0}; i < num_rows(); ++i) {
+        for (auto i {0}; i < num_rows(); ++i) {
             auto pos {Position {i, column}};
             if (field_at(pos) == FieldState::EMPTY) { return pos; }
         }
@@ -107,8 +107,8 @@ public:
     // if this wasn't marked explicit, we could inadvertently convert
     // an int into a board, which we don't want.
     explicit Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4) :
-            fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)),
-            state_ {GameState::PLAYING}, winning_run_length_ {winning_run_length} {}
+            fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)), state_ {GameState::PLAYING},
+            winning_run_length_ {winning_run_length} {}
 
     int num_rows() const { return fields_.size(); }
 
@@ -158,17 +158,11 @@ public:
         return copy;
     }
 
-    GameState game_state() const {
-        return state_;
-    }
+    GameState game_state() const { return state_; }
 
-    bool game_over() const {
-        return game_state() != GameState::PLAYING;
-    }
+    bool game_over() const { return game_state() != GameState::PLAYING; }
 
-    bool game_won() const {
-        return game_state() == GameState::WON;
-    }
+    bool game_won() const { return game_state() == GameState::WON; }
 
     bool game_drawed() const { return game_state() == GameState::DRAW; }
 
@@ -192,19 +186,15 @@ public:
                 std::cout << " | "s;
             }
             std::cout << "   "s << i + 1 << std::endl << " "s;
-            for (auto j {0}; j < num_columns() * 4 + 1; ++j) {
-                std::cout << "~"s;
-            }
+            for (auto j {0}; j < num_columns() * 4 + 1; ++j) { std::cout << "~"s; }
             std::cout << std::endl;
         }
         std::cout << " ";
-        for (auto i {0}; i < num_columns(); ++i) {
-            std::cout << "  "s << i + 1 << " "s;
-        }
+        for (auto i {0}; i < num_columns(); ++i) { std::cout << "  "s << i + 1 << " "s; }
         std::cout << std::endl << std::endl << std::endl;
     }
 
-    friend bool operator<(const Board& left, const Board& right) {
+    friend bool operator<(const Board &left, const Board &right) {
         return left.fields_ < right.fields_;
     }
 };
@@ -237,7 +227,7 @@ class Player {
             std::cout << "(between 1 and "s << board.num_columns() << ")"s << std::endl;
             auto column {0};
             std::cin >> column;
-            auto result {Move {column-1, player_}};
+            auto result {Move {column - 1, player_}};
             if (board.is_move_valid(result)) {
                 return result;
             } else {
@@ -371,22 +361,16 @@ public:
     Move next_move(Board board) {
         std::vector<Move> possible_moves {board.valid_moves(player_)};
         switch (difficulty_) {
-        case Difficulty::VERY_EASY:
-            return make_random_move(possible_moves);
-        case Difficulty::EASY:
-            return find_winning_move(board, possible_moves);
-        case Difficulty::MEDIUM:
-            return make_sensible_move(board, possible_moves);
-        case Difficulty::INVINCIBLE:
-            return make_best_move(board, possible_moves);
+        case Difficulty::VERY_EASY: return make_random_move(possible_moves);
+        case Difficulty::EASY: return find_winning_move(board, possible_moves);
+        case Difficulty::MEDIUM: return make_sensible_move(board, possible_moves);
+        case Difficulty::INVINCIBLE: return make_best_move(board, possible_moves);
         default: // let a human player input a move
             return input_move(board);
         }
     }
 
-    Difficulty get_difficulty() {
-        return difficulty_;
-    }
+    Difficulty get_difficulty() { return difficulty_; }
 };
 
 
@@ -405,16 +389,14 @@ void print_message(Board board, std::string message) {
 
 void play_game(Board board, std::vector<Player> players) {
     auto game_with_human_player {false};
-    for (auto& player: players) {
-        if (player.get_difficulty() == Difficulty::HUMAN) {
-            game_with_human_player = true;
-        }
+    for (auto &player : players) {
+        if (player.get_difficulty() == Difficulty::HUMAN) { game_with_human_player = true; }
     }
     while (true) {
         // need to use a reference:
         // Else, we create a copy with the same random_engine -
         // the player would always choose the same "random" numbers
-        for (auto& player: players) {
+        for (auto &player : players) {
             board.print();
             if (board.game_drawed()) {
                 print_message(board, "The game is over. No one won."s);
@@ -463,8 +445,8 @@ Difficulty set_difficulty(int value) {
 
 void input_board_side_length(int &width, int &height, int max_value) {
     std::cout << "Enter the width and height of the board: (they "s;
-    std::cout << "should not be greater than "s << max_value << ", the default is "s <<
-    width << " "s << height << ")"s << std::endl;
+    std::cout << "should not be greater than "s << max_value << ", the default is "s << width
+              << " "s << height << ")"s << std::endl;
     while (true) {
         std::cin >> width >> height;
         if (width <= 1 || width > max_value || height <= 1 || height > max_value) {
@@ -517,11 +499,11 @@ Settings change_settings() {
     std::cin >> input;
     new_settings.player2_difficulty = set_difficulty(input);
 
-    bool invincible_ai {new_settings.player1_difficulty == Difficulty::INVINCIBLE
-        || new_settings.player2_difficulty == Difficulty::INVINCIBLE};
+    bool invincible_ai {new_settings.player1_difficulty == Difficulty::INVINCIBLE ||
+                        new_settings.player2_difficulty == Difficulty::INVINCIBLE};
     if (invincible_ai) {
         std::cout << "The invincible AI will take too long on large boards."s << std::endl;
-        new_settings.board_width = 5;
+        new_settings.board_width  = 5;
         new_settings.board_height = 4;
     }
     auto max_board_sidelength {invincible_ai ? 5 : 9};

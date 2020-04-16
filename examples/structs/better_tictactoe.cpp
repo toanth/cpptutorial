@@ -85,12 +85,12 @@ class Board {
     bool game_drawed() const { return valid_moves(FieldState::O).empty(); }
 
     // This private constructor is unnecessary if you already know about *this.
-    Board(std::vector<std::vector<FieldState>> fields, GameState state)
-        : fields_ {fields}, state_ {state} {}
+    Board(std::vector<std::vector<FieldState>> fields, GameState state) :
+            fields_ {fields}, state_ {state} {}
 
 public:
-    Board(int sidelength = 3) : fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)),
-        state_ {GameState::RUNNING} {}
+    Board(int sidelength = 3) :
+            fields_(sidelength, std::vector(sidelength, FieldState::EMPTY)), state_ {GameState::RUNNING} {}
 
     GameState game_state() const { return state_; }
 
@@ -123,14 +123,12 @@ public:
     }
 
     bool make_move(Move move) {
-        if (!is_move_valid(move)) {
-            return false;
-        }
+        if (!is_move_valid(move)) { return false; }
         field_at(move.pos) = move.player;
         // make sure to count a game as won even there are no possible moves anymore
         if (game_won_at(move.pos)) {
             state_ = GameState::WON;
-        } else if (game_drawed()){
+        } else if (game_drawed()) {
             state_ = GameState::DRAW;
         }
         return true;
@@ -247,9 +245,7 @@ class Player {
         auto i {0};
         while (i < static_cast<int>(moves.size())) {
             auto next_position {board.after_move(moves.at(i))};
-            if (next_position.game_state() != GameState::RUNNING) {
-                return moves.at(i);
-            }
+            if (next_position.game_state() != GameState::RUNNING) { return moves.at(i); }
             Player opponent {Difficulty::EASY, other_player(player_)};
             auto opponents_move {opponent.next_move(next_position)};
             if (!next_position.game_won_after(opponents_move)) {
@@ -385,7 +381,7 @@ void print_message(Board board, std::string message) {
 // Need to use a reference:
 // Else, we create a copy with the same random_engine -
 // the player would always choose the same "random" numbers
-void make_move(Board& board, Player& player) {
+void make_move(Board &board, Player &player) {
     board.print();
     auto move {player.next_move(board)};
     if (player.difficulty() != Difficulty::HUMAN) {
@@ -406,9 +402,7 @@ void make_move(Board& board, Player& player) {
 void play_game(Board board, Player player1, Player player2) {
     while (board.game_state() == GameState::RUNNING) {
         make_move(board, player1);
-        if (board.game_state() != GameState::RUNNING) {
-            return;
-        }
+        if (board.game_state() != GameState::RUNNING) { return; }
         make_move(board, player2);
     }
 }
@@ -477,8 +471,8 @@ Settings change_settings() {
     std::cin >> input;
     new_settings.player2_difficulty = set_difficulty(input);
 
-    if (new_settings.player1_difficulty == Difficulty::INVINCIBLE
-            || new_settings.player2_difficulty == Difficulty::INVINCIBLE) {
+    if (new_settings.player1_difficulty == Difficulty::INVINCIBLE ||
+        new_settings.player2_difficulty == Difficulty::INVINCIBLE) {
         std::cout << "The invincible AI will take too long on a large board, "s;
         std::cout << "so you can only enter small side lengths." << std::endl;
         new_settings.board_side_length = input_board_side_length(3);

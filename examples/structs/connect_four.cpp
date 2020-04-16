@@ -113,13 +113,13 @@ class Board {
     }
 
     // This private constructor is unnecessary if you already know about *this.
-    Board(std::vector<std::vector<FieldState>> fields, GameState state, int winning_run_length)
-        : fields_ {fields}, state_ {state}, winning_run_length_ {winning_run_length} {}
+    Board(std::vector<std::vector<FieldState>> fields, GameState state, int winning_run_length) :
+            fields_ {fields}, state_ {state}, winning_run_length_ {winning_run_length} {}
 
 public:
     Board(int num_columns = 7, int num_rows = 6, int winning_run_length = 4) :
-            fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)),
-            state_ {GameState::RUNNING}, winning_run_length_ {winning_run_length} {}
+            fields_(num_rows, std::vector(num_columns, FieldState::EMPTY)), state_ {GameState::RUNNING},
+            winning_run_length_ {winning_run_length} {}
 
     GameState game_state() const { return state_; }
 
@@ -152,14 +152,12 @@ public:
     }
 
     bool make_move(Move move) {
-        if (!is_move_valid(move)) {
-            return false;
-        }
+        if (!is_move_valid(move)) { return false; }
         auto changed_pos {lowest_empty(move.column)};
         field_at(changed_pos) = move.player;
         if (game_won_at(changed_pos)) {
             state_ = GameState::WON;
-        } else if (game_drawed()){
+        } else if (game_drawed()) {
             state_ = GameState::DRAW;
         }
         return true;
@@ -278,9 +276,7 @@ class Player {
         auto i {0};
         while (i < static_cast<int>(moves.size())) {
             auto next_position {board.after_move(moves.at(i))};
-            if (next_position.game_state() != GameState::RUNNING) {
-                return moves.at(i);
-            }
+            if (next_position.game_state() != GameState::RUNNING) { return moves.at(i); }
             Player opponent {Difficulty::EASY, other_player(player_)};
             auto opponents_move {opponent.next_move(next_position)};
             if (!next_position.game_won_after(opponents_move)) {
@@ -333,7 +329,7 @@ void print_message(Board board, std::string message) {
 // Need to use a reference:
 // Else, we create a copy with the same random_engine -
 // the player would always choose the same "random" numbers
-void make_move(Board& board, Player& player) {
+void make_move(Board &board, Player &player) {
     board.print();
     auto move {player.next_move(board)};
     if (player.difficulty() != Difficulty::HUMAN) {
@@ -354,9 +350,7 @@ void make_move(Board& board, Player& player) {
 void play_game(Board board, Player player1, Player player2) {
     while (board.game_state() == GameState::RUNNING) {
         make_move(board, player1);
-        if (board.game_state() != GameState::RUNNING) {
-            return;
-        }
+        if (board.game_state() != GameState::RUNNING) { return; }
         make_move(board, player2);
     }
 }

@@ -51,7 +51,7 @@ class Board {
     // find the Position of the lowest empty field of a given column.
     // returns an invalid Position if the column is already full
     Position lowest_empty(int column) const {
-        for (auto i  {0}; i < num_rows(); ++i) {
+        for (auto i {0}; i < num_rows(); ++i) {
             auto pos {Position {i, column}};
             if (field_at(pos) == FieldState::EMPTY) { return pos; }
         }
@@ -159,17 +159,11 @@ public:
         return copy;
     }
 
-    GameState game_state() const {
-        return state_;
-    }
+    GameState game_state() const { return state_; }
 
-    bool game_over() const {
-        return game_state() != GameState::PLAYING;
-    }
+    bool game_over() const { return game_state() != GameState::PLAYING; }
 
-    bool game_won() const {
-        return game_state() == GameState::WON;
-    }
+    bool game_won() const { return game_state() == GameState::WON; }
 
     bool game_drawed() const { return game_state() == GameState::DRAW; }
 
@@ -193,19 +187,15 @@ public:
                 std::cout << " | "s;
             }
             std::cout << "   "s << i + 1 << std::endl << " "s;
-            for (auto j {0}; j < num_columns() * 4 + 1; ++j) {
-                std::cout << "~"s;
-            }
+            for (auto j {0}; j < num_columns() * 4 + 1; ++j) { std::cout << "~"s; }
             std::cout << std::endl;
         }
         std::cout << " ";
-        for (auto i {0}; i < num_columns(); ++i) {
-            std::cout << "  "s << i + 1 << " "s;
-        }
+        for (auto i {0}; i < num_columns(); ++i) { std::cout << "  "s << i + 1 << " "s; }
         std::cout << std::endl << std::endl << std::endl;
     }
 
-    friend bool operator<(const Board& left, const Board& right) {
+    friend bool operator<(const Board &left, const Board &right) {
         return left.fields_ < right.fields_;
     }
 };
@@ -234,7 +224,7 @@ class Player {
             std::cout << "(between 1 and "s << board.num_columns() << ")"s << std::endl;
             auto column {0};
             std::cin >> column;
-            auto result {Move {column-1, player_}};
+            auto result {Move {column - 1, player_}};
             if (board.is_move_valid(result)) {
                 return result;
             } else {
@@ -279,22 +269,17 @@ class Player {
         }
     }
 
-    void update_ratio(Ratio& ratio, Result res) {
+    void update_ratio(Ratio &ratio, Result res) {
         ++ratio.n;
         switch (res) {
-        case Result::WIN:
-            ++ratio.q;
-            return;
-        case Result::LOOSE:
-            --ratio.q;
-            return;
-        default:
-            return; // do nothing
+        case Result::WIN: ++ratio.q; return;
+        case Result::LOOSE: --ratio.q; return;
+        default: return; // do nothing
         }
     }
 
     Result random_playthrough(Board board, FieldState current_player) {
-        while(!board.game_over()) {
+        while (!board.game_over()) {
             board.make_move(make_random_move(board.valid_moves(current_player)));
             current_player = other_player(current_player);
         }
@@ -311,19 +296,15 @@ class Player {
         auto start {std::chrono::steady_clock::now()};
         while (std::chrono::steady_clock::now() - start < 500ms) {
             for (auto i {0}; i < static_cast<int>(moves.size()); ++i) {
-                if (board.game_won_after(moves.at(i))) {
-                    return moves.at(i);
-                }
+                if (board.game_won_after(moves.at(i))) { return moves.at(i); }
                 auto res {random_playthrough(board.after_move(moves.at(i)), player_)};
                 update_ratio(results.at(i), res);
             }
         }
-         // find the maximum element. We'll learn a better way shortly.
+        // find the maximum element. We'll learn a better way shortly.
         auto max_index {0};
         for (auto i {0}; i < static_cast<int>(moves.size()); ++i) {
-            if (results.at(max_index) < results.at(i)) {
-                max_index = i;
-            }
+            if (results.at(max_index) < results.at(i)) { max_index = i; }
         }
         return moves.at(max_index);
     }
@@ -339,21 +320,17 @@ class Player {
 
     // calculate a value for all children that describes how much we want to explore them,
     // then pick the highest.
-    int select_child(Node& current, FieldState current_player) {
+    int select_child(Node &current, FieldState current_player) {
         auto vals {std::vector<double> {}};
-        for (auto& child : current.children) {
+        for (auto &child : current.children) {
             auto first_term {child.res.q / static_cast<double>(child.res.n)};
-            if (current_player != player_) {
-                first_term *= -1;
-            }
+            if (current_player != player_) { first_term *= -1; }
             auto second_term {4 * std::sqrt(std::log2(current.res.n) / child.res.n)};
             vals.push_back(first_term + second_term);
         }
         auto max_index {0};
         for (auto i {0}; i < static_cast<int>(vals.size()); ++i) {
-            if (vals.at(max_index) < vals.at(i)) {
-                max_index = i;
-            }
+            if (vals.at(max_index) < vals.at(i)) { max_index = i; }
         }
         return max_index;
     }
@@ -361,7 +338,7 @@ class Player {
     // Recursively select a child until there are no more children, in which case
     // we create a new one and do a random play through.
     // We always update all score ratios on the path between the root and the start of the play through.
-    Result evaluate(Node& current, Board pos, FieldState current_player) {
+    Result evaluate(Node &current, Board pos, FieldState current_player) {
         auto res {Result::DRAW};
         if (pos.game_drawed()) { // do nothing
         } else if (pos.game_won()) {
@@ -372,8 +349,8 @@ class Player {
             }
         } else if (current.children.size() >= current.moves.size()) {
             auto i {select_child(current, current_player)};
-            res = evaluate(current.children.at(i),
-                pos.after_move(current.moves.at(i)), other_player(current_player));
+            res = evaluate(current.children.at(i), pos.after_move(current.moves.at(i)),
+                other_player(current_player));
         } else {
             auto new_move {current.moves.at(current.children.size())};
             auto new_board {pos.after_move(new_move)};
@@ -393,14 +370,10 @@ class Player {
         auto moves {board.valid_moves(player_)};
         auto root {Node {Ratio {0, 0}, moves, {}}};
         auto start {std::chrono::steady_clock::now()};
-        while(std::chrono::steady_clock::now() - start < 500ms) {
-            evaluate(root, board, player_);
-        }
+        while (std::chrono::steady_clock::now() - start < 500ms) { evaluate(root, board, player_); }
         auto max_index {0};
         for (auto i {0}; i < static_cast<int>(root.children.size()); ++i) {
-            if (root.children.at(max_index).res.n < root.children.at(i).res.n) {
-                max_index = i;
-            }
+            if (root.children.at(max_index).res.n < root.children.at(i).res.n) { max_index = i; }
         }
         return moves.at(max_index);
     }
@@ -414,24 +387,17 @@ public:
     Move next_move(Board board) {
         std::vector<Move> possible_moves {board.valid_moves(player_)};
         switch (difficulty_) {
-        case Difficulty::VERY_EASY:
-            return make_random_move(possible_moves);
-        case Difficulty::EASY:
-            return find_winning_move(board, possible_moves);
-        case Difficulty::MEDIUM:
-            return make_sensible_move(board, possible_moves);
-        case Difficulty::HARD:
-            return make_hard_move(board, possible_moves);
-        case Difficulty::EXTREME:
-            return mtcs_move(board);
+        case Difficulty::VERY_EASY: return make_random_move(possible_moves);
+        case Difficulty::EASY: return find_winning_move(board, possible_moves);
+        case Difficulty::MEDIUM: return make_sensible_move(board, possible_moves);
+        case Difficulty::HARD: return make_hard_move(board, possible_moves);
+        case Difficulty::EXTREME: return mtcs_move(board);
         default: // let a human player input a move
             return input_move(board);
         }
     }
 
-    Difficulty get_difficulty() {
-        return difficulty_;
-    }
+    Difficulty get_difficulty() { return difficulty_; }
 };
 
 
@@ -450,16 +416,14 @@ void print_message(Board board, std::string message) {
 
 Result play_game(Board board, std::vector<Player> players) {
     auto game_with_human_player {false};
-    for (auto& player: players) {
-        if (player.get_difficulty() == Difficulty::HUMAN) {
-            game_with_human_player = true;
-        }
+    for (auto &player : players) {
+        if (player.get_difficulty() == Difficulty::HUMAN) { game_with_human_player = true; }
     }
     while (true) {
         // need to use a reference:
         // Else, we create a copy with the same random_engine -
         // the player would always choose the same "random" numbers
-        for (auto& player: players) {
+        for (auto &player : players) {
             board.print();
             if (board.game_drawed()) {
                 print_message(board, "The game is over. No one won."s);
@@ -479,7 +443,7 @@ Result play_game(Board board, std::vector<Player> players) {
                     return Result::LOOSE;
                 } else {
                     print_message(board, "The game is over."s);
-                    return player.get_difficulty() == Difficulty::EXTREME ? Result::WIN : Result:: DRAW;
+                    return player.get_difficulty() == Difficulty::EXTREME ? Result::WIN : Result::DRAW;
                 }
             }
         }
@@ -513,8 +477,8 @@ Difficulty set_difficulty(int value) {
 
 void input_board_side_length(int &width, int &height, int max_value) {
     std::cout << "Enter the width and height of the board: (they "s;
-    std::cout << "should not be greater than "s << max_value << ", the default is "s <<
-    width << " "s << height << ")"s << std::endl;
+    std::cout << "should not be greater than "s << max_value << ", the default is "s << width
+              << " "s << height << ")"s << std::endl;
     while (true) {
         std::cin >> width >> height;
         if (width <= 1 || width > max_value || height <= 1 || height > max_value) {
