@@ -6,7 +6,6 @@
 #include <vector>
 #include <random>
 #include <string>
-#include <map>
 #include <chrono>
 #include <cmath>
 using namespace std::literals;
@@ -443,7 +442,7 @@ Result play_game(Board board, std::vector<Player> players) {
                     return Result::LOOSE;
                 } else {
                     print_message(board, "The game is over."s);
-                    return player.get_difficulty() == Difficulty::EXTREME ? Result::WIN : Result::DRAW;
+                    return player.get_difficulty() == Difficulty::EXTREME ? Result::WIN : Result::LOOSE;
                 }
             }
         }
