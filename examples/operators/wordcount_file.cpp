@@ -1,4 +1,4 @@
-/*! \file wordcount.cpp
+/*! \file wordcount_file.cpp
  * \brief count number of words in input file "words.txt"
  */
 
@@ -18,10 +18,11 @@ int main() {
 
     // use stream like std::cin (see wordcount.cpp) for differences
     while (stream >> word) {
-        if (wordmap.count(word) == 0)
+        if (wordmap.count(word) == 0) {
             wordmap.insert({word, 1});
-        else
+        } else {
             wordmap.at(word) += 1;
+        }
     }
     for (auto pair : wordmap) {
         std::cout << "word '"s << pair.first << "' was in the input ["s << pair.second << "] times"s
