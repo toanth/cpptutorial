@@ -1,6 +1,11 @@
 
 \makeglossaries
 
+\newglossaryentry{dereference}
+{
+    name={dereference},
+    description={The action to get a value from an iterator or a pointer}
+}
 \newglossaryentry{C++}
 {
     name={\cpp},
@@ -56,6 +61,16 @@
 {
     name={standard library},
     description={Library defined in the \cpp standard; comes with your compiler.}
+}
+\newglossaryentry{iterator}
+{
+    name={iterator},
+    description={Handle to an element of a container. Can be dereferenced to get the actual element.}
+}
+\newglossaryentry{container}
+{
+    name={container},
+    description={A type that holds a collection of several (possibly zero) values, usually of the same type.}
 }
 \newglossaryentry{scope}
 {
@@ -289,6 +304,11 @@
     name={indent},
     description={Indentation refers to the amount of whitespace printed before the actual text starts in a line.}
 }
+\newglossaryentry{user-def-literal}
+{
+    name={user-defined literal operator},
+    description={An operator that is used as suffix of a literal and usually turns it into a user-defined type.}
+}
 \newglossaryentry{arithmetic_operator}
 {
     name={arithmetic operator},
@@ -304,6 +324,12 @@
 {
     name={logical operator},
     description={Mathematical function taking one or two truth values and returning a truth value.}
+}
+\newglossaryentry{spaceship}
+{
+    name={spaceship operator},
+    description={New comparison operator introduced in \cppver{20}.
+    Its return value can be compared against zero to get the result of the comparison.}
 }
 \newglossaryentry{modulo}
 {
