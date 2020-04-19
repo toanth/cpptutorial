@@ -1,20 +1,118 @@
 \chapter{Operators}
 \label{chap:Operators}
 
-\section{Arithmetical Operators}
-\label{subsec:Operators:arith}
+\begin{gistblock}{Chapter Spotlight}
+In this chapter, we introduce most of the operators in \cpp,
+and show how to overload them.
+For each operator,
+you'll see how to use it,
+what it's meant for and how to implement it yourself.
 
-\section{Logical Operators}
-\label{subsec:Operators:logic}
+Armed with this new knowledge,
+you'll learn about associative containers:
+\cppcode{std::set} and \cppcode{std::map}.
+We'll discuss why comparison operators are important
+and how we can add these to our own types.
 
-\section{Bitwise Operators}
-\label{subsec:Operators:bitwise}
+We also discuss measuring and computing time so we can discuss \stress{performance}%
+\footnote{finally\dots}.
+\end{gistblock}
 
-\section{Unary Operators}
-\label{subsec:Operators:unary}
+\paragraph{arithmetic \& assignment}
+Mathematical symbols like \ignoreLine{}\cppcode{+}, \cppcode{<} and so forth are also known as \stress{operator}s.
+In \cpp, we can actually use even more operators, some of which we have already encountered so far.
 
-\section{Assignment Operators}
-\label{subsec:Operators:assign}
+\paragraph{An operator called \cppcode{?:}?}
+One operator we haven't used so far is the \cppcode{?:} operator, which is the only operator in \cpp that takes 3 arguments:
+First, a condition (of type \cppcode{bool}), then 2 values of the same type.
+\stress{If} the condition is true, this operator returns the first value, \stress{else} the second.
+You can think of it like an \cppcode{if (...) {
+    ...
+} else {
+    ...
+}} statement, except that it produces a result which you can immediately use.
+Using \cppcode{if} and \cppcode{else}, we would often repeat ourselves, for example:
+\begin{c++code}
+if (some_condition) {
+    some_int_variable = 1701;
+} else {
+    some_int_variable = 1031;
+}
+\end{c++code}
+or
+\begin{c++code}
+if (some_condition) {
+    some_function(a, many_more_arguments);
+} else {
+    some_function(b, many_more_arguments);
+}
+\end{c++code}
+Using \cppcode{?:}, we can express this much more compactly:
+\begin{c++code}
+some_int_variable = some_condition ? 1701 : 1031;
+some_function(some_condition ? a : b, many_more_arguments);
+\end{c++code}
+Don't overuse this feature, though, as it can also make your code less readable.
 
-\section{Call Operator}
-\label{subsec:Operators:call}
+\paragraph{More arithmetic operators}
+First, let us nitpick and explain why \mintedstring{mod}{%}\cppstring{mod} isn't actually the \stress{modulo} operator:
+For any positive integer $n$, the mathematical operation $\mod n$ always returns a value in the range $[0, n-1]$.
+For the \mintedstring{mod}{%}\cppstring{mod} operator, this isn't true:
+A negative value on the \stress{left} side will also make the result negative; for any positive \cppcode{int} \cppcode{i},
+\ignoreLine{}\mintedstring{minusimodn}{-i % n}\cppstring{minusimodn} is the same as
+\ignoreLine{}\mintedstring{imodn}{-1 * (i % n)}\cppstring{imodn}.
+So, $-i \mod n$ would be equal to \ignoreLine{}\mintedstring{iactualmodn}{((-i % n) + n) % n}\cppstring{iactualmodn}.
+On the other hand, whether the right hand side is a positive value \cppcode{n} or a negative value
+\ignoreLine{}\cppcode{-n} doesn't matter.
+We'll keep calling it the modulo operator to avoid confusion, but remember that it may behave unexpectedly for negative values.
+
+Now, we get to the promised new operators:
+You already know that there are 5 binary arithmetic operators in \cpp:
+\ignoreLine{}\cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} and \mintedstring{moduloop}{%}\cppstring{moduloop}.
+Additionally, there is also the \stress{unary minus}:
+\ignoreLine{}\cppcode{-1} turns the positive number $1$ into the negative number $-1$.
+Similarly, there is the unary \ignoreLine{}\cppcode{+} operator.
+It is rarely used because mathematically, \ignoreLine{}\cppcode{+i} is just the same as \cppcode{i}.
+
+Very often, especially in loops, we have seen code like the following:\\
+\cppcode{i = i + j}.
+This is such a common pattern that \cpp provides a shortcut:
+From now on, we will simply write \cppcode{i += j} if we want to increase a variable \cppcode{i} by \cppcode{j};
+similar operators\footnote{known as \stress{compound assignment operators}} are defined for the other 4 arithmetic operators:
+\cppcode{x -= 4} decreases \cppcode{x} by 4, \cppcode{x *= 2} multiplies it by 2,
+\cppcode{/=} divides the left hand side and \mintedstring{modequal}{%=}\cppstring{modequal} assigns the remainder.
+
+Because incrementing or decrementing a value by 1 are especially common, \cpp defines another, even shorter operator:
+\cppcode{++i} increases \cppcode{i} by one and \cppcode{--i} decreases \cppcode{i} by one.
+You can use them\footnote{and all other operators, even assignment like \cppcode{i = i + 2} or, shorter, \cppcode{i += 2}}
+ more or less everywhere you can use use the variables themselves,
+but it's usually more readable to write them as an additional statement:
+\begin{c++code}
+--i;
+std::cout << i << std::endl;
+// shorter, but it's harder to notice that we are decrementing i:
+std::cout << --i << std::endl;
+\end{c++code}
+
+Occasionally, it makes sense to use the \stress{postfix} version of the increment and decrement operators:
+\begin{c++code}
+std::cout << i++ << std::endl;
+// is the same as:
+std::cout << i << std::endl;
+++i;
+// which is the same as:
+std::cout << i << std::endl;
+i += 1;
+// which has the same effect as:
+std::cout << i << std::endl;
+i++;
+\end{c++code}
+Think of \cppcode{i++} as a function taking \cppcode{i} by reference, copying it, incrementing \cppcode{i},
+and returning the copy.
+We advise you to use the \stress{prefix} (\cppcode{++i}) rather than the postfix version (\cppcode{i++})
+unless you specifically want to express this behavior, which should be rare.
+
+Now, let's expand on this notion of operators as \stress{functions}:
+
+\input{lecture/operators/fraction.tex}
+\input{lecture/operators/containers.tex}

@@ -19,6 +19,8 @@ _minted-*/
 # C++ stuff
 *.o
 a.out
+**/callgrind.out.*
+
 
 # Markdown stuff
 *.html
