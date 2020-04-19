@@ -1,6 +1,52 @@
 \chapter{Control Structures}
 \label{chap:ControlStructs}
 
+\begin{gistblock}{Chapter Spotlight}
+This chapter is about control flow:
+How to decide what to do and how often.
+
+One thing common to almost very control structure discussed here is
+that they depend on a \cppcode{CONDITION},
+which evaluates to either \cppcode{true} or \cppcode{false}.
+
+There are four types of loop to repeat blocks of code:
+\begin{itemize}
+    \item Two versions of the \cppcode{for} loop,
+        the \nameref{subsubsec:ControlStructs:Loops:for:old}%
+        \footnote{\cppcode{for (auto index {INITIALIZATION}; CONDITION; VALUE_CHANGE)) { ... }}}%
+        and the \nameref{subsubsec:ControlStructs:Loops:for:new}%
+        \footnote{\cppcode{for (auto &NAME : CONTAINER) { ... }}},
+    \item the \cppcode{while} loop%
+        \footnote{\cppcode{while (CONDITION) { ... }}} and
+    \item the \cppcode{do { ... } while (CONDITION);} loop%
+        \footnote{I wonder what the syntax might be for this\dots}
+\end{itemize}
+
+and two structures for \stress{branching}, i.e\@ deciding what to do:
+\begin{itemize}
+    \item \cppcode{if (CONDITION) { ... }} to execute code if \cppcode{CONDITION} is true,
+        optionally with an \cppcode{else} path or an initialization statement:
+        \cppcode{if (auto value = get_value(); value > 5) {
+    ...
+} else {
+    ...
+}}
+    \item \cppcode{switch (EXPRESSION) {
+case: ...
+}}
+        to select one option depending on the result of the \cppcode{EXPRESSION}.
+        There are pitfalls here, so better check its section
+        (\ref{subsec:ControlStructs:Deciders:switch}).
+\end{itemize}
+
+The reminder of the chapter is about two very important algorithms,
+\stress{Depth First Search} and \stress{Breadth First Search}.
+This also shows that loops and recursion can be substituted with each other.
+
+And you can play Pac-Man\footnote{you probably have to code it first, but still. Pac-Man!}.
+\end{gistblock}
+
+
 Hopefully, you have diligently worked on your exercises so far.
 In any case, this chapter will give you tools that should help a lot
 when writing almost any kind of \cpp code.
@@ -16,169 +62,12 @@ We will also \stress{continue} to learn more about \cppcode{if} and \cppcode{whi
 \stress{breaking} the habit%
 \footnote{the new single by Linked List Park\dots}
 of never, ever, talking about \cppcode{goto},
-and then \stress{return} to talking about operators%
+and then \stress{return} to talking about operators and \cppcode{struct}s in the next chapter.%
 \footnote{For already experienced readers: Please don't \stress{try} to argue that \cppcode{catch}ing exceptions
-is also a useful control structure, we'll talk about that later in much more depth}.
+is also a useful control structure, we'll talk about that later in much more depth}
 
-\section{Loops}
-\label{sec:ControlStructs:Loops}
-In \cpp, there are quite a few ways to express code running multiple times, loops and recursion.
-For recursion, just look back to chapter \ref{subsec:typefunc:func:recursion},
-but for more info on loops, read on.
+\input{lecture/control_structures/loops.tex}
 
-On the topic of loops,
-there are two different flavors%
-\footnote{We're avoiding the term \afz{type} here to avoid confusion, but a lot of people will talk about a certain \afz{type of loop}}:
-Fo you want to do something \cppcode{for} some elements in a range that you know beforehand,
-or \cppcode{while} a certain condition holds?
-As you already saw, those different flavors are technically interchangeable,
-but it makes your code much cleaner to use the correct flavor of loop.
+\input{lecture/control_structures/branches.tex}
 
-\subsection{The \cppcode{for}-Loops}
-\label{subsec:ControlStructs:Loops:for}
-Actually, there are two kinds of \cppcode{for}-loops:
-The old style \cppcode{for}-loop where the programmer needed to state the values that control the execution of the loop,
-and the \cppEleven-style \stress{for each}-loop that can lift this burden from the programmer.
-
-So, let's discuss the old loop first:
-\subsubsection{The Old-Style \cppcode{for}-Loop}
-When the \cLang-Programming-Language was initially created,
-ranges were mostly defined in terms of numbers.
-To define a range over numbers that allows for some degree of control,
-they enabled three fields of customization:
-\begin{enumerate}
-    \item the starting value
-    \item the continuation condition (often a value to compare against) and
-    \item a statement that changes the value between each iteration of the loop
-\end{enumerate}
-With this in mind, the structure of the \cppcode{for}-loop is easy to understand and remember:
-
-\cppcode{for (STARTING_VALUE; CONDITION; VALUE_CHANGE) { ... }}
-
-So, let's go through those steps and build a working for loop.
-For our example, we'll create a vector with some values that we want to sum up.
-So, obviously, we start with what we already know, a working implementation of this:
-\begin{c++code}
-// ...
-std::vector<int> values = {1, 2, 3, 4};
-auto index {0};
-auto sum {0};
-while (index < values.size()) {
-    sum   = sum + values.at(index);
-    index = index + 1;
-}
-std::cout << "sum is: "s << sum << " and should be: 10" << std::endl;
-// ...
-\end{c++code}
-
-\paragraph{The Starting Value}
-So, first things first: Can you recognize the line that contains our starting value?\\
-Correct: It's the line which creates the index with its initial value $0$.
-When you think back to the introduction in chapter \ref{sec:intro:control},
-we have already used this pattern in the example there to output all elements from 0 to \cppcode{value}.
-The starting value itself is pretty easy:
-you write a usual statement that creates a new variable or assigns an already existing one.
-Usually, we want to create a new variable, though:
-A loop opens a new scope, so when we only need the variable within the loop,
-we can also just use it in the loop.
-This helps us avoid errors.
-By now, you should be able to guess how our starting value looks like: \\
-\cppcode{for (auto index {VALUE}; CONDITION; VALUE_CHANGE) { ... }}\\
-or
-\cppcode{for (index = VALUE; CONDITION; VALUE_CHANGE) { ... }}\\
-should you want to use the \cppcode{index} also outside of the loop.
-
-With this example, we introduced the \cppcode{index},
-which contains the position in the range we are currently in.
-Because \cppcode{for}-loops are actually a lot older than computers
-and were invented by mathematicians%
-\footnote{which are even more lazy than programmers}
-the index is usually abbreviated to the simple letter \cppcode{i}.
-
-\paragraph{The Condition}
-As in the \cppcode{while} loop,
-the \cppcode{for} loop's condition has to be \cppcode{true}
-for the loop to continue, not to stop.
-There will be no example here, as every condition you can think of%
-\footnote{and express in \cpp\dots}
-can also be a valid \cppcode{CONDITION}.
-
-\paragraph{How to Change the Value}
-Given that we\footnote{usually} have multiple elements in our range,
-we need some way to get to the next element, and therefore to the next index.
-Given the fact that we often need to use the index within the loop,
-this will usually be done at the end of the loop,
-so this is where the \cppcode{VALUE_CHANGE}-statement is executed.
-It will often simply be an addition of $1$ to the index:\\
-\cppcode{for (STARTING_VALUE; CONDITION; index = index + 1) { ... }}
-
-\paragraph{Nesting of Loops}
-As you might have guessed, it is ok and quite common to nest loops:
-\begin{c++code}
-// ...
-auto sum {0};
-for (auto i {0}; i < 10; i = i + 1) {
-    for (auto j {0}; j < i; j = j + 1) { sum = sum + j; }
-}
-// ...
-\end{c++code}
-Again, lazy mathematicians just decided that the successor of \cppcode{i} should be \cppcode{j},
-which sometimes%
-\footnote{e.g. for matrices}
-is extended to \cppcode{k} or even \cppcode{l}.
-
-
-\subsection{The \cppcode{while}-loops}
-\label{subsec:ControlStructs:Loops:while}
-Again there are two flavors of \cppcode{while}-loops,
-one that checks the condition before the execution of the body of the loop,
-and one that does afterwards.
-
-\section{Decision Makers}
-\label{sec:ControlStructs:Deciders}
-
-\subsection{Retake on \cppcode{if}}
-\label{subsec:ControlStructs:Deciders:if}
-Let's quickly recap what we already know about \cppcode{if}:
-Like any other control structure, it's a keyword, so you can't name anything in your program \cppcode{if}.
-This is necessary because although on the surface, \cppcode{if (condition) } looks just like a function call,
-it isn't really.
-The most obvious difference is that you write a statement (or usually, a block of statements inside a pair or curly braces)
-immediately after the closing parenthesis surrounding the condition.
-The more subtle difference lies within the part we called \cppcode{condition}:
-
-To be compatible with \cLang, \cpp automatically converts integers \todo{and pointers}
-{wann führen wir die ein? Referenzen sollten wir schon relativ früh einführen, Pointer nicht unbedingt.} to \cppcode{bool}s
-when they are used as the \cppcode{condition} of control statements like \cppcode{if} and \cppcode{while}:
-
-\cppcode{if (some_int) } is the same as \cppcode{if (some_int != 0) }.
-While this conversion is sort of ok in this case (everyone, including the compiler, knows \cppcode{condition} absolutely always has to be a \cppcode{bool}),
-in general, try to avoid implicit conversions.\todo{\dots}{talk about \cppcode{an_int == true}?}
-
-With that out of the way, let's return to the block after the condition:
-Like any pair of curly braces introducing a new block of code, they create a new scope,
-i.e. variables defined inside this block are not accessible from outside:
-
-\begin{c++code}
-auto foo {1};
-if (foo) {
-    auto foo {0};
-    std::cout << foo << std::endl;
-}
-std::cout << foo << std::endl;
-\end{c++code}
-
-This piece of code creates a variable called \cppcode{foo} with the value 1,
-and then goes on to create a new variable with the same name and value 0.
-Because the second variable is defined at a lower scope, it hides the previously defined variable,
-but as soon as the block is over, this new variable is gone.
-Therefore, this code will print 0, followed by 1.
-We could have omitted the \cppcode{if (foo) } and only kept the braces without changing the result;
-you can introduce scopes at will.
-
-The benefit of this scope mechanism is that any variable declared inside the \cppcode{if} block does not change
-anything outside of this block, so you only ever need to worry about what's inside if the condition is true and code
-actually executed
-
-\subsection{\ignoreLine{}\cppcode{switch}\cppcode{case}}
-\label{subsec:ControlStructs:Deciders:switch}
+\input{lecture/control_structures/dfs.tex}

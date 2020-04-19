@@ -12,6 +12,7 @@
 *.glg
 *.gls
 *.ist
+*.pyg
 _minted-*/
 /*.pyg
 

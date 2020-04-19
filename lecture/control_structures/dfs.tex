@@ -1,0 +1,416 @@
+\section{Recursion, DFS \& Pac-Man!}
+\label{sec:ControlStructs:Recursion}
+
+Now that we know nearly everything about control structures, it's time to make use of our new knowledge.
+In the process, we get to answer a seemingly simple question:
+Is there a fundamental difference between Loops and Recursion?
+To get a feel for this problem, let's do something fun and write a small game!
+
+First, we need to create a board with some obstacles, a playable character and a goal:
+\inputcpp{examples/control_structures/board.cpp}
+
+If you can't understand what's happening, you can have another look at our \hyperref[sec:structs:private]{structs} chapter.
+We omitted testing for valid coordinates and sizes here to keep this example short and to the point.
+You also find this code at \href{run:./examples/control_structures/board.cpp}{\texttt{examples/control\_structures/board.cpp}}.
+
+\begin{exerciseblock}{Random Obstacles}
+Implement the \cppcode{random_empty_field} method:
+Pick random \cppcode{Coordinates} until they represent an empty \cppcode{Field}.%
+\footnote{Because there are many empty fields in this example, this method should succeed pretty quickly.
+In general, though, this is not a good strategy.}
+Then, use this to create a \cppcode{Board} and two \cppcode{Coordinates} of empty fields
+to represent our character and goal.
+Implement and call the \cppcode{draw_board} function with them:
+For an empty field, you can print a space and for an obstacle, print a \mintedstring{hash}{#}\cppstring{hash}.%
+\footnote{You can use a \cppcode{switch} statement for this}
+Print an \cppcode{X} for the character and an \cppcode{O} for the goal;
+if they are both at the same position, only print the character.%
+\footnote{\cppcode{continue} could come in handy.}
+
+You can find our solution at \href{run:./examples/control_structures/obstacle.cpp}
+{\texttt{examples/control\_structures/obstacle.cpp}}.
+\todo{When talking about references, introduce this simple rule:
+Always take classes by const reference, everything else by value per default!}{}
+\end{exerciseblock}
+
+\subsection{DFS}
+\label{sec:ControlStructs:Recursion:DFS}
+
+\paragraph{Recursive DFS}
+Now, we want to know if there is a way to move our character to the goal.
+For this, we write a function called \cppcode{path_between} that takes a \cppcode{Board} by reference and
+\cppcode{Coordinates} of the \cppcode{start} and the \cppcode{dest}ination.
+It returns whether there is a way to reach \cppcode{dest} from \cppcode{start}
+by going only over \cppcode{EMPTY} fields.
+From each field, we can go either horizontally or vertically to one of its four neighbors.
+When we call this function with the character's position being \cppcode{start}
+and the position of the goal being \cppcode{dest},
+we \stress{simulate} our character taking step after step until it hits the goal:
+For each of the four directions, we recursively call \cppcode{path_between} with our character having moved one field
+in this direction.
+Of course, we can only move on an empty field, so we should check this before our recursive call.
+If we've hit the goal, we can \cppcode{return} \cppcode{true}.
+If one of the recursive calls \cppcode{return}ed \cppcode{true}, we can also instantly \cppcode{return} \cppcode{true}.
+Else, there is nowhere to go, so we \cppcode{return} \cppcode{false}.
+This means that we will make a different decision in an earlier call of \cppcode{path_between}.
+
+It's important to avoid endlessly going in circles, so at the start of the \cppcode{path_between} function,
+we mark our current \cppcode{Field} as \cppcode{EXPLORING}.
+We'll also mark a field from which we returned \cppcode{false} as \cppcode{NOT_TAKEN}.
+We need to add these values to our \cppcode{enum class Field} and update the \cppcode{print_board} function to
+represent fields we are exploring by a
+\ignoreLine{}\cppcode{+} and fields that are not taken by a \cppcode{/}.
+Remember, we can only go on \cppcode{EMPTY} fields.
+
+\begin{exerciseblock}{Recursive DFS}
+Implement this \cppcode{path_between} function.
+At the start of the function, print the current \cppcode{Board} and goal and character positions.
+Then, ask the user to input something - this makes the program wait
+until the user has had enough time to look at the current position.
+
+Whenever a field is marked as being \cppcode{NOT_TAKEN}, the character will \afz{jump back}
+to a field next to a previously explored field.
+Don't be confused, this is not a bug - we are only \stress{thinking} about which path
+we should take to reach the goal and not yet actually going.
+
+It will help to create an \cppcode{enum class} \cppcode{Direction} and a method \cppcode{neighbor}
+of \cppcode{Coordinates} that takes a \cppcode{Direction}
+and returns the coordinates of the next field in this direction.
+
+This exercise might be a bit harder to implement, but you can always take a look at our solution called
+\href{run:./examples/control_structures/dfs_recursive.cpp}{\texttt{examples/control\_structures/dfs\_recursive.cpp}}.
+\end{exerciseblock}
+
+The algorithm you have just written is called DFS, which stands for \stress{depth-first search}.
+Run your solution a couple of times. What do you observe?
+
+Our character doesn't usually walk straight to the goal.
+Instead, it runs around blindly until it happens to reach the goal.
+The good news is that if it is possible to reach the goal, our character will eventually reach it.
+The bad news is that the path is far from optimal.
+
+Fortunately, we can do better, but unfortunately,
+we first have to reimplement our solution using loops, without recursion.
+
+\paragraph{Non-recursive DFS}
+When our character realized that it was stuck, it would \cppcode{return false} and thereby
+jump back to an earlier recursive call, where it would choose another direction.
+If we want to do this without recursion, we need to remember the earlier positions.
+So, we'll start with a \cppcode{std::vector} called \cppcode{stack} that contains the character's position.
+Then, as long as the \cppcode{stack} is not empty, we'll call the \cppcode{pop_back} method
+to remove its last element, mark it as \cppcode{EXPLORING},
+and add all neighbors again using \cppcode{push_back}.
+This way, just as in the recursive version, we'll blindly continue in one direction by \cppcode{pop_back}ing
+the last element we just \cppcode{push_back}ed until we either reach the goal or can't \cppcode{push_back}
+any more neighbors.
+In this case, we'll \cppcode{pop_back} one of the earlier added neighbors.
+
+Unlike the recursive version, we don't check if a field is \cppcode{EMPTY}
+before we push it to the \cppcode{std::vector}.
+Instead, we check this later when we remove the element again.
+The reason is that it's possible to push a field multiple times to the \cppcode{stack},
+so it will change to \cppcode{EXPLORING} after we \cppcode{pop_back} it the first time
+and we will avoid dealing with it again.
+
+Also, remember that we are only thinking about possible paths, we're not yet going.
+So, we don't want to change the real \cppcode{Board}, which is why we take it by value, thereby creating a copy of it:
+
+\begin{c++code}
+bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest) {
+    auto directions {std::vector {Direction::WEST, Direction::SOUTH,
+        Direction::EAST, Direction::NORTH}};
+    auto stack {std::vector {start}};
+    while (!stack.empty()) {
+        auto current {stack.back()};
+        stack.pop_back();
+        if (board.field_at(current) != Field::EMPTY) { continue; }
+        board.field_at(current) = Field::EXPLORING;
+        auto input {""s};
+        std::cout << "Enter something to show the next move"s << std::endl;
+        std::cin >> input;
+        print_board(board, start, dest);
+        if (current.row == dest.row && current.column == dest.column) {
+            return true;
+        }
+        for (auto dir : directions) {
+            stack.push_back(current.neighbor(dir));
+        }
+    }
+    return false;
+}
+\end{c++code}
+You can find the whole code, including for the next paragraph, \stress{Finding a Path},
+at \href{run:./examples/control_structures/dfs_loop.cpp}{\texttt{examples/control\_structures/dfs\_loop.cpp}}.
+\begin{additionalexerciseblock}{Fully explored fields}
+Unlike our recursive version, this \cppcode{path_between} function does not set any fields to \cppcode{NOT_TAKEN}.
+We are not going to need this, but it might still be interesting to learn how we can do this without recursion.
+
+If you want, you can try to change the code above so that a field is set to \cppcode{NOT_TAKEN} when its last
+neighbor is popped from the \cppcode{stack}.
+(Hint: You might want to move the statement \cppcode{stack.pop_back()} to a different location.)
+\end{additionalexerciseblock}
+
+As it turns out, from a theoretical standpoint, functions and control structures aren't too different.
+We can write every program using only \cppcode{if}s and (recursive) functions%
+\footnote{In practice, this isn't too easy, and the default settings of most \cpp compilers
+prevent us from creating arbitrarily deep recursive calls},
+no additional control structures are required.
+The converse is also true: We can replace every function call%
+\footnote{except to functions in the standard library that we can't write ourselves in pure \cpp to begin with,
+such as input and output - at the end of the day, the \cpp standard can't know about our actual hardware devices}
+with control structures,
+but if the function is recursive, we may need to use a container like a \cppcode{std::vector}.
+From a practical standpoint, though, this isn't relevant:
+You should always use the best tool for the job, and it's your decision if this means a function,
+a \cppcode{for} loop or something else.
+Let's stop getting philosophical and \cppcode{return} back to finding paths.
+
+\paragraph{Finding a Path}
+In practice, we're not really interested in the thought process of our character.
+Instead, we simply want it to go towards its goal.
+This means that our \cppcode{dfs} should now return a \stress{path} from the character to the goal.
+Fortunately, we don't need to change much.
+
+To remember in which direction we went, we'll create a new \cppcode{struct}:
+\begin{c++code}
+struct Entry {
+    Coordinates predecessor;
+    Coordinates pos;
+};
+\end{c++code}
+We will use this \cppcode{struct} as the elements of our \cppcode{stack}.
+It's like the old \cppcode{Coordinates}, but we remember from which field we came.
+
+Instead of returning a \cppcode{bool}, we now create a 2-dimensional \cppcode{std::vector}
+of \cppcode{Coordinates} with the same width and height as the board and call it \cppcode{predecessors}.
+For each field, it stores the \cppcode{Coordinates} of the previous field on the path.
+Initially, we don't know anything about the path, so we set all entries if the \cppcode{std::vector}
+to the invalid \ignoreLine{}\cppcode{Coordinates {-1, -1}}.
+Every time we \cppcode{pop_back} the coordinates of a new field from the \cppcode{stack},
+we set the corresponding value in the \cppcode{predecessors} \cppcode{std::vector}
+to the \cppcode{current} \cppcode{predecessor}.
+When we've found the goal, we \cppcode{return} the \cppcode{std::vector} of \cppcode{predecessors}.
+\begin{c++code}
+auto dfs(Board board, Coordinates start, Coordinates dest) {
+    auto predecessors {std::vector(board.height(),
+        std::vector(board.width(), Coordinates {-1, -1}))};
+    auto directions {std::vector {Direction::WEST, Direction::SOUTH,
+        Direction::EAST, Direction::NORTH}};
+    auto stack {std::vector {Entry {start, start}}};
+    while (!stack.empty()) {
+        auto current {stack.back()};
+        stack.pop_back();
+        if (board.field_at(current.pos) != Field::EMPTY) { continue; }
+
+        board.field_at(current.pos) = Field::EXPLORING;
+        predecessors.at(current.pos.row).at(current.pos.column) =
+            current.predecessor;
+
+        if (current.pos.row == dest.row && current.pos.column == dest.column) {
+            return predecessors;
+        }
+        for (auto dir : directions) {
+            stack.push_back(Entry {current.pos, current.pos.neighbor(dir)});
+        }
+    }
+    return predecessors;
+}
+\end{c++code}
+
+We can use the returned \cppcode{predecessors} array to find a path to the goal.
+What we are actually interested in, though, is not the \cppcode{predecessor} of a field on the path,
+but rather its successor.
+We can use a simple trick to get it:
+Rather than calculating the path from the character to the goal, we calculate the path from the goal to the character.
+This way, the returned \cppcode{predecessors} \cppcode{std::vector} actually represents the successors,
+i.e.\@ the next field on the path.
+
+In the \cppcode{main} function, we add the following lines to make our character actually move towards the goal:
+\begin{c++code}
+auto path {dfs(board, goal, character)};
+if (path.at(character.row).at(character.column).row < 0) {
+    std::cout << "It's not possible to reach the goal"s << std::endl;
+} else {
+    while (!(character.row == goal.row && character.column == goal.column)) {
+        auto input {""s};
+        std::cout << "Enter something to show the next move"s << std::endl;
+        std::cin >> input;
+        character = path.at(character.row).at(character.column);
+        print_board(board, character, goal);
+    }
+}
+\end{c++code}
+You can run the \href{run:./examples/control_structures/dfs_loop.cpp}{code} a couple of times if you want.
+What do you think of our character's path?
+
+\subsection{\cppcode{std::stack}, \cppcode{std::queue}, BFS \& Pac-Man}
+\label{sec:ControlStructs:Recursion:Pacman}
+
+Of course, the path our character takes is still completely crazy.
+We can do better, but first we should think a bit about \cppcode{stack}:
+
+Notice that we are only appending elements to the end of the \cppcode{stack} or removing an element from the end,
+similar to what you could do with a real-life stack of, say, plates.
+\cppcode{std::vector} is generally very fast, and it's perfectly fine to use it here,
+but we can do a little bit better still.
+If we \mintedstring{includestack}{#include <stack>}\cppstring{includestack}, we can use another container
+from the standard library, called \cppcode{std::stack}.
+Like a \cppcode{std::vector}, we can append and remove elements from the end,
+but these functions have slightly different names:
+Instead of \cppcode{push_back}, we can call the \cppcode{push} method; similarly,
+we can call \cppcode{pop} instead of \cppcode{pop_back}.
+Instead of \cppcode{back}, we get the last element through the \cppcode{top} method.
+Like a \cppcode{std::vector}, we can use \cppcode{size} and \cppcode{empty}, but that's basically it -
+we can't access any other element than the one returned by \cppcode{top}.
+Also, we can't use the constructors we know from \cppcode{std::vector}.
+Instead, we'll create an empty \cppcode{std::stack} and then fill it using \cppcode{push}:\\
+\cppcode{auto stack {std::stack<Entry> {}};} followed by\\
+\cppcode{stack.push(Entry {character, character});}.
+
+For a more in-depth discussion of the benefits of \cppcode{std::stack},
+you'll again have to wait until the performance chapter.
+
+But thinking about the \cppcode{stack} leads us to the solution for finding the shortest path:
+It's exactly this property of always choosing the last element that means our character heads off
+in one direction without ever reconsidering its choices until it has to.
+But what if it constantly reconsidered, exploring every possibility to the same extend?
+Then, it wouldn't consider any path if it hadn't already considered \stress{all} paths one step shorter%
+\footnote{except for the path consisting of zero steps, because there is no shorter path}.
+Clearly, as soon as it would reach the goal, this would also be a shortest path to the goal.
+
+Fortunately, it's easy to do this:
+Instead of always choosing the \stress{last} element we added to remove and explore further,
+let's now always choose the \stress{first}.
+Unfortunately, we can't efficiently remove the first element of a big \cppcode{std::vector}
+(and we can't do this at all for a \cppcode{std::stack}).
+Fortunately, again, there is a container that can do this: \cppcode{std::queue}.
+
+After we insert the line \mintedstring{includequeue}{#include <queue>}\cppstring{includequeue} at the top of our program,
+we can use this new container: It provides all the methods of \cppcode{std::stack} except \cppcode{top},
+but \cppcode{pop} will always remove the first element.
+You get this first element through the \cppcode{front} method.
+Think of a queue at a grocery store: You can enqueue at the \cppcode{back},
+but only the person at the \cppcode{front} can leave the queue again.
+Just like a \cppcode{stack}, we also can't access any elements except for the \cppcode{front}
+(and the \cppcode{back}, but that's rarely needed).
+
+The new algorithm is called BFS, which stands for \stress{breadth-first search}.
+
+\begin{exerciseblock}{BFS}
+Write a function called \cppcode{bfs} that's exactly the same as \cppcode{dfs}, except that instead of the \cppcode{stack},
+we now use a \cppcode{std::queue} called \cppcode{queue}.
+You'll also have to change the names of the called methods as discussed above.
+
+In the \cppcode{main} function, you can call \cppcode{bfs} instead of \cppcode{dfs} to get the shortest \cppcode{path}
+to the goal. Print it as we have shown in the last example code.%
+\footnote{Of course, you'll have to change the first line to call \cppcode{bfs} instead of \cppcode{dfs}.}
+
+To understand how \cppcode{bfs} works, it should be very helpful to write another function, \cppcode{path_between_bfs},
+that's exactly the same as the earlier non-recursive \cppcode{path_between} function, but using a \cppcode{std::queue}
+instead of the \cppcode{stack}.
+
+You can find our solution at \href{run:./examples/control_structures/bfs.cpp}
+{\texttt{examples/control\_structures/bfs.cpp}}.
+\end{exerciseblock}
+
+Both DFS and BFS are exceptionally important algorithm in computer science.
+But if our new BFS algorithm is so much better at finding a shortest path, then why did we bother with DFS at all?
+The answer is that there are many problems were the \afz{erratic} nature of DFS either doesn't matter%
+\footnote{the \cppcode{path_between} function is a good example} or is even what we want.
+A good example is drawing a maze, which we are also going to need if we still want to play Pac-Man after all these exercises.
+There, DFS is exactly what we need, but with one twist:
+Instead of always preferring going \cppcode{NORTH} over going \cppcode{SOUTH} as we have done so far,
+we'll choose the order in which we try \cppcode{Direction}s at random \stress{for each position}.
+
+
+\subsubsection{A Maze Game}
+We'll exchange the \cppcode{Board} constructor to create our maze, so
+let's first decide how our maze should look:
+We want a rectangular grid of \cppcode{EMPTY} cells.
+Between adjacent cells, there might be an \cppcode{OBSTACLE} in the form of a wall,
+or there might be more \cppcode{EMPTY} space.
+Initially, all cells are separated by walls, but we turn this into a maze through a DFS
+that  will remove walls leading to unvisited cells.
+
+A \stress{cell} is a \stress{field} where both coordinates are even, everywhere else we will start with walls.
+So the side length in fields of our maze will always be an odd number: 2 times the side length in cells plus one.
+It's important to keep in mind we are dealing with two different coordinate systems at the same time:
+One for cells, and one for fields.
+Instead of changing the state of the \cppcode{fields_} member variable, we'll create a \cppcode{std::vector}
+of \cppcode{bool}s called \cppcode{visited} where we store for each \stress{cell} if it has been visited.
+This probably becomes much clearer when you see the code, so here it is:
+
+\begin{c++code}
+Board(int width_in_cells = 20, int height_in_cells = 7) :
+        fields_ {std::vector(2 * height_in_cells + 1,
+            std::vector(2 * width_in_cells + 1, Field::OBSTACLE))},
+        rand_ {std::random_device {}()} {
+
+    for (int row = 1; row < height(); row += 2) {
+        for (int column = 1; column < width(); column += 2) {
+            fields_.at(row).at(column) = Field::EMPTY;
+        }
+    }
+    auto directions {std::vector {Direction::NORTH, Direction::EAST,
+        Direction::SOUTH, Direction::WEST}};
+    // remember all visited cells
+    auto visited {
+        std::vector(height_in_cells, std::vector(width_in_cells, false))};
+    auto stack {std::stack<Coordinates> {}};
+    stack.push(Coordinates {0, width_in_cells / 2});
+
+    while (!stack.empty()) {
+        auto current {stack.top()};
+        visited.at(current.row).at(current.column) = true;
+
+        std::vector<Coordinates> neighbors {};
+        for (auto dir : directions) {
+            if (valid(visited, current.neighbor(dir))) {
+                neighbors.push_back(current.neighbor(dir));
+            }
+        }
+
+        if (neighbors.empty()) {
+            stack.pop();
+        } else {
+            std::uniform_int_distribution<int> dir_dist {
+                0, static_cast<int>(neighbors.size()) - 1};
+            Coordinates next {neighbors.at(dir_dist(rand_))};
+            fields_.at(current.row + next.row + 1).at(current.column + next.column + 1) =
+                Field::EMPTY;
+            stack.push(next);
+        }
+    }
+}
+\end{c++code}
+
+Similar to the additional exercise from the last sub-chapter, we \cppcode{pop} an element
+from the \cppcode{stack} if we can't go any further.
+To get the \cppcode{Coordinates} of the \stress{field} representing a wall between two \stress{cell} \cppcode{Coordinates},
+we can simply add both \stress{cell} \cppcode{Coordinates} and add one.
+
+If you're not one hundred percent sure why this creates a maze, that's not the end of the world.
+Simply run the code, which you can find at \href{run:./examples/control_structures/maze.cpp}
+{\texttt{examples/control\_structures/maze.cpp}}, to create a random maze and a character that moves towards its goal.
+
+In every maze we create this way, there is exactly one path between any two \cppcode{EMPTY} fields.
+For our game, though, we also want loops, so we should randomly remove walls
+by setting the fields to \cppcode{EMPTY}.
+
+To make the game more interesting, though, we don't want to start with \cppcode{EMPTY} fields.
+Instead, they should contain a \cppcode{POINT} each, and once our character moves over it, the field becomes \cppcode{EMPTY}.
+We can track the number of \cppcode{points_} left on the board in a \cppcode{private} member variable of our \cppcode{Board}.
+The user should be allowed to move the character through the WASD keys until there are no more \cppcode{points_} left.
+
+To make the game more challenging, we should add opponents:
+After each move of the character, they also move.
+If the character ends up on the same field as an opponent, the game is over and the user has lost.
+To decide where the opponents are going, different strategies are possible:
+One opponent could move randomly, one could use DFS to find a path towards the character,
+and one could use BFS to always find the shortest path to the character.
+Because the character is also moving, we have to rerun these algorithms after every move.
+
+\begin{exerciseblock}{Pac-Man?}
+You should know everything you need to implement this game.
+Be creative; we're sure you have many ideas how you can improve this game.
+\end{exerciseblock}
