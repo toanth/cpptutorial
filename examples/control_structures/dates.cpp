@@ -54,6 +54,6 @@ int main() {
 // we couldn't have used a for-each loop to iterate over the months
 // because we would have needed an index to get elements from both std::vectors:
 
-//  for (auto i {0}; i < 12; ++i) {
+//  for (auto i {0}; i < 12; i = i + 1) {
 //      auto name {month_names.at(i)};
 //      auto length {month_lengths.at(i)};

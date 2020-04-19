@@ -103,7 +103,7 @@ int main() {
         return 1;
     }
 
-    for (auto i {0}; i < testcases.size(); ++i) {
+    for (auto i {0}; i < testcases.size(); i = i + 1) {
         auto expected {expected_results.at(i)};
         auto test {testcases.at(i)};
         test_result(expected, test, max_cfor(test), "max_cfor"s);

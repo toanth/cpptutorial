@@ -57,8 +57,7 @@ For the first, you could always use a \cLang-style-\cppcode{for}-loop
 and leave the third part empty:\\
 \cppcode{for (VARIABLE_DEFINITION; CONDITION;) ...}.
 
-For \cppcode{do
-    while}-loops,
+For \ignoreLine{}\cppcode{do while}-loops,
 it wouldn't have made sense either way
 as the definition would need to be written before the loops starts,
 but the condition follows after the loop body.
@@ -135,7 +134,8 @@ default: {
 \end{c++code}
 
 So, what do we see?
-We have used 3 new keywords: \cppcode{switch}, \cppcode{case } and \cppcode{default }.
+We have used 3 new keywords: \cppcode{switch}, \ignoreLine{}\cppcode{case}
+and \ignoreLine{}\cppcode{default}.
 We have also used \cppcode{break} in a new context.
 But what does all of this mean?
 
@@ -151,8 +151,8 @@ If they are equal, the code block following it is executed,
 and if not they are skipped.
 Each value can only appear once in a switch statement.
 
-\paragraph{\cppcode{default }}
-If none of the \cppcode{case } labels match, the \cppcode{default } label will be selected.
+\paragraph{\ignoreLine{}\cppcode{default}}
+If none of the \ignoreLine{}\cppcode{case} labels match, the \ignoreLine{}\cppcode{default} label will be selected.
 In the example given above,
 we have written special code for all the values that actually represent operators.
 But for all other values (the invalid inputs in our example), we simply want to tell our users
@@ -194,7 +194,7 @@ Therefore: \stress{Never ignore your compiler warnings!}.
 As with most potentially dangerous features in \cpp,
 there is a way to turn these warnings off on a case-by-case\footnote{\dots} basis.
 But it is used quite infrequently
-so we will introduce it later in chapter{chap:annotations}.
+so we will introduce it later in chapter \ref{chap:annotations}.
 
 Sometimes, we want to use the exact same code for multiple cases,
 so you may write this code:
