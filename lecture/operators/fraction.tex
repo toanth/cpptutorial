@@ -13,7 +13,8 @@ This way, we can directly represent fractions like $1 / 5$, not just approximati
 For the arithmetic operations, we could then define \cppcode{public} methods:
 \cppcode{add}, \cppcode{subtract}, \cppcode{multiply} and \cppcode{divide}.
 We could even do the same for comparison operations: \cppcode{is_equal_to}, \cppcode{is_less_than_or_equal_to}, and so on.
-Where for a \cppcode{double} called \cppcode{x}, we would write \cppcode{x * x + 1 <= 0},
+Where for a \cppcode{double} called \cppcode{x},
+we would write \ignoreLine{}\cppcode{x * x + 1 <= 0},
 we would now call \cppcode{Fraction}'s methods:\\
 \cppcode{x.multiply(x).add(1).is_less_than_or_equal_to(0)}.
 
@@ -21,50 +22,11 @@ Unfortunately, this gets hard to read really quickly.
 For some other languages, there'd be nothing we could do about it.
 Fortunately, though, we are using \cpp:
 
-Just like we can \stress{overload} normal \todo{functions}{link to overload sub-chapter},
+Just like we can \stress{overload} normal \hyperref[subsec:typefunc:func:paramtypes]{functions},
 we can also create overloaded versions of nearly all operators.
+Using this neat feature, let's see how a first draft of our \cppcode{Fraction} idea might look:
 
-Using this neat feature, let's see how a first draft or our \cppcode{Fraction} idea might look:
-
-\begin{c++code}
-#include <iostream>
-#include <string>
-using namespace std::literals;
-
-// not yet perfect
-class Fraction {
-    int numerator_;
-    int denominator_;
-
-public:
-    Fraction(int numerator, int denominator = 1) :
-            numerator_ {numerator}, denominator_ {denominator} {}
-
-    int numerator() const { return numerator_; }
-
-    int denominator() const { return denominator_; }
-
-    std::string to_string() const {
-        return std::to_string(numerator_) + "/"s + std::to_string(denominator_);
-    }
-};
-
-Fraction operator*(Fraction left, Fraction right) {
-    auto new_numerator {left.numerator() * right.numerator()};
-    auto new_denominator {left.denominator() * right.denominator()};
-    return Fraction {new_numerator, new_denominator};
-}
-
-// more operators to follow
-
-int main() {
-    Fraction x {2};
-    Fraction y {1, 4};
-    std::cout << (x * y).to_string() << std::endl;
-    std::cout << (x * 21).to_string() << std::endl;
-    return 0;
-}
-\end{c++code}
+\inputcpp[firstline=5]{examples/operators/fraction_barebone.cpp}
 
 First, we create a \cppcode{class} called \cppcode{Fraction} where both numerator and denominator are \cppcode{private}.
 They can be read (but not changed) from the outside through the \cppcode{numerator} and \cppcode{denominator} methods.
@@ -115,62 +77,7 @@ The \cppcode{reduce} method makes sure our \cppcode{Fraction} always satisfies t
 Because it shouldn't be possible to create an unreduced \cppcode{Fraction}, we can make \cppcode{reduce} \cppcode{private}.
 Here's our new code:
 
-\begin{c++code}
-#include <exception>
-
-int gcd(int a, int b) {
-    return b == 0 ? a : gcd(b, a % b);
-}
-
-class Fraction {
-    int numerator_;
-    int denominator_;
-
-    void reduce() {
-        auto divide_by {gcd(numerator_, denominator_)};
-        numerator_ /= divide_by;
-        denominator_ /= divide_by;
-        if (denominator_ < 0) {
-            denominator_ *= -1;
-            numerator_ *= -1;
-        }
-    }
-
-public:
-    Fraction(int numerator, int denominator = 1) :
-            numerator_ {numerator}, denominator_ {denominator} {
-        if (denominator == 0) { std::terminate(); }
-        reduce();
-    }
-    Fraction inverse() const {
-        return Fraction {denominator_, numerator_};
-    }
-    Fraction &operator*=(Fraction other) {
-        numerator_ *= other.numerator_;
-        denominator_ *= other.denominator_;
-        reduce();
-        return *this;
-    }
-    Fraction &operator/=(Fraction other) {
-        return operator*=(other.inverse());
-    }
-    int numerator() const { return numerator_; }
-    int denominator() const { return denominator_; }
-    std::string to_string() const {
-        auto res {std::to_string(numerator())};
-        if (denominator() != 1) {
-            res += "/"s + std::to_string(denominator());
-        }
-        return res;
-    }
-};
-Fraction operator*(Fraction left, Fraction right) {
-    return left *= right;
-}
-Fraction operator/(Fraction left, Fraction right) {
-    return left /= right;
-}
-\end{c++code}
+\inputcpp[firstline=9,lastline=69]{examples/operators/fraction_addition_barebone.cpp}
 
 First, notice how we \mintedstring{inc}{#include <exception>}\cppstring{inc} and then call \cppcode{std::terminate}
 in the constructor if we would be creating an invalid Fraction (where the denominator is zero).
@@ -193,8 +100,14 @@ In \cpp, (compound) assignment operators should always return a reference to the
 so that is can be used immediately afterwards in the same expression:
 \cppcode{x = y = z++} inrements \cppcode{z} by one and also assigns the resulting value to \cppcode{x} and \cppcode{y}.
 
+We want to point out that we used \cppcode{inverse()} to implement \cppcode{invert()};
+whenever you want to provide both a self-altering member function and one creating a new object,
+you can (and should) always implement one in terms of the other.
+As we learned before, assignment operators always return a reference,
+so it's quite elegant to just \cppcode{return *this = EXPRESSION;}.
+
 One great thing about our change is that we don't have to implement the multiplication operation again.
-We can use \cppcode{operator*=} for \cppcode{operator*}:
+As with \cppcode{invert} and \cppcode{inverse}, we can use \cppcode{operator*=} for \cppcode{operator*}:
 We simply take the first argument of \cppcode{operator*} by value, thereby creating a copy of it.
 We then multiply this copy by the second argument using \cppcode{operator*=} and return the result.
 Because the result is a new \cppcode{Fraction}, we \stress{don't} return by reference:
@@ -208,67 +121,84 @@ operator functions member function and to always \cppcode{return} by reference f
 Then, you should use them to implement the \afz{normal} arithmetic operators, from which you should return by value.
 
 \begin{exerciseblock}{Addition and Subtraction}
-We want to add addition and subtraction.
-First, implement the \stress{unary} \cppcode{-} operator as a free function \cppcode{Fraction operator-(Fraction f)}.
-Then, implement \cppcode{operator+=} in a similar fashion to our \cppcode{operator*=}.
-To perform the actual addition, you need bring both \cppcode{Fraction}s to the same denominator
-\hint{\cppcode{gcd} could come in handy}, then simply add the numerators.
+We want to add addition and subtraction to our small class.
+You can find the code of the example above,
+and some additions%
+\footnote{that's why the line numbers start at 9\dots}
+that are needed to get the code running at
+\href{run:examples/operators/fraction_addition_barebone.cpp}%
+{\texttt{examples/operators/fraction\_addition\_barebone.cpp}}
+First, implement the \stress{unary}
+\ignoreLine{}\cppcode{-}
+operator as a member function \cppcode{Fraction operator-()}.
+This operator does not need an additional argument as all the information comes from the object itself.
+Second, implement \cppcode{operator+=} in a similar fashion to our \cppcode{operator*=}.
+To perform the actual addition, you need bring both \cppcode{Fraction}s to the same denominator.
+Then, you can simply add the resulting numerators.
 Don't forget to \cppcode{reduce} the fraction afterwards.
 
-After you have implemented \cppcode{operator+=}, the remaining three \cppcode{operator}s should all
-be very straightforward functions consisting only of a single \cppcode{return} statement.
+After you have implemented \cppcode{operator+=}, the remaining three \cppcode{operator}s
+(binary \ignoreLine{}\cppcode{+}, \cppcode{-=} and binary \cppcode{-})
+should all be very straightforward functions consisting only of a single \cppcode{return} statement.
+
+Our full solution can be found at
+\href{run:examples/operators/fraction_addition.cpp}%
+{\texttt{examples/operators/fraction\_addition.cpp}}.
 \end{exerciseblock}
 
 To implement both increment operators, we add two member functions:
 
-\begin{c++code}
-class Fraction {
-    // as before, including your operators...
+\inputcpp[firstline=73, lastline=80]{examples/operators/fraction_increment_barebone.cpp}
 
-    Fraction &operator++() { return *this += 1; }
-    Fraction operator++(int) {
-        Fraction copy(*this);
-        ++*this;
-        return copy;
-    }
-};
-\end{c++code}
 The first one implements the prefix \cppcode{++} operator and is pretty straightforward;
-notice that we \cppcode{return} a reference.
+notice that we, again, \cppcode{return} a reference.
 
 The second method implements the postfix \cppcode{++} operator;
 to distinguish it from the prefix version, we give it an \cppcode{int} parameter.
 Because we don't use this parameter, we don't even bother to give it a name.
-Then, we copy ourselves, increment ourselves, and return the copy.
+Then, we copy ourselves, increment ourselves using our prefix \cppcode{++} operator, and return the copy.
+To have consistent behavior,
+you should always implement postfix increment and decrement operators
+in terms of their respective prefix operator as shown here.
 Notice that we return by \stress{value} instead of by reference.
 Again, the reason is that we would be referencing an object which only lives inside our method
 and ceases to exist once we \cppcode{return} from it.
 
 \begin{exerciseblock}{Decrement}
-In addition to the increment operators, you should also implement both decrement operators.
+In addition to the increment operators, you should also implement both decrement (\cppcode{--}) operators.
+You can either add your own code as a starting point or use our barebones implementation at
+\href{run:examples/operators/fraction_increment_barebone.cpp}%
+{\texttt{examples/operators/fraction\_increment\_barebone.cpp}}.
+Our solution can be found here
+\href{run:examples/operators/fraction_increment.cpp}%
+{\texttt{examples/operators/fraction\_increment.cpp}}.
 \end{exerciseblock}
 
 \paragraph{Comparing \cppcode{Fraction}s}
 Of course, doing arithmetic isn't the only thing our \cppcode{Fraction} needs to be able to support.
 Another important feature is being able to \stress{compare} two Fractions:
-\begin{c++code}
-bool operator==(Fraction left, Fraction right) {
-    return left.numerator() == right.numerator() &&
-           left.denominator() == right.denominator();
-}
 
-bool operator<(Fraction left, Fraction right) {
-    return left.numerator() * right.denominator() <
-           right.numerator() * left.denominator();
-}
-\end{c++code}
+\inputcpp[firstline=104, lastline=111]{examples/operators/fraction_compare_barebone.cpp}
 
 \begin{exerciseblock}{Missing comparisons}
 Implement \cppcode{operator!=} by using \cppcode{operator==}.
 
 For \stress{greater} flexibility, we also want the remaining comparison operators.
 Implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
-using only \cppcode{operator<}, without using \cppcode{operator==}.
+using only \cppcode{operator<}, without using \cppcode{operator==}%
+\footnote{Actually, you could even implement \cppcode{==} in terms of operator \cppcode{<}.
+However, in \cpp, \cppcode{==} usually means \stress{exactly} the same,
+but it's sometimes possible that two objects don't compare less than each other
+even though they are not exactly the same.
+Think of a \cppcode{<} operator that only compares some members of a \cppcode{struct} and completely ignores others.
+We will see examples of this shortly}.
+
+\href{run:examples/operators/fraction_compare_barebone.cpp}%
+{\texttt{examples/operators/fraction\_compare\_barebone.cpp}}
+is our sample implementation, whereas
+\href{run:examples/operators/fraction_compare.cpp}%
+{\texttt{examples/operators/fraction\_compare.cpp}}
+is our solution.
 \end{exerciseblock}
 
 The code you have just written is basically the same for every \cppcode{class} with overloaded comparison operators.
@@ -278,20 +208,14 @@ There should really be a better way than to write this every time we want to imp
 \cppver{20} introduced a new comparison operator, often called the \introduce{}{spaceship}:
 Fortunately, we now only need to write this \stress{one} comparison operator to rule them all:
 
-\begin{c++code}
-#include <compare>
+\inputcpp[firstline=15, lastline=16]{examples/operators/fraction_compare_cpp20.cpp}
+\dots
+\inputcpp[firstline=95, lastline=99]{examples/operators/fraction_compare_cpp20.cpp}
 
-class Fraction {
-    // code as before...
-
-    std::strong_ordering operator<=>(Fraction other) const {
-        return left.numerator() * right.denominator() <=>
-               right.numerator() * left.denominator();
-    }
-};
-\end{c++code}
 The return type, \cppcode{std::strong_ordering}, specifies that we can indeed always compare two \cppcode{Fraction}s
-and that they are equal only if their members are equal.
+and that they are equal only if they are \stress{indistinguishable}:
+All \cppcode{public} methods always return the same\footnote{If our fraction weren't normalized,
+this wouldn't be true because $1/2 = 2/4$}.
 We'll talk more about \cppcode{<=>} in a later part of this book, for now it's enough to remember that its return value
 compares less than 0 exactly if the left side is less than the right side;
 the returned value compares greater than 0 exactly if the left side is greater than the right side,
@@ -307,16 +231,13 @@ should you ever work on a project which doesn't yet use \cppver{20}.
 \paragraph{in and out}
 Our \cppcode{Fraction} is almost finished, but a few important features are still missing.
 
-We'd like to output a \cppcode{Fraction} simply by writing code like \cppcode{std::cout << Fraction {1, 2}}.
+We'd like to output a \cppcode{Fraction} simply by writing code like
+\ignoreLine{}\cppcode{std::cout << Fraction {1, 2}}.
 We can now understand what we have done when we shifted something into \cppcode{std::cout}:
 \cppcode{std::cout} is simply an object of type \cppcode{std::ostream}, for which the \stress{shift} operator \cppcode{<<} is overloaded.
 To allow us to output \cppcode{Fraction}s, all we have to do is to create another overload:
 
-\begin{c++code}
-std::ostream &operator<<(std::ostream &os, Fraction fraction) {
-    return os << fraction.to_string();
-}
-\end{c++code}
+\inputcpp[firstline=123, lastline=126]{examples/operators/fraction.cpp}
 
 This operator takes the output stream\footnote{by reference, because we output everything to the same place.
 It wouldn't make sense to copy the \cppcode{std::ostream}.} and the \cppcode{Fraction}.
@@ -331,15 +252,7 @@ because otherwise we might accidentally create an invalid \cppcode{Fraction} suc
 The only way to set them is through the constructor, which happens to check for these cases.
 So, we'll use that to input our \cppcode{Fraction}.
 
-\begin{c++code}
-std::istream &operator>>(std::istream &is, Fraction &fraction) {
-    auto numerator {0};
-    auto denominator {0};
-    is >> numerator >> denominator;
-    fraction = Fraction {numerator, denominator};
-    return is;
-}
-\end{c++code}
+\inputcpp[firstline=127, lastline=134]{examples/operators/fraction.cpp}
 
 Similarly to \cppcode{operator<<}, we take and \cppcode{return} the \cppcode{std::istream} by reference.
 Because we want to change the \cppcode{Fraction}, we also take it by reference instead of creating a copy.
@@ -350,7 +263,8 @@ assign this new \cppcode{Fraction} to our parameter, and finally \cppcode{return
 \paragraph{More operators?}
 We don't just want to input \cppcode{Fraction}s from \cppcode{std::cin}, we also want to
 initialize them with some constant numbers in our code.
-We could just write \cppcode{Fraction {1}} every time we want to create a \cppcode{Fraction} of value 1,
+We could just write \ignoreLine{}\cppcode{Fraction {1}}
+every time we want to create a \cppcode{Fraction} of value 1,
 but \cpp offers us another option: \Introducepl{}{user-def-literal}!
 Literals are \afz{hard-coded} values in the source code, such as \cppcode{1}, \cppcode{0.0}, \cppcode{'x'}
 and \cppcode{"Hi"}.
@@ -359,25 +273,20 @@ We can define suffixes that turn them into constructor calls of our types, and y
 Every time we use \cppcode{namespace std::literals} and write an \cppcode{s} after a string literal like \cppcode{"-"},
 this turns the literal into a \cppcode{std::string}%
 \footnote{We'll talk about the type of string literals much later}.
-We can then use the overloaded operators of \cppcode{std::string}, such as \cppcode{+}, \cppcode{==} and \cppcode{<}%
+We can then use the overloaded operators of \cppcode{std::string},
+\ignoreLine{}such as \cppcode{+}, \cppcode{==} and \cppcode{<}%
 \footnote{This compares strings lexicographically, i.e.\@ as in a dictionary},
 to write compact and (hopefully) clear code.
 
 But back to literals and \cppcode{Fraction}s.
 Let's define a suffix that turns an \cppcode{int} into a \cppcode{Fraction}:
-All user-defined literal operators outside of the \cpp standard library must start with an underscore \cppcode{_},
+All user-defined literal operators outside of the \cpp standard library have to start with an underscore \cppcode{_},
 so we'll name our operator \cppcode{_f} for fraction:
-\begin{c++code}
-Fraction operator"" _f(unsigned long long int value) {
-    auto as_int {static_cast<int>(value)};
-    return Fraction {as_int, 1};
-}
 
-int main() {
-    auto fraction {42_f};
-    return 0;
-}
-\end{c++code}
+\inputcpp[firstline=136, lastline=140]{examples/operators/fraction.cpp}
+The usage is pretty simple:
+\inputcpp[firstline=168, lastline=170]{examples/operators/fraction.cpp}
+
 
 The \cppcode{operator""} starts our literal operator declaration, the \cppcode{_f} is the name of the literal,
 and the argument \cppcode{unsigned long long int} means that we apply the literal operator to \cppcode{int}s.
@@ -386,6 +295,11 @@ We use the \cppcode{static_cast} line to turn the \cppcode{value} argument into 
 you can forget about that for now.
 Admittedly, defining custom literal operators isn't too often useful,
 but we'll see some more great usages really soon!
+
+You can find our complete implementation of the \cppcode{Fraction} class%
+\footnote{for \cppSeventeen} together with some example usages
+at \href{run:examples/operators/fraction.cpp}%
+{\texttt{examples/operators/fraction.cpp}}.
 
 It's possible to overload even more operators, but we won't need them for our \cppcode{Fraction}.
 Because most of them are rarely overloaded, it will take a while until we introduce them in chapter \todo{???}{}.

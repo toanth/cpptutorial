@@ -308,7 +308,7 @@ our \cppcode{random engine} to create the next \cppcode{int} between 1 and 6.
 If you wonder how we can call objects as if they were functions, don't worry;
 we'll cover that in the next chapter.
 
-Now, let's combine everything we've learned so far to create a few great games!
+Now, let's combine everything we've learned so far to create some games!
 
 \begin{exerciseblock}{Better \stress{Tic-Tac-Toe}}
 We'll start with \stress{Tic-Tac-Toe}, but there are many other games out there,
@@ -322,10 +322,15 @@ Each field has a \cppcode{Position}, so make that into a \cppcode{struct}.
 A \cppcode{Move} is characterized by a \cppcode{Position} and a \cppcode{FieldState} and
 should also be a \cppcode{struct}.
 
+A game can be in three different states, which can be expressed through an \cppcode{enum class}:
+\cppcode{RUNNING}, a \cppcode{DRAW} or \cppcode{WON} for either player.
+
 Now, we can see that our board can easily be represented as a \cppcode{class}
 that has a \cppcode{private} 2-dimensional \cppcode{std::vector} of \cppcode{FieldState}s as member variable.
+The \cppcode{Board} should also contain a member variable denoting the game state.
 Of course, it is also going to need \cppcode{public} methods:
 \begin{itemize}
+    \item It should be possible to get the current state of the game.
     \item We'll profit from having a method \cppcode{sidelength} that returns 3, the width and height of the board.
     \item Write a method \cppcode{is_valid_position} that returns (as a \cppcode{bool}) whether a given \cppcode{Position}
     is within the board.
@@ -335,28 +340,29 @@ Of course, it is also going to need \cppcode{public} methods:
     by testing if it references a \cppcode{valid_position} and if the field \cppcode{is_empty}.
     \item It's really handy to have a function \cppcode{valid_moves}
     that returns a \cppcode{std::vector} of all possible valid \cppcode{Move}s.
-    \item Write another method \cppcode{change_state} that takes a \cppcode{Move}
-    and changes the state of the specified field if the move is valid.
-    \item Write one function \cppcode{game_drawed} that returns \cppcode{true} exactly if there is no non-empty field left.
-    \item Another function, \cppcode{game_won_after}, tests if a \cppcode{Move} is valid and would win the game
-    by creating three same non-empty states in a row, column or diagonal.
-    This function assumes the move has not yet been played and it doesn't change the \cppcode{Board}.
     \item We will also need to \cppcode{print} the board.
+    \item Write another method \cppcode{make_move} that takes a \cppcode{Move}
+    and changes the state of the specified field if the move is valid.
+    Don't forget to update the state of the game if necessary
+    by calling two methods (they can be \cppcode{private}):
+    \item \cppcode{game_drawed} returns \cppcode{true} exactly if there is no non-empty field left.
+    \item Another function, \cppcode{game_won_at}, tests if a \cppcode{Position} denotes a field that
+    is a part of three same non-empty states in a row, column or diagonal.
 \end{itemize}
 
-Write another \cppcode{class}, called \cppcode{Opponent}, that has a \cppcode{std::mt19937} as a member variable.
+Write another \cppcode{class}, called \cppcode{ComputerPlayer}, that has a \cppcode{std::mt19937} as a member variable.
 Remember that the random engine (i.e.\@ \cppcode{std::mt19937}) must be seeded with a random value.
 Where's the best place to do that?\\
-\cppcode{Opponent} should have a method \cppcode{next_move} that takes a \cppcode{Board}
+\cppcode{ComputerPlayer} should have a method \cppcode{next_move} that takes a \cppcode{Board}
 and returns one random valid move.
 For this, a \cppcode{std::uniform_int_distribution} should come in handy.
 
 In the \cppcode{main} function, call a free\footnote{non-member} function \cppcode{play_game}
-that takes an (empty) \cppcode{Board} and an \cppcode{Opponent}.
+that takes an (empty) \cppcode{Board} and a \cppcode{ComputerPlayer}.
 As long as no one has won and there are still moves possible,
 this function should let the human player and their opponent take turns:
 First, call a free function \cppcode{input_move} until the user has entered a valid move.
-Then, execute that move and, if the game is not over, let the \cppcode{Opponent} make its move.
+Then, execute that move and, if the game is not over, let the \cppcode{ComputerPlayer} make its move.
 Print the board every round before the human player makes their move and print an appropriate message when the game ends.
 
 Feel free to add more functions if they help you in your task.
@@ -368,18 +374,23 @@ There are many possible improvements to our new game, some of which we have also
 
 \begin{additionalexerciseblock}{Even better \stress{Tic-Tac-Toe}!}
 One simple improvement would be to let the player choose if they want to be the first or second to move.
-Hint: You don't need to change anything in the \cppcode{play_game} function for this!
+Even better, we can also allow PvP games or computer-only matches if we change our \cppcode{ComputerPlayer}
+to a \cppcode{Player} that remembers (though an \cppcode{enum class} member variable) if it is a human or computer.
+Based on this information, the \cppcode{find_move} method can then either pick a random move or let the user input one.
+The \cppcode{play_game} function now takes two \cppcode{Player}s without caring about who's human and who isn't.
 
 Maybe you think the usual \stress{Tic-Tac-Toe} is boring, so what about the same game on a board with a different size?
-Another great idea is to make the \cppcode{Opponent} more challenging:
+Another great idea is to make the computer player more challenging:
 Instead of making a purely random move, you could check if any move would win the game and do so in that case.
-Even better, you could try not to make any move after which the human player could win, unless you have to.
+Even better, you could try not to make any move after which the opponent could win, unless you have to.
 For this, you'll need to act \stress{as if} you had already made the move in question,
 which would result in a new and slightly different \cppcode{Board}.
 
-You could create different methods for different difficulties and let the user choose against which they are playing.
+You could create different methods for different difficulties and
+call them based on an \cppcode{enum class} member variable (\cppcode{HUMAN} would also be a valid difficulty).
+Let the user choose against which they are playing before the game start.
 
-If you are already quite experienced, it might be interesting to implement an \cppcode{Opponent} that never looses:
+If you are already quite experienced, it might be interesting to implement a \cppcode{Player} that never looses:
 Consider all possible moves and make one with the best possible outcome in the current position.
 The outcome of a move is the worst possible outcome of the adversary's move in the new position,
 which in turn is the best possible outcome of your moves in that position, etc.
@@ -402,12 +413,17 @@ This means that a \cppcode{Move} is now completely specified by its column numbe
 and the player making it.
 
 If you were careful in the previous task, you won't need to change any \cppcode{class} or \cppcode{struct}
-apart from \cppcode{Board} and \cppcode{Move}, not even \cppcode{Opponent}.
-The only non-member function you'll need to change are those that handle the input of the user's moves.
+apart from \cppcode{Board} and \cppcode{Move}, not even \cppcode{Player}.
+The only other functions you'll need to change are those that handle the input of the user's moves.
 
 Even better, the additional improvements for \stress{Tic-Tac-Toe} should work for \stress{Connect Four} as well%
 \footnote{But don't try to use the hardest difficulty, it will run for \stress{ages}}!
 
-Our solution, a modified version of the improved Tic-Tac-Toe-solution, can be found at
+Our solution, a modified version of the improved Tic-Tac-Toe solution, can be found at
 \href{run:./examples/structs/connect\_four.cpp}{\texttt{examples/structs/connect\_four.cpp}}.
 \end{exerciseblock}
+
+In a few chapters we're going to write a really challenging AI based on these exercises,
+so even if you don't want to solve the additional exercise right now, you'll get another
+opportunity soon.
+But first, we need to take a closer look at \stress{control structures}.

@@ -8,7 +8,9 @@ and then write programs that will take a long while to finish.
 So, let's first learn how to actually \stress{measure} how long a piece of code takes to run.
 
 To measure time, we need to \mintedstring{inc}{#include <chrono>}\cppstring{inc}.
-Then, we can create a \cppcode{std::chrono::time_point} using \cppcode{std::chrono::steady_clock::now()}.
+Then, we can create a\\
+\cppcode{std::chrono::time_point} using\\
+ \cppcode{std::chrono::steady_clock::now()}.
 Subtracting two time points gives us a \cppcode{std::chrono::duration}, which is what we are usually interested in.
 
 Just like \cppcode{std::vector}, \cppcode{std::chrono::duration} and \cppcode{std::chrono::time_point} take types in angle brackets; but we don't care about this now:
@@ -91,7 +93,8 @@ so we know that, if \cppcode{element} is contained within \cppcode{v}, its index
 \cppcode{begin_index}, but less than \cppcode{end_index}.
 
 Inside the function, if \cppcode{begin_index == end_index}, we know that \cppcode{element} is not in \cppcode{v},
-so you should return \cppcode{-1}.
+so you should return
+\ignoreLine{}\cppcode{-1}.
 
 Else, if \cppcode{v.at(begin_index) == element}, return \cppcode{begin_index}, the index of \cppcode{element}.
 
@@ -100,7 +103,9 @@ If \cppcode{v.at(middle_index)} is greater than \cppcode{element}, we know that 
 so you can \cppcode{return} the result of \cppcode{binary_search(element, v, begin_index, middle_index)}.
 Else, \cppcode{return binary_search(element, v, middle_index, end_index)}.
 
-Our solution can be found at \todo{write one!}{}.
+Our solution can be found at
+\href{run:examples/operators/binary_search.cpp}%
+{\texttt{examples/operators/binary\_search.cpp}}.
 \end{exerciseblock}
 
 Great, now we can find elements in a \cppcode{std::vector} pretty fast, provided it is sorted.
@@ -196,14 +201,52 @@ void heap_sort(std::vector<int> &vec) {
 }
 \end{c++code}
 
+\begin{exerciseblock}{Dijkstra's Algorithm}
+When we discussed Breadth First Search and Depth First Search \todo{add links}{} back in chapter \todo{link}{\ref{}},
+we learned that a BFS can be used to find shortest paths in a maze.
+But there is catch:
+This algorithm only works if all cells take the same \stress{cost}%
+\footnote{time, money, strength, \dots} to traverse, which isn't always the case.
+The typical example is: Even if the route over the highway%
+\footnote{or even the \afz{German Autobahn}} is a tad longer,
+it is usually much faster.
+
+To account for that, we need to slightly alter our code.
+For the BFS, we checked if we already got to the node,
+and if not, we mark that we now reached it and add all neighbors.
+This will stay the same, but we change the order in which we look onto cells:
+We can always store the length of the shortest path we already found to a cell.
+By always checking the node with the shortest path instead of simply the next one%
+\footnote{use a \cppcode{std::priority_queue} here, but remember that we need ascending sorting.
+You can make this work by implementing \cppcode{operator<} to return \cppcode{>}.},
+we compute shortest paths.
+A hint: if you found the shortest path to a cell,
+set it to \cppcode{EXPLORING} so you do not try to access those again.
+
+This algorithms was invented by Edsger W. Dijkstra (hence the name),
+and \href{https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm}{wikipedia}
+can tell you a lot more about the algorithm and why it works.
+Also, there are fancy animations showing the algorithm running.
+
+For the actual exercise:
+Change your BFS example in a way so that it stores a cost to visit each cell,
+then add that cost up.
+You will need a new class that contains the coordinate and its weight,
+that is comparing by the weight.
+Also, you need to add special cells that have more weight at random.
+
+As usual, our solution can be found here:
+\href{run:./examples/operators/dijkstra.cpp}%
+{\texttt{examples/operators/dijkstra.cpp}}
+\end{exerciseblock}
+
 Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
 except for the element returned by \cppcode{top}.
 Sometimes, though, we need to access other elements as well.
 
-
 \subsection{\cppcode{std::set} and \cppcode{std::multi_set}}
 Meet \cppcode{std::set}, which allows us to \cppcode{insert}, \cppcode{erase}, and \cppcode{find} elements
-pretty \stress{fast}, even if we have \stress{many} elements stored in the \cppcode{std::set}.
+pretty \stress{fast}, even if we have many elements stored in the \cppcode{std::set}.
 
 Here's how to use it:
 \begin{c++code}
@@ -265,38 +308,86 @@ int main() {
 }
 \end{c++code}
 
-Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent according to our \cppcode{PointComparator},
-this prints the integers from 0 to 9.
+Because all \cppcode{Point}s with the same \cppcode{x} coordinate are equivalent
+according to our \cppcode{<} operator, this prints the integers from 0 to 9.
 If we had used a \cppcode{std::set} instead of a \cppcode{std::multiset}, \cppcode{points} would only contain
 the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
 
 \begin{exerciseblock}{Students}
 Imagine we are writing a program that allows students to enroll in university courses.
-We can identify each student through their unique matriculation number (an \cppcode{int}).
+Each student has a \stress{name} and a unique \stress{matriculation number},
+which we can use to identify individual students.
 For each course, we want to know which students are taking part in it (i.e.\@ print all students),
 whether a particular student is enrolled in it,
-and we also want to add or remove students from the course.
+and we also want to add%
+\footnote{using the \cppcode{insert(ELEMENT)} member function} or remove%
+\footnote{using the \cppcode{erase(ELEMENT)} member function} students from the course.
 If we try to add a student who's already taking part in the course or try to remove a student who isn't,
 we want to print an error message to the user instead.
 
+Write a simple \cppcode{class} called \cppcode{Course} that implements this functionality.
 It should be pretty clear that using a \cppcode{std::set} is a good way to remember
 which students take part in the course.
-Write a simple \cppcode{class} called \cppcode{Course} that implements this functionality.
+You are going to need an overloaded \cppcode{<} operator, which you can implement
+by comparing matriculation numbers.
+Because matriculation numbers are unique, you can ignore the students' names for the comparison operator.
+Our magical solution can be found at
+\href{run:examples/operators/student.cpp}%
+{\texttt{examples/operators/student.cpp}}
 \end{exerciseblock}
 
-\begin{exerciseblock}{Grades}
-Now, we also want to store a \cppcode{Grade} for each student in the course;
-there are 7 different grades:  \cppcode{NOT_IN_COURSE}, \cppcode{NOT_YET_GRADED},
-\cppcode{A}, \cppcode{B}, \cppcode{C}, \cppcode{D} and \cppcode{F}.
-One possible way\footnote{we'll learn a better way \stress{very} soon} to implement this
-is by writing another \cppcode{struct} \cppcode{StudentCourseGrade} that contains the matriculation number and the grade.
-To use it in the \cppcode{std::set}, we can write a custom \cppcode{<} operator.
-It's important that we compare only the matriculation number, so there still can't be any duplicate students,
-and searching for a student can be done by constructing a \cppcode{StudentCourseGrade} with any grade.
+Because we only use the matriculation number for the ordering of elements in the \cppcode{std::set},
+we call this the \stress{key}.
+Although we can now tell whether an element is in the set,
+we currently have no sensible way%
+\footnote{except looping over the whole set and looking for the key.
+But this defies the point of using a set to avoid all this work\dots}
+to get a certain element from the set given the \stress{key}.
+Let's say we wanted to find the name of the \cppcode{Student} with
+\cppcode{get_matriculation_number() == 5}%
+\footnote{Harry Potter!} from our last solution.
 
-Update your \cppcode{Course} so it provides a \cppcode{get_grade} method that takes a matriculation number
-returns the grade of the student with this number.
-\end{exerciseblock}
+For this, we are going to use an important concept called \introducepl{}{iterator}.
+We will discuss them in detail in the next chapter, but the basic concept is quite simple:
+Iterators are handles to elements in a container; like a reference,
+they allow you to access an element in a container from the outside.
+The main difference is that a reference always refers to the same element,
+but you can change to what element of the container an iterator refers.
+This means that they can also be used to iterate over said container, hence the name.
+\todo{If you've looked into a \cpp documentation%
+\footnote{\href{https://en.cppreference.com/w/cpp/container/set}{\texttt{cppreference.com}} is about the best you can find.}
+you will find a \cppcode{find}-method,
+which, according to \url{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.}{Would introduce cppreference no sooner than in the next chapter, it contains too much that the reader can't understand at this point.}
+For now, there are two things you need to know about iterators:
+\begin{enumerate}
+    \item to get the value an iterator has stored (or to use \cpp-speak: to \introduce{}{dereference} an iterator)
+    use the \ignoreLine{}\cppcode{*}-operator.
+    You will mostly need to use parenthesis around this statement. Here's an example
+\begin{c++code}
+std::set<Student> students {
+    Student {5, "Harry Potter"s}, Student {7, "Hermine Granger"s}};
+
+// we only compare by matriculation number
+auto iterator = students.find(Student {5});
+std::cout << (*iterator).name << std::endl;
+\end{c++code}
+    Because this pattern of accessing a member of a dereferenced iterator occurs so frequently,
+    there's a shorthand for it:
+    The \cppcode{->} operator.
+    \begin{c++code}
+std::cout << iterator->name << std::endl;
+ \end{c++code}
+    \item You can not dereference iterators that are not pointing to an element, but there will be no warning.
+    Usually your program will crash, but sometimes weird stuff happens.
+    Such an iterator will be returned if \cppcode{find} does not find anything
+    because there is no equivalent element in the container.
+    So make sure you check using \cppcode{count} first. In the next chapter, we'll learn a better way.
+\end{enumerate}
+
+You might have noticed that the reason why we wanted to use \cppcode{find} in the first place
+was because we didn't really treat the \cppcode{students} only as a \stress{set}.
+We have also used an additional \stress{mapping} from matriculation numbers to the actual \cppcode{Student}s.
+In \cpp, there is an easier and more idiomatic way to achieve this mapping:
 
 \subsection{\cppcode{std::map} \& \cppcode{std::multimap}}
 \label{sec:operators:containers:map}
@@ -307,7 +398,7 @@ we can use another \cppcode{class} very similar to \cppcode{std::set}:
 
 A \cppcode{std::map} takes two important type parameters: The \stress{key} and the \stress{value}:
 For each \stress{key}, we remember exactly one \stress{value}.
-We sort and access elements through their key, and can then use the value.
+We sort and access elements through their key and can then use the value.
 \begin{c++code}
 #include <map>
 #include <iostream>
@@ -338,8 +429,33 @@ This is also why we wrap key and value in a pair of curly braces in the \cppcode
 Just as in a \cppcode{std::set}, if a value for the \stress{key} is already present, nothing happens.
 If we use the \cppcode{insert_or_assign}\footnote{added in \cppver{17}} method, though, the value gets changed to the new one.
 
+\begin{exerciseblock}{Statistics}
+In this exercise, we want to count how often words appear in a document.
+For a \cppcode{std::string} called \cppcode{word}, you can use \cppcode{while (std::cin >> word) } to read the input
+word by word.
+After you have read the entire input, print the words and how often they occurred.
+
+You probably want to test your program on a file instead of the user's input.
+The easiest%
+\footnote{aside from linux shell input redirections if you know them}
+way to do this is to \mintedstring{incfstream}{#include <fstream>}\cppstring{incfstream} and
+then create a \cppcode{std::ifstream} by using the file name as constructor argument.
+Then, you can use this object just like \cppcode{std::cin}.
+If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
+\ignoreLine{}\cppcode{auto output {std::ofstream {"output.txt"s}}};
+
+Given that there are two (pretty strongly correlated) exercises here,
+there are two solutions:
+\href{run:examples/operators/wordcount.cpp}%
+{\texttt{examples/operators/wordcount.cpp}}
+to read from the terminal input and
+\href{run:examples/operators/wordcount_file.cpp}%
+{\texttt{examples/operators/wordcount\_file.cpp}}
+to read from a file.
+\end{exerciseblock}
+
 Unlike \cppcode{std::set}, a \cppcode{std::map} has an \cppcode{at} method, but unlike a \cppcode{std::vector},
-it always takes the \stress{key} type as parameter
+it always takes the \stress{key} type as parameter.
 You should always check if something is indeed in the \cppcode{std::map} before you try to get it using \cppcode{at}:
 
 \begin{c++code}
@@ -367,27 +483,45 @@ As you might have guessed, a \cppcode{std::multimap}
 (you also need to \mintedstring{incmap}{#include <map>}\cppstring{incmap})
 can contain multiple identical keys, but it doesn't provide the \cppcode{at} method.
 
-\begin{exerciseblock}{Statistics}
-In this exercise, we want to count how often words appear in a document.
-For a \cppcode{std::string} called \cppcode{word}, you can use \cppcode{while (std::cin >> word)} to read the input
-word by word.
-After you have read the entire input, print the words and how often they occurred.
+\begin{exerciseblock}{Grades}
+We can now improve our \stress{Students} exercise:
+Because there are usually many courses at an university, it doesn't really make sense to let them store
+\cppcode{Student}s: The names-matriculation number pairs of \cppcode{Student}s
+of different \cppcode{Course}s might not match up,
+so it would be possible to store different students with the same matriculation numbers.
+We should really write a \cppcode{class University} that handles the mapping from matriculation numbers to students.
+Also, we probably want to know a bit more about our \cppcode{Student}s,
+like their date of birth and address.\footnote{We'll use \cppcode{std::string}s for them to keep the exercise simple,
+but in the real world, you should use special \cppcode{class}es such as the \cppver{20}
+\cppcode{std::chrono::year_month_day}.}
+To store the \cppcode{Course}s, we can first create an \cppcode{enum class} of all different subjects
+and then create a \cppcode{std::map} from subject to the actual \cppcode{Course}.
+One downside of this approach is that the user can't add new courses, but that's ok for this exercise.
 
-You probably want to test your program on a file instead of the user's input.
-The easiest way to do this is to \mintedstring{incfstream}{#include <fstream>}\cppcode{incfstream} and
-then create a \cppcode{std::ifstream} by using the file name as constructor argument.
-Then, you can use this object just like \cppcode{std::cin}.
-If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
-\cppcode{auto output {std::ofstream {"output.txt"s }}};
+Now, we also want to store a \cppcode{Grade} for each student in a course;
+there are 7 different grades: \cppcode{NOT_IN_COURSE}, \cppcode{NOT_YET_GRADED},
+\cppcode{A}, \cppcode{B}, \cppcode{C}, \cppcode{D} and \cppcode{F}.
+One way to implement this is by giving each \cppcode{Course} a \cppcode{std::map}
+from the matriculation number to the grade.
+Update your \cppcode{Course} so it provides a \cppcode{get_grade} method that takes a matriculation number
+and returns the grade of the student with this number. Our solution can be found at
+\href{run:examples/operators/grades.cpp}%
+{\texttt{examples/operators/grades.cpp}}.
 \end{exerciseblock}
+
+\todo{Move these exercises to the performance chapter.}{}
 
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
 
-\begin{exerciseblock}{{Better \afz{AI}, Part One - Transpositions}}
+\begin{exerciseblock}{{Better AI, Part One - Transpositions}}
+\todo{This exercise doesn't currently make much sense - It's still too slow for anything really useful,
+and there are lot of potential improvements - Turn into an exercise or an example about performance optimization.}
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
 If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
 
-We want to improve the \cppcode{Opponent} by making it play better without literally\footnote{yes, literally} taking ages
+Now is a good moment to revisit it again and improve it with what we've learned so far.
+In addition to minor stylistic improvements (such as using \cppcode{for} loops instead of \cppcode{while}),
+we want to improve the \cppcode{Player} by making it play better without literally\footnote{yes, literally} taking ages
 like the invincible difficulty from the additional exercises of the Tic-Tac-Toe task.
 One problem with that approach\footnote{called minimax algorithm}
 was that it didn't remember if it had already calculated the result for a given
@@ -403,28 +537,34 @@ in which they were defined in the \cppcode{enum class} definition}),
 so are \cppcode{sdt::vector}s of them\footnote{Their contents are compared lexicographically},
 and \cppcode{std::vector}s of those.
 
-If you let the \cppcode{Opponent} run for too long, the \cppcode{std::map} will get bigger and bigger,
-until you eventually run out of RAM, which should slow down your \cppcode{Opponent} (and computer).
+If you let the \cppcode{Player} run for too long, the \cppcode{std::map} will get bigger and bigger,
+until you eventually run out of RAM, which should slow down your \cppcode{Player} (and computer).
 But even if this wasn't a problem\footnote{we could simply stop inserting new elements if the \cppcode{size} gets too big},
-our \cppcode{Opponent} still wouldn't be fast enough to solve most games
+our \cppcode{Player} still wouldn't be fast enough to solve most games
 - the number of different positions is simply too huge.
+It might take a fair number of seconds for the first move on a small 5x4 field;
+you'd have to be really patient to use it on a 5x5 field. Don't even try it on anything bigger.
+A working example can be found at \href{run:./examples/operators/ai1.cpp}
+{\texttt{examples/operators/ai1.cpp}}.
 \end{exerciseblock}
 
-\begin{exerciseblock}{{Better \afz{AI}, Part Two - Randomization}}
-Our improved solution is still far too slow to use it for a normal game of \cppcode{Connect Four}.
-So, how can we improve it?
+Our new invincible player is \stress{much} faster then the old one and we're going to improve it even
+further in later chapters.
+Nevertheless, it will never be fast enough for a normal game of \cppcode{Connect Four}.
+So, how can we do better?
 
-One major problem of our previous approach was that it tried to calculate the result for all positions.
+\begin{exerciseblock}{{Better AI, Part Two - Randomization}}
+One major problem of our previous approach was that it tried to calculate the result for \stress{all} positions.
 But in this task, we'll keep it simple (and loose our never-loosing property):
-\cppcode{while} the \cppcode{Opponent} hasn't thought about its next move
+\cppcode{while} the \cppcode{Player} hasn't thought about its next move
 for more than \cppcode{500ms}, we do the following:
 
-On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the human player) until the games ends.
+On a copy of the \cppcode{Board}, we keep playing \stress{random} moves (including for the opponent) until the games ends.
 For every position we encounter, we can insert it as the key into our \cppcode{std::map}
 and use a \cppcode{struct} called \cppcode{Ratio} as our value.
 It consists of two \cppcode{int}s:
-\cppcode{n}, the number of times we reached this position, and \cppcode{q}, two times the total score
-($2 * \text{number of wins} + \text{number of draws}$) we got from this position.
+\cppcode{n}, the number of times we reached this position, and \cppcode{q}, the total score
+($\text{number of wins} - \text{number of losses}$) we got from this position.
 You can then pick your move by choosing one with the best score ratio $q / n$ (remember not to use integer division).
 
 While you could store these statistics for all positions that you see during your play-through,
@@ -432,57 +572,69 @@ you only need them for the moves you can play in your \afz{real} position.
 This means that it's possible to just store the \cppcode{Ratio}s in a \cppcode{std::vector},
 indexed by the index of the move that led to the position with this \cppcode{Ratio}.
 We don't need to use a \cppcode{std::map} or \cppcode{Board} comparison operator at all anymore.
+
+You can find our solution at \href{run:./examples/operators/ai2.cpp}{\texttt{examples/operators/ai2.cpp}}.
+It's already quite challenging, but we can do even better!
 \end{exerciseblock}
 
-The next exercise isn't relevant to this chapter, but it's a cool and pretty general AI that is actually used
-for many problems, not just games.
+The next exercise isn't relevant to this chapter, but it's a cool and pretty general AI
+that is actually used for many games in the real world.
+In 100 games against our previous AI, it won 87 and lost 13 games.
 Of course, our simple version won't be able to compete with a real-world chess engine such as \stress{Stockfish}%
 \footnote{at chess\dots Everywhere else, \stress{Stockfish} wouldn't have a clue},
 but we're still only in the first part of our tutorial!
 
-\begin{additionalexerciseblock}{{Better \afz{AI}, Part Three - Monte Carlo Tree Search}}
+\begin{additionalexerciseblock}{{Better AI, Part Three - Monte Carlo Tree Search}}
 The general idea is to spend more time thinking about moves that have so far seemed to produce better results.
 
 Define a \cppcode{struct} called \cppcode{Node} with the following member variables:
 \begin{itemize}
-    \item A \cppcode{Board} (the current position),
-    \item a \cppcode{Ratio} (the score ratio so far), called \cppcode{res},
-    \item a \cppcode{std::vector} of all possible \cppcode{Move}s in this position that we haven't tried yet
-    (initially, this simply means all \cppcode{valid_moves}), called \cppcode{untried},
+    \item a \cppcode{Ratio} (the score ratio so far), called \cppcode{res} (initially \cppcode{{0, 0}}),
+    \item a \cppcode{std::vector} of all possible \cppcode{Move}s in this position, called \cppcode{moves},
     \item and a \cppcode{std::vector} of \cppcode{Node}s called \cppcode{children};
     this \cppcode{std::vector} is initially empty.
 \end{itemize}
 
 We start with a \cppcode{Node} for the \afz{real} \cppcode{Board} position, called the \cppcode{root}.
-Initially, this is our \cppcode{current} \cppcode{Node}.
 
-As long as there are no \cppcode{untried} \cppcode{Move}s for our \cppcode{current} \cppcode{Node}
-and the game is not over (i.e.\@ there are \cppcode{children}),
-we choose one of the \cppcode{children} as our new \cppcode{current} \cppcode{Node} and repeat.
+We use a recursive function called \cppcode{evaluate} that takes the \cppcode{current} \cppcode{Node}
+(initially, this is the \cppcode{root}), the current \cppcode{pos}ition (a \cppcode{Board})
+ and the \cppcode{current_player}.
 
-If \cppcode{untried} is not empty, however, we simply \cppcode{pop_back} its last element
-and create a new \cppcode{Node} for it, which we also insert into our \cppcode{children}.
-Then, we do one random play-through as in the previous exercise.
+As long as there aren't fewer \cppcode{children} than there are \cppcode{moves} for the \cppcode{current} \cppcode{Node}
+and the game is not over, we choose one of the \cppcode{children} as our new \cppcode{current} \cppcode{Node}
+and repeat by recursively calling ourselves with new parameters
+(new \cppcode{current} \cppcode{Node}, corresponding \cppcode{pos}ition and new \cppcode{current_player}).
+
+If at least one of the \cppcode{moves} does not have a corresponding entry in the \cppcode{children}, however,
+we simply create a new \cppcode{Node} for it, which we also insert into our \cppcode{children}.
+Then, we do one random play through as in the previous exercise.
 Take care to update not only the new child's \cppcode{Ratio},
 but also every \cppcode{Ratio} of the \cppcode{Node}s we have chosen from \cppcode{root} to \cppcode{current}.
 
-We repeat all these steps until \cppcode{500ms} have passed.
+We repeat all these steps (by calling \cppcode{evaluate} with the \cppcode{root}) until \cppcode{500ms} have passed.
 Then, of all the \cppcode{root}'s children, we choose one with the best score \cppcode{Ratio} as our \cppcode{Move}.
 
 Great, almost done!
-The secret behind this algorithm lies in how we choose the new \cppcode{current} \cppcode{Node}:
+The secret behind this algorithm lies in how we choose the new \cppcode{current} \cppcode{Node}
+when we recursively call \cppcode{evaluate}:
 Rather than simply picking one of the \cppcode{children} at random, we use the following formula
 to assign a value to each \cppcode{child} and pick one with the highest value:
 
-$\cppcode{child.res.q} / \cppcode{child.res.n} + 2 * \sqrt{\frac{\log_2(\cppcode{current.res.n})}{\cppcode{child.res.n}}}$
+$4 * \sqrt{\frac{\log_2(\cppcode{current.res.n})}{\cppcode{child.res.n}}} + \cppcode{child.res.q} / \cppcode{child.res.n}$
 
 You don't need to understand why it's this exact equation, but you should be able to see
-that it consists of two parts: The first part tells our \cppcode{Opponent} to think about \cppcode{Move}s
-that have yielded good results in our simulation, while the second part tells it to prefer thinking about \cppcode{Move}s
-that it hasn't been thinking about often so far.
+that it consists of two parts: The first part tells our \cppcode{Player} to prefer thinking about \cppcode{Move}s
+that it hasn't been thinking about often so far, while the second part tells it to think about \cppcode{Move}s
+that have yielded good results in our simulation.
+If the \cppcode{current_player} is another player, we have to subtract the second part instead:
+After all, we assume that our opponent wants to see us loose, so we should prefer thinking about moves that are bad for us.
 When you implement this, remember not to use integer division, and
 \mintedstring{inclcmath}{#include <cmath>}\cppstring{inclcmath} so you can use the functions \cppcode{std::sqrt}
 and \cppcode{std::log2}, both of which take an \cppcode{int} or \cppcode{double} and return a \cppcode{double}.
+
+Try to implement this yourself. If you are stuck, you can have a look at our solution at
+\href{run:./examples/operators/ai3.cpp}{\texttt{examples/operators/ai3.cpp}}.
 \end{additionalexerciseblock}
 
 After the next short chapter, where you will learn about \stl algorithms,
