@@ -1,5 +1,32 @@
 \chapter{Types \& Functions}
 \label{chap:typefunc}
 
+\begin{gistblock}{Chapter Spotlight}
+As you can see by the title,
+this chapter is divided into two parts, types and functions.
+
+The concept of types is very important for most programming languages.
+A type encodes what can be done with a value,
+for example the number \cppcode{1} has type \cppcode{int} (for integer) and can be added: \cppcode{1 + 1}.
+In \cpp, you mostly would not write types explicitly,
+but instead use \cppcode{auto}
+and let the compiler decide what type something has:
+\cppcode{auto number {5};}
+
+As important (and probably used even more widespread) are functions.
+At their core, they offer to move out computations into separate blocks of code.
+You can give parameters into these blocks so they can compute the result for the values you provide.
+This is where types come in:
+To tell the compiler what the parameters or the result look like,
+you need to specify types.
+Every function looks something like this:
+\begin{c++code}
+RETURN_TYPE_OR_void FUNCTION_NAME(PARAM1_TYPE PARAM1_NAME, MORE_PARAMS) {
+    // some implementation
+    // maybe return something
+}
+\end{c++code}
+\end{gistblock}
+
 \input{lecture/functions_types/types.tex}
 \input{lecture/functions_types/functions.tex}
