@@ -1,21 +1,22 @@
 # Cpp Course
-Aims to describe C++ in an easy way, with short,
+Aims to describe C++ in an easily understandable way with short,
 practical lessons and finished solutions to compare.
 
-Main design goal is to present few big exercises,
-which are splitted into little parts that mostly describe one language feature.
+The main design goal is to present some bigger exercises,
+which are splitted into smaller parts that mostly describe one language feature.
 
 
 ## Install:
 
 1. Clone the repository
 2. Install the packages listed below
-3. Build latex by using ./build
+3. Build a PDF from the latex sources by executing ./build
 
 
 
 ## Packages
-currently only [arch-linux](http://archlinux.org/) is linked here,
+Currently, only [arch-linux](https://archlinux.org/), [ubuntu](https://ubuntu.com/)
+and [fedora](https://getfedora.org) are listed here,
 but please add needed packages for other distributions or otherwise needed packages
 
 ### Known needed latex packages
@@ -35,6 +36,11 @@ but please add needed packages for other distributions or otherwise needed packa
 - latexmk
 - texlive-science
 - pygmentize
+
+#### fedora
+
+- texlive-base
+- TODO: read docker image
 
 
 ### Known needed other packages

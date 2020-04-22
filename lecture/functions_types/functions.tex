@@ -187,7 +187,9 @@ Then, print \cppcode{fibonacci(n)}.
 Our solution is called \href{run:./examples/functions/fibonacci.cpp}{\texttt{examples/functions/fibonacci.cpp}}.
 \end{exerciseblock}
 Call this function first with values between 0 and 20, and then with 45.
-If you are really patient, you can try calling it with \todo{50}{overflows}.
+If you are really patient, you can try calling it with 50%
+\footnote{The returned value will probably be incorrect due too a problem called \afz{overflow}.
+We'll discuss that in a later chapter.}
 But why does it take such a long time to compute?
 
 If we call \cppcode{fibonacci(4)}, we need to compute \cppcode{fibonacci(3)} and \cppcode{fibonacci(2)}.

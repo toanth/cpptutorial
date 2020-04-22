@@ -245,17 +245,22 @@ quicksort\footnote{many quicksort implementations in other languages do not use 
 This makes them quite problematic if someone else can control what values you are trying to sort.}).
 
 First, we need to think about what we mean by \afz{randomness}.
-We repeatedly tossed a dice and it produced the following sequence:
-\todo{...}{toss dice}.
+We repeatedly tossed a dice and it produced the following sequence:\\
+$3, 2, 4, 4, 3, 2, 2, 4, 1, 3, 6, 5, 5, 4, 2, 6, 1, 6, 6, 1, 2, 4$\\
 Is this sequence random?
 
-Well, you certainly couldn't have predicted it, so in that sense, yes, it is.
-But imagine we wrote a \cpp program that outputs this exact sequence.
-The first time the user runs it, it does indeed fulfill everything we want, except that we can only ask for so many random numbers.
+Well, you certainly couldn't have predicted it
+\footnote{incidentally, people tend to perceive a truly random sequence as \afz{less random} than a sequence
+where every value appears the same number of times}, so in that sense, yes, it is.
+But imagine we wrote a \cpp program that outputs this exact sequence when repeatedly asked to produce a random number.
+The first time the user runs it, it does indeed appear random, except that they can only ask for so many random numbers,
+and all of them are between 1 and 6.
 But as soon as they run the program a second time, they are going to catch on to our \afz{randomness}\dots
 
-Clearly, \afz{seeming} random (i.e.\@ not containing any (obvious) patterns) is necessary, but not enough.
-We usually\footnote{there are exceptions, because sometimes we want our results to be reproducible} also want the values to be different each time we run the program.
+Clearly, \afz{seeming} random (i.e.\@ not containing any (obvious) patterns) is necessary,
+but not enough.
+We usually\footnote{there are exceptions, because sometimes we want our results to be reproducible}
+also want the values to be \href{https://xkcd.com/221/}{different} each time we run the program.
 Also, we want our random values in a certain range (such as 1 to 6 for dice rolls) and \stress{distributed} according to some
 mathematical probability distribution, usually the uniform distribution, where each value is equally likely.
 Let's see how we can accomplish this in \cpp:
