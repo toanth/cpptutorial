@@ -140,7 +140,7 @@ Don't forget to \cppcode{reduce} the fraction afterwards.
 After you have implemented \cppcode{operator+=}, the remaining three \cppcode{operator}s
 (binary \ignoreLine{}\cppcode{+}, \cppcode{-=} and binary \cppcode{-})
 should all be very straightforward functions consisting only of a single \cppcode{return} statement.
-
+\solution
 Our full solution can be found at
 \href{run:examples/operators/fraction_addition.cpp}%
 {\texttt{examples/operators/fraction\_addition.cpp}}.
@@ -169,7 +169,8 @@ In addition to the increment operators, you should also implement both decrement
 You can either add your own code as a starting point or use our barebones implementation at
 \href{run:examples/operators/fraction_increment_barebone.cpp}%
 {\texttt{examples/operators/fraction\_increment\_barebone.cpp}}.
-Our solution can be found here
+\solution
+Our solution can be found here:
 \href{run:examples/operators/fraction_increment.cpp}%
 {\texttt{examples/operators/fraction\_increment.cpp}}.
 \end{exerciseblock}
@@ -192,7 +193,7 @@ but it's sometimes possible that two objects don't compare less than each other
 even though they are not exactly the same.
 Think of a \cppcode{<} operator that only compares some members of a \cppcode{struct} and completely ignores others.
 We will see examples of this shortly}.
-
+\solution
 \href{run:examples/operators/fraction_compare_barebone.cpp}%
 {\texttt{examples/operators/fraction\_compare\_barebone.cpp}}
 is our sample implementation, whereas

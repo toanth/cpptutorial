@@ -26,7 +26,7 @@ For an empty field, you can print a space and for an obstacle, print a \mintedst
 Print an \cppcode{X} for the character and an \cppcode{O} for the goal;
 if they are both at the same position, only print the character.%
 \footnote{\cppcode{continue} could come in handy.}
-
+\solution
 You can find our solution at \href{run:./examples/control_structures/obstacle.cpp}
 {\texttt{examples/control\_structures/obstacle.cpp}}.
 \end{exerciseblock}
@@ -74,7 +74,7 @@ we should take to reach the goal and not yet actually going.
 It will help to create an \cppcode{enum class} \cppcode{Direction} and a method \cppcode{neighbor}
 of \cppcode{Coordinates} that takes a \cppcode{Direction}
 and returns the coordinates of the next field in this direction.
-
+\solution
 This exercise might be a bit harder to implement, but you can always take a look at our solution called
 \href{run:./examples/control_structures/dfs_recursive.cpp}{\texttt{examples/control\_structures/dfs\_recursive.cpp}}.
 \end{exerciseblock}
@@ -307,7 +307,7 @@ to the goal. Print it as we have shown in the last example code.%
 To understand how \cppcode{bfs} works, it should be very helpful to write another function, \cppcode{path_between_bfs},
 that's exactly the same as the earlier non-recursive \cppcode{path_between} function, but using a \cppcode{std::queue}
 instead of the \cppcode{stack}.
-
+\solution
 You can find our solution at \href{run:./examples/control_structures/bfs.cpp}
 {\texttt{examples/control\_structures/bfs.cpp}}.
 \end{exerciseblock}

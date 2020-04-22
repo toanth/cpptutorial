@@ -102,7 +102,7 @@ Else, calculate \cppcode{middle_index} as \cppcode{(begin_index + end_index + 1)
 If \cppcode{v.at(middle_index)} is greater than \cppcode{element}, we know that the element can't be at a higher index,
 so you can \cppcode{return} the result of \cppcode{binary_search(element, v, begin_index, middle_index)}.
 Else, \cppcode{return binary_search(element, v, middle_index, end_index)}.
-
+\solution
 Our solution can be found at
 \href{run:examples/operators/binary_search.cpp}%
 {\texttt{examples/operators/binary\_search.cpp}}.
@@ -235,7 +235,7 @@ then add that cost up.
 You will need a new \cppcode{struct} that contains the coordinate and its weight,
 \cppcode{<} needs to compare objects by their weight.
 Also, you should add special cells that have more weight at random to make this exercise interesting.
-
+\solution
 As usual, our solution can be found here:
 \href{run:./examples/operators/dijkstra.cpp}%
 {\texttt{examples/operators/dijkstra.cpp}}
@@ -332,6 +332,7 @@ which students take part in the course.
 You are going to need an overloaded \cppcode{<} operator, which you can implement
 by comparing matriculation numbers.
 Because matriculation numbers are unique, you can ignore the students' names for the comparison operator.
+\solution
 Our magical solution can be found at
 \href{run:examples/operators/student.cpp}%
 {\texttt{examples/operators/student.cpp}}
@@ -444,7 +445,7 @@ then create a \cppcode{std::ifstream} by using the file name as constructor argu
 Then, you can use this object just like \cppcode{std::cin}.
 If you want to write the output to a file, you can exchange \cppcode{std::cout} with an \cppcode{ofstream} object:
 \ignoreLine{}\cppcode{auto output {std::ofstream {"output.txt"s}}};
-
+\solution
 Given that there are two (pretty strongly correlated) exercises here,
 there are two solutions:
 \href{run:examples/operators/wordcount.cpp}%
@@ -505,7 +506,9 @@ there are 7 different grades: \cppcode{NOT_IN_COURSE}, \cppcode{NOT_YET_GRADED},
 One way to implement this is by giving each \cppcode{Course} a \cppcode{std::map}
 from the matriculation number to the grade.
 Update your \cppcode{Course} so it provides a \cppcode{get_grade} method that takes a matriculation number
-and returns the grade of the student with this number. Our solution can be found at
+and returns the grade of the student with this number.
+\solution
+Our solution can be found at
 \href{run:examples/operators/grades.cpp}%
 {\texttt{examples/operators/grades.cpp}}.
 \end{exerciseblock}
@@ -541,6 +544,7 @@ our \cppcode{Player} still wouldn't be fast enough to solve most games
 - the number of different positions is simply too huge.
 It might take a fair number of seconds for the first move on a small 5x4 field;
 you'd have to be really patient to use it on a 5x5 field. Don't even try it on anything bigger.
+\solution
 A working example can be found at \href{run:./examples/operators/ai1.cpp}
 {\texttt{examples/operators/ai1.cpp}}.
 \end{exerciseblock}
@@ -569,7 +573,7 @@ you only need them for the moves you can play in your \afz{real} position.
 This means that it's possible to just store the \cppcode{Ratio}s in a \cppcode{std::vector},
 indexed by the index of the move that led to the position with this \cppcode{Ratio}.
 We don't need to use a \cppcode{std::map} or \cppcode{Board} comparison operator at all anymore.
-
+\solution
 You can find our solution at \href{run:./examples/operators/ai2.cpp}{\texttt{examples/operators/ai2.cpp}}.
 It's already quite challenging, but we can do even better!
 \end{exerciseblock}
@@ -629,7 +633,7 @@ After all, we assume that our opponent wants to see us loose, so we should prefe
 When you implement this, remember not to use integer division, and
 \mintedstring{inclcmath}{#include <cmath>}\cppstring{inclcmath} so you can use the functions \cppcode{std::sqrt}
 and \cppcode{std::log2}, both of which take an \cppcode{int} or \cppcode{double} and return a \cppcode{double}.
-
+\solution
 Try to implement this yourself. If you are stuck, you can have a look at our solution at
 \href{run:./examples/operators/ai3.cpp}{\texttt{examples/operators/ai3.cpp}}.
 \end{additionalexerciseblock}
