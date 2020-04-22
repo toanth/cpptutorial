@@ -213,10 +213,10 @@ The typical example is: Even if the route over the highway%
 it is usually much faster.
 
 To account for that, we need to slightly alter our code.
-For the BFS, we checked if we already got to the node,
-and if not, we mark that we now reached it and add all neighbors.
-This will stay the same, but we change the order in which we look onto cells:
-We can always store the length of the shortest path we already found to a cell.
+For the BFS, we checked if we had already gotten to the node,
+and if not, we marked it as reached and added all neighbors.
+This will stay the same, but we'll change the order in which we look at cells:
+We always store the length of the shortest path we already found to a cell.
 By always checking the node with the shortest path instead of simply the next one%
 \footnote{use a \cppcode{std::priority_queue} here, but remember that we need ascending sorting.
 You can make this work by implementing \cppcode{operator<} to return \cppcode{>}.},
@@ -232,9 +232,9 @@ Also, there are fancy animations showing the algorithm running.
 For the actual exercise:
 Change your BFS example in a way so that it stores a cost to visit each cell,
 then add that cost up.
-You will need a new class that contains the coordinate and its weight,
-that is comparing by the weight.
-Also, you need to add special cells that have more weight at random.
+You will need a new \cppcode{struct} that contains the coordinate and its weight,
+\cppcode{<} needs to compare objects by their weight.
+Also, you should add special cells that have more weight at random to make this exercise interesting.
 
 As usual, our solution can be found here:
 \href{run:./examples/operators/dijkstra.cpp}%
