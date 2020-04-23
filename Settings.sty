@@ -261,21 +261,23 @@
 }
 
 
-\newtcolorbox{exerciseblock}[1]{%
+\newtcolorbox[auto counter,number within=chapter]{exerciseblock}[2][]{%
     beamer,%
     noparskip,breakable,
     colback=white,colframe=white!25!red,%
     colbacklower=red!75!red,%
     fonttitle=\bfseries,
-    title=#1%
+    title=Exercise \thetcbcounter: #2,%
+    #1%
 }
 
-\newtcolorbox{additionalexerciseblock}[1]{%
+\newtcolorbox[use counter from=exerciseblock]{additionalexerciseblock}[2][]{%
     beamer,%
     noparskip,breakable,
     colback=white,colframe=white!25!blue,%
     colbacklower=red!75!red,%
-    title=#1%
+    title=Additional Exercise \thetcbcounter: #2%,
+    #1%
 }
 
 % mark as red to be reminded, with a comment as the second parameter
