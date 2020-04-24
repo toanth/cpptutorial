@@ -72,14 +72,15 @@
 
 % set{commonstyle/.style={boxrule=0pt,sharp corners,enhanced jigsaw,nobeforeafter,boxsep=0pt,left=\fboxsep,right=\fboxsep}}
 
-\tcbset{commonstyle/.style={enhanced jigsaw,nobeforeafter,size=fbox,boxrule=0pt,boxsep=1.5pt,frame hidden,
+\tcbset{commonstyle/.style={enhanced jigsaw,size=fbox,boxrule=0pt,boxsep=1.5pt,
     enlarge bottom by=-0.3pt,enlarge top by=-0.3pt,arc=1mm,on line,colback=codeBackgroundColor, opacityback=0.75}
 }
-\newtcbox{\inlineCodeBackground}[1][]{commonstyle, #1}
+\newtcbox{\inlineCodeBackground}[1][]{commonstyle,frame hidden, #1}
 
-\newtcbox{\hintBackground}[1][]{commonstyle,colback=hintBackgroundColor, #1}
-
-% \newcommand{\hintBackground}[1]{\colorbox{hintBackgroundColor}{#1}}
+% \newtcbox{\hintBackground}[1][]{mode=minipage,colback=hintBackgroundColor!20!white,colframe=hintBackgroundColor!50!white, #1}
+% \newtcbox{hintBackground}[1][]{%
+%     on line,hbox,colback=hintBackgroundColor!20!white,colframe=hintBackgroundColor!50!white,size=fbox,boxsep=1.5pt,#1%
+% }
 
 % \newtcbox{\inlineCodeBackground}{on line, frame hidden, colback=white, colframe=codeBackgroundColor, boxrule=0pt, left=1pt, right=1pt, top=2pt, bottom=2pt}
 
@@ -99,20 +100,35 @@
 %    \end{tcolorbox}
 %}
 \newminted{java}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-\newminted{console}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
+% \newminted{console}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
 % \newminted{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-\newmintedfile[inputcpp]{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
+% \newmintedfile[inputcpp]{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
 
 \newtcblisting[auto counter]{c++code}{%
     listing engine=minted,minted language=c++,%
-    minted options={linenos, numbersep=1.5mm,fontsize=\footnotesize,breaklines},%
-    size=tight,colback=white,colframe=black,listing only,left=5mm, sharp corners,enhanced,oversize,%
+    size=tight,minted options={linenos, numbersep=1.5mm,fontsize=\footnotesize,breaklines},%
+    colback=white,colframe=black,listing only,left=4.8mm, rounded corners,enhanced,oversize,%
     overlay={\begin{tcbclipinterior}%
-        \fill[red!20!blue!20!white] (frame.south west) rectangle ([xshift=4.5mm]frame.north west);
-        \draw[black,line width=0.4pt] ([xshift=4.5mm]frame.south west)--([xshift=4.5mm]frame.north west);
+        \fill[red!20!blue!20!white] (frame.south west) rectangle ([xshift=4.2mm]frame.north west);
+        \draw[black,line width=0.4pt] ([xshift=4.2mm]frame.south west)--([xshift=4.2mm]frame.north west);
         \end{tcbclipinterior}%
     }%
 }
+\newtcbinputlisting[use counter from=c++code]{\inputcpp}{%
+    listing engine=minted,minted language=c++,%
+    size=tight,minted options={linenos, numbersep=1.5mm,fontsize=\footnotesize,breaklines},%
+    colback=white,colframe=black,listing only,left=4.8mm, rounded corners,enhanced,oversize,%
+    overlay={\begin{tcbclipinterior}%
+        \fill[red!20!blue!20!white] (frame.south west) rectangle ([xshift=4.2mm]frame.north west);
+        \draw[black,line width=0.4pt] ([xshift=4.2mm]frame.south west)--([xshift=4.2mm]frame.north west);
+        \end{tcbclipinterior}%
+    }%
+}
+\newtcblisting{consolecode}{listing engine=minted,minted style=monokai,minted language=sh,%
+    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,frame=single},%
+    size=tight,colback=black,colupper=white,colframe=yellow!50!black,listing only,rounded corners,oversize
+}
+
 % https://tex.stackexchange.com/questions/331695/number-signs-in-mintinline-in-footnote
 \ExplSyntaxOn
 \NewDocumentCommand{\mintedstring}{mv}
@@ -319,7 +335,7 @@
 }
 
 %Give hints in exercises
-\newcommand{\hint}[1]{\hintBackground{\faLightbulbO \ {#1}}}
+\newcommand{\hint}[1]{\faLightbulbO \ {#1}}
 
 \newcommand{\solution}[0]{\tcblower}
 
