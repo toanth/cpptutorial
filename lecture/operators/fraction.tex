@@ -26,7 +26,7 @@ Just like we can \stress{overload} normal \hyperref[subsec:typefunc:func:paramty
 we can also create overloaded versions of nearly all operators.
 Using this neat feature, let's see how a first draft of our \cppcode{Fraction} idea might look:
 
-\inputcpp[firstline=5]{examples/operators/fraction_barebone.cpp}
+\inputcpp[firstline=5]{examples/operators/fraction\_barebone.cpp}
 
 First, we create a \cppcode{class} called \cppcode{Fraction} where both numerator and denominator are \cppcode{private}.
 They can be read (but not changed) from the outside through the \cppcode{numerator} and \cppcode{denominator} methods.
@@ -77,7 +77,7 @@ The \cppcode{reduce} method makes sure our \cppcode{Fraction} always satisfies t
 Because it shouldn't be possible to create an unreduced \cppcode{Fraction}, we can make \cppcode{reduce} \cppcode{private}.
 Here's our new code:
 
-\inputcpp[firstline=9,lastline=69]{examples/operators/fraction_addition_barebone.cpp}
+\inputcpp[firstline=9,lastline=69]{examples/operators/fraction\_addition\_barebone.cpp}
 
 First, notice how we \mintedstring{inc}{#include <exception>}\cppstring{inc} and then call \cppcode{std::terminate}
 in the constructor if we would be creating an invalid Fraction (where the denominator is zero).
@@ -148,7 +148,7 @@ Our full solution can be found at
 
 To implement both increment operators, we add two member functions:
 
-\inputcpp[firstline=73, lastline=80]{examples/operators/fraction_increment_barebone.cpp}
+\inputcpp[firstline=73, lastline=80]{examples/operators/fraction\_increment\_barebone.cpp}
 
 The first one implements the prefix \cppcode{++} operator and is pretty straightforward;
 notice that we, again, \cppcode{return} a reference.
@@ -179,7 +179,7 @@ Our solution can be found here:
 Of course, doing arithmetic isn't the only thing our \cppcode{Fraction} needs to be able to support.
 Another important feature is being able to \stress{compare} two Fractions:
 
-\inputcpp[firstline=104, lastline=111]{examples/operators/fraction_compare_barebone.cpp}
+\inputcpp[firstline=104, lastline=111]{examples/operators/fraction\_compare\_barebone.cpp}
 
 \begin{exerciseblock}{Missing comparisons}
 Implement \cppcode{operator!=} by using \cppcode{operator==}.
@@ -209,9 +209,9 @@ There should really be a better way than to write this every time we want to imp
 \cppver{20} introduced a new comparison operator, often called the \introduce{}{spaceship}:
 Fortunately, we now only need to write this \stress{one} comparison operator to rule them all:
 
-\inputcpp[firstline=15, lastline=16]{examples/operators/fraction_compare_cpp20.cpp}
+\inputcpp[firstline=15, lastline=16]{examples/operators/fraction\_compare\_cpp20.cpp}
 \dots
-\inputcpp[firstline=95, lastline=99]{examples/operators/fraction_compare_cpp20.cpp}
+\inputcpp[firstline=95, lastline=99]{examples/operators/fraction\_compare\_cpp20.cpp}
 
 The return type, \cppcode{std::strong_ordering}, specifies that we can indeed always compare two \cppcode{Fraction}s
 and that they are equal only if they are \stress{indistinguishable}:
