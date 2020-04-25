@@ -292,25 +292,50 @@
 }
 
 
-\newtcolorbox[auto counter,number within=chapter]{exerciseblock}[2][]{%
+\newtcolorbox[auto counter,number within=chapter]{someexerciseblock}[2]{%
     % draftmode=\usetcbdraftmode,
-    beamer,%
-    noparskip,breakable,
-    colback=white,colframe=white!25!red,%
-    colbacklower=red!75!red,%
-    title=Exercise \thetcbcounter: #2,%
-    #1%
+    beamer,noparskip,breakable,colback=white,colframe=#2,colbacktitle=#2,%
+    attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
+    varwidth boxed title*=-3cm,
+    boxed title style={frame code={
+        \path[fill=tcbcolback!30!black]
+            ([yshift=-1mm,xshift=-1mm]frame.north west)
+                arc[start angle=0,end angle=180,radius=1mm]
+            ([yshift=-1mm,xshift=1mm]frame.north east)
+                arc[start angle=180,end angle=0,radius=1mm];
+        \path[left color=tcbcolback!60!black,right color=tcbcolback!60!black,middle color=tcbcolback!80!black]
+            ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+            [rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+            -- (frame.south east) -- (frame.south west)
+            -- ([xshift=-1mm,yshift=-1mm]frame.north west)
+            [sharp corners]-- cycle;
+        },interior engine=empty,
+    },
+    title={Exercise \thetcbcounter: #1}
 }
 
-\newtcolorbox[use counter from=exerciseblock]{additionalexerciseblock}[2][]{%
-    % draftmode=\usetcbdraftmode,
-    beamer,%
-    noparskip,breakable,
-    colback=white,colframe=white!25!blue,%
-    colbacklower=red!75!red,%
-    title=Additional Exercise \thetcbcounter: #2%,
-    #1%
+\newenvironment{exerciseblock}[1]{
+\begin{someexerciseblock}{#1}{white!25!red}
+}{
+\end{someexerciseblock}
 }
+
+
+\newenvironment{additionalexerciseblock}[1]{
+\begin{someexerciseblock}{#1}{white!25!blue}
+}{
+\end{someexerciseblock}
+}
+
+% \newtcolorbox[use counter from=exerciseblock]{additionalexerciseblock}[2][]{%
+%     % draftmode=\usetcbdraftmode,
+%     beamer,%
+%     noparskip,breakable,
+%     colback=white,colframe=white!25!blue,%
+%     colbacklower=red!75!red,%
+%     title=Additional Exercise \thetcbcounter: #2%,
+%     #1%
+% }
 
 % mark as red to be reminded, with a comment as the second parameter
 \newcommand{\todo}[2]{\textcolor{red}{#1}}
@@ -327,7 +352,7 @@
 %discuss c++20 changes
 \tcbset{textmarker/.style={%
         skin=enhancedmiddle jigsaw,breakable,parbox=false,boxrule=0mm,leftrule=5mm,rightrule=5mm,boxsep=0mm,%
-        arc=0mm,outer arc=0mm,left=3mm,right=3mm,top=1mm,bottom=1mm,toptitle=1mm,bottomtitle=1mm,oversize}
+        arc=0mm,outer arc=0mm,left=4.8mm,right=4.8mm,top=1mm,bottom=1mm,toptitle=1mm,bottomtitle=1mm,oversize}
 }
 
 \newtcolorbox{c++20block}[1]{%
