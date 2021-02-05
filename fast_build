@@ -1,18 +1,11 @@
 #! /bin/sh
 
 
-FILE=main.tex
-TCOLORBOX_DRAFT=false
-for i in "$@"
-do
-    if [ "$i" = "-d" ] || [ "$i" = "--draft" ]; then
-        echo "Using draft mode for boxes is not implemented!"
-        TCOLORBOX_DRAFT=true
-    fi
-done
+FILE=cpptutorialdraft.tex
+
 if [ -n "${1}" ]; then
     FILE="${1}"
-elif [ ! -f 'main.tex' ]; then
+elif [ ! -f 'cpptutorialdraft.tex' ]; then
     if [ $(ls *.tex | wc -l) -gt 1 ]; then
         printf '%s\n' 'we found more than one .tex file, not clear' >&2
         exit 1
@@ -21,11 +14,16 @@ elif [ ! -f 'main.tex' ]; then
     fi
 fi
 
+
+mkdir -p builddir
+find ./lecture -type d -exec mkdir -p builddir/{} \; #pdflatex can't create .aux files if the folder doesn't already exist
+
+
 STARTTIME=$(date +%s)
 
-# TODO: Add an option to use tcolorbox draft mode for faster compilation
-# pdflatex -shell-escape -interaction=batchmode \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\usetcbdraftmode="${TCOLORBOX_DRAFT}" \\input{"${FILE}"}
-pdflatex -shell-escape -interaction=batchmode \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\input{"${FILE}"}
+pdflatex -jobname=cpptutorial -output-directory=builddir -shell-escape -interaction=batchmode \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\input{"${FILE}"}
 
 ENDTIME=$(date +%s)
 echo "compilation took $[$ENDTIME - STARTTIME] seconds"
+
+cp builddir/cpptutorial.pdf .

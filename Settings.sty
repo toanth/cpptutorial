@@ -18,6 +18,24 @@
 \usepackage{tabu}               % better tables
 \usepackage{boldline}			% Breitere Linien in Tabellen
 \usepackage{colortbl}			% colorful tables
+
+
+% fix all them % and # signs in minted
+\usepackage{xparse}
+% code highlighting
+\usepackage[outputdir=builddir]{minted}
+% \usemintedstyle{emacs} %better than vim?
+% \usemintedstyle{xcode}
+\usemintedstyle{tango}
+% Box um minted blocks
+%\BeforeBeginEnvironment{minted}{
+%    \begin{tcolorbox}
+%}
+%\AfterEndEnvironment{minted}{
+%    \end{tcolorbox}
+%}
+
+
 \usepackage[skins,minted]{tcolorbox}			% code highlighting Boxing
 \usepackage{etoolbox}			% code highlighting Boxing
 \usepackage{gensymb}			% symbole
@@ -84,21 +102,6 @@
 
 % \newtcbox{\inlineCodeBackground}{on line, frame hidden, colback=white, colframe=codeBackgroundColor, boxrule=0pt, left=1pt, right=1pt, top=2pt, bottom=2pt}
 
-
-% fix all them % and # signs in minted
-\usepackage{xparse}
-% code highlighting
-\usepackage{minted}
-% \usemintedstyle{emacs} %better than vim?
-% \usemintedstyle{xcode}
-\usemintedstyle{tango}
-% Box um minted blocks
-%\BeforeBeginEnvironment{minted}{
-%    \begin{tcolorbox}
-%}
-%\AfterEndEnvironment{minted}{
-%    \end{tcolorbox}
-%}
 
 \renewcommand{\theFancyVerbLine}{\sffamily
     \textcolor{codeBackgroundColor!30!black!70!}{\scriptsize

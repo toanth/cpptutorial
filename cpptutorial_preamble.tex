@@ -1,0 +1,33 @@
+% For scrbook vs scrreprt vs book see:
+% https://www.mrunix.de/forums/showthread.php?68450-Diplomarbeit-in-scrreprt-oder-scrbook
+\documentclass[12pt,twoside]{scrreprt}
+
+\title{C++ course}
+\author{Peter Maucher \and Tobias Theuer}
+\date{\today}
+
+\usepackage{Settings}
+
+\newcommand{\cpp}{\texttt{C++}\xspace}
+\newcommand{\cLang}{\texttt {C}\xspace}
+\newcommand{\cppver}[1]{\texttt{C++}{#1}\xspace}
+\newcommand{\cppNinetyEight}[0]{\cppver{98}\xspace}
+\newcommand{\cppOFour}[0]{\cppver{04}\xspace}
+\newcommand{\cppEleven}[0]{\cppver{11}\xspace}
+\newcommand{\cppFourteen}[0]{\cppver{14}\xspace}
+\newcommand{\cppSeventeen}[0]{\cppver{17}\xspace}
+\newcommand{\cppTwenty}[0]{\cppver{20}\xspace}
+\newcommand{\cout}{\cppcode{std::cout}\xspace}
+\newcommand{\stl}{\textsc{stl}\xspace}
+
+\newcommand{\lT}[0]{$\Rightarrow$}
+
+% introduce a new term
+\newcommand{\introduce}[2]{\textsc{\gls{#2}}}
+\newcommand{\Introduce}[2]{\textsc{\Gls{#2}}}
+\newcommand{\introducepl}[2]{\textsc{\glspl{#2}}}
+\newcommand{\Introducepl}[2]{\textsc{\Glspl{#2}}}
+% stress something
+\newcommand{\stress}[1]{\textit{#1}}
+
+\input{lecture/glossary}

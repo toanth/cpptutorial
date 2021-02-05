@@ -1,5 +1,3 @@
 #! /bin/sh
 
-./fast-cleanup
-find . -type d -name '_minted-*' -exec rm -rf {} ';'
-
+rm -rf builddir
