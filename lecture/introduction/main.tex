@@ -4,7 +4,7 @@
 
 
 In this introductory chapter,
-you will learn to set up your working environment and write your first \cpp-program, which \dots\\
+you will learn to set up your working environment and write your first \cpp/ program, which \dots\\
 prints\footnote{to the screen. No printer involved.} \cppoutput{Hello World!}.\\
 Even if you don't find that too exciting, just read on:
 At the end of the chapter you will have created your own simple calculator.
@@ -29,13 +29,13 @@ Feel free to use any other text editor or
 especially if you are new to programming.
 In this case: Don't use \textit{Word}.
 If you are on \faWindows{} Windows, consider switching to \faLinux{} Linux\footnote{
-There are good tutorials online, but this is out of scope here. This tutorial is about \cpp after all.
+There are good tutorials online, but this is out of scope here. This tutorial is about \cpp/ after all.
 If needed we'll use \href{https://getfedora.org/}{Fedora Linux} as an example, though.
 }.
 Alternatively, you can download the Visual Studio IDE, which comes with its own compiler.
 If you, for whatever strange reason, don't want to install a compiler
-(maybe because you want to show someone else your new \cpp skills on their computer),
-you can also use an online \cpp IDE for shorter programs.
+(maybe because you want to show someone else your new \cpp/ skills on their computer),
+you can also use an online \cpp/ IDE for shorter programs.
 We will show you how to use the \href{https://clang.llvm.org/}{\texttt{clang}} compiler
 because it is easy to use on all major operating systems,
 but you can just as easily use \href{https://gcc.gnu.org/}\texttt{GCC} if you are using Linux
@@ -46,11 +46,11 @@ On Fedora Linux, open a shell and type this to install \texttt{vim} and \texttt{
 $ sudo dnf install vim clang
 \end{consolecode}
 
-On Windows, you can download Visual Studio and create a new empty \cpp project.
+On Windows, you can download Visual Studio and create a new empty \cpp/ project.
 
 After this step is completed, and all editor wars are lost,
 we can now begin to do what you came for:
-Writing \cpp:
+Writing \cpp/:
 
 \begin{c++code}
 #include <iostream>
@@ -79,20 +79,20 @@ you too should see the message \cppoutput{"Hello World!"} on your screen.
 
 \paragraph{The Toolchain:}
 Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
-\cpp program!
+\cpp/ program!
 But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:\\
 The \console{clang++} command calls the compiler.
-Unlike the \console{java} compiler for example, \cpp compilers translate your code into an executable binary
+Unlike the \console{java} compiler for example, \cpp/ compilers translate your code into an executable binary
 that can run directly on your machine, not just into an intermediate language\footnote{e.g.\@ the so-called java bytecode}.
 Because we did not tell the compiler how to call our program,
 it tried to come up with a name itself, and chose \console{a.out}. Very creative.
 (It will use this name every time you don't specify it and also override your old \console{a.out} without asking.)
 
-To avoid this in the future, we will now specify some options that help us with compiling \cpp.
-For Visual Studio, open the project settings to set the \cpp standard to \console{latest}
+To avoid this in the future, we will now specify some options that help us with compiling \cpp/.
+For Visual Studio, open the project settings to set the \cpp/ standard to \console{latest}
 and the warning level to 4.
 For \console{clang++} and \console{g++}, the options are \console{-Wall -Wextra} (some warnings), \console{-std=c++17}
-(a somewhat modern \cpp version) and \console{-o PROGRAMNAME} (output name).
+(a somewhat modern \cpp/ version) and \console{-o PROGRAMNAME} (output name).
 This makes our compiler call \\
 \console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp}.
 We now have three files in our folder:
@@ -120,13 +120,13 @@ The includes are necessary for the output, but for now, you shouldn't worry abou
 we will describe it in detail later.
 The \cppcode{using namespace std::literals} part is also not important for now.
 If you ever get an error saying \cppcode{std::literals} doesn't exist,
-this means that (unless you have simply made a typo) your compiler uses an ancient \cpp version.
-Make sure you have specified the \cpp standard as we have shown before.
+this means that (unless you have simply made a typo) your compiler uses an ancient \cpp/ version.
+Make sure you have specified the \cpp/ standard as we have shown before.
 Simply remember to write these lines at the start of any program.
 
 The most important part is the block starting with \cppcode{int main()}:
 This is called the \cppcode{main} function;
-the execution of every \cpp-program starts here.
+the execution of every \cpp/ program starts here.
 In this chapter, all our programs will consist of only this one \cppcode{main} function.
 We will also always write \cppcode{return 0;} in the last line of our \cppcode{main} function-block for now.
 If none if this makes sense, just wait. All will become clear in the end\dots
@@ -134,7 +134,7 @@ If none if this makes sense, just wait. All will become clear in the end\dots
 The semicolon (\cppcode{;}) is necessary to let the compiler know that you have finished a \introduce{}{statement}.
 Just remember to write at the end of every line inside your \cppcode{main}-block.
 
-As you might have guessed, the line starting with \cout is the one responsible
+As you might have guessed, the line starting with \cout/ is the one responsible
 for actually printing anything.
 In the next section, we will take a closer look at that line and also learn how to take input from the user
 so we can finally build the promised calculator!
@@ -155,18 +155,18 @@ do basic arithmetic and print them out again.
 \subsection{\cppcode{std::cout}}
 \label{subsec:intro:io:cout}
 
-If you don't remember the last chapter: We used \cout to output our greetings to the world like this:\\
+If you don't remember the last chapter: We used \cout/ to output our greetings to the world like this:\\
 \cppcode{std::cout << SOMETHING; // prints value of SOMETHING}
 
 \cppcode{//} starts a \introduce{}{comment}: Everything after it until the next line
 is ignored by the compiler, but humans can still read it, of course.
 
-You can \stress{shift} basically everything into \cout:
+You can \stress{shift} basically everything into \cout/:
 numbers,
 strings\footnote{\cppcode{"this is a string"s}}
 and variables\footnote{simply names containing values like numbers and strings};
 we will discuss this later in chapter \ref{subsec:streams:outputShift}.
-You don't even need to write \cout in front of every single shift operator,
+You don't even need to write \cout/ in front of every single shift operator,
 instead you can cascade them like this: \\
 \cppcode{std::cout << 1 << " two "s << 3 << " four"s;}.
 Try it out yourself!
@@ -174,14 +174,14 @@ Try it out yourself!
 Usually, text is formatted in lines,
 and usually, at the end of the line there is something called a \stress{newline character}%
 \footnote{what your editor inserts when you hit the 'enter' key}.
-In \cpp, you can achieve this by shifting \cppcode{std::endl} into \cout as we did in the last chapter.
+In \cpp/, you can achieve this by shifting \cppcode{std::endl} into \cout/ as we did in the last chapter.
 Additionally, \cppcode{std::endl} will make sure your line is actually displayed%
 \footnote{everyhing else would be kind of unfortunate, really}.
 
 You have probaly noticed that a lot of names in our examples start with \enquote{\cppcode{std::}}.
-This is due to a \cpp feature called \introducepl{}{namespace}
+This is due to a \cpp/ feature called \introducepl{}{namespace}
 which is described in depth in chapter \ref{subsec:structure:namespace}.
-For the moment we just remember that \cppcode{std::} marks something as coming from the \cpp
+For the moment we just remember that \cppcode{std::} marks something as coming from the \cpp/
 \introduce{}{stl} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
@@ -189,7 +189,7 @@ Now for your exercise in this section:
 Create a program that prints \cppoutput{4 times 10 plus 2 is 42!}
 Remember to write the \cppcode{main} function and the include block as shown in the previous chapter.
 
-If you want to use variables, but are unsure how you do this in \cpp,
+If you want to use variables, but are unsure how you do this in \cpp/,
 you can look into chapter \ref{chap:typefunc},
 but here's a sneak peek:\\
 You can create a new \introduce{}{variable} called \cppcode{foo} like this:
@@ -205,7 +205,7 @@ std::cout << bar << equals << foo + 1 << " = "s << 1 << std::endl;
 
 You are very much encouraged to try and play around a little bit until you feel comfortable
 with the syntax.
-It's not that different from other languages like \cLang{} or \texttt{Java}!
+It's not that different from other languages like \cLang/ or \texttt{Java}!
 \solution
 A sample implementation is given in \href{run:./examples/introduction/output.cpp}{\texttt{examples/introduction/output.cpp}}.
 With the right PDF viewer, clicking this link should open the solution in your standard text editor.
@@ -215,7 +215,7 @@ With the right PDF viewer, clicking this link should open the solution in your s
 \subsection{\cppcode{std::cin}}
 \label{subsec:intro:io:cin}
 
-Loading variables into a \cpp program is as easy and extensible as printing them out.
+Loading variables into a \cpp/ program is as easy and extensible as printing them out.
 To load variables, we can use the \cppcode{std::cin} object:
 We can create new variables,
 and then shift the values from \cppcode{cin} into the variables.
@@ -280,7 +280,7 @@ but you should also take your time to play around with what you've learned.
 \section{Arithmetic}
 \label{sec:intro:arithmetics}
 
-To enable you to write simple but complete \cpp-programs,
+To enable you to write simple but complete \cpp/ programs,
 we will close this chapter by talking a little bit about control structures and arithmetic.
 You should already know four of the five \introducepl{}{arithmetic_operator},
 \ignoreLine{}\cppcode{+}, \cppcode{-}, \cppcode{*} and \cppcode{/}.
@@ -375,7 +375,7 @@ The more important things for now are \stress{control structures}.
 \section{Control Structures}
 \label{sec:intro:control}
 A \introduce{}{control_structure} allows us to decide which part of our code we want to execute.
-\cpp offers surprisingly many different control structures,
+\cpp/ offers surprisingly many different control structures,
 but advanced constructs like \href{subsubsec:op_control:foreach}{\cppcode{for}(\texttt{-each})-loops} and
 \cppcode{goto}s\footnote{yes, they will be featured \href{subsubsec:op_control:goto}{here}, because sometimes you might find they could come in handy}
 will be discussed later.
@@ -389,7 +389,7 @@ there shouldn't be anything surprising in this sub-chapter%
 
 \paragraph{\cppcode{if} clauses}
 
-In \cpp, \cppcode{if}s have the following syntax:
+In \cpp/, \cppcode{if}s have the following syntax:
 \begin{c++code}
 if (condition) {
     // what happens if condition is true
@@ -489,7 +489,7 @@ This is one example where \console{Ctrl+c} comes in handy.
 In this chapter, we first learned how to compile and execute our program.
 After that, we learned how to print variables (using \cppcode{std::cout})
 and load variables into our program (using \cppcode{std::cin}).
-The last part was a quick introduction into \cpp control structures,
+The last part was a quick introduction into \cpp/ control structures,
 namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
 \begin{exerciseblock}{fizzbuzz}

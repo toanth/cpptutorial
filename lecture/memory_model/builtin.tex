@@ -1,13 +1,13 @@
 \section{Built-In}
 \label{sec:mem:builtin}
-\cpp, like most other languages, provides several already built-in arithmetic types. Because \cpp{} is derived from \cLang, every built-in \cLang{} type is also a built-in type in \cpp; however, there is one type new in \cpp: \cppcode{bool}.
+\cpp/, like most other languages, provides several already built-in arithmetic types. Because \cpp/ is derived from \cLang/, every built-in \cLang/ type is also a built-in type in \cpp/; however, there is one type new in \cpp/: \cppcode{bool}.
 
 \subsection{Size}
 
 All built-in types have implementation-defined size, meaning that you can not be sure how big they actually are. Because the size of a type (i.e.\@ the number of bits) governs how many values this type can represent (in general 2 to the power of the types' size), this also means that you cannot by itself know how what values you can store in the type. If the value is too big (or too small, if it is negative), the required number of bits to express it are greater than the number of bits in that type, and it is impossible to store it in the type. What will actually happen if you try to store it anyways depends on the type; we will discuss this later.
 
 \subsection{sizeof}
-To help fix this problem, there is one important keyword that you should know about\footnote{even though its use in idiomatic \cpp{} is fairly rare}: \cppcode{sizeof}.
+To help fix this problem, there is one important keyword that you should know about\footnote{even though its use in idiomatic \cpp/ is fairly rare}: \cppcode{sizeof}.
 Writing \cppcode{sizeof} in front of a type gives you the size of this type, in front of a variable it gives you the size of the variable's type (which is, of course, the size that this variable takes in memory).
 You should enclose the argument of \cppcode{sizeof} in parenthesis, although for some reason this is only necessary for types, not variables\footnote{It is also possible to apply \cppcode{sizeof} to expressions such as \cppcode{6 * 9}, but we will not discuss this further here, see chapter \ref{irgendwo in Kuriositäten: sizeof zur TMP in C++98.}}.
 \cppcode{sizeof} will return 1 for the smallest expressible type of the computer's architecture, which is always the type \cppcode{char}. On most architectures, this is a \textit{byte}, or 8 \textit{bit}s. More about this type later in the chapter. Example:
@@ -45,7 +45,7 @@ More generally, an integer type with n bits can represent the numbers from 0 to 
 As you already know, the smallest integer types are \cppcode{char}, \cppcode{unsigned char}, and \cppcode{signed char}. They are required to be at least 8 bits in size, so they can store at least 256 different values.
 Although \cppcode{char}s are mostly used to represent ASCII characters (hence the name), they are only integer types from the compiler's point of view; you will learn more about character representation shortly in the literal section.
 
-To represent other integer types of different sizes, \cpp{} has the keywords \cppcode{short}, \cppcode{long}, and \cppcode{long long}.
+To represent other integer types of different sizes, \cpp/ has the keywords \cppcode{short}, \cppcode{long}, and \cppcode{long long}.
 \cppcode{long int} is exactly the same type as \cppcode{long}; the same is true for \cppcode{short} and \cppcode{long long}.  The standard guarantees that the size of \cppcode{short} and of \cppcode{int} is at least 16 bits, the size of long is at least 32 bits, and the size of long long is at least 64 bits. Additionally, the following intuitive rule apllies :
 $1 =$ \cppcode{sizeof(char)} $\leq$
 \cppcode{sizeof(short)} $\leq$
@@ -61,7 +61,7 @@ Assigning a value that is out of bounds to a signed type is undefined behaviour.
 
 
 \subsection{Floating Point}
-Because it often necessary to represent rational numbers as well as integers, \cpp{} (like almost every other successful language) offers floating point types, known as \cppcode{float}, \cppcode{double}, and \cppcode{long double}. Explaining exactly how floating point numbers work is beyond the scope of this tutorial, but you should be aware of the general problems with floating points:
+Because it often necessary to represent rational numbers as well as integers, \cpp/ (like almost every other successful language) offers floating point types, known as \cppcode{float}, \cppcode{double}, and \cppcode{long double}. Explaining exactly how floating point numbers work is beyond the scope of this tutorial, but you should be aware of the general problems with floating points:
 
 \begin{enumerate}
 \item They are imprecise. Not every number can be represented; in that case the number will be rounded to the nearest representable number. If two numbers are too close together (relative to their distance from zero), they will be represented as the same number.
@@ -104,15 +104,15 @@ Since \cpp17, you can start the literal with \enquote{0x} so the compiler treats
 In that case, you have to write the exponent, but you must use a \enquote{p} instead of an \enquote{e}\footnote{obviously, \enquote{e} can not mark the start of the exponent since it is a valid hexadecimal digit} to start the exponent.
 
 You can always insert a single quote (') in a number literal to help group digits, this has no effect on the resulting number.
-\cpp{} is case insensitive with number literals, meaning that e.g.\@ \cppcode{0x42UL} and \cppcode{0X42uL} are exactly the same.
+\cpp/ is case insensitive with number literals, meaning that e.g.\@ \cppcode{0x42UL} and \cppcode{0X42uL} are exactly the same.
 
 Obviously, there are only two boolean literals, \cppcode{true} and \cppcode{false}.
 
 If you write an ASCII\footnote{\enquote{normal} english character} character enclosed in single quotes, this is a literal of type \cppcode{char}, and printing it will result in the assigned character being printed.
 Behind the scenes, however, a char is still only an integer type, and assigning an ASCII character only assigns it the number used to represent this ASCII character\footnote{This is usually the number specified in the ASCII code, but it doesn't need to be}.
-The real reason handling \cppcode{char}s feels like handling characters is that \cpp{} just handles every ASCII character like its integer representation, but shows you the character version if you print a \cppcode{char}.
-You can have character literals of different encoding and therefore different types by prefixing them with \enquote{u} (16 bit UTF-16 characters), \enquote{U} (32 bit unicode characters), \enquote{L} (\enquote{wide character}s, largely implementation dependent), or \enquote{u8} (UTF-8 character literals, of type \cppcode{char}, but only since \cpp17).
-Because these character encodings are not that often used in \cpp{} and have some issues, we will not go into more detail about them here, but advise you to stick with simple \cppcode{char}s and perhaps UTF-8 encoded literals.
+The real reason handling \cppcode{char}s feels like handling characters is that \cpp/ just handles every ASCII character like its integer representation, but shows you the character version if you print a \cppcode{char}.
+You can have character literals of different encoding and therefore different types by prefixing them with \enquote{u} (16 bit UTF-16 characters), \enquote{U} (32 bit unicode characters), \enquote{L} (\enquote{wide character}s, largely implementation dependent), or \enquote{u8} (UTF-8 character literals, of type \cppcode{char}, but only since \cppver{17}).
+Because these character encodings are not that often used in \cpp/ and have some issues, we will not go into more detail about them here, but advise you to stick with simple \cppcode{char}s and perhaps UTF-8 encoded literals.
 
 To help prevent any misunderstandings, here is another example:
 \begin{c++code}
@@ -140,7 +140,7 @@ Unless you intend to pursue a career as language lawyer, however, you can safely
 If you are \texttt{really} interested, see \url{https://en.cppreference.com/w/cpp/language/implicit_conversion} for more information.}.
 from type T to U.
 Generally, it makes sense that T can be automatically converted to U if every value of T can be represented by U.
-Although \cpp{} allows conversions from bigger to smaller built-in types, these conversions are unsafe and should be avoided.
+Although \cpp/ allows conversions from bigger to smaller built-in types, these conversions are unsafe and should be avoided.
 To make matters worse, these conversions can happen automatically (this is often called an \textit{implicit conversion}), without the need of extra syntax, but any reasonable compiler settings will give you warnings if you try to do this.
 So whenever you do need
 \footnote{even the need for it is often considered a \enquote{code smell}}
@@ -161,7 +161,7 @@ These conversions are also called \textit{explicit conversions} or \textit{expli
 Sometimes, there are there is no point in allowing conversions between two types, so even an explicit cast will not work, but result in a compile error.
 You can read more about casts later in chapter \ref{irgendwo}.
 
-Because \cpp{} has inherited its built-in types from \cLang, and strives for \cLang{} compatibility, it has the same conversion rules for built-in types:
+Because \cpp/ has inherited its built-in types from \cLang/, and strives for \cLang/ compatibility, it has the same conversion rules for built-in types:
 Every built-in type can be explicitly converted to every other built-in type, even if this type is not big enough to hold all possible values of T.
 If a is indeed too big to fit in U, the behaviour is undefined, unless U is \cppcode{bool}, or T is an integer type and U an unsigned integer type:
 In that case, the value will be made to fit by \enquote{cutting off} the bits that are too high\footnote{
@@ -243,7 +243,7 @@ These types are:
 \begin{itemize}
     \item \cppcode{char}:\\
     Print the number of bits in the char,
-    and, to check whether your compiler is \cpp-compliant, the number of bytes in a \cppcode{char}.
+    and, to check whether your compiler is \cpp/ compliant, the number of bytes in a \cppcode{char}.
     On pretty much every machine you will ever work on in the future,
     a \cppcode{char} will consist of 8 bits.
 

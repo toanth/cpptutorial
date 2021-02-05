@@ -151,12 +151,12 @@ neighbor is popped from the \cppcode{stack}.
 
 As it turns out, from a theoretical standpoint, functions and control structures aren't too different.
 We can write every program using only \cppcode{if}s and (recursive) functions%
-\footnote{In practice, this isn't too easy, and the default settings of most \cpp compilers
+\footnote{In practice, this isn't too easy, and the default settings of most \cpp/ compilers
 prevent us from creating arbitrarily deep recursive calls},
 no additional control structures are required.
 The converse is also true: We can replace every function call%
-\footnote{except to functions in the standard library that we can't write ourselves in pure \cpp to begin with,
-such as input and output - at the end of the day, the \cpp standard can't know about our actual hardware devices}
+\footnote{except to functions in the standard library that we can't write ourselves in pure \cpp/ to begin with,
+such as input and output - at the end of the day, the \cpp/ standard can't know about our actual hardware devices}
 with control structures,
 but if the function is recursive, we may need to use a container like a \cppcode{std::vector}.
 From a practical standpoint, though, this isn't relevant:
