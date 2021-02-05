@@ -14,8 +14,14 @@ elif [ ! -f 'main.tex' ]; then
 fi
 
 
-latexmk -pdflatex=pdflatex -shell-escape -pdf "${FILE}" -f -file-line-error -draftmode
+STARTTIME=$(date +%s)
+
+latexmk -pdflatex=pdflatex -shell-escape -pdf "${FILE}" -f -file-line-error
 echo "${FILE//.tex/}"
 makeglossaries "${FILE//.tex/}"
 latexmk -pdflatex=pdflatex -shell-escape -pdf "${FILE}" -f -file-line-error
 
+ENDTIME=$(date +%s)
+echo "compilation took $[$ENDTIME - STARTTIME] seconds"
+
+# draftmode: 97 seconds, no draftmode: 56 seconds

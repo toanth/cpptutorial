@@ -21,7 +21,11 @@ elif [ ! -f 'main.tex' ]; then
     fi
 fi
 
+STARTTIME=$(date +%s)
+
 # TODO: Add an option to use tcolorbox draft mode for faster compilation
 # pdflatex -shell-escape -interaction=batchmode \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\usetcbdraftmode="${TCOLORBOX_DRAFT}" \\input{"${FILE}"}
 pdflatex -shell-escape -interaction=batchmode \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\input{"${FILE}"}
 
+ENDTIME=$(date +%s)
+echo "compilation took $[$ENDTIME - STARTTIME] seconds"
