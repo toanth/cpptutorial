@@ -205,7 +205,7 @@ is our solution.
 The code you have just written is basically the same for every \cppcode{class} with overloaded comparison operators.
 There should really be a better way than to write this every time we want to implement comparison operators:
 
-\begin{c++20block}{spaceship operator}
+\begin{titledc++20block}{Spaceship Operator}
 \cppver{20} introduced a new comparison operator, often called the \introduce{}{spaceship}:
 Fortunately, we now only need to write this \stress{one} comparison operator to rule them all:
 
@@ -227,7 +227,7 @@ You compiler can use your definition of \cppcode{operator<=>} to create the othe
 so you can remove them again.
 Don't be mad at us; aside from being character building, it's also good to know how to write them
 should you ever work on a project which doesn't yet use \cppver{20}.
-\end{c++20block}
+\end{titledc++20block}
 
 \paragraph{in and out}
 Our \cppcode{Fraction} is almost finished, but a few important features are still missing.

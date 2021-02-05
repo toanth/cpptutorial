@@ -403,6 +403,12 @@
         arc=0mm,outer arc=0mm,left=1mm,right=4.8mm,top=1mm,bottom=1mm,oversize}
 }
 
+\newtcolorbox{titledc++20block}[1]{%
+    textmarker,colback=cppTwentyColor!5!white,colframe=cppTwentyColor,title={\texttt{C++20}\enskip#1},%
+    attach boxed title to top right={xshift=\tcboxedtitlewidth-2mm-\baselineskip,yshift=-\tcboxedtitleheight},%
+    boxed title style={colback=cppTwentyColor,rotate=270},parbox=false
+}
+% Different from a titledc++20block because of different horizontal and vertical whitespace in the title
 \newtcolorbox{c++20block}{%
     textmarker,colback=cppTwentyColor!5!white,colframe=cppTwentyColor,title={\texttt{C++20}},%
     attach boxed title to top right={xshift=\tcboxedtitlewidth-1.5mm-\baselineskip,yshift=-\tcboxedtitleheight},%
