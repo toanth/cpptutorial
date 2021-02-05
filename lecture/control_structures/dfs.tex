@@ -7,13 +7,13 @@ Is there a fundamental difference between Loops and Recursion?
 To get a feel for this problem, let's do something fun and write a small game!
 
 First, we need to create a board with some obstacles, a playable character and a goal:
-\inputcpp{examples/control\_structures/board.cpp}
+\inputcpp{examples/control_structures/board.cpp}
 
 If you can't understand what's happening, you can have another look at our \hyperref[sec:structs:private]{structs} chapter.
 We omitted testing for valid coordinates and sizes here to keep this example short and to the point.
 You also find this code at \href{run:./examples/control_structures/board.cpp}{\texttt{examples/control\_structures/board.cpp}}.
 
-\begin{exerciseblock}{Random Obstacles}
+\begin{exerciseblockcont}{Random Obstacles}
 Implement the \cppcode{random_empty_field} method:
 Pick random \cppcode{Coordinates} until they represent an empty \cppcode{Field}.%
 \footnote{Because there are many empty fields in this example, this method should succeed pretty quickly.
@@ -29,7 +29,7 @@ if they are both at the same position, only print the character.%
 \solution
 You can find our solution at \href{run:./examples/control_structures/obstacle.cpp}
 {\texttt{examples/control\_structures/obstacle.cpp}}.
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 \subsection{DFS}
 \label{sec:ControlStructs:Recursion:DFS}
@@ -60,7 +60,7 @@ represent fields we are exploring by a
 \ignoreLine{}\cppcode{+} and fields that are not taken by a \cppcode{/}.
 Remember, we can only go on \cppcode{EMPTY} fields.
 
-\begin{exerciseblock}{Recursive DFS}
+\begin{exerciseblockcont}{Recursive DFS}
 Implement this \cppcode{path_between} function.
 At the start of the function, print the current \cppcode{Board} and goal and character positions.
 Then, ask the user to input something - this makes the program wait
@@ -77,7 +77,7 @@ and returns the coordinates of the next field in this direction.
 \solution
 This exercise might be a bit harder to implement, but you can always take a look at our solution called
 \href{run:./examples/control_structures/dfs_recursive.cpp}{\texttt{examples/control\_structures/dfs\_recursive.cpp}}.
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 The algorithm you have just written is called DFS, which stands for \stress{depth-first search}.
 Run your solution a couple of times. What do you observe?
@@ -139,7 +139,7 @@ bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest
 \end{c++code}
 You can find the whole code, including for the next paragraph, \stress{Finding a Path},
 at \href{run:./examples/control_structures/dfs_loop.cpp}{\texttt{examples/control\_structures/dfs\_loop.cpp}}.
-\begin{additionalexerciseblock}{Fully explored fields}
+\begin{additionalexerciseblockcont}{Fully explored fields}
 Unlike our recursive version, this \cppcode{path_between} function does not set any fields to \cppcode{NOT_TAKEN}.
 We are not going to need this, but it might still be interesting to learn how we can do this without recursion.
 
@@ -147,7 +147,7 @@ If you want, you can try to change the code above so that a field is set to \cpp
 neighbor is popped from the \cppcode{stack}.
 
 \hint{You might want to move the statement \cppcode{stack.pop_back()} to a different location.}
-\end{additionalexerciseblock}
+\end{additionalexerciseblockcont}
 
 As it turns out, from a theoretical standpoint, functions and control structures aren't too different.
 We can write every program using only \cppcode{if}s and (recursive) functions%
@@ -295,7 +295,7 @@ Just like a \cppcode{stack}, we also can't access any elements except for the \c
 
 The new algorithm is called BFS, which stands for \stress{breadth-first search}.
 
-\begin{exerciseblock}{BFS}
+\begin{exerciseblockcont}{BFS}
 Write a function called \cppcode{bfs} that's exactly the same as \cppcode{dfs}, except that instead of the \cppcode{stack},
 we now use a \cppcode{std::queue} called \cppcode{queue}.
 You'll also have to change the names of the called methods as discussed above.
@@ -310,7 +310,7 @@ instead of the \cppcode{stack}.
 \solution
 You can find our solution at \href{run:./examples/control_structures/bfs.cpp}
 {\texttt{examples/control\_structures/bfs.cpp}}.
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 Both DFS and BFS are exceptionally important algorithm in computer science.
 But if our new BFS algorithm is so much better at finding a shortest path, then why did we bother with DFS at all?
@@ -322,7 +322,7 @@ Instead of always preferring going \cppcode{NORTH} over going \cppcode{SOUTH} as
 we'll choose the order in which we try \cppcode{Direction}s at random \stress{for each position}.
 
 
-\subsubsection{A Maze Game}
+\subsubsection{An Amazing Game}
 We'll exchange the \cppcode{Board} constructor to create our maze, so
 let's first decide how our maze should look:
 We want a rectangular grid of \cppcode{EMPTY} cells.
@@ -409,7 +409,7 @@ One opponent could move randomly, one could use DFS to find a path towards the c
 and one could use BFS to always find the shortest path to the character.
 Because the character is also moving, we have to rerun these algorithms after every move.
 
-\begin{exerciseblock}{Pac-Man?}
+\begin{exerciseblockcont}{Pac-Man?}
 You should know everything you need to implement this game.
 Be creative; we're sure you have many ideas how you can improve this game.
-\end{exerciseblock}
+\end{exerciseblockcont}

@@ -302,7 +302,8 @@ of numbers produced by the \cppcode{random engine}.
 We use this engine because it is \stress{really} fast (much faster than the \cppcode{random_device}) and quite good,
 but don't use it for cryptography!
 Don't worry about it's cryptic name either, it's not important for our purposes%
-\footnote{but you can read about it on wikipedia by searching for \afz{Mersenne Twister} if you are mathematically inclined}.
+\footnote{but you can read about it on \href{https://en.wikipedia.org/wiki/Mersenne_Twister}{\faWikipediaW \texttt{ikipedia}}
+by searching for \afz{Mersenne Twister} if you are mathematically inclined}.
 
 The last step is to turn our random numbers into valid dice rolls,
 which means constructing a uniform distribution of the \cppcode{int}egers between 1 and 6, inclusive.
@@ -317,7 +318,7 @@ we'll cover that in the next chapter.
 
 Now, let's combine everything we've learned so far to create some games!
 
-\begin{exerciseblock}{Better \stress{Tic-Tac-Toe}}
+\begin{exerciseblockcont}{Better \stress{Tic-Tac-Toe}}
 We'll start with \stress{Tic-Tac-Toe}, but there are many other games out there,
 so be creative and come up with your own console-based game to implement after this one!
 
@@ -375,11 +376,11 @@ Print the board every round before the human player makes their move and print a
 Feel free to add more functions if they help you in your task.
 \solution
 Our solution is called \href{run:./examples/structs/simple\_tictactoe.cpp}{\texttt{examples/structs/simple\_tictactoe.cpp}}.
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 There are many possible improvements to our new game, some of which we have also implemented in our solution:
 
-\begin{additionalexerciseblock}{Even better \stress{Tic-Tac-Toe}!}
+\begin{additionalexerciseblockcont}{Even better \stress{Tic-Tac-Toe}!}
 One simple improvement would be to let the player choose if they want to be the first or second to move.
 Even better, we can also allow PvP games or computer-only matches if we change our \cppcode{ComputerPlayer}
 to a \cppcode{Player} that remembers (though an \cppcode{enum class} member variable) if it is a human or computer.
@@ -407,9 +408,9 @@ don't use it on larger boards.
 \solution
 Our improved solution can be found at \href{run:./examples/structs/better\_tictactoe.cpp}
 {\texttt{examples/structs/better\_tictactoe.cpp}}
-\end{additionalexerciseblock}
+\end{additionalexerciseblockcont}
 
-\begin{exerciseblock}{\stress{Connect Four}}
+\begin{exerciseblockcont}{\stress{Connect Four}}
 Your next task is to program the game of \stress{Connect Four}.
 Luckily, we can reuse large parts of our \stress{Tic-Tac-Toe} program!
 The rules are somewhat similar to \stress{Tic-Tac-Toe} played on a \cppcode{Board} with six times seven fields
@@ -428,7 +429,7 @@ Even better, the additional improvements for \stress{Tic-Tac-Toe} should work fo
 \solution
 Our solution, a modified version of the improved Tic-Tac-Toe solution, can be found at
 \href{run:./examples/structs/connect\_four.cpp}{\texttt{examples/structs/connect\_four.cpp}}.
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 In a few chapters we're going to write a really challenging AI based on these exercises,
 so even if you don't want to solve the additional exercise right now, you'll get another

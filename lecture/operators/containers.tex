@@ -201,7 +201,7 @@ void heap_sort(std::vector<int> &vec) {
 }
 \end{c++code}
 
-\begin{exerciseblock}{Dijkstra's Algorithm}
+\begin{exerciseblockcont}{Dijkstra's Algorithm}
 When we discussed \hyperref[sec:ControlStructs:Recursion:Pacman]{Breadth First Search} and
 \hyperref[sec:ControlStructs:Recursion:DFS]{Depth First Search} back in chapter \ref{sec:ControlStructs:Recursion},
 we learned that a BFS can be used to find shortest paths in a maze.
@@ -225,7 +225,7 @@ we compute shortest paths.\\
 set it to \cppcode{EXPLORING} so you do not try to access those again.}\\
 
 This algorithms was invented by Edsger W. Dijkstra (hence the name),
-and \href{https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm}{wikipedia}
+and \href{https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm}{\faWikipediaW \texttt{ikipedia}}
 can tell you a lot more about the algorithm and why it works.
 Also, there are fancy animations showing the algorithm running.
 
@@ -239,7 +239,7 @@ Also, you should add special cells that have more weight at random to make this 
 As usual, our solution can be found here:
 \href{run:./examples/operators/dijkstra.cpp}%
 {\texttt{examples/operators/dijkstra.cpp}}
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
 except for the element returned by \cppcode{top}.
@@ -314,7 +314,7 @@ according to our \cppcode{<} operator, this prints the integers from 0 to 9.
 If we had used a \cppcode{std::set} instead of a \cppcode{std::multiset}, \cppcode{points} would only contain
 the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
 
-\begin{exerciseblock}{Students}
+\begin{exerciseblockcont}{Students}
 Imagine we are writing a program that allows students to enroll in university courses.
 Each student has a \stress{name} and a unique \stress{matriculation number},
 which we can use to identify individual students.
@@ -336,7 +336,7 @@ Because matriculation numbers are unique, you can ignore the students' names for
 Our magical solution can be found at
 \href{run:examples/operators/student.cpp}%
 {\texttt{examples/operators/student.cpp}}
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 Because we only use the matriculation number for the ordering of elements in the \cppcode{std::set},
 we call this the \stress{key}.
@@ -485,7 +485,7 @@ As you might have guessed, a \cppcode{std::multimap}
 (you also need to \mintedstring{incmap}{#include <map>}\cppstring{incmap})
 can contain multiple identical keys, but it doesn't provide the \cppcode{at} method.
 
-\begin{exerciseblock}{Grades}
+\begin{exerciseblockcont}{Grades}
 We can now improve our \stress{Students} exercise:
 Because there are usually many courses at an university, it doesn't really make sense to let them store
 \cppcode{Student}s: The names-matriculation number pairs of \cppcode{Student}s
@@ -511,11 +511,11 @@ and returns the grade of the student with this number.
 Our solution can be found at
 \href{run:examples/operators/grades.cpp}%
 {\texttt{examples/operators/grades.cpp}}.
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
 
-\begin{exerciseblock}{{Better AI, Part One - Transpositions}}
+\begin{exerciseblockcont}{{Better AI, Part One - Transpositions}}
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
 If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
 
@@ -547,14 +547,14 @@ you'd have to be really patient to use it on a 5x5 field. Don't even try it on a
 \solution
 A working example can be found at \href{run:./examples/operators/ai1.cpp}
 {\texttt{examples/operators/ai1.cpp}}.
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 Our new invincible player is \stress{much} faster then the old one and we're going to improve it even
 further in later chapters.
 Nevertheless, it will never be fast enough for a normal game of \cppcode{Connect Four}.
 So, how can we do better?
 
-\begin{exerciseblock}{{Better AI, Part Two - Randomization}}
+\begin{exerciseblockcont}{{Better AI, Part Two - Randomization}}
 One major problem of our previous approach was that it tried to calculate the result for \stress{all} positions.
 But in this task, we'll keep it simple (and loose our never-loosing property):
 \cppcode{while} the \cppcode{Player} hasn't thought about its next move
@@ -576,7 +576,7 @@ We don't need to use a \cppcode{std::map} or \cppcode{Board} comparison operator
 \solution
 You can find our solution at \href{run:./examples/operators/ai2.cpp}{\texttt{examples/operators/ai2.cpp}}.
 It's already quite challenging, but we can do even better!
-\end{exerciseblock}
+\end{exerciseblockcont}
 
 The next exercise isn't relevant to this chapter, but it's a cool and pretty general AI
 that is actually used for many games in the real world.
@@ -585,7 +585,7 @@ Of course, our simple version won't be able to compete with a real-world chess e
 \footnote{at chess\dots Everywhere else, \stress{Stockfish} wouldn't have a clue},
 but we're still only in the first part of our tutorial!
 
-\begin{additionalexerciseblock}{{Better AI, Part Three - Monte Carlo Tree Search}}
+\begin{additionalexerciseblockcont}{{Better AI, Part Three - Monte Carlo Tree Search}}
 The general idea is to spend more time thinking about moves that have so far seemed to produce better results.
 
 Define a \cppcode{struct} called \cppcode{Node} with the following member variables:
@@ -636,7 +636,7 @@ and \cppcode{std::log2}, both of which take an \cppcode{int} or \cppcode{double}
 \solution
 Try to implement this yourself. If you are stuck, you can have a look at our solution at
 \href{run:./examples/operators/ai3.cpp}{\texttt{examples/operators/ai3.cpp}}.
-\end{additionalexerciseblock}
+\end{additionalexerciseblockcont}
 
 After the next short chapter, where you will learn about \stl algorithms,
 you have finished the first part of this tutorial!

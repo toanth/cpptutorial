@@ -99,34 +99,67 @@
 %\AfterEndEnvironment{minted}{
 %    \end{tcolorbox}
 %}
+
+\renewcommand{\theFancyVerbLine}{\sffamily
+    \textcolor{codeBackgroundColor!30!black!70!}{\scriptsize
+    \oldstylenums{\arabic{FancyVerbLine}}}}
+
 \newminted{java}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
 % \newminted{console}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
 % \newminted{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
 % \newmintedfile[inputcpp]{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
 
 \newtcblisting[auto counter]{c++code}{%
-    listing engine=minted,minted language=c++,%
-    size=tight,minted options={linenos, numbersep=1.5mm,fontsize=\footnotesize,breaklines},%
-    colback=white,colframe=black,listing only,left=4.8mm, rounded corners,enhanced,oversize,%
+    listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
+    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:},%
+    size=small,left=4mm,opacityback=0.6,%
     overlay={\begin{tcbclipinterior}%
-        \fill[red!20!blue!20!white] (frame.south west) rectangle ([xshift=4.2mm]frame.north west);
-        \draw[black,line width=0.4pt] ([xshift=4.2mm]frame.south west)--([xshift=4.2mm]frame.north west);
-        \end{tcbclipinterior}%
+        \fill[gray!25] (frame.south west) rectangle ([xshift=4.5mm]frame.north west);%
+    \end{tcbclipinterior}%
     }%
 }
-\newtcbinputlisting[use counter from=c++code]{\inputcpp}{%
-    listing engine=minted,minted language=c++,%
-    size=tight,minted options={linenos, numbersep=1.5mm,fontsize=\footnotesize,breaklines},%
-    colback=white,colframe=black,listing only,left=4.8mm, rounded corners,enhanced,oversize,%
+\newtcbinputlisting[use counter from=c++code]{\inputcpp}[2][firstline=1]{%
+    listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
+    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:,#1},%
+    size=small,left=4mm,opacityback=0.6,listing file={#2},%
     overlay={\begin{tcbclipinterior}%
-        \fill[red!20!blue!20!white] (frame.south west) rectangle ([xshift=4.2mm]frame.north west);
-        \draw[black,line width=0.4pt] ([xshift=4.2mm]frame.south west)--([xshift=4.2mm]frame.north west);
-        \end{tcbclipinterior}%
+        \fill[gray!25] (frame.south west) rectangle ([xshift=4.5mm]frame.north west);%
+    \end{tcbclipinterior}%
     }%
 }
+\newtcbinputlisting[use counter from=c++code]{\oversizeinputcpp}[2][firstline=1]{%
+    listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
+    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:,#1},%
+    size=small,left=4mm,opacityback=0.6,listing file={#2},oversize,%
+    overlay={\begin{tcbclipinterior}%
+        \fill[gray!25] (frame.south west) rectangle ([xshift=4.5mm]frame.north west);%
+    \end{tcbclipinterior}%
+    }%
+}
+
+% \newtcblisting[auto counter]{c++code}{%
+%     listing engine=minted,minted language=c++,%
+%     size=tight,minted options={linenos, numbersep=1.5mm,fontsize=\footnotesize,breaklines},%
+%     colback=white,colframe=black,listing only,left=4.8mm, rounded corners,enhanced,oversize,%
+%     overlay={\begin{tcbclipinterior}%
+%         \fill[red!20!blue!20!white] (frame.south west) rectangle ([xshift=4.2mm]frame.north west);
+%         \draw[black,line width=0.4pt] ([xshift=4.2mm]frame.south west)--([xshift=4.2mm]frame.north west);
+%         \end{tcbclipinterior}%
+%     }%
+% }
+% \newtcbinputlisting[use counter from=c++code]{\inputcpp}{%
+%     listing engine=minted,minted language=c++,%
+%     size=tight,minted options={linenos, numbersep=1.5mm,fontsize=\footnotesize,breaklines},%
+%     colback=white,colframe=black,listing only,left=4.8mm, rounded corners,enhanced,oversize,%
+%     overlay={\begin{tcbclipinterior}%
+%         \fill[red!20!blue!20!white] (frame.south west) rectangle ([xshift=4.2mm]frame.north west);
+%         \draw[black,line width=0.4pt] ([xshift=4.2mm]frame.south west)--([xshift=4.2mm]frame.north west);
+%         \end{tcbclipinterior}%
+%     }%
+% }
 \newtcblisting{consolecode}{listing engine=minted,minted style=monokai,minted language=sh,%
-    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,frame=single},%
-    size=tight,colback=black,colupper=white,colframe=yellow!50!black,listing only,rounded corners,oversize
+    minted options={numbersep=1.5mm,fontsize=\footnotesize,breaklines,frame=none},%
+    size=small,colback=black,colupper=white,colframe=yellow!50!black,boxrule=1.5pt,rounded corners,listing only
 }
 
 % https://tex.stackexchange.com/questions/331695/number-signs-in-mintinline-in-footnote
@@ -291,38 +324,50 @@
     title=#1%
 }
 
-
-\newtcolorbox[auto counter,number within=chapter]{someexerciseblock}[2]{%
+\newtcolorbox[auto counter,number within=chapter]{someexerciseblock}[4]{%
     % draftmode=\usetcbdraftmode,
-    beamer,noparskip,breakable,colback=white,colframe=#2,colbacktitle=#2,%
-    attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
-    varwidth boxed title*=-3cm,
-    boxed title style={frame code={
-        \path[fill=tcbcolback!30!black]
-            ([yshift=-1mm,xshift=-1mm]frame.north west)
-                arc[start angle=0,end angle=180,radius=1mm]
-            ([yshift=-1mm,xshift=1mm]frame.north east)
-                arc[start angle=180,end angle=0,radius=1mm];
-        \path[left color=tcbcolback!60!black,right color=tcbcolback!60!black,middle color=tcbcolback!80!black]
-            ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
-            [rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
-            -- (frame.south east) -- (frame.south west)
-            -- ([xshift=-1mm,yshift=-1mm]frame.north west)
-            [sharp corners]-- cycle;
-        },interior engine=empty,
-    },
-    title={Exercise \thetcbcounter: #1}
+    beamer,noparskip,breakable,colback=white,colframe=#2,colbacktitle=#2, after title={#4},%
+    % attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
+    % varwidth boxed title*=-3cm,
+    % minipage boxed title*=-3cm,
+    % boxed title style={frame code={
+    %     \path[fill=tcbcolback!30!black]
+    %         ([yshift=-1mm,xshift=-1mm]frame.north west)
+    %             arc[start angle=0,end angle=180,radius=1mm]
+    %         ([yshift=-1mm,xshift=1mm]frame.north east)
+    %             arc[start angle=180,end angle=0,radius=1mm];
+    %     \path[left color=tcbcolback!60!black,right color=tcbcolback!60!black,middle color=tcbcolback!80!black]
+    %         ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+    %         [rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+    %         -- (frame.south east) -- (frame.south west)
+    %         -- ([xshift=-1mm,yshift=-1mm]frame.north west)
+    %         [sharp corners]-- cycle;
+    %     },interior engine=empty,
+    % },
+    title={#3 \thetcbcounter: #1}
 }
 
 \newenvironment{exerciseblock}[1]{
-\begin{someexerciseblock}{#1}{white!25!red}
+\begin{someexerciseblock}{#1}{white!25!red}{Exercise}{}
+}{
+\end{someexerciseblock}
+}
+
+\newenvironment{exerciseblockcont}[1]{
+\begin{someexerciseblock}{#1}{white!25!red}{Exercise}{\hfill\colorbox{hintBackgroundColor}{continuing}}
 }{
 \end{someexerciseblock}
 }
 
 
 \newenvironment{additionalexerciseblock}[1]{
-\begin{someexerciseblock}{#1}{white!25!blue}
+\begin{someexerciseblock}{#1}{white!25!blue}{Bonus Exercise}{}
+}{
+\end{someexerciseblock}
+}
+
+\newenvironment{additionalexerciseblockcont}[1]{
+\begin{someexerciseblock}{#1}{white!25!blue}{Bonus Exercise}{\hfill\colorbox{hintBackgroundColor}{continuing}}
 }{
 \end{someexerciseblock}
 }
@@ -351,18 +396,20 @@
 
 %discuss c++20 changes
 \tcbset{textmarker/.style={%
-        skin=enhancedmiddle jigsaw,breakable,parbox=false,boxrule=0mm,leftrule=5mm,rightrule=5mm,boxsep=0mm,%
-        arc=0mm,outer arc=0mm,left=4.8mm,right=4.8mm,top=1mm,bottom=1mm,toptitle=1mm,bottomtitle=1mm,oversize}
+        skin=enhancedmiddle jigsaw,breakable,rightrule=\baselineskip+2mm,boxsep=0mm,%
+        arc=0mm,outer arc=0mm,left=1mm,right=4.8mm,top=1mm,bottom=1mm,oversize}
 }
 
-\newtcolorbox{c++20block}[1]{%
-    textmarker,colback=cppTwentyColor!5!white,colframe=cppTwentyColor
+\newtcolorbox{c++20block}{%
+    textmarker,colback=cppTwentyColor!5!white,colframe=cppTwentyColor,title={\texttt{C++20}},%
+    attach boxed title to top right={xshift=\tcboxedtitlewidth-1.5mm-\baselineskip,yshift=-\tcboxedtitleheight},%
+    boxed title style={colback=cppTwentyColor,rotate=270}
 }
 
 %Give hints in exercises
 \newcommand{\hint}[1]{\faLightbulbO \ {#1}}
 
-\newcommand{\solution}[0]{\tcblower}
+\newcommand{\solution}[0]{\tcbline}
 
 %print the output of a program in a special style
 \newcommand{\cppoutput}[1]{\inlineCodeBackground{\textbf{\texttt{#1}}}}
