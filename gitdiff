@@ -1,0 +1,2 @@
+#! /bin/sh
+git-latexdiff -- HEAD -v --main cpptutorial.tex -o cpptutorial.pdf --build-dir builddir --latexmk --latexpand --keep-comments --latexopt "-shell-escape -jobname=cpptutorial -output-directory=builddir"
