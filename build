@@ -20,8 +20,6 @@ STARTTIME=$(date +%s)
 
 latexmk -pdflatex=pdflatex -shell-escape -pdf "${FILE}" -f -file-line-error -jobname="cpptutorial" -outdir=builddir
 echo "${FILE//.tex/}"
-makeglossaries "${FILE//.tex/}"
-latexmk -pdflatex=pdflatex -shell-escape -pdf "${FILE}" -f -file-line-error -jobname="cpptutorial" -outdir=builddir
 
 ENDTIME=$(date +%s)
 echo "compilation took $[$ENDTIME - STARTTIME] seconds"
