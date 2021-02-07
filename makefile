@@ -6,12 +6,11 @@ PDFNAME ?=cpptutorial.pdf
 OLDGITVER ?= "HEAD"
 NEWGITVER ?= "--"
 
-# LATEXARGS =pdflatex -shell-escape -pdf ${FILE} -file-line-error ${SET_MINTED_DIR}
 TEMP_PDFFILE =${BUILDDIR}/${PDFNAME}
 SET_MINTED_DIR =\\\def\\\cpptutorialmintedoutputdirectory{${BUILDDIR}}
 LATEXARGS =pdflatex -shell-escape -file-line-error -jobname=cpptutorial -output-directory=${BUILDDIR} ${SET_MINTED_DIR} \\\input{${FILE}}
 
-.PHONY: all clean clean_all rebuild cppcourse pdf draft before_build gitdiff .FORCE
+.PHONY: all clean clean_all rebuild cppcourse pdf draft before_build gitdiff format .FORCE
 
 
 all: pdf
@@ -21,6 +20,7 @@ cppcourse.pdf: pdf
 cppcourse: pdf
 
 
+# Sometimes, changing Settings.sty does not take effect until a new pdf is created
 rebuild:
 	[ ! -e "${TEMP_PDFFILE}" ] || rm "${TEMP_PDFFILE}"
 	make cppcourse
@@ -49,6 +49,10 @@ draft: before_build
 gitdiff:
 	time -f "Creating diff took %e seconds" \
 	git-latexdiff ${OLDGITVER} ${NEWGITVER} -v --main cpptutorial.tex -o cpptutorial.pdf --build-dir "${BUILDDIR}" --latexmk --latexpand --keep-comments --latexopt "-shell-escape -jobname=cpptutorial -output-directory=${BUILDDIR}"
+
+
+format:
+	./format-cleanup
 
 
 .FORCE:
