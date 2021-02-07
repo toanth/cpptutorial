@@ -2,7 +2,7 @@
 \label{sec:struct:pod}
 
 The most basic user-defined type is commonly\footnote{but not officially} known as \introduce{}{POD}.
-It stands for \stress{Plain Old Data (Type)}, because this was essentially introduced with \cLang \cppcode{struct}s in the 1970's.
+It stands for \stress{Plain Old Data (Type)}, because this was essentially introduced with \cLang/ \cppcode{struct}s in the 1970's.
 Let's look at an example to understand how this works:
 
 \begin{c++code}
@@ -60,11 +60,11 @@ We divide the difference in y coordinates between start and end of the line by t
 
 As you can see, we have chosen to start the names of our new Types with a capital letter
 while everything else starts with a lowercase letter.
-This is just a convention and not all software written in \cpp, such as the standard library, follows it.
+This is just a convention and not all software written in \cpp/, such as the standard library, follows it.
 We still recommend to use it because it makes it easy to spot if something is a type or, let's say, a variable, at a glance.
 You are of course free to use your own style, but no matter what you decide, be \stress{consistent}!
 A hallmark of bad code is being confusing, often because names are not very clear:
-Your \cpp compiler wouldn't care if you had named the \cppcode{Point} \cppcode{struct} \afz{\cppcode{NotAPoint}} instead,
+Your \cpp/ compiler wouldn't care if you had named the \cppcode{Point} \cppcode{struct} \afz{\cppcode{NotAPoint}} instead,
 but anyone reading your code, including you (especially after a few weeks), would be quite confused.
 
 \paragraph{\cppcode{enum class}es}
@@ -87,11 +87,11 @@ it's not even clear to which of these enumerations it belongs\dots
 You already know a better way: By defining one \cppcode{struct} for each of the above points,
 we can at least know if something is supposed to be a continent, but we still don't know which one.
 
-Luckily, \cpp offers a solution: \introducepl{}{Enum_class}:
+Luckily, \cpp/ offers a solution: \introducepl{}{Enum_class}:
 Just as we can define a new type with the \cppcode{struct} keyword,
 we can also use the \cppcode{enum class} keyword to define a new type.
 The difference is that instead of listing members,
-we simply list (a.k.a.\@ \cppcode{enum}erate) and name all the possible values
+we simply list (a.k.a. \cppcode{enum}erate) and name all the possible values
 that this type can hold:
 
 \begin{c++code}

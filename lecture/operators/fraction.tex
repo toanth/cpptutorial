@@ -20,7 +20,7 @@ we would now call \cppcode{Fraction}'s methods:\\
 
 Unfortunately, this gets hard to read really quickly.
 For some other languages, there'd be nothing we could do about it.
-Fortunately, though, we are using \cpp:
+Fortunately, though, we are using \cpp/:
 
 Just like we can \stress{overload} normal \hyperref[subsec:typefunc:func:paramtypes]{functions},
 we can also create overloaded versions of nearly all operators.
@@ -96,7 +96,7 @@ This allows us to use the result again:
 If we didn't \cppcode{return} anything, code like \cppcode{(fraction *= 2).numerator()} wouldn't work,
 and if we returned by value, \cppcode{(fraction *= 3) /= 4} would only divide a copy of the new fraction by 4,
 so there would be no difference to \cppcode{(fraction *= 3) / 4}.
-In \cpp, (compound) assignment operators should always return a reference to the assigned object
+In \cpp/, (compound) assignment operators should always return a reference to the assigned object
 so that is can be used immediately afterwards in the same expression:
 \cppcode{x = y = z++} inrements \cppcode{z} by one and also assigns the resulting value to \cppcode{x} and \cppcode{y}.
 
@@ -188,7 +188,7 @@ For \stress{greater} flexibility, we also want the remaining comparison operator
 Implement \cppcode{operator<=}, \cppcode{operator>} and \cppcode{operator>=}
 using only \cppcode{operator<}, without using \cppcode{operator==}%
 \footnote{Actually, you could even implement \cppcode{==} in terms of operator \cppcode{<}.
-However, in \cpp, \cppcode{==} usually means \stress{exactly} the same,
+However, in \cpp/, \cppcode{==} usually means \stress{exactly} the same,
 but it's sometimes possible that two objects don't compare less than each other
 even though they are not exactly the same.
 Think of a \cppcode{<} operator that only compares some members of a \cppcode{struct} and completely ignores others.
@@ -205,7 +205,7 @@ is our solution.
 The code you have just written is basically the same for every \cppcode{class} with overloaded comparison operators.
 There should really be a better way than to write this every time we want to implement comparison operators:
 
-\begin{c++20block}{spaceship operator}
+\begin{titledc++20block}{Spaceship Operator}
 \cppver{20} introduced a new comparison operator, often called the \introduce{}{spaceship}:
 Fortunately, we now only need to write this \stress{one} comparison operator to rule them all:
 
@@ -227,7 +227,7 @@ You compiler can use your definition of \cppcode{operator<=>} to create the othe
 so you can remove them again.
 Don't be mad at us; aside from being character building, it's also good to know how to write them
 should you ever work on a project which doesn't yet use \cppver{20}.
-\end{c++20block}
+\end{titledc++20block}
 
 \paragraph{in and out}
 Our \cppcode{Fraction} is almost finished, but a few important features are still missing.
@@ -266,7 +266,7 @@ We don't just want to input \cppcode{Fraction}s from \cppcode{std::cin}, we also
 initialize them with some constant numbers in our code.
 We could just write \ignoreLine{}\cppcode{Fraction {1}}
 every time we want to create a \cppcode{Fraction} of value 1,
-but \cpp offers us another option: \Introducepl{}{user-def-literal}!
+but \cpp/ offers us another option: \Introducepl{}{user-def-literal}!
 Literals are \afz{hard-coded} values in the source code, such as \cppcode{1}, \cppcode{0.0}, \cppcode{'x'}
 and \cppcode{"Hi"}.
 
@@ -276,12 +276,12 @@ this turns the literal into a \cppcode{std::string}%
 \footnote{We'll talk about the type of string literals much later}.
 We can then use the overloaded operators of \cppcode{std::string},
 \ignoreLine{}such as \cppcode{+}, \cppcode{==} and \cppcode{<}%
-\footnote{This compares strings lexicographically, i.e.\@ as in a dictionary},
+\footnote{This compares strings lexicographically, i.e. as in a dictionary},
 to write compact and (hopefully) clear code.
 
 But back to literals and \cppcode{Fraction}s.
 Let's define a suffix that turns an \cppcode{int} into a \cppcode{Fraction}:
-All user-defined literal operators outside of the \cpp standard library have to start with an underscore \cppcode{_},
+All user-defined literal operators outside of the \cpp/ standard library have to start with an underscore \cppcode{_},
 so we'll name our operator \cppcode{_f} for fraction:
 
 \inputcpp[firstline=136, lastline=140]{examples/operators/fraction.cpp}
@@ -298,7 +298,7 @@ Admittedly, defining custom literal operators isn't too often useful,
 but we'll see some more great usages really soon!
 
 You can find our complete implementation of the \cppcode{Fraction} class%
-\footnote{for \cppSeventeen} together with some example usages
+\footnote{for \cppSeventeen/} together with some example usages
 at \href{run:examples/operators/fraction.cpp}%
 {\texttt{examples/operators/fraction.cpp}}.
 

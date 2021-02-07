@@ -25,18 +25,18 @@ This means we have two possibilities:
 if the block only contains one statement we could leave out the curly braces.
 
 When we discussed loops,
-we learned that \cLang{}-style-\cppcode{for}-loops have a built-in area where you can define variables
+we learned that \cLang/-style \cppcode{for} loops have a built-in area where you can define variables
 that can be used in the loop.
-With \cppSeventeen{}, this was also introduced for \cppcode{if}-clauses:
+With \cppSeventeen/, this was also introduced for \cppcode{if}-clauses:
 We can now add a variable definition%
 \footnote{or any other statement, actually.
-This, sadly, makes \cppcode{if (false; true) {}} valid \cpp}
+This, sadly, makes \cppcode{if (false; true) {}} valid \cpp/}
 before the condition,
 separated by a semicolon: \cppcode{if (VARIABLE_DEFINITION; CONDITION) ...}
 This can come in quite handy if you need to make a decision based on a value multiple times,
 but want to\footnote{or can} compute the value only once.
 
-\paragraph{About \cppTwenty and Range-\cppcode{for}-loops}
+\paragraph{About \cppTwenty/ and Range-\cppcode{for}-loops}
 \label{par:ControlStructs:Deciders:if:forloop}
 After introducing the variable definition-feature for \cppcode{if}-clauses,
 the standard-committee decided it would be a nice feature
@@ -45,7 +45,7 @@ If you needed the value that you iterate over somewhere in the loop
 (e.g. a \cppcode{std::vector} returned from a function),
 you still needed to define the variable outside the loop.
 \begin{c++20block}
-With \cppTwenty, you can now write:
+With \cppTwenty/, you can now write:
 \begin{c++code}
 for (auto vec {get_vec()}; auto el : vec) {
     std::cout << (el < vec.size());
@@ -55,7 +55,7 @@ for (auto vec {get_vec()}; auto el : vec) {
 
 What about \cppcode{while}- and \cppcode{do
     while}-loops then?
-For the first, you could always use a \cLang-style \cppcode{for} loop
+For the first, you could always use a \cLang/-style \cppcode{for} loop
 and leave the third part empty:\\
 \cppcode{for (VARIABLE_DEFINITION; CONDITION;) ...}.
 
@@ -85,12 +85,12 @@ else {
 \end{c++code}
 
 This is pretty repetitive,
-but luckily, \cpp can help us here.
+but luckily, \cpp/ can help us here.
 This problem turn up quite often,
 especially with integer numbers.
 
 Even though integer numbers are the most common case,
-it still is quite sad that the \cpp solution only works with those.
+it still is quite sad that the \cpp/ solution only works with those.
 So before we get to the new \introduce{}{syntax},
 we need to transform our code first.
 A \cppcode{std::string} is not a number%
@@ -194,7 +194,7 @@ add the flag \console{-Wimplicit-fallthrough}.%
 \footnote{You can use this flag on \console{g++} too, so at least that's consistent.}
 Therefore: \stress{Never ignore your compiler warnings!}.
 
-As with most potentially dangerous features in \cpp,
+As with most potentially dangerous features in \cpp/,
 there is a way to turn these warnings off on a case-by-case\footnote{\dots} basis.
 But it is used quite infrequently
 so we will introduce it later in chapter \ref{chap:annotations}.

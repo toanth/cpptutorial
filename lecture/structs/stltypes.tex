@@ -1,7 +1,7 @@
 \section{\cppcode{std::vector} and other helpful types}
 \label{sec:struct:stltypes}
 
-In this sub-chapter, we will learn about more types and functions defined in the \cpp standard and shipping with your compiler.
+In this sub-chapter, we will learn about more types and functions defined in the \cpp/ standard and shipping with your compiler.
 You can use them right away to accomplish what would otherwise be very tedious or impossible to do.
 
 You already know some very important \cppcode{class}es, such as \cppcode{std::string}.
@@ -89,7 +89,7 @@ Write another function that takes a \cppcode{std::vector v} of \cppcode{int}s as
 i.e. the element at position \cppcode{i} gets swapped with the element at position \cppcode{v.size() - 1 - i}.
 When reversing the \cppcode{std::vector}, think about when to stop swapping elements, or you might swap them 2 times.
 
-Also, write a function that returns the \stress{index} (i.e.\@ position) of the smallest element of a \cppcode{vector},
+Also, write a function that returns the \stress{index} (i.e. position) of the smallest element of a \cppcode{vector},
 if we don't consider the first \cppcode{i} elements, where \cppcode{i} is another parameter of the function.
 That is, given a \cppcode{std::vector v} and an \cppcode{int i}, return an \cppcode{int} \cppcode{j}
 such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with
@@ -161,7 +161,7 @@ and a \cppcode{std::string} that will get inserted instead: Write
 auto str {"I have a bad feeling about this"s};
 str.replace(str.find("bad"s), 3, "good"s);
 \end{c++code}
-to get our opinion about your future \cpp career.
+to get our opinion about your future \cpp/ career.
 
 The overloaded free function \cppcode{std::to_string} takes an \cppcode{int} or \cppcode{double}
 and turns it into a \cppcode{std::string}: \cppcode{std::to_string(42)} returns \cppcode{"42"s}.
@@ -170,7 +170,7 @@ A \cppcode{std::string} consists of \cppcode{char}acters; you can specify a char
 \cppcode{"Hallo"s.at(1) = 'e'} results in \cppcode{"Hello"s}.
 Furthermore, we can use
 \ignoreLine{}\cppcode{+}
-to \stress{concatenate} two \cppcode{std::string}s, i.e.\@ to join them together:
+to \stress{concatenate} two \cppcode{std::string}s, i.e. to join them together:
 \begin{c++code}
 auto hello {"Hell"s};
 hell.push_back('o');
@@ -223,7 +223,7 @@ Perhaps you too have noticed that our \cppcode{std::vector} declaration has beco
 If you are using a compiler that supports \cppver{17}\footnote{there is no reason not to use such a compiler},
 you can leave out everything inside the angle brackets:\\
 \cppcode{auto vector2D {std::vector(10, std::vector(20, 0))};}
-and \cpp will figure out the exact type on its own.
+and \cpp/ will figure out the exact type on its own.
 The only pitfall is that you \stress{have} to provide the optional default value argument,
 else it would be impossible for your poor compiler to deduce
 what elements you want to store inside the \cppcode{std::vector}.
@@ -252,18 +252,18 @@ Is this sequence random?
 Well, you certainly couldn't have predicted it
 \footnote{incidentally, people tend to perceive a truly random sequence as \afz{less random} than a sequence
 where every value appears the same number of times}, so in that sense, yes, it is.
-But imagine we wrote a \cpp program that outputs this exact sequence when repeatedly asked to produce a random number.
+But imagine we wrote a \cpp/ program that outputs this exact sequence when repeatedly asked to produce a random number.
 The first time the user runs it, it does indeed appear random, except that they can only ask for so many random numbers,
 and all of them are between 1 and 6.
 But as soon as they run the program a second time, they are going to catch on to our \afz{randomness}\dots
 
-Clearly, \afz{seeming} random (i.e.\@ not containing any (obvious) patterns) is necessary,
+Clearly, \afz{seeming} random (i.e. not containing any (obvious) patterns) is necessary,
 but not enough.
 We usually\footnote{there are exceptions, because sometimes we want our results to be reproducible}
 also want the values to be \href{https://xkcd.com/221/}{different} each time we run the program.
 Also, we want our random values in a certain range (such as 1 to 6 for dice rolls) and \stress{distributed} according to some
 mathematical probability distribution, usually the uniform distribution, where each value is equally likely.
-Let's see how we can accomplish this in \cpp:
+Let's see how we can accomplish this in \cpp/:
 
 \begin{c++code}
 #include <random>
@@ -288,7 +288,7 @@ First, we \mintedstring{include}{#include <random>}\cppstring{include}.
 
 Then, we create a \cppcode{std::random_device}.
 This is responsible for creating actually random numbers,
-i.e.\@ it is the one source of non-deterministic behavior:
+i.e. it is the one source of non-deterministic behavior:
 Everything else is just some code that you could have written yourself to do some calculations on \cppcode{int}s.
 But this object will actually\footnote{hopefully. The standard doesn't quite enforce it.} create truly random numbers;
 they will be different each time you run your program.
@@ -359,7 +359,7 @@ Of course, it is also going to need \cppcode{public} methods:
 \end{itemize}
 
 Write another \cppcode{class}, called \cppcode{ComputerPlayer}, that has a \cppcode{std::mt19937} as a member variable.
-Remember that the random engine (i.e.\@ \cppcode{std::mt19937}) must be seeded with a random value.
+Remember that the random engine (i.e. \cppcode{std::mt19937}) must be seeded with a random value.
 Where's the best place to do that?\\
 \cppcode{ComputerPlayer} should have a method \cppcode{next_move} that takes a \cppcode{Board}
 and returns one random valid move.

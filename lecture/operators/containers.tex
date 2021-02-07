@@ -15,7 +15,7 @@ Subtracting two time points gives us a \cppcode{std::chrono::duration}, which is
 
 Just like \cppcode{std::vector}, \cppcode{std::chrono::duration} and \cppcode{std::chrono::time_point} take types in angle brackets; but we don't care about this now:
 We'll use \cppcode{auto} to let the compiler figure out the exact \cppcode{time_point} type,
-and for durations, we'll simply use \cppcode{std::chrono::milliseconds}, \cppcode{std::chrono::microseconds}, etc.\@
+and for durations, we'll simply use \cppcode{std::chrono::milliseconds}, \cppcode{std::chrono::microseconds}, etc.
 based on the resolution we want our results to be in.
 We can convert a duration to this format using \cppcode{std::chrono::duration_cast}:
 
@@ -181,7 +181,7 @@ void schedule() {
 \end{c++code}
 
 Obviously, we need a way to compare elements in the \cppcode{std::priority_queue} to decide which one is the greatest.
-For this, and everywhere else in the \cpp standard library where we want to order elements, \cppcode{<} is enough;
+For this, and everywhere else in the \cpp/ standard library where we want to order elements, \cppcode{<} is enough;
 we don't need to provide the other comparison operators%
 \footnote{It's also possible to use a different feature known as \stress{comparator}s, but we'll introduce that later}.
 
@@ -268,7 +268,7 @@ The elements inside a \cppcode{std::set} are sorted in ascending order,
 so \cppcode{s} looks like this at the end: $\{0.0, 0.1, 0.2, 0.3\}$.
 Just like a mathematical \stress{set}, it can't contain duplicates.
 Just like \cppcode{std::vector}, we can use pretty much any type as the type of the \cppcode{std::set}'s elements,
-but we have to tell \cpp how to \stress{compare} them, which we do through the \cppcode{<} operator.
+but we have to tell \cpp/ how to \stress{compare} them, which we do through the \cppcode{<} operator.
 
 There's one important difference to \cppcode{std::vector}:
 There is no \cppcode{at} method; we can't access an element through its \stress{index}.
@@ -318,7 +318,7 @@ the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
 Imagine we are writing a program that allows students to enroll in university courses.
 Each student has a \stress{name} and a unique \stress{matriculation number},
 which we can use to identify individual students.
-For each course, we want to know which students are taking part in it (i.e.\@ print all students),
+For each course, we want to know which students are taking part in it (i.e. print all students),
 whether a particular student is enrolled in it,
 and we also want to add%
 \footnote{using the \cppcode{insert(ELEMENT)} member function} or remove%
@@ -356,13 +356,13 @@ they allow you to access an element in a container from the outside.
 The main difference is that a reference always refers to the same element,
 but you can change to what element of the container an iterator refers.
 This means that they can also be used to iterate over said container, hence the name.
-\todo{If you've looked into a \cpp documentation%
+\todo{If you've looked into a \cpp/ documentation%
 \footnote{\href{https://en.cppreference.com/w/cpp/container/set}{\texttt{cppreference.com}} is about the best you can find.}
 you will find a \cppcode{find}-method,
 which, according to \url{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.}{Would introduce cppreference no sooner than in the next chapter, it contains too much that the reader can't understand at this point.}
 For now, there are two things you need to know about iterators:
 \begin{enumerate}
-    \item to get the value an iterator has stored (or to use \cpp-speak: to \introduce{}{dereference} an iterator)
+    \item to get the value an iterator has stored (or to use \cpp/-speak: to \introduce{}{dereference} an iterator)
     use the \ignoreLine{}\cppcode{*}-operator.
     You will mostly need to use parenthesis around this statement. Here's an example
 \begin{c++code}
@@ -389,7 +389,7 @@ std::cout << iterator->name << std::endl;
 You might have noticed that the reason why we wanted to use \cppcode{find} in the first place
 was because we didn't really treat the \cppcode{students} only as a \stress{set}.
 We have also used an additional \stress{mapping} from matriculation numbers to the actual \cppcode{Student}s.
-In \cpp, there is an easier and more idiomatic way to achieve this mapping:
+In \cpp/, there is an easier and more idiomatic way to achieve this mapping:
 
 \subsection{\cppcode{std::map} \& \cppcode{std::multimap}}
 \label{sec:operators:containers:map}
@@ -513,7 +513,7 @@ Our solution can be found at
 {\texttt{examples/operators/grades.cpp}}.
 \end{exerciseblockcont}
 
-Now that we know just enough to use most \stl containers, we can update our \stress{Connect Four} game.
+Now that we know just enough to use most \stl/ containers, we can update our \stress{Connect Four} game.
 
 \begin{exerciseblockcont}{{Better AI, Part One - Transpositions}}
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
@@ -532,7 +532,7 @@ We can fix this problem easily: In a \cppcode{std::map}, we remember what the re
 For this, you need a way to compare two board positions - the result doesn't matter,
 as long as you are consistent and always make one position compare less than the other.
 Luckily, this is very easy to do:
-Because \cppcode{FieldState}s are automatically comparable\footnote{\cpp simply compares the order
+Because \cppcode{FieldState}s are automatically comparable\footnote{\cpp/ simply compares the order
 in which they were defined in the \cppcode{enum class} definition}),
 so are \cppcode{sdt::vector}s of them\footnote{Their contents are compared lexicographically},
 and \cppcode{std::vector}s of those.
@@ -638,5 +638,5 @@ Try to implement this yourself. If you are stuck, you can have a look at our sol
 \href{run:./examples/operators/ai3.cpp}{\texttt{examples/operators/ai3.cpp}}.
 \end{additionalexerciseblockcont}
 
-After the next short chapter, where you will learn about \stl algorithms,
+After the next short chapter, where you will learn about \stl/ algorithms,
 you have finished the first part of this tutorial!

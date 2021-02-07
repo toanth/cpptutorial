@@ -36,10 +36,10 @@ struct Rectangle {
 
 Straight away, we can notice several problems:
 \begin{itemize}
-\item We didn't state anywhere that the rectangle had to be axes-aligned, i.e.\@ there might not \stress{be} a top left corner.
+\item We didn't state anywhere that the rectangle had to be axes-aligned, i.e. there might not \stress{be} a top left corner.
 Think of a \afz{diamond}, where the first corner is on top, the fourth on the bottom, and the other two on the same level between them.
 We should probably have chosen different names.
-Let's assume we are only talking about axes-aligned rectangles for now, i.e.\@ it's sides are all in either the x or y axis direction.
+Let's assume we are only talking about axes-aligned rectangles for now, i.e. it's sides are all in either the x or y axis direction.
 \item We don't actually need to store all four corner points, 3 would already be enough to infer the fourth.
 In fact, for axes-aligned rectangles, even two diagonally opposed corners are enough.
 But imagine that we only just now realized that two corners are redundant
@@ -62,7 +62,7 @@ All of these problems (except the first one, but that's simply the programmer's 
 really\footnote{though even this problem won't matter as much anymore}) can be solved with one weird trick,
 which is such a great secret it was literally named \cppcode{private}:
 
-\cpp allows us to write \cppcode{private:} before any of the \cppcode{struct}'s members to make
+\cpp/ allows us to write \cppcode{private:} before any of the \cppcode{struct}'s members to make
 \stress{all} members after this keyword hidden from outside.
 We can write \cppcode{public:} to make members after that accessible again (and continue with \cppcode{private:} if we want more hidden members):
 
@@ -113,7 +113,7 @@ so the compiler won't let us set them when initializing the new rectangle.
 The solution, as you might have guessed, is to add another \cppcode{public} function that does the work of initializing our member variables.
 That's more easily said than done, though, because we can't call a method on an object that does not even exist yet!
 
-To fix this, \cpp allows us to define special functions knows as \introducepl{}{constructor}.
+To fix this, \cpp/ allows us to define special functions knows as \introducepl{}{constructor}.
 As the name implies, they \stress{construct} our new \cppcode{AxesAlignedRectangle} object,
 so the return type is already clear - we don't need to (and can't) state it explicitly.
 The name of a constructor is always the exact name of the \cppcode{struct} itself, so it will look like this:
@@ -153,7 +153,7 @@ Notice that we could add additional constructors (taking some other combination 
 without ever needing to change anything else in the \cppcode{struct}, especially the member variables.
 
 To avoid confusion, we decided to let all \cppcode{private} member variables end in an underscore.
-\cpp doesn't force you to do so, and not all \cpp programmers use this style, but we'll adopt it for this book.
+\cpp/ doesn't force you to do so, and not all \cpp/ programmers use this style, but we'll adopt it for this book.
 
 Two main points to consider about this code:
 
@@ -163,7 +163,7 @@ a programmer could, for example, swap both \cppcode{Point} arguments and create 
 We'll discuss that much later, though, because we can't give an easy and elegant solution right away.
 
 Second, while the previous code snippet is valid,
-almost all \cpp programmers would actually write the constructors in a different style:
+almost all \cpp/ programmers would actually write the constructors in a different style:
 
 \begin{c++code}
 AxesAlignedRectangle(Point upper_left_corner, Point lower_right_corner) :
@@ -186,7 +186,7 @@ Remember how we would often write \cppcode{struct NAME {
 private:
     ...
 };}?
-Well, in \cpp, a \cppcode{class} is little more than a shortcut for this pattern:
+Well, in \cpp/, a \cppcode{class} is little more than a shortcut for this pattern:
 
 \begin{c++code}
 class AxesAlignedRectangle {

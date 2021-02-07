@@ -1,3 +1,0 @@
-#! /bin/sh
-
-find builddir/* -type f ! -path 'builddir/_minted-cpptutorial*' -exec rm -rf {} \;

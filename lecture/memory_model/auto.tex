@@ -1,8 +1,8 @@
 \section{\cppcode{auto}}
 \label{sec:mem:auto}
 
-\cppcode{auto} is a \cpp11 keyword that has a different meaning in \cLang{} and \cpp{98}, so if you know anything about the old meaning \footnote{there is actually not much to know about it}, you can forget everything about that now.
-Prior to \cpp{}11, \cppcode{auto} was a keyword that had absolutely no effect everywhere it could have legally been written, so almost no one ever used it.
+\cppcode{auto} is a \cppver{11} keyword that has a different meaning in \cLang/ and \cppver{98}, so if you know anything about the old meaning \footnote{there is actually not much to know about it}, you can forget everything about that now.
+Prior to \cppver{11}, \cppcode{auto} was a keyword that had absolutely no effect everywhere it could have legally been written, so almost no one ever used it.
 This is why the meaning of the keyword could be changed without breaking too much non-ancient code.
 Now to the new meaning:
 
@@ -19,7 +19,7 @@ You are now performing an unwanted, implicit, and \textbf{dangerous}\footnote{
 and with the wrong settings your compiler may not even warn you about it.
 
 Clearly, performing implicit conversions in variable initialization is an easy but potentially dangerous mistake, and there is no real reason why we would have to put up with this in the first place.
-Luckily, a new \cpp{}11 feature comes to the rescue:
+Luckily, a new \cppver{11} feature comes to the rescue:
 Writing \cppcode{auto} instead of the type will make the compiler choose (or \textit{infer}) the correct type.
 The type that gets chosen is the type of the expression on the right side of the \cppcode{=} sign.
 \cppcode{auto} is \textbf{not} the name of a new type, and it definitely not a type that can represent anything at runtime.
@@ -40,7 +40,7 @@ auto error;  // the compiler cannot deduce the type of error
 error = '!'; // auto error = '!' would be correct and result in char
 \end{c++code}
 
-Many \cpp{} experts follow the rule to \textbf{almost always use auto}.
+Many \cpp/ experts follow the rule to \textbf{almost always use auto}.
 
 
 An exercise again:

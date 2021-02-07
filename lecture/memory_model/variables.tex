@@ -6,7 +6,7 @@ They can be used to store data in them,
 for example numbers like \cppcode{1} or \cppcode{42},
 names like \cppcode{"C++"}, or conditions\footnote{that is absolutely \cppcode{true}}.
 These variables must be stored in an area, usually called the memory of your computer.
-One of the greatest pitfalls when learning \cpp{} is not understanding how this is implemented,
+One of the greatest pitfalls when learning \cpp/ is not understanding how this is implemented,
 as this may lead to very hard to find bugs in your software.
 
 Therefore, we will introduce two mayor concepts of modern day programming,
@@ -39,7 +39,7 @@ how the variable looks like in your memory and how big it is,
 and the variable is an instance of a type
 that is used to do some actual behaviour of your program.
 
-As \cpp{} is an object-oriented language,
+As \cpp/ is an object-oriented language,
 types are very important,
 and much time of this tutorial will be spent on describing
 how much can be done with them and how their behaviour can be altered.
@@ -56,7 +56,7 @@ and the compiler will recognize it and lets us use it.
 These variables are stored in a memory section called the \textit{stack}.
 
 As you will learn in much more detail later in chapter \ref{subsec:basic_OOP:RAII},
-the stack is one of the most important language concepts in \cpp\footnote{
+the stack is one of the most important language concepts in \cpp/\footnote{
     partly contrary to popular belief
 }.
 This is because the language makes some pretty heavy guarantees about its stack,
@@ -68,7 +68,7 @@ the compiler registers it for automatic cleanup later.
 This might sound not to exciting and different from other languages like \texttt{Java},
 which kind of offer a similar,
 but much less powerful feature called something along the lines of a \textit{Garbage Collector}.
-The main difference and the reason which makes \cpp{} more powerful is that
+The main difference and the reason which makes \cpp/ more powerful is that
 there also is a guarantee to when the variable is cleared up:
 After the end of the scope, in the opposite order of creation of the variables\footnote{
     This rule is very important, hence you can expect to hear this several times during this tutorial.
@@ -111,7 +111,7 @@ like this \cppcode{this_is_a_typical_name}\footnote{this
     is pretty conversial in the community,
     so be prepared to adapt to other conventions when working with other groups
 }.
-There are several possibilities for a \cpp-compilation file ending,
+There are several possibilities for a \cpp/ compilation file ending,
 eg. \texttt{.cc}, \texttt{.cpp}, \texttt{.cxx} or \texttt{.c++}.
 For several reasons, including readability and using alphanumeric characters in names,
 we will stick to either \texttt{.cc} or \texttt{.cpp} in this tutorial.
@@ -126,12 +126,12 @@ by assigning a value like this
 but also by writing it in parenthesis or curly brackets,
 \\\cppcode{NAME_OF_TYPE VARIABLE_NAME(INITIAL_VALUE);} and
 \\\cppcode{NAME_OF_TYPE VARIABLE_NAME {INITIAL_VALUE};}.
-Actually, since \cpp-11, curly brackets are the preferred way,
+Actually, since \cppver{11}, curly brackets are the preferred way,
 as described in chapter \ref{subsec:basic_OOP:construct},
 but the other two ways are commonly used and not bad.
 It is often considered good style to initiaize a variable
 directly at the point of creation, because this is both
-more eficient and reduces the possibility of bugs due to unassigned
+more efficient and reduces the possibility of bugs due to unassigned
 variables, whose values are in general completely unpredictable.
 
 As this is more an introductory chapter,
@@ -142,9 +142,9 @@ and print them out using the \cppcode{std::cout}
 object that was discussed in chapter \ref{subsec:intro:io:cout}.
 \footnote{The solution can be found at the respective folder in examples, but from now on,
     the note referencing it will be left out except if something unusual happens,
-    e.g.\@ a solution spanning multiple files.
+    e.g. a solution spanning multiple files.
     The filename will be like the chapter name.}
 If an error arrises in the line where you used initialization using curly brackets,
-try to compile with \cpp-11 or \cpp-14 support.
+try to compile with \cppver{11} or \cppver{14} support.
 The respective compiler flags at g++ or clang++ are
 \mintinline{console}{-std=c++11} and \mintinline{console}{-std=c++14}.

@@ -3,7 +3,7 @@
 
 A \introduce{}{function} is a named piece of code that can be \introduce{}{call} (executed) repeatedly.
 You already know one function: The \introduce{}{main} function.
-Every \cpp program needs exactly one \cppcode{main} function,
+Every \cpp/ program needs exactly one \cppcode{main} function,
 but you can write as many additional functions as you like.
 
 A function can take \introducepl{}{parameter}.
@@ -14,7 +14,7 @@ it can do different things each time.
 
 It is often a good idea to think about functions like mathematical functions:
 Just as the function $f(x) \coloneqq x * x$ takes one parameter \cppcode{x} and computes a result \cppcode{f(x)},
-so can \cpp functions:
+so can \cpp/ functions:
 
 \begin{c++code}
 #include <iostream>
@@ -40,7 +40,7 @@ There are three main reasons for this:
     \item Our \cppcode{square} doesn't work with all types - you can't square a \cppcode{std::string}, for instance.
     To make this immediately clear to everyone reading the function, we explicitly state the type we expect.
     \item Before \cppver{20}, we can't simply write \cppcode{auto} but need need to use a different syntax that we will learn about later.
-    \item You need to learn more about \cpp before you can understand what \stress{actually} happens
+    \item You need to learn more about \cpp/ before you can understand what \stress{actually} happens
     when you use \cppcode{auto} as a function's parameter type - basically, the compiler creates a different function
     for every different type this function is called with.
 \end{itemize}
@@ -94,7 +94,7 @@ so we simply don't write anything inside the parentheses.
 \paragraph{forward declaration}
 \label{par:function:forward_declaration}
 
-In \cpp, you can only call functions that have already been declared.
+In \cpp/, you can only call functions that have already been declared.
 If we had written \cppcode{greeting} below \cppcode{main},
 we would have gotten an error from our compiler when we tried to call it.
 There are two workarounds for this situation:
@@ -133,7 +133,7 @@ int minimum(int a, int b) {
 Here's a challenging task:
 
 An integer greater than one is known as a \stress{prime number} if it only divisible by 1 and itself.
-In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that
+In \cpp/, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that
 \mintedstring{BmodAeq0}{b % a == 0}\cppstring{BmodAeq0}\footnote{You might remember this from a previous exercise}.
 Write a function \cppcode{is_prime} that takes an \cppcode{int} and returns (as a \cppcode{bool}) whether
 its parameter is a prime number.
@@ -181,7 +181,7 @@ It takes a non-negative integer \cppcode{n}, and
     \item if \cppcode{n} is either 0 or 1, it returns \cppcode{n};
     \item else, it returns the sum of \cppcode{fibonacci(n - 1)} and \cppcode{fibonacci(n - 2)}.
 \end{itemize}
-Try to implement this in \cpp!
+Try to implement this in \cpp/!
 In the \cppcode{main} function, ask the user to input a non-negative integer \cppcode{n}.
 Then, print \cppcode{fibonacci(n)}.
 \solution
@@ -300,7 +300,7 @@ Beefing up the calculator from the introduction!
 You are going to need a few helpful tips:
 \begin{itemize}
     \item We need to be able to detect the end of an expression to compute.
-    A good idea might be to reserve some special operator names, e.g.\@
+    A good idea might be to reserve some special operator names, e.g.
     \begin{itemize}
         \item \texttt{q} for \stress{quit}. Print the last result and terminates the program
         \item \texttt{n} for \stress{next}. Print the last result and start over freshly

@@ -1,6 +1,6 @@
 \section{Loops}
 \label{sec:ControlStructs:Loops}
-In \cpp, there are quite a few ways to express code running multiple times, loops and recursion.
+In \cpp/, there are quite a few ways to express code running multiple times, loops and recursion.
 For recursion, just look back to chapter \ref{subsec:typefunc:func:recursion},
 but for more info on loops, read on.
 
@@ -15,14 +15,14 @@ but it makes your code much cleaner to use the correct flavor of loop.
 \label{subsec:ControlStructs:Loops:for}
 Actually, there are two kinds of \cppcode{for} loops:
 The old style \cppcode{for} loop where the programmer needs to state the values that control the execution of the loop,
-and the \cppEleven-style \stress{for each} loop that can lift this burden from the programmer.
+and the \cppEleven/-style \stress{for each} loop that can lift this burden from the programmer.
 
 So, let's discuss the old loop first:
 
 \subsubsection{The Old-Style \cppcode{for} Loop}
 \label{subsubsec:ControlStructs:Loops:for:old}
 
-When the \cLang Programming Language was initially created,
+When the \cLang/ Programming Language was initially created,
 ranges were mostly defined in terms of numbers.
 To define a range over numbers that allows for some degree of control,
 they enabled three fields of customization:
@@ -83,7 +83,7 @@ As in the \cppcode{while} loop,
 the \cppcode{for} loop's condition is an \introduce{}{expression}%
 \footnote{something that gives you a value, e.g. a variable or a computation}
 that has to be \cppcode{true} for the loop to continue with another iteration.
-There will be no example here, as every condition you can think of (and express in \cpp\dots)
+There will be no example here, as every condition you can think of (and express in \cpp/\dots)
 is also a valid \cppcode{CONDITION} in a \cppcode{for} or \cppcode{while} loop.
 
 \paragraph{How to Change the Value}
@@ -125,11 +125,11 @@ for (auto i {0}; i < 10; i = i + 1) {
 \end{c++code}
 Again, lazy mathematicians just decided that the successor of \cppcode{i} should be \cppcode{j},
 which is sometimes%
-\footnote{e.g.\@ for matrices}
+\footnote{e.g. for matrices}
 extended to \cppcode{k} or even \cppcode{l}.
 
 \begin{exerciseblock}{Dates}
-According to our modern calendars, the first of January, 1 A.D.\footnote{there is no year zero}\@
+According to our modern calendars, the first of January, 1 A.D.\footnote{there is no year zero}
 was a Monday.
 Write a program that prints the date and weekday for each of the 365 days of Year 1.
 Start a new line for each day and print an empty line after each month.
@@ -141,7 +141,7 @@ You can find our solution at \href{run:./examples/control_structures/dates.cpp}%
 \end{exerciseblock}
 
 
-\subsubsection{\cppEleven-Style \cppcode{for} Loop}
+\subsubsection{\cppEleven/ Style \cppcode{for} Loop}
 \label{subsubsec:ControlStructs:Loops:for:new}
 
 As you have seen, we often want to loop over all elements in a \cppcode{std::vector}%
@@ -149,16 +149,16 @@ As you have seen, we often want to loop over all elements in a \cppcode{std::vec
 To be able to write more concise code,
 a new construct with quite a lot of names was introduced:
 It goes by at least three names:
-\cppEleven-style \cppcode{for} loop, ranged \cppcode{for} loop or \cppcode{for}-each loop.
+\cppEleven/-style \cppcode{for} loop, ranged \cppcode{for} loop or \cppcode{for}-each loop.
 
-It's less general, but much easier to use than the \cLang-style \cppcode{for} loop,
+It's less general, but much easier to use than the \cLang/-style \cppcode{for} loop,
 and should therefore be preferred over it whenever you simply wish to iterate over each element in a container.
 You just have to state the type of the element, a name and a container to loop over:
 \cppcode{for (TYPE NAME : CONTAINER) { CODE }}.
 As usual, instead of explicitly stating a type,
 you can just use \cppcode{auto}, which simplifies the pattern even further:\\
 \cppcode{for (auto NAME : CONTAINER) { CODE }}.
-You can find a small addition to this loop which will be allowed in \cppTwenty
+You can find a small addition to this loop which will be allowed in \cppTwenty/
 in the next section,
 see \ref{par:ControlStructs:Deciders:if:forloop},
 paragraph \nameref{par:ControlStructs:Deciders:if:forloop}
@@ -257,8 +257,8 @@ Let's write a simple function that echos the input to the output,
 using a function called \cppcode{std::getchar()}%
 \mintedstring{include}{#include <cstdio>}\footnote{You'll have to \cppstring{include}}.
 It just gives us the next character from the terminal input and writes into a \cppcode{char}.%
-\footnote{Actually, this function is a bit more involved, as it comes from \cLang.
-As this language lacks most of \cpp's error handling capabilities, \cLang magic happens here.
+\footnote{Actually, this function is a bit more involved, as it comes from \cLang/.
+As this language lacks most of \cpp/'s error handling capabilities, \cLang/ magic happens here.
 We'll just ignore that here, but be careful when using it to read from files\dots}
 \begin{c++code}
 #include <iostream>
@@ -290,7 +290,7 @@ if your \cppcode{std::vector} contains too many elements}.
 \todo{write recursive definition of recursion}{}.
 
 You should also add a couple tests,
-e.g.\@ an empty \cppcode{std::vector<int>}%
+e.g. an empty \cppcode{std::vector<int>}%
 \footnote{what's the maximum of nothing? \cppcode{0} probably suffices, but it is not great\dots Why?},
 a sorted \cppcode{std::vector<int>},
 one that contains just one value multiple times.
@@ -312,9 +312,9 @@ where we discuss the Collatz-conjecture.
 
 Sometimes, you want to control the execution of a loop in finer detail.
 For example, you might want to stop the execution of the loop altogether,
-e.g.\@ because you prematurely finished your work,
+e.g. because you prematurely finished your work,
 or you might decide that you skip the remainder of this loop body's execution.
-\cpp, like most languages, offers special language support for these purposes.
+\cpp/, like most languages, offers special language support for these purposes.
 
 \subsubsection{\cppcode{continue}}
 \label{subsubsec:ControlStructs:Loops:keywords:continue}
@@ -417,7 +417,7 @@ int some_other_function() {
 \addtocontents{toc}{\protect\setcounter{tocdepth}{3}}
 
 And there it is,
-the most controversial \cLang and \cpp feature%
+the most controversial \cLang/ and \cpp/ feature%
 \footnote{probably - There are a fair number of unpopular \afz{features}}.
 It is hated enough that we decided to hide this whole section from the table of contents%
 \footnote{did you \hyperlink{toc}{check}?}.
@@ -458,7 +458,7 @@ we can now discuss what this is actually used for.
 
 When you saw the combination of nested loops, \cppcode{continue} and \cppcode{break},
 you might have wondered whether you can use these keywords to leave multiple loops.
-The answer, sadly, is that you can't, and therefore in \cpp you have to use \cppcode{goto}s
+The answer, sadly, is that you can't, and therefore in \cpp/ you have to use \cppcode{goto}s
 or - and this is often considered the better approach - wrap the nested loops in a function,
 from which you can \cppcode{return}.
 But how do we use \cppcode{goto}s for this?
@@ -467,7 +467,7 @@ Let's first reimplement a normal \cppcode{continue} and \cppcode{break} in terms
 then we extend it to multiple nested loops.
 
 \begin{exerciseblock}{reimplement \cppcode{continue}}
-Try to reimplement this simple \cpp program using \cppcode{goto}, without the \cppcode{continue} statement:
+Try to reimplement this simple \cpp/ program using \cppcode{goto}, without the \cppcode{continue} statement:
 \begin{c++code}
 #include <vector>
 #include <iostream>
@@ -490,7 +490,7 @@ As usual, a solution can be found here:
 \href{run:./examples/control_structures/continue.cpp}{\texttt{examples/control\_structures/continue.cpp}}
 \end{exerciseblock}
 \begin{exerciseblock}{reimplement \cppcode{break}}
-Try to reimplement this simple \cpp program using \cppcode{goto}, without the \cppcode{break} statement:
+Try to reimplement this simple \cpp/ program using \cppcode{goto}, without the \cppcode{break} statement:
 \begin{c++code}
 #include <vector>
 #include <iostream>
