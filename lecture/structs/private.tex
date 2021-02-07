@@ -36,10 +36,10 @@ struct Rectangle {
 
 Straight away, we can notice several problems:
 \begin{itemize}
-\item We didn't state anywhere that the rectangle had to be axes-aligned, i.e.\@ there might not \stress{be} a top left corner.
+\item We didn't state anywhere that the rectangle had to be axes-aligned, i.e. there might not \stress{be} a top left corner.
 Think of a \afz{diamond}, where the first corner is on top, the fourth on the bottom, and the other two on the same level between them.
 We should probably have chosen different names.
-Let's assume we are only talking about axes-aligned rectangles for now, i.e.\@ it's sides are all in either the x or y axis direction.
+Let's assume we are only talking about axes-aligned rectangles for now, i.e. it's sides are all in either the x or y axis direction.
 \item We don't actually need to store all four corner points, 3 would already be enough to infer the fourth.
 In fact, for axes-aligned rectangles, even two diagonally opposed corners are enough.
 But imagine that we only just now realized that two corners are redundant

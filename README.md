@@ -60,7 +60,7 @@ Compiler: [gcc](https://gcc.gnu.org/) or [clang++](https://clang.llvm.org/) are 
 
 ### Optional dependencies
 - The `gitdiff` option to `make` is intended for contributors. It requires [git-latexdiff](https://gitlab.com/git-latexdiff/git-latexdiff).
-- The `format*` options to `make` are also intended for contributors and requires `clang-format`.
+- The `format` option to `make` is also intended for contributors and requires `clang-format`.
 
 
 ## TODO:

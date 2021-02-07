@@ -89,7 +89,7 @@ Write another function that takes a \cppcode{std::vector v} of \cppcode{int}s as
 i.e. the element at position \cppcode{i} gets swapped with the element at position \cppcode{v.size() - 1 - i}.
 When reversing the \cppcode{std::vector}, think about when to stop swapping elements, or you might swap them 2 times.
 
-Also, write a function that returns the \stress{index} (i.e.\@ position) of the smallest element of a \cppcode{vector},
+Also, write a function that returns the \stress{index} (i.e. position) of the smallest element of a \cppcode{vector},
 if we don't consider the first \cppcode{i} elements, where \cppcode{i} is another parameter of the function.
 That is, given a \cppcode{std::vector v} and an \cppcode{int i}, return an \cppcode{int} \cppcode{j}
 such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with
@@ -170,7 +170,7 @@ A \cppcode{std::string} consists of \cppcode{char}acters; you can specify a char
 \cppcode{"Hallo"s.at(1) = 'e'} results in \cppcode{"Hello"s}.
 Furthermore, we can use
 \ignoreLine{}\cppcode{+}
-to \stress{concatenate} two \cppcode{std::string}s, i.e.\@ to join them together:
+to \stress{concatenate} two \cppcode{std::string}s, i.e. to join them together:
 \begin{c++code}
 auto hello {"Hell"s};
 hell.push_back('o');
@@ -257,7 +257,7 @@ The first time the user runs it, it does indeed appear random, except that they 
 and all of them are between 1 and 6.
 But as soon as they run the program a second time, they are going to catch on to our \afz{randomness}\dots
 
-Clearly, \afz{seeming} random (i.e.\@ not containing any (obvious) patterns) is necessary,
+Clearly, \afz{seeming} random (i.e. not containing any (obvious) patterns) is necessary,
 but not enough.
 We usually\footnote{there are exceptions, because sometimes we want our results to be reproducible}
 also want the values to be \href{https://xkcd.com/221/}{different} each time we run the program.
@@ -288,7 +288,7 @@ First, we \mintedstring{include}{#include <random>}\cppstring{include}.
 
 Then, we create a \cppcode{std::random_device}.
 This is responsible for creating actually random numbers,
-i.e.\@ it is the one source of non-deterministic behavior:
+i.e. it is the one source of non-deterministic behavior:
 Everything else is just some code that you could have written yourself to do some calculations on \cppcode{int}s.
 But this object will actually\footnote{hopefully. The standard doesn't quite enforce it.} create truly random numbers;
 they will be different each time you run your program.
@@ -359,7 +359,7 @@ Of course, it is also going to need \cppcode{public} methods:
 \end{itemize}
 
 Write another \cppcode{class}, called \cppcode{ComputerPlayer}, that has a \cppcode{std::mt19937} as a member variable.
-Remember that the random engine (i.e.\@ \cppcode{std::mt19937}) must be seeded with a random value.
+Remember that the random engine (i.e. \cppcode{std::mt19937}) must be seeded with a random value.
 Where's the best place to do that?\\
 \cppcode{ComputerPlayer} should have a method \cppcode{next_move} that takes a \cppcode{Board}
 and returns one random valid move.
