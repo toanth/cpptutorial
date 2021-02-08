@@ -37,11 +37,11 @@ and the result of the function (here, the \cppcode{int} before the function name
 We \stress{don't} use \cppcode{auto} for function parameters for now.
 There are three main reasons for this:
 \begin{itemize}
-    \item Our \cppcode{square} doesn't work with all types - you can't square a \cppcode{std::string}, for instance.
+    \item Our \cppcode{square} doesn't work with all types -- you can't square a \cppcode{std::string}, for instance.
     To make this immediately clear to everyone reading the function, we explicitly state the type we expect.
     \item Before \cppver{20}, we can't simply write \cppcode{auto} but need need to use a different syntax that we will learn about later.
     \item You need to learn more about \cpp/ before you can understand what \stress{actually} happens
-    when you use \cppcode{auto} as a function's parameter type - basically, the compiler creates a different function
+    when you use \cppcode{auto} as a function's parameter type -- basically, the compiler creates a different function
     for every different type this function is called with.
 \end{itemize}
 Stay tuned for the second part of this tutorial to learn more about \cppcode{auto} as function parameter.

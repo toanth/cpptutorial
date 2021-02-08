@@ -515,7 +515,7 @@ Our solution can be found at
 
 Now that we know just enough to use most \stl/ containers, we can update our \stress{Connect Four} game.
 
-\begin{exerciseblockcont}{{Better AI, Part One - Transpositions}}
+\begin{exerciseblockcont}{{Better AI, Part One --- Transpositions}}
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
 If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
 
@@ -529,7 +529,7 @@ position, and would compute it over and over again if it could reach the positio
 \footnote{This is called a \stress{transposition}}.
 We can fix this problem easily: In a \cppcode{std::map}, we remember what the result of each position was.
 
-For this, you need a way to compare two board positions - the result doesn't matter,
+For this, you need a way to compare two board positions -- the result doesn't matter,
 as long as you are consistent and always make one position compare less than the other.
 Luckily, this is very easy to do:
 Because \cppcode{FieldState}s are automatically comparable\footnote{\cpp/ simply compares the order
@@ -541,7 +541,7 @@ If you let the \cppcode{Player} run for too long, the \cppcode{std::map} will ge
 until you eventually run out of RAM, which should slow down your \cppcode{Player} (and computer).
 But even if this wasn't a problem\footnote{we could simply stop inserting new elements if the \cppcode{size} gets too big},
 our \cppcode{Player} still wouldn't be fast enough to solve most games
-- the number of different positions is simply too huge.
+-- the number of different positions is simply too huge.
 It might take a fair number of seconds for the first move on a small 5x4 field;
 you'd have to be really patient to use it on a 5x5 field. Don't even try it on anything bigger.
 \solution
@@ -554,7 +554,7 @@ further in later chapters.
 Nevertheless, it will never be fast enough for a normal game of \cppcode{Connect Four}.
 So, how can we do better?
 
-\begin{exerciseblockcont}{{Better AI, Part Two - Randomization}}
+\begin{exerciseblockcont}{{Better AI, Part Two --- Randomization}}
 One major problem of our previous approach was that it tried to calculate the result for \stress{all} positions.
 But in this task, we'll keep it simple (and loose our never-loosing property):
 \cppcode{while} the \cppcode{Player} hasn't thought about its next move
@@ -585,7 +585,7 @@ Of course, our simple version won't be able to compete with a real-world chess e
 \footnote{at chess\dots Everywhere else, \stress{Stockfish} wouldn't have a clue},
 but we're still only in the first part of our tutorial!
 
-\begin{additionalexerciseblockcont}{{Better AI, Part Three - Monte Carlo Tree Search}}
+\begin{additionalexerciseblockcont}{{Better AI, Part Three --- Monte Carlo Tree Search}}
 The general idea is to spend more time thinking about moves that have so far seemed to produce better results.
 
 Define a \cppcode{struct} called \cppcode{Node} with the following member variables:
