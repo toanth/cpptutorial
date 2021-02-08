@@ -7,7 +7,7 @@ Is there a fundamental difference between Loops and Recursion?
 To get a feel for this problem, let's do something fun and write a small game!
 
 First, we need to create a board with some obstacles, a playable character and a goal:
-\inputcpp{examples/control_structures/board.cpp}
+\inputcpp[][oversize]{examples/control_structures/board.cpp}
 
 If you can't understand what's happening, you can have another look at our \hyperref[sec:structs:private]{structs} chapter.
 We omitted testing for valid coordinates and sizes here to keep this example short and to the point.
@@ -113,7 +113,7 @@ and we will avoid dealing with it again.
 Also, remember that we are only thinking about possible paths, we're not yet going.
 So, we don't want to change the real \cppcode{Board}, which is why we take it by value, thereby creating a copy of it:
 
-\begin{c++code}
+\begin{c++code}[oversize]
 bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest) {
     auto directions {std::vector {Direction::WEST, Direction::SOUTH,
         Direction::EAST, Direction::NORTH}};
@@ -189,7 +189,7 @@ Every time we \cppcode{pop_back} the coordinates of a new field from the \cppcod
 we set the corresponding value in the \cppcode{predecessors} \cppcode{std::vector}
 to the \cppcode{current} \cppcode{predecessor}.
 When we've found the goal, we \cppcode{return} the \cppcode{std::vector} of \cppcode{predecessors}.
-\begin{c++code}
+\begin{c++code}[oversize]
 auto dfs(Board board, Coordinates start, Coordinates dest) {
     auto predecessors {std::vector(board.height(),
         std::vector(board.width(), Coordinates {-1, -1}))};
@@ -225,7 +225,7 @@ This way, the returned \cppcode{predecessors} \cppcode{std::vector} actually rep
 i.e. the next field on the path.
 
 In the \cppcode{main} function, we add the following lines to make our character actually move towards the goal:
-\begin{c++code}
+\begin{c++code}[oversize]
 auto path {dfs(board, goal, character)};
 if (path.at(character.row).at(character.column).row < 0) {
     std::cout << "It's not possible to reach the goal"s << std::endl;
@@ -339,7 +339,7 @@ Instead of changing the state of the \cppcode{fields_} member variable, we'll cr
 of \cppcode{bool}s called \cppcode{visited} where we store for each \stress{cell} if it has been visited.
 This probably becomes much clearer when you see the code, so here it is:
 
-\begin{c++code}
+\begin{c++code}[oversize]
 Board(int width_in_cells = 20, int height_in_cells = 7) :
         fields_ {std::vector(2 * height_in_cells + 1,
             std::vector(2 * width_in_cells + 1, Field::OBSTACLE))},

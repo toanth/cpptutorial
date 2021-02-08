@@ -25,7 +25,7 @@
 \usemintedstyle{tango}
 
 
-\usepackage[skins,minted]{tcolorbox}			% code highlighting Boxing
+\usepackage[skins,minted,listings,xparse]{tcolorbox}    % code highlighting Boxing
 \usepackage{etoolbox}			% code highlighting Boxing
 \usepackage{gensymb}			% symbole
 \usepackage{enumitem}			% Enumerate customization
@@ -105,11 +105,11 @@
   \protected@write\@auxout{}{%
     \global\protect\@namedef{verbatim@numwidth@\the\c@verbatim@cnt}{%
       \ifnum\c@FancyVerbLine<10
-        4mm%
+        3.7mm%
       \else\ifnum\c@FancyVerbLine<100
-        5.5mm%
+        5.4mm%
       \else
-        7mm%
+        6.9mm%
       \fi\fi
     }%
   }%
@@ -130,10 +130,11 @@
     \oldstylenums{\arabic{FancyVerbLine}}}
 }
 
-\newtcblisting[auto counter]{c++code}{%
+%  The first optional argument is passed to tcolorbox, the second to minted
+\NewTCBListing[auto counter]{c++code}{ !O{} !O{} } {%
     listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
-    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:},%
-    size=small,opacityback=0.6,%
+    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:,#2},%
+    size=small,opacityback=0.6,#1,%
     overlay={\begin{tcbclipinterior}%
         \fill[gray!25] (frame.south west) rectangle ([xshift=\dimexpr\minted@auto@numwidth{}\relax]frame.north west);%
     \end{tcbclipinterior}%
@@ -141,21 +142,12 @@
     % in "left", \c@verbatim@cnt is not stepped yet, hence the argument "+1"
     left=\dimexpr\minted@auto@numwidth{+1}\relax%
 }
-\newtcbinputlisting[use counter from=c++code]{\inputcpp}[2][firstline=1]{%
+
+%  The first optional argument is passed to minted, the second to tcolorbox
+\NewTCBInputListing[use counter from=c++code]{\inputcpp}{ O{} O{} m } {%
     listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
     minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:,#1},%
-    size=small,opacityback=0.6,listing file={#2},%
-    overlay={\begin{tcbclipinterior}%
-        \fill[gray!25] (frame.south west) rectangle ([xshift=\dimexpr\minted@auto@numwidth{}\relax]frame.north west);%
-    \end{tcbclipinterior}%
-    },
-    % in "left", \c@verbatim@cnt is not stepped yet, hence the argument "+1"
-    left=\dimexpr\minted@auto@numwidth{+1}\relax%
-}
-\newtcbinputlisting[use counter from=c++code]{\oversizeinputcpp}[2][firstline=1]{%
-    listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
-    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:,#1},%
-    size=small,opacityback=0.6,listing file={#2},oversize,%
+    size=small,opacityback=0.6,listing file={#3},#2,%
     overlay={\begin{tcbclipinterior}%
         \fill[gray!25] (frame.south west) rectangle ([xshift=\dimexpr\minted@auto@numwidth{}\relax]frame.north west);%
     \end{tcbclipinterior}%
