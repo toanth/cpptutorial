@@ -8,9 +8,7 @@ and then write programs that will take a long while to finish.
 So, let's first learn how to actually \stress{measure} how long a piece of code takes to run.
 
 To measure time, we need to \mintedstring{inc}{#include <chrono>}\cppstring{inc}.
-Then, we can create a\\
-\cppcode{std::chrono::time_point} using\\
- \cppcode{std::chrono::steady_clock::now()}.
+Then, we can create a \cppcode{std::chrono::time_point} using \cppcode{std::chrono::steady_clock::now()}.
 Subtracting two time points gives us a \cppcode{std::chrono::duration}, which is what we are usually interested in.
 
 Just like \cppcode{std::vector}, \cppcode{std::chrono::duration} and \cppcode{std::chrono::time_point} take types in angle brackets; but we don't care about this now:
