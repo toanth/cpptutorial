@@ -1,5 +1,15 @@
 \ProvidesPackage{Settings}
 
+% Packages improving latex
+\usepackage{etoolbox}           % General macro usage
+\usepackage{xparse}             % Better macro definitions
+\usepackage{microtype}          % Better typesetting
+
+% Make sure minted output directory is defined to build even when pdflatex is invoked directly.
+\ifundef{\cpptutorialmintedoutputdirectory}{
+    \def\cpptutorialmintedoutputdirectory{build}
+}{}
+
 %% General imports
 %\usepackage{graphicx}			% Import von Bildern
 %\usepackage{import}			% Fancy include command
@@ -13,11 +23,8 @@
 \usepackage{tabu}               % better tables
 \usepackage{boldline}			% Breitere Linien in Tabellen
 \usepackage{colortbl}			% colorful tables
-\usepackage{microtype}          % better typesetting
 
 
-% fix all them % and # signs in minted
-\usepackage{xparse}
 % code highlighting
 \usepackage[outputdir=\cpptutorialmintedoutputdirectory]{minted}
 % \usemintedstyle{emacs} %better than vim?
@@ -26,7 +33,6 @@
 
 
 \usepackage[skins,minted,listings,xparse]{tcolorbox}    % code highlighting Boxing
-\usepackage{etoolbox}			% code highlighting Boxing
 \usepackage{gensymb}			% symbole
 \usepackage{enumitem}			% Enumerate customization
 %\usepackage[ic,digital]{includes/circdia}	% schaltpläne
