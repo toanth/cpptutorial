@@ -1,3 +1,12 @@
-\input{cpptutorial_preamble}
+
+\input{lecture/cpptutorial_preamble}
+
+
 \tcbstartdraftmode
-\input{cpptutorial_common}
+
+\renewcommand{\cppoutput}[1]{\colorbox{codeBackgroundColor}{\textbf{\texttt{#1}}}}
+\renewcommand{\cppcode}[1]{\colorbox{codeBackgroundColor}{\mintinline{C++}{#1}}}
+\renewcommand{\console}[1]{\colorbox{codeBackgroundColor}{\mintinline{console}{#1}}}
+
+
+\input{lecture/cpptutorial_common}
