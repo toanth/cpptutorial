@@ -5,10 +5,6 @@
 \usepackage{xparse}             % Better macro definitions
 \usepackage{microtype}          % Better typesetting
 
-% Make sure minted output directory is defined to build even when pdflatex is invoked directly.
-\ifundef{\cpptutorialmintedoutputdirectory}{
-    \def\cpptutorialmintedoutputdirectory{build}
-}{}
 
 %% General imports
 %\usepackage{graphicx}			% Import von Bildern
@@ -75,6 +71,7 @@
 \hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=violet,
     breaklinks=true, pdftitle={C++ Tutorial}}
 \urlstyle{same}
+
 
 
 \definecolor{codeBackgroundColor}{gray}{0.95}
