@@ -1,14 +1,15 @@
 
 FILE ?=cpptutorial.tex
-DRAFTFILE ?=cpptutorialdraft.tex
 BUILDDIR ?=build
 PDFNAME ?=cpptutorial.pdf
 OLDGITVER ?= "HEAD"
 NEWGITVER ?= "--"
 
-TEMP_PDFFILE =${BUILDDIR}/${PDFNAME}
-SET_MINTED_DIR =\\\def\\\cpptutorialmintedoutputdirectory{${BUILDDIR}}
-LATEXARGS =pdflatex -shell-escape -file-line-error -jobname=cpptutorial -output-directory=${BUILDDIR} ${SET_MINTED_DIR} \\\input{${FILE}}
+TEMP_PDFFILE = ${BUILDDIR}/${PDFNAME}
+SET_MINTED_DIR = \\\def\\\cpptutorialmintedoutputdirectory{${BUILDDIR}}
+SET_DRAFT = \\def\\cpptutorialusedraft{draft}
+LATEXARGS = "pdflatex -shell-escape -file-line-error -jobname=cpptutorial -output-directory=${BUILDDIR} ${SET_MINTED_DIR} \\\input{${FILE}}"
+LATEXDRAFTARGS = -shell-escape -interaction=batchmode ${SET_DRAFT}
 
 .PHONY: all clean clean_all rebuild cppcourse pdf draft before_build gitdiff format .FORCE
 
@@ -36,20 +37,21 @@ before_build: .FORCE
 pdf: before_build
 	@echo "${LATEXARGS}"
 	time -f "Compilation took %e seconds" \
-	latexmk -jobname="cpptutorial" -outdir="${BUILDDIR}" -pdflatex -pdflatex="${LATEXARGS}" ${FILE}
+	latexmk -jobname="cpptutorial" -outdir="${BUILDDIR}" -pdflatex -pdflatex=${LATEXARGS} ${FILE}
 	@cp "${TEMP_PDFFILE}" .
 
 
+# Highlighting of overfull lines in draft mode is only approximate
+# because draft mode also changes typesetting (most notably by disabling microtype)
 draft: before_build
 	time -f "Compilation took %e seconds" \
-	pdflatex -jobname="cpptutorial" -output-directory="${BUILDDIR}" -shell-escape -interaction=batchmode ${SET_MINTED_DIR} \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\input{${DRAFTFILE}}
+	pdflatex -jobname="cpptutorial" -output-directory="${BUILDDIR}" ${LATEXDRAFTARGS} ${SET_MINTED_DIR} \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\input{${FILE}}
 	@cp "${TEMP_PDFFILE}" .
 
 
 gitdiff:
 	time -f "Creating diff took %e seconds" \
-	git-latexdiff ${OLDGITVER} ${NEWGITVER} -v --main cpptutorial.tex -o cpptutorial.pdf --build-dir "${BUILDDIR}" --latexmk --latexpand --keep-comments --latexopt "-shell-escape -jobname=cpptutorial -output-directory=${BUILDDIR}"
-
+	git-latexdiff ${OLDGITVER} ${NEWGITVER} --latexdiff-flatten --main ${FILE} --latexopt "-output-directory . ${LATEXDRAFTARGS} \\input{${FILE}}"
 
 format:
 	./format-cleanup
