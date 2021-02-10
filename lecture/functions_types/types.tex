@@ -1,7 +1,7 @@
 \section{Types}
 \label{sec:typefunc:type}
 
-You may have heard that \cpp is a so-called \afz{hard-typed} or \afz{type-safe} language.
+You may have heard that \cpp/ is a so-called \afz{hard-typed} or \afz{type-safe} language.
 But what is a type, anyway?
 
 As a pretty theoretical, hand-wavy definition,
@@ -62,8 +62,8 @@ so you know what you are dealing with:
 \label{sec:typefunc:type:int}
 You just learned that integer themselves resemble a type.
 If you think back to the last chapter,
-you might remember that \cpp has its own concept of integer numbers, which is called \cppcode{int}.
-With this one (\cpp) type, we can now learn how to use types in \cpp.
+you might remember that \cpp/ has its own concept of integer numbers, which is called \cppcode{int}.
+With this one (\cpp/) type, we can now learn how to use types in \cpp/.
 Last chapter, to create an integer variable called \texttt{foo},
 you have written \cppcode{auto foo {0};}.
 the \cppcode{auto}-keyword just tells the compiler to figure out the type on its own,
@@ -125,7 +125,7 @@ There are actually quite a few reasons for doing that:
     \item You can not forget to initialize variables this way.
     \item You do not state the type twice:\\
     if you write \cppcode{double foo {0.1};},
-    a \cpp-programmer can already see from the \cppcode{0.1} that the type will be double,
+    a \cpp/ programmer can already see from the \cppcode{0.1} that the type will be double,
     no need to repeat yourself.
 
     Whenever you repeat yourself\footnote{This is a general rule, not just related to types},
@@ -137,7 +137,7 @@ std::cout << "The answer is "s << answer << std::endl;
 \end{c++code}
     If we later realize the answer had actually been 2.5 all along and change our program
     to \cppcode{int answer {2.5};}, your compiler will (fortunately!) decline to compile this program.
-    Much existing \cpp code is written in an older style where your compiler would happily compile it
+    Much existing \cpp/ code is written in an older style where your compiler would happily compile it
     and your program would print a completely wrong answer!
     If we use \cppcode{auto}, this at least won't be a problem for us.
     \item We'll later learn about advanced \cppver{20} features that require you to use \cppcode{auto}.
@@ -159,4 +159,4 @@ functions.
 So all the interesting exercises about functions will by their nature be interesting exercises about types, too.
 And for exercises about types themselves,
 wait for the actual types chapter in \ref{sec:types}.
-So, let's get to another invaluable feature of \cpp: \stress{Functions}!
+So, let's get to another invaluable feature of \cpp/: \stress{Functions}!

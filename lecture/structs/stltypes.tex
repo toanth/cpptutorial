@@ -1,7 +1,7 @@
 \section{\cppcode{std::vector} and other helpful types}
 \label{sec:struct:stltypes}
 
-In this sub-chapter, we will learn about more types and functions defined in the \cpp standard and shipping with your compiler.
+In this sub-chapter, we will learn about more types and functions defined in the \cpp/ standard and shipping with your compiler.
 You can use them right away to accomplish what would otherwise be very tedious or impossible to do.
 
 You already know some very important \cppcode{class}es, such as \cppcode{std::string}.
@@ -89,7 +89,7 @@ Write another function that takes a \cppcode{std::vector v} of \cppcode{int}s as
 i.e. the element at position \cppcode{i} gets swapped with the element at position \cppcode{v.size() - 1 - i}.
 When reversing the \cppcode{std::vector}, think about when to stop swapping elements, or you might swap them 2 times.
 
-Also, write a function that returns the \stress{index} (i.e.\@ position) of the smallest element of a \cppcode{vector},
+Also, write a function that returns the \stress{index} (i.e. position) of the smallest element of a \cppcode{vector},
 if we don't consider the first \cppcode{i} elements, where \cppcode{i} is another parameter of the function.
 That is, given a \cppcode{std::vector v} and an \cppcode{int i}, return an \cppcode{int} \cppcode{j}
 such that \cppcode{v.at(j) <= v.at(k)} for all \cppcode{k} with
@@ -111,7 +111,7 @@ by reversing the sorted \cppcode{std::vector}.
 Print both sorted \cppcode{std::vector}s.
 \solution
 As usual, we too have written a solution, called
-\href{run:./examples/structs/sorting.cpp}{\texttt{examples/structs/sorting.cpp}}.
+\file{examples/structs/sorting.cpp}.
 \end{exerciseblock}
 
 
@@ -147,8 +147,8 @@ is actually also true for \cppcode{std::string}!
 Additionally, we'll learn two new methods of \cppcode{std::string} and one important free function:
 
 \cppcode{find} is a method that takes another \cppcode{std::string s} and an optional starting index \cppcode{i}
-(which defaults to zero) and returns the index of the first occurrence of \cppcode{s} not before \cppcode{i}:
-\cppcode{"Hello world"s.find("world"s);}\footnote{be careful to write the \cppcode{s}} returns \cppcode{6}, and
+(which defaults to zero) and returns the index of the first occurrence of \cppcode{s} not before \cppcode{i}:\\
+\cppcode{"Hello world"s.find("world"s);}\footnote{be careful to write the \cppcode{s}} returns \cppcode{6}, and\\
 \cppcode{"Hello world"s.find("l"s, 4);} returns \cppcode{9}.
 If there's no such \cppcode{std::string} contained in the string,
 \ignoreLine{}\cppcode{-1}
@@ -161,7 +161,7 @@ and a \cppcode{std::string} that will get inserted instead: Write
 auto str {"I have a bad feeling about this"s};
 str.replace(str.find("bad"s), 3, "good"s);
 \end{c++code}
-to get our opinion about your future \cpp career.
+to get our opinion about your future \cpp/ career.
 
 The overloaded free function \cppcode{std::to_string} takes an \cppcode{int} or \cppcode{double}
 and turns it into a \cppcode{std::string}: \cppcode{std::to_string(42)} returns \cppcode{"42"s}.
@@ -170,7 +170,7 @@ A \cppcode{std::string} consists of \cppcode{char}acters; you can specify a char
 \cppcode{"Hallo"s.at(1) = 'e'} results in \cppcode{"Hello"s}.
 Furthermore, we can use
 \ignoreLine{}\cppcode{+}
-to \stress{concatenate} two \cppcode{std::string}s, i.e.\@ to join them together:
+to \stress{concatenate} two \cppcode{std::string}s, i.e. to join them together:
 \begin{c++code}
 auto hello {"Hell"s};
 hell.push_back('o');
@@ -223,7 +223,7 @@ Perhaps you too have noticed that our \cppcode{std::vector} declaration has beco
 If you are using a compiler that supports \cppver{17}\footnote{there is no reason not to use such a compiler},
 you can leave out everything inside the angle brackets:\\
 \cppcode{auto vector2D {std::vector(10, std::vector(20, 0))};}
-and \cpp will figure out the exact type on its own.
+and \cpp/ will figure out the exact type on its own.
 The only pitfall is that you \stress{have} to provide the optional default value argument,
 else it would be impossible for your poor compiler to deduce
 what elements you want to store inside the \cppcode{std::vector}.
@@ -252,18 +252,18 @@ Is this sequence random?
 Well, you certainly couldn't have predicted it
 \footnote{incidentally, people tend to perceive a truly random sequence as \afz{less random} than a sequence
 where every value appears the same number of times}, so in that sense, yes, it is.
-But imagine we wrote a \cpp program that outputs this exact sequence when repeatedly asked to produce a random number.
+But imagine we wrote a \cpp/ program that outputs this exact sequence when repeatedly asked to produce a random number.
 The first time the user runs it, it does indeed appear random, except that they can only ask for so many random numbers,
 and all of them are between 1 and 6.
 But as soon as they run the program a second time, they are going to catch on to our \afz{randomness}\dots
 
-Clearly, \afz{seeming} random (i.e.\@ not containing any (obvious) patterns) is necessary,
+Clearly, \afz{seeming} random (i.e. not containing any (obvious) patterns) is necessary,
 but not enough.
 We usually\footnote{there are exceptions, because sometimes we want our results to be reproducible}
-also want the values to be \href{https://xkcd.com/221/}{different} each time we run the program.
+also want the values to be \link[https://xkcd.com/221/]{different} each time we run the program.
 Also, we want our random values in a certain range (such as 1 to 6 for dice rolls) and \stress{distributed} according to some
 mathematical probability distribution, usually the uniform distribution, where each value is equally likely.
-Let's see how we can accomplish this in \cpp:
+Let's see how we can accomplish this in \cpp/:
 
 \begin{c++code}
 #include <random>
@@ -288,7 +288,7 @@ First, we \mintedstring{include}{#include <random>}\cppstring{include}.
 
 Then, we create a \cppcode{std::random_device}.
 This is responsible for creating actually random numbers,
-i.e.\@ it is the one source of non-deterministic behavior:
+i.e. it is the one source of non-deterministic behavior:
 Everything else is just some code that you could have written yourself to do some calculations on \cppcode{int}s.
 But this object will actually\footnote{hopefully. The standard doesn't quite enforce it.} create truly random numbers;
 they will be different each time you run your program.
@@ -302,7 +302,8 @@ of numbers produced by the \cppcode{random engine}.
 We use this engine because it is \stress{really} fast (much faster than the \cppcode{random_device}) and quite good,
 but don't use it for cryptography!
 Don't worry about it's cryptic name either, it's not important for our purposes%
-\footnote{but you can read about it on wikipedia by searching for \afz{Mersenne Twister} if you are mathematically inclined}.
+\footnote{but you can read about it on \href{https://en.wikipedia.org/wiki/Mersenne_Twister}{\faWikipediaW \texttt{ikipedia}}
+by searching for \afz{Mersenne Twister} if you are mathematically inclined}.
 
 The last step is to turn our random numbers into valid dice rolls,
 which means constructing a uniform distribution of the \cppcode{int}egers between 1 and 6, inclusive.
@@ -317,7 +318,7 @@ we'll cover that in the next chapter.
 
 Now, let's combine everything we've learned so far to create some games!
 
-\begin{exerciseblock}{Better \stress{Tic-Tac-Toe}}
+\begin{exerciseblockcont}{Better \stress{Tic-Tac-Toe}}
 We'll start with \stress{Tic-Tac-Toe}, but there are many other games out there,
 so be creative and come up with your own console-based game to implement after this one!
 
@@ -358,7 +359,7 @@ Of course, it is also going to need \cppcode{public} methods:
 \end{itemize}
 
 Write another \cppcode{class}, called \cppcode{ComputerPlayer}, that has a \cppcode{std::mt19937} as a member variable.
-Remember that the random engine (i.e.\@ \cppcode{std::mt19937}) must be seeded with a random value.
+Remember that the random engine (i.e. \cppcode{std::mt19937}) must be seeded with a random value.
 Where's the best place to do that?\\
 \cppcode{ComputerPlayer} should have a method \cppcode{next_move} that takes a \cppcode{Board}
 and returns one random valid move.
@@ -374,12 +375,12 @@ Print the board every round before the human player makes their move and print a
 
 Feel free to add more functions if they help you in your task.
 \solution
-Our solution is called \href{run:./examples/structs/simple\_tictactoe.cpp}{\texttt{examples/structs/simple\_tictactoe.cpp}}.
-\end{exerciseblock}
+Our solution is called \file{examples/structs/simple_tictactoe.cpp}.
+\end{exerciseblockcont}
 
 There are many possible improvements to our new game, some of which we have also implemented in our solution:
 
-\begin{additionalexerciseblock}{Even better \stress{Tic-Tac-Toe}!}
+\begin{additionalexerciseblockcont}{Even better \stress{Tic-Tac-Toe}!}
 One simple improvement would be to let the player choose if they want to be the first or second to move.
 Even better, we can also allow PvP games or computer-only matches if we change our \cppcode{ComputerPlayer}
 to a \cppcode{Player} that remembers (though an \cppcode{enum class} member variable) if it is a human or computer.
@@ -405,11 +406,10 @@ This recursion ends if a move actually means the game is lost, won, or a draw.
 Be careful though that this approach can be \stress{very} expensive to compute, so
 don't use it on larger boards.
 \solution
-Our improved solution can be found at \href{run:./examples/structs/better\_tictactoe.cpp}
-{\texttt{examples/structs/better\_tictactoe.cpp}}
-\end{additionalexerciseblock}
+Our improved solution can be found at \file{examples/structs/better_tictactoe.cpp}
+\end{additionalexerciseblockcont}
 
-\begin{exerciseblock}{\stress{Connect Four}}
+\begin{exerciseblockcont}{\stress{Connect Four}}
 Your next task is to program the game of \stress{Connect Four}.
 Luckily, we can reuse large parts of our \stress{Tic-Tac-Toe} program!
 The rules are somewhat similar to \stress{Tic-Tac-Toe} played on a \cppcode{Board} with six times seven fields
@@ -427,8 +427,8 @@ Even better, the additional improvements for \stress{Tic-Tac-Toe} should work fo
 \footnote{But don't try to use the hardest difficulty, it will run for \stress{ages}}!
 \solution
 Our solution, a modified version of the improved Tic-Tac-Toe solution, can be found at
-\href{run:./examples/structs/connect\_four.cpp}{\texttt{examples/structs/connect\_four.cpp}}.
-\end{exerciseblock}
+\file{examples/structs/connect_four.cpp}.
+\end{exerciseblockcont}
 
 In a few chapters we're going to write a really challenging AI based on these exercises,
 so even if you don't want to solve the additional exercise right now, you'll get another

@@ -8,7 +8,7 @@ this chapter is divided into two parts, types and functions.
 The concept of types is very important for most programming languages.
 A type encodes what can be done with a value,
 for example the number \cppcode{1} has type \cppcode{int} (for integer) and can be added: \cppcode{1 + 1}.
-In \cpp, you mostly would not write types explicitly,
+In \cpp/, you mostly would not write types explicitly,
 but instead use \cppcode{auto}
 and let the compiler decide what type something has:
 \cppcode{auto number {5};}
@@ -20,7 +20,7 @@ This is where types come in:
 To tell the compiler what the parameters or the result look like,
 you need to specify types.
 Every function looks something like this:
-\begin{c++code}
+\begin{c++code}[oversize]
 RETURN_TYPE_OR_void FUNCTION_NAME(PARAM1_TYPE PARAM1_NAME, MORE_PARAMS) {
     // some implementation
     // maybe return something

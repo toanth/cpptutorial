@@ -1,6 +1,20 @@
+
+% Compile the document in draft mode if requested. This speeds up compilation by at least an order of magnitude.
+% Unfortunately, since we haven't loaded any packages and haven't even started the documentclass,
+% we have to rely on a more primitive imlementation
+\makeatletter
+\@ifundefined{cpptutorialusedraft}
+{\def\cpptutorialusedraft{}}
+{\def\cpptutorialusedraft{draft} \def\cppTutorialUsesDraft{true}}
+
+% Make sure minted output directory is defined to build even when pdflatex is invoked directly.
+\@ifundefined{cpptutorialmintedoutputdirectory}{\def\cpptutorialmintedoutputdirectory{build}}{}
+\makeatother
+
+
 % For scrbook vs scrreprt vs book see:
 % https://www.mrunix.de/forums/showthread.php?68450-Diplomarbeit-in-scrreprt-oder-scrbook
-\documentclass[12pt,twoside]{scrreprt}
+\documentclass[12pt,\cpptutorialusedraft]{scrreprt}
 
 \title{C++ course}
 \author{Peter Maucher \and Tobias Theuer}
@@ -8,17 +22,17 @@
 
 \usepackage{Settings}
 
-\newcommand{\cpp}{\texttt{C++}\xspace}
-\newcommand{\cLang}{\texttt {C}\xspace}
-\newcommand{\cppver}[1]{\texttt{C++}{#1}\xspace}
-\newcommand{\cppNinetyEight}[0]{\cppver{98}\xspace}
-\newcommand{\cppOFour}[0]{\cppver{04}\xspace}
-\newcommand{\cppEleven}[0]{\cppver{11}\xspace}
-\newcommand{\cppFourteen}[0]{\cppver{14}\xspace}
-\newcommand{\cppSeventeen}[0]{\cppver{17}\xspace}
-\newcommand{\cppTwenty}[0]{\cppver{20}\xspace}
-\newcommand{\cout}{\cppcode{std::cout}\xspace}
-\newcommand{\stl}{\textsc{stl}\xspace}
+\def\cpp/{\texttt{C++}}
+\def\cLang/{\texttt {C}}
+\newcommand{\cppver}[1]{\texttt{C++}{#1}}
+\def\cppNinetyEight/{\cppver{98}}
+\def\cppOFour/{\cppver{04}}
+\def\cppEleven/{\cppver{11}}
+\def\cppFourteen/{\cppver{14}}
+\def\cppSeventeen/{\cppver{17}}
+\def\cppTwenty/{\cppver{20}}
+\def\cout/{\cppcode{std::cout}}
+\def\stl/{\textsc{stl}}
 
 \newcommand{\lT}[0]{$\Rightarrow$}
 
@@ -31,6 +45,20 @@
 \newcommand{\stress}[1]{\textit{#1}}
 
 \input{lecture/glossary}
+
+
+%Now, we can use etoolbox to check if macros are defined or undefined / \relax
+\ifundef{\cppTutorialUsesDraft}
+{}{
+\tcbstartdraftmode
+
+\renewcommand{\cppoutput}[1]{\colorbox{codeBackgroundColor}{\textbf{\texttt{#1}}}}
+\renewcommand{\cppcode}[1]{\colorbox{codeBackgroundColor}{\mintinline{C++}{#1}}}
+\renewcommand{\console}[1]{\colorbox{codeBackgroundColor}{\mintinline{console}{#1}}}
+}
+
+
+
 \begin{document}
 
 \maketitle

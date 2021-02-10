@@ -10,7 +10,7 @@ is not a very good idea.
 \subsection{Member Functions}
 \label{subsec:struct:memberfunc:memberfunc}
 When we define a new type, it is often helpful to ask "What do we want to do with this type?", and write functions that do exactly this.
-In many cases, these functions are very closely linked to the newly created type, and \cpp allows us to define them together with the type:
+In many cases, these functions are very closely linked to the newly created type, and \cpp/ allows us to define them together with the type:
 
 \begin{c++code}
 struct Point {
@@ -51,9 +51,9 @@ int main() {
 
 So far, so good.
 We can use \cppcode{Circle}'s members inside our member functions, and the reason for this is that internally,
-the \cpp compiler adds another parameter to every member function: The object on which it is called (the part before the dot).
+the \cpp/ compiler adds another parameter to every member function: The object on which it is called (the part before the dot).
 
-Does this mean that we can write our member functions as \afz{normal}, i.e.\@ \stress{free} functions?
+Does this mean that we can write our member functions as \afz{normal}, i.e. \stress{free} functions?
 
 \begin{c++code}
 struct Point {
@@ -197,7 +197,7 @@ reading every function this function calls, every function called by those funct
 
 Wouldn't it be nice if you could see at a glance that some function is \stress{not} responsible for
 creating problems?
-One of the best features of \cpp is its notion of \cppcode{const}ness:
+One of the best features of \cpp/ is its notion of \cppcode{const}ness:
 We can mark any variable or reference as \cppcode{const} by writing \cppcode{const} before the type,
 which will prevent us from changing its value.
 
@@ -306,7 +306,7 @@ reference to a member variable, so we couldn't make this method \cppcode{const}:
 It's possible to use the returned reference to change a member, thereby changing the whole \cppcode{Circle}.
 The first version, however, \cppcode{return}s a copy of the radius, so it can be made \cppcode{const};
 changing the copy will leave the original \cppcode{Circle} unaffected.
-\cpp will only allow you to call \cppcode{const} methods on \cppcode{const} objects,
+\cpp/ will only allow you to call \cppcode{const} methods on \cppcode{const} objects,
 but it will prefer non-\cppcode{const} methods for non-\cppcode{const} objects if both versions exist.
 Of course, the same holds for all (\cppcode{const}) function parameter references.
 

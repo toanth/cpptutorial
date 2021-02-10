@@ -5,7 +5,7 @@ if  ! $(./format) ; then
     echo "./format failed - is clang-format installed?"
     exit 2
 fi
-keep_files=$(find . -type f -name "*.keep" -not -path "./libfirm/*")
+keep_files=$(find . -type f -name "*.keep")
 
 if [[ "${keep_files}" ]]; then
     echo "Found clang-format issues in the following files:"

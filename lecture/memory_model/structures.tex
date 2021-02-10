@@ -2,9 +2,9 @@
 \label{sec:mem:struct}
 
 In the introduction to this chapter, see \ref{subsec:mem:vars},
-we learned that the variables or objects in \cpp{} are just memory areas
+we learned that the variables or objects in \cpp/ are just memory areas
 that have a type and therefore the compiler knows how to handle them.
-You also learned that \cpp{} already knows some types you can create some objects from,
+You also learned that \cpp/ already knows some types you can create some objects from,
 for example numbers.
 
 But the language offers even more:
@@ -121,17 +121,17 @@ MY_STRUCT MY_OTHER_VARIABLE = MY_VARIABLE;
 
 
 \paragraph{The \afz{\cppcode{= {}}} initialization}
-This technique is one of the most \cLang{}-ly
-features we will discuss out of the \afz{\cpp{} unusual language feature}-chapter \ref{crazy-lang-feature}.
+This technique is one of the most \cLang/-ly
+features we will discuss out of the \afz{\cpp/ unusual language feature}-chapter \ref{crazy-lang-feature}.
 Consider this a warning\footnote{
     This might be exaggerated,
     but this feature is somewhat dangerous because it depends on the order of the elements in the struct,
     which might lead to hard-to-find bugs if someone changes the order of the declaration.
     For that reason,
-    this feature is not used very widely in \cpp{} with the exception of the zero initialization.
+    this feature is not used very widely in \cpp/ with the exception of the zero initialization.
 }.
 
-Because there are no constructors in \cLang,
+Because there are no constructors in \cLang/,
 another way of initialization needed to be found,
 and the following was the result,
 called the initializer list.
@@ -146,19 +146,19 @@ Correct, an error occurs.
 
 And what if you have to few elements?\\
 No, not what you are thinking:
-This is perfectly valid \cpp,
+This is perfectly valid \cpp/,
 and the remaining elements are implicitely set to zero.
 Therefore, an empty initialization list implicitely sets all your struct to zero\footnote{
-    although \texttt{cLang++} will warn you if you do this, and for good reason.
+    although \texttt{clang++} will warn you if you do this, and for good reason.
     You can silence this warning by explicitely initializing all members.
 },
 and is equivalent to writing \ignoreLine{}\cppcode{{0, 0, ..., 0}} or \cppcode{{0}}.
 
 And what happens if the types do not match?\\
-Well, \cLang{} tries to cast as much as possible to make your statement compile\footnote{
+Well, \cLang/ tries to cast as much as possible to make your statement compile\footnote{
     Altough, again \texttt{cLang++} will warn you.
 }.
-This makes the following valid \cpp:
+This makes the following valid \cpp/:
 \begin{c++code}
 struct first {
     int fst;
@@ -177,10 +177,10 @@ int main() {
 }
 \end{c++code}
 
-In modern day \cpp{},
+In modern day \cpp/,
 only the initalization = {0} is used to initialize structures
 that do not have constructors\footnote{
-    This time, it is not that great that \texttt{cLang++} issues a warning,
+    This time, it is not that great that \texttt{clang++} issues a warning,
     but on the other hand you mostly shouldn't use those structs anyway.
 }.
 
