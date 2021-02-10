@@ -9,7 +9,7 @@ TEMP_PDFFILE = ${BUILDDIR}/${PDFNAME}
 SET_MINTED_DIR = \\\def\\\cpptutorialmintedoutputdirectory{${BUILDDIR}}
 SET_DRAFT = \\def\\cpptutorialusedraft{draft}
 LATEXARGS = "pdflatex -shell-escape -file-line-error -jobname=cpptutorial -output-directory=${BUILDDIR} ${SET_MINTED_DIR} \\\input{${FILE}}"
-LATEXDRAFTARGS = -shell-escape -interaction=batchmode ${SET_DRAFT}
+LATEXDRAFTARGS = -shell-escape -interaction=scrollmode ${SET_DRAFT}
 
 .PHONY: all clean clean_all rebuild cppcourse pdf draft before_build gitdiff format .FORCE
 
@@ -35,7 +35,6 @@ before_build: .FORCE
 
 
 pdf: before_build
-	@echo "${LATEXARGS}"
 	time -f "Compilation took %e seconds" \
 	latexmk -jobname="cpptutorial" -outdir="${BUILDDIR}" -pdflatex -pdflatex=${LATEXARGS} ${FILE}
 	@cp "${TEMP_PDFFILE}" .
@@ -44,6 +43,8 @@ pdf: before_build
 # Highlighting of overfull lines in draft mode is only approximate
 # because draft mode also changes typesetting (most notably by disabling microtype)
 draft: before_build
+	# The aux file from a regular pdf build can cause pdflatex to hang, so this fixes the problem in a simple way
+	[ ! -e ${BUILDDIR}/cpptutorial.aux ] || rm build/cpptutorial.aux
 	time -f "Compilation took %e seconds" \
 	pdflatex -jobname="cpptutorial" -output-directory="${BUILDDIR}" ${LATEXDRAFTARGS} ${SET_MINTED_DIR} \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\input{${FILE}}
 	@cp "${TEMP_PDFFILE}" .
@@ -51,7 +52,8 @@ draft: before_build
 
 gitdiff:
 	time -f "Creating diff took %e seconds" \
-	git-latexdiff ${OLDGITVER} ${NEWGITVER} --latexdiff-flatten --main ${FILE} --latexopt "-output-directory . ${LATEXDRAFTARGS} \\input{${FILE}}"
+	git-latexdiff ${OLDGITVER} ${NEWGITVER} --latexdiff-flatten --ignore-warnings --main ${FILE} --latexopt "-output-directory . ${LATEXDRAFTARGS} \\input{${FILE}}"
+
 
 format:
 	./format-cleanup

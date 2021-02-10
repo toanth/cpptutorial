@@ -18,8 +18,7 @@ which are split into smaller parts that mostly describe one language feature.
 3. Build a PDF from the latex sources by executing `make`
 
 Building the PDF for the first time can take a while because `minted` has to generate a lot of cached files.
-Building can be sped up (at the cost of an ugly result) by calling `make` with `FILE=cpptutorialdraft.tex`
-or (at the additional cost of generating a PDF with unresolved references and without a glossary) by using `make draft`.
+Building can be sped up (at the cost of an ugly result with unresolved references and without a glossary) by using `make draft`.
 
 
 ## Packages
