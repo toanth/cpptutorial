@@ -12,9 +12,6 @@
 \usepackage{caption}			% Titel für Bilder
 \usepackage{subcaption}			% untertitel für bilder
 \usepackage{pdfpages}			% PDF einfügen (deckblatt)
-%\usepackage{afterpage}			% Leerseiten
-%\usepackage[parfill]{parskip}	%vspace anstatt indent nach paragraph
-%\usepackage{listings}			% Echte Programmzitate
 \PassOptionsToPackage{svgnames}{xcolor}
 \usepackage{tabu}               % better tables
 \usepackage{boldline}			% Breitere Linien in Tabellen
@@ -31,7 +28,6 @@
 \usepackage[skins,minted,listings,xparse]{tcolorbox}    % code highlighting Boxing
 \usepackage{gensymb}			% symbole
 \usepackage{enumitem}			% Enumerate customization
-%\usepackage[ic,digital]{includes/circdia}	% schaltpläne
 
 % Maths
 \usepackage{amssymb}
@@ -44,17 +40,9 @@
 % Inline icons
 \usepackage{fontawesome}
 
-%Deutsch-Spezifische Einstellungen
-%\usepackage[ngerman]{babel}
-%\nonfrenchspacing %für besseres Aussehen wider dem Duden
-%\addto{\captionsngerman}{\renewcommand{\abstractname}{\large Kurzfassung \normalsize}}
-
 %nur bis subsubsection indizieren
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
-
-%mehr bilder
-%\setcounter{totalnumber}{2}
 
 %umlaute richtig ausgeben
 \usepackage[T1]{fontenc}
@@ -84,24 +72,15 @@
 \definecolor{hintBackgroundColor}{gray}{0.5}
 \definecolor{cppTwentyColor}{HTML}{c0c020}
 
-% set{commonstyle/.style={boxrule=0pt,sharp corners,enhanced jigsaw,nobeforeafter,boxsep=0pt,left=\fboxsep,right=\fboxsep}}
 
 \tcbset{commonstyle/.style={enhanced jigsaw,size=fbox,boxrule=0pt,boxsep=1.5pt,
     enlarge bottom by=-0.3pt,enlarge top by=-0.3pt,arc=1mm,on line,colback=codeBackgroundColor, opacityback=0.75}
 }
 \newtcbox{\inlineCodeBackground}[1][]{commonstyle,frame hidden, #1}
 
-% \newtcbox{\hintBackground}[1][]{mode=minipage,colback=hintBackgroundColor!20!white,colframe=hintBackgroundColor!50!white, #1}
 % \newtcbox{hintBackground}[1][]{%
 %     on line,hbox,colback=hintBackgroundColor!20!white,colframe=hintBackgroundColor!50!white,size=fbox,boxsep=1.5pt,#1%
 % }
-
-
-% \newminted{java}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-% \newminted{console}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-% \newminted{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-% \newmintedfile[inputcpp]{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-
 
 
 %  See https://tex.stackexchange.com/questions/582406/automatically-adjust-tcolobox-to-size-of-minted-line-numbers
@@ -198,8 +177,7 @@
 
 %pseudocode
 \usepackage{algpseudocode}		% pseudocode
-\algnewcommand\algorithmicon{\textbf{on}}
-\algdef{SE}[ON]{On}{Endon}[1]{\algorithmicon\ #1\ \algorithmicdo}{\algorithmicend}%
+
 
 % Seitenlayout
 
@@ -210,17 +188,6 @@
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-
-% Seitenränder
-\usepackage{geometry}
-\geometry{
-    a4paper,
-    width=150.5mm, %% lol - length fix :D
-    top=25mm,
-    bottom=25mm,
-    bindingoffset=12mm
-}
-
 
 % Kopf- und Fußzeilen
 % Header,Footer
@@ -260,46 +227,6 @@
 
 
 
-%leerseiten
-%\newcommand\blankpage{
-%    \null
-%    \thispagestyle{empty}
-%    \addtocounter{page}{-1}
-%    \newpage
-%}
-
-
-
-% Diagramme
-\usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows}
-\usetikzlibrary{shapes,snakes}
-%\usepackage{schemabloc}
-%\usetikzlibrary{circuits}
-%\usepackage[europeanresistors,americaninductors]{circuitikz}
-
-\tikzstyle{rect} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=black!10]
-\tikzstyle{textrect} = [rectangle, minimum width=3em, minimum height=2.6em, text centered, text width=5em, draw=black, fill=blue!10]
-\tikzstyle{square} = [rectangle, rounded corners, minimum width=3cm, minimum height=3cm,text centered, draw=black, fill=black!10]
-\tikzstyle{arrow} = [thick,->,>=stealth]
-
-%\tikzstyle{textellip} = [ellipse, minimum width=3em, minimum height=2.6em, text centered, text width=5em, draw=black, fill=blue!10]
-\tikzstyle{textellip} = [ellipse, text centered, draw=black, fill=blue!10]
-\tikzstyle{textrhomb} = [diamond, text centered, draw=black, fill=blue!10]
-
-%\tikzstyle{intellarrow} = [->, thick,out=0, in=180, >=stealth]
-
-%led an
-\newcommand{\ledon}{
-    \tikz\draw[black,fill={rgb:red,6;green,147;blue,128}] (0,0) circle (.5ex);
-}
-%led aus
-\newcommand{\ledoff}{
-    \tikz\draw[black] (0,0) circle (.5ex);
-}
-
-
-
 
 %%MAKROS%%
 
@@ -330,25 +257,7 @@
 }
 
 \newtcolorbox[auto counter,number within=chapter]{someexerciseblock}[4]{%
-    % draftmode=\usetcbdraftmode,
     beamer,noparskip,breakable,colback=white,colframe=#2,colbacktitle=#2, after title={#4},%
-    % attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
-    % varwidth boxed title*=-3cm,
-    % minipage boxed title*=-3cm,
-    % boxed title style={frame code={
-    %     \path[fill=tcbcolback!30!black]
-    %         ([yshift=-1mm,xshift=-1mm]frame.north west)
-    %             arc[start angle=0,end angle=180,radius=1mm]
-    %         ([yshift=-1mm,xshift=1mm]frame.north east)
-    %             arc[start angle=180,end angle=0,radius=1mm];
-    %     \path[left color=tcbcolback!60!black,right color=tcbcolback!60!black,middle color=tcbcolback!80!black]
-    %         ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
-    %         [rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
-    %         -- (frame.south east) -- (frame.south west)
-    %         -- ([xshift=-1mm,yshift=-1mm]frame.north west)
-    %         [sharp corners]-- cycle;
-    %     },interior engine=empty,
-    % },
     title={#3 \thetcbcounter: #1}
 }
 
@@ -376,16 +285,6 @@
 }{
 \end{someexerciseblock}
 }
-
-% \newtcolorbox[use counter from=exerciseblock]{additionalexerciseblock}[2][]{%
-%     % draftmode=\usetcbdraftmode,
-%     beamer,%
-%     noparskip,breakable,
-%     colback=white,colframe=white!25!blue,%
-%     colbacklower=red!75!red,%
-%     title=Additional Exercise \thetcbcounter: #2%,
-%     #1%
-% }
 
 % mark as red to be reminded, with a comment as the second parameter
 \newcommand{\todo}[2]{\textcolor{red}{#1}}
