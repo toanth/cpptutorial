@@ -9,7 +9,7 @@ TEMP_PDFFILE = ${BUILDDIR}/${PDFNAME}
 SET_MINTED_DIR = \\\def\\\cpptutorialmintedoutputdirectory{${BUILDDIR}}
 SET_DRAFT = \\def\\cpptutorialusedraft{draft}
 LATEXARGS = "pdflatex -shell-escape -file-line-error -jobname=cpptutorial -output-directory=${BUILDDIR} ${SET_MINTED_DIR} \\\input{${FILE}}"
-LATEXDRAFTARGS = -shell-escape -interaction=scrollmode ${SET_DRAFT}
+LATEXDRAFTARGS = -shell-escape -interaction=errorstopmode ${SET_DRAFT}
 
 .PHONY: all clean clean_all rebuild cppcourse pdf draft before_build gitdiff format .FORCE
 

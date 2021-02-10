@@ -11,7 +11,7 @@ First, we need to create a board with some obstacles, a playable character and a
 
 If you can't understand what's happening, you can have another look at our \hyperref[sec:structs:private]{structs} chapter.
 We omitted testing for valid coordinates and sizes here to keep this example short and to the point.
-You also find this code at \href{run:./examples/control_structures/board.cpp}{\texttt{examples/control\_structures/board.cpp}}.
+You also find this code at \file{examples/control_structures/board.cpp}.
 
 \begin{exerciseblockcont}{Random Obstacles}
 Implement the \cppcode{random_empty_field} method:
@@ -27,8 +27,7 @@ Print an \cppcode{X} for the character and an \cppcode{O} for the goal;
 if they are both at the same position, only print the character.%
 \footnote{\cppcode{continue} could come in handy.}
 \solution
-You can find our solution at \href{run:./examples/control_structures/obstacle.cpp}
-{\texttt{examples/control\_structures/obstacle.cpp}}.
+You can find our solution at \file{examples/control_structures/obstacle.cpp}.
 \end{exerciseblockcont}
 
 \subsection{DFS}
@@ -76,7 +75,7 @@ of \cppcode{Coordinates} that takes a \cppcode{Direction}
 and returns the coordinates of the next field in this direction.
 \solution
 This exercise might be a bit harder to implement, but you can always take a look at our solution called
-\href{run:./examples/control_structures/dfs_recursive.cpp}{\texttt{examples/control\_structures/dfs\_recursive.cpp}}.
+\file{examples/control_structures/dfs_recursive.cpp}.
 \end{exerciseblockcont}
 
 The algorithm you have just written is called DFS, which stands for \stress{depth-first search}.
@@ -138,7 +137,7 @@ bool path_between_non_recursive(Board board, Coordinates start, Coordinates dest
 }
 \end{c++code}
 You can find the whole code, including for the next paragraph, \stress{Finding a Path},
-at \href{run:./examples/control_structures/dfs_loop.cpp}{\texttt{examples/control\_structures/dfs\_loop.cpp}}.
+at \file{examples/control_structures/dfs_loop.cpp}.
 \begin{additionalexerciseblockcont}{Fully explored fields}
 Unlike our recursive version, this \cppcode{path_between} function does not set any fields to \cppcode{NOT_TAKEN}.
 We are not going to need this, but it might still be interesting to learn how we can do this without recursion.
@@ -239,7 +238,7 @@ if (path.at(character.row).at(character.column).row < 0) {
     }
 }
 \end{c++code}
-You can run the \href{run:./examples/control_structures/dfs_loop.cpp}{code} a couple of times if you want.
+You can run the \file[examples/control_structures/dfs_loop.cpp]{code} a couple of times if you want.
 What do you think of our character's path?
 
 \subsection{\cppcode{std::stack}, \cppcode{std::queue}, BFS \& Pac-Man}
@@ -308,8 +307,7 @@ To understand how \cppcode{bfs} works, it should be very helpful to write anothe
 that's exactly the same as the earlier non-recursive \cppcode{path_between} function, but using a \cppcode{std::queue}
 instead of the \cppcode{stack}.
 \solution
-You can find our solution at \href{run:./examples/control_structures/bfs.cpp}
-{\texttt{examples/control\_structures/bfs.cpp}}.
+You can find our solution at \file{examples/control_structures/bfs.cpp}.
 \end{exerciseblockcont}
 
 Both DFS and BFS are exceptionally important algorithm in computer science.
@@ -389,8 +387,8 @@ To get the \cppcode{Coordinates} of the \stress{field} representing a wall betwe
 we can simply add both \stress{cell} \cppcode{Coordinates} and add one.
 
 If you're not one hundred percent sure why this creates a maze, that's not the end of the world.
-Simply run the code, which you can find at \href{run:./examples/control_structures/maze.cpp}
-{\texttt{examples/control\_structures/maze.cpp}}, to create a random maze and a character that moves towards its goal.
+Simply run the code, which you can find at \file{examples/control_structures/maze.cpp},
+to create a random maze and a character that moves towards its goal.
 
 In every maze we create this way, there is exactly one path between any two \cppcode{EMPTY} fields.
 For our game, though, we also want loops, so we should randomly remove walls

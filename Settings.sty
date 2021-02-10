@@ -2,7 +2,7 @@
 
 % Packages improving latex
 \usepackage{etoolbox}           % General macro usage
-\usepackage{xparse}             % Better macro definitions
+\usepackage{xparse}             % Better macro definitions, should be unnecessary on modern systems
 \usepackage{microtype}          % Better typesetting
 
 
@@ -67,11 +67,16 @@
 
 
 % recht gute links
+\usepackage{url}
+\DeclareUrlCommand\cpptutorialbreakingurl{} % the \url macro is overwritten by hyperref
 \usepackage{hyperref}
-\hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=violet,
+\hypersetup{final, colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=violet,
     breaklinks=true, pdftitle={C++ Tutorial}}
 \urlstyle{same}
 
+
+\NewDocumentCommand{\file}{ +O{#2} +m }{\href{#1}{\path{#2}}}
+\NewDocumentCommand{\link}{ +O{#2} +m }{\href{#1}{\cpptutorialbreakingurl{#2}}}
 
 
 \definecolor{codeBackgroundColor}{gray}{0.95}

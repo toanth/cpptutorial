@@ -136,8 +136,7 @@ Start a new line for each day and print an empty line after each month.
 It will help to first create \cppcode{std::vector}s
 to store information like the names of the weekdays.
 \solution
-You can find our solution at \href{run:./examples/control_structures/dates.cpp}%
-{\texttt{examples/control\_structures/dates.cpp}}.
+You can find our solution at \file{examples/control_structures/dates.cpp}.
 \end{exerciseblock}
 
 
@@ -298,8 +297,7 @@ You can probably find a lot more possibilities.
 \solution
 So with that out of the way, happy coding.
 Our solution can be found at
-\href{run:./examples/control_structures/maximum.cpp}%
-{\texttt{examples/control\_structures/maximum.cpp}}.
+\file{examples/control_structures/maximum.cpp}.
 
 For a more interesting%
 \footnote{probably, unless you enjoy doing the same thing multiple times}
@@ -487,7 +485,7 @@ int main() {
 \end{c++code}
 \solution
 As usual, a solution can be found here:
-\href{run:./examples/control_structures/continue.cpp}{\texttt{examples/control\_structures/continue.cpp}}
+\file{examples/control_structures/continue.cpp}
 \end{exerciseblock}
 \begin{exerciseblock}{reimplement \cppcode{break}}
 Try to reimplement this simple \cpp/ program using \cppcode{goto}, without the \cppcode{break} statement:
@@ -510,7 +508,7 @@ int main() {
 \end{c++code}
 \solution
 As usual, a solution can be found here:
-\href{run:./examples/control_structures/break.cpp}{\texttt{examples/control\_structures/break.cpp}}
+\file{examples/control_structures/break.cpp}
 \end{exerciseblock}
 
 So, with implementing this exercise,
@@ -558,14 +556,15 @@ there is hardly ever a situation where you don't have good alternatives.
 So, a good rule of thumb is not to use \cppcode{goto} at all.%
 \footnote{Still, \cppcode{goto} isn't evil in itself.
 It's more the misuse of this feature and the misunderstanding of a 1968 letter called
-\href{https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf}{\afz{Go To Statement Considered Harmful}}
+\afz{\link[https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf]{Go To Statement Considered Harmful}}
 that has given it its bad reputation.}
 
 
 \begin{exerciseblock}%
 {The Collatz Conjecture}
 In 1937%
-\footnote{thanks, \href{https://en.wikipedia.org/wiki/Collatz_conjecture}{\faWikipediaW \texttt{ikipedia}}, for all this information},
+\footnote{thanks, \href{https://en.wikipedia.org/wiki/Collatz_conjecture}
+{\faWikipediaW \texttt{ikipedia}}, for all this information},
 the mathematician Lother Collatz posed an interesting question.
 For an arbitrary integer number $n$, he defined a series of numbers,
 each entry depending on its predecessor:
@@ -598,6 +597,5 @@ Write a function that checks this conjecture for all numbers starting from $1$ t
 You probably want to use different types of loops, and \cppcode{break} or \cppcode{continue} might come in handy, too.
 \solution
 You can find our solution under
-\href{run:./examples/control_structures/collatz.cpp}%
-{\texttt{examples/control\_structures/collatz.cpp}}
+\file{examples/control_structures/collatz.cpp}
 \end{exerciseblock}

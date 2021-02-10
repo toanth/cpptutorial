@@ -69,7 +69,7 @@ Great, now let's run our program!
 The output is \cppoutput{2/4} and \cppoutput{42/1}.
 Clearly, we should reduce our fraction by dividing both numerator and denominator by their \stress{greatest common divisor}.
 
-To find it, we implement \href{https://en.wikipedia.org/wiki/Euclidean_algorithm}{\stress{Euclid's algorithm}}
+To find it, we implement \stress{\link[https://en.wikipedia.org/wiki/Euclidean_algorithm]{Euclid's algorithm}}
  and call it \cppcode{gcd}.
 We also want to make sure that the denominator is always positive,
 so two \cppcode{Fraction}s are equal exactly if both their members are equal.
@@ -126,8 +126,7 @@ You can find the code of the example above,
 and some additions%
 \footnote{that's why the line numbers start at 9\dots}
 that are needed to get the code running at
-\href{run:examples/operators/fraction_addition_barebone.cpp}%
-{\texttt{examples/operators/fraction\_addition\_barebone.cpp}}
+\file{examples/operators/fraction_addition_barebone.cpp}
 First, implement the \stress{unary}
 \ignoreLine{}\cppcode{-}
 operator as a member function \cppcode{Fraction operator-()}.
@@ -142,8 +141,7 @@ After you have implemented \cppcode{operator+=}, the remaining three \cppcode{op
 should all be very straightforward functions consisting only of a single \cppcode{return} statement.
 \solution
 Our full solution can be found at
-\href{run:examples/operators/fraction_addition.cpp}%
-{\texttt{examples/operators/fraction\_addition.cpp}}.
+\file{examples/operators/fraction_addition.cpp}.
 \end{exerciseblockcont}
 
 To implement both increment operators, we add two member functions:
@@ -167,12 +165,10 @@ and ceases to exist once we \cppcode{return} from it.
 \begin{exerciseblockcont}{Decrement}
 In addition to the increment operators, you should also implement both decrement (\cppcode{--}) operators.
 You can either add your own code as a starting point or use our barebones implementation at
-\href{run:examples/operators/fraction_increment_barebone.cpp}%
-{\texttt{examples/operators/fraction\_increment\_barebone.cpp}}.
+\file{examples/operators/fraction_increment_barebone.cpp}.
 \solution
 Our solution can be found here:
-\href{run:examples/operators/fraction_increment.cpp}%
-{\texttt{examples/operators/fraction\_increment.cpp}}.
+\file{examples/operators/fraction_increment.cpp}.
 \end{exerciseblockcont}
 
 \paragraph{Comparing \cppcode{Fraction}s}
@@ -194,11 +190,9 @@ even though they are not exactly the same.
 Think of a \cppcode{<} operator that only compares some members of a \cppcode{struct} and completely ignores others.
 We will see examples of this shortly}.
 \solution
-\href{run:examples/operators/fraction_compare_barebone.cpp}%
-{\texttt{examples/operators/fraction\_compare\_barebone.cpp}}
+\file{examples/operators/fraction_compare_barebone.cpp}
 is our sample implementation, whereas
-\href{run:examples/operators/fraction_compare.cpp}%
-{\texttt{examples/operators/fraction\_compare.cpp}}
+\file{examples/operators/fraction_compare.cpp}
 is our solution.
 \end{exerciseblockcont}
 
@@ -299,8 +293,7 @@ but we'll see some more great usages really soon!
 
 You can find our complete implementation of the \cppcode{Fraction} class%
 \footnote{for \cppSeventeen/} together with some example usages
-at \href{run:examples/operators/fraction.cpp}%
-{\texttt{examples/operators/fraction.cpp}}.
+at \file{examples/operators/fraction.cpp}.
 
 It's possible to overload even more operators, but we won't need them for our \cppcode{Fraction}.
 Because most of them are rarely overloaded, it will take a while until we introduce them in chapter \todo{???}{}.

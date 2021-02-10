@@ -19,10 +19,10 @@ namely a compiler and a text editor.
 The compiler is a tool that takes your program code as input
 and turns it into something your computer can actually execute
 while the text editor allows you to write a program in the first place.
-One popular text editor is \href{https://www.vim.org/}{Vim}
-because it is better than \href{https://www.gnu.org/s/emacs}{Emacs}%
-\footnote{\href{https://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim}{just kidding},
-this is \href{https://en.wikipedia.org/wiki/Editor_war}{quite} controversial}%
+One popular text editor is \link[https://www.vim.org]{Vim}
+because it is better than \link[https://www.gnu.org/s/emacs]{Emacs}%
+\footnote{\link[https://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim]{just kidding},
+this is \link[https://en.wikipedia.org/wiki/Editor_war]{quite} controversial}%
 \dots\@
 Feel free to use any other text editor or
 \introduce{}{IDE}\footnote{Integrated Development Environment, a text editor and compiler in one} though,
@@ -30,15 +30,15 @@ especially if you are new to programming.
 In this case: Don't use \textit{Word}.
 If you are on \faWindows{} Windows, consider switching to \faLinux{} Linux\footnote{
 There are good tutorials online, but this is out of scope here. This tutorial is about \cpp/ after all.
-If needed we'll use \href{https://getfedora.org/}{Fedora Linux} as an example, though.
+If needed we'll use \link[https://getfedora.org/]{Fedora Linux} as an example, though.
 }.
 Alternatively, you can download the Visual Studio IDE, which comes with its own compiler.
 If you, for whatever strange reason, don't want to install a compiler
 (maybe because you want to show someone else your new \cpp/ skills on their computer),
 you can also use an online \cpp/ IDE for shorter programs.
-We will show you how to use the \href{https://clang.llvm.org/}{\texttt{clang}} compiler
+We will show you how to use the \link[https://clang.llvm.org/]{\texttt{clang}} compiler
 because it is easy to use on all major operating systems,
-but you can just as easily use \href{https://gcc.gnu.org/}\texttt{GCC} if you are using Linux
+but you can just as easily use \href{https://gcc.gnu.org/}{\texttt{GCC}} if you are using Linux
 by typing \console{g++} instead of \console{clang++} everywhere:\\
 On Fedora Linux, open a shell and type this to install \texttt{vim} and \texttt{clang} (don't type the \$):
 
@@ -207,7 +207,7 @@ You are very much encouraged to try and play around a little bit until you feel 
 with the syntax.
 It's not that different from other languages like \cLang/ or \texttt{Java}!
 \solution
-A sample implementation is given in \href{run:./examples/introduction/output.cpp}{\texttt{examples/introduction/output.cpp}}.
+A sample implementation is given in \file{examples/introduction/output.cpp}.
 With the right PDF viewer, clicking this link should open the solution in your standard text editor.
 \end{exerciseblock}
 
@@ -271,8 +271,7 @@ Enter a fractional and an integer number.
 $
 \end{consolecode}
 \solution
-As before, a demonstration can be found in our solution called \href{run:./examples/introduction/input.cpp}
-{\texttt{examples/introduction/input.cpp}},
+As before, a demonstration can be found in our solution called \file{examples/introduction/input.cpp},
 but you should also take your time to play around with what you've learned.
 \end{exerciseblock}
 
@@ -504,8 +503,7 @@ If you feel lost, don't give up!
 We always recommend trial and error for learning any task,
 and this is especially true for programming languages.
 You can also reread this chapter (\hint{The modulo operator might come in handy})
-or, as a last resort, consult our \href{examples/introduction/fizzbuzz.cpp}{solution} to this task,
-at \texttt{examples/introduction/fizzbuzz.cpp}.
+or, as a last resort, consult our \file[examples/introduction/fizzbuzz.cpp]{solution} to this task.
 \end{exerciseblock}
 
 
@@ -521,7 +519,7 @@ or \cppcode{"q"s} to quit the program.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
 It will do this forever until the operation is \cppcode{"q"s}.
 \solution
-As usual, a demo implementation can be found at \href{examples/introduction/calculator.cpp}{\texttt{examples/introduction/calculator.cpp}}.
+As usual, a demo implementation can be found at \file{examples/introduction/calculator.cpp}.
 \end{exerciseblock}
 
 \begin{additionalexerciseblock}{Possible extensions}

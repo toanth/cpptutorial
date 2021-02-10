@@ -102,8 +102,7 @@ so you can \cppcode{return} the result of \cppcode{binary_search(element, v, beg
 Else, \cppcode{return binary_search(element, v, middle_index, end_index)}.
 \solution
 Our solution can be found at
-\href{run:examples/operators/binary_search.cpp}%
-{\texttt{examples/operators/binary\_search.cpp}}.
+\file{examples/operators/binary_search.cpp}.
 \end{exerciseblock}
 
 Great, now we can find elements in a \cppcode{std::vector} pretty fast, provided it is sorted.
@@ -235,8 +234,7 @@ You will need a new \cppcode{struct} that contains the coordinate and its weight
 Also, you should add special cells that have more weight at random to make this exercise interesting.
 \solution
 As usual, our solution can be found here:
-\href{run:./examples/operators/dijkstra.cpp}%
-{\texttt{examples/operators/dijkstra.cpp}}
+\file{examples/operators/dijkstra.cpp}
 \end{exerciseblockcont}
 
 Unlike \cppcode{std::vector}, a \cppcode{std::priority_queue} doesn't provide methods to access any elements
@@ -332,8 +330,7 @@ by comparing matriculation numbers.
 Because matriculation numbers are unique, you can ignore the students' names for the comparison operator.
 \solution
 Our magical solution can be found at
-\href{run:examples/operators/student.cpp}%
-{\texttt{examples/operators/student.cpp}}
+\file{examples/operators/student.cpp}
 \end{exerciseblockcont}
 
 Because we only use the matriculation number for the ordering of elements in the \cppcode{std::set},
@@ -357,7 +354,7 @@ This means that they can also be used to iterate over said container, hence the 
 \todo{If you've looked into a \cpp/ documentation%
 \footnote{\href{https://en.cppreference.com/w/cpp/container/set}{\texttt{cppreference.com}} is about the best you can find.}
 you will find a \cppcode{find}-method,
-which, according to \url{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.}{Would introduce cppreference no sooner than in the next chapter, it contains too much that the reader can't understand at this point.}
+which, according to \link{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.}{Would introduce cppreference no sooner than in the next chapter, it contains too much that the reader can't understand at this point.}
 For now, there are two things you need to know about iterators:
 \begin{enumerate}
     \item to get the value an iterator has stored (or to use \cpp/-speak: to \introduce{}{dereference} an iterator)
@@ -446,11 +443,9 @@ If you want to write the output to a file, you can exchange \cppcode{std::cout} 
 \solution
 Given that there are two (pretty strongly correlated) exercises here,
 there are two solutions:
-\href{run:examples/operators/wordcount.cpp}%
-{\texttt{examples/operators/wordcount.cpp}}
+\file{examples/operators/wordcount.cpp}
 to read from the terminal input and
-\href{run:examples/operators/wordcount_file.cpp}%
-{\texttt{examples/operators/wordcount\_file.cpp}}
+\file{examples/operators/wordcount_file.cpp}
 to read from a file.
 \end{exerciseblock}
 
@@ -507,15 +502,14 @@ Update your \cppcode{Course} so it provides a \cppcode{get_grade} method that ta
 and returns the grade of the student with this number.
 \solution
 Our solution can be found at
-\href{run:examples/operators/grades.cpp}%
-{\texttt{examples/operators/grades.cpp}}.
+\file{examples/operators/grades.cpp}.
 \end{exerciseblockcont}
 
 Now that we know just enough to use most \stl/ containers, we can update our \stress{Connect Four} game.
 
 \begin{exerciseblockcont}{{Better AI, Part One --- Transpositions}}
 Hopefully, you still have your solution to the \stress{Connect Four} exercise lying around.
-If not, you can use our \href{run:./examples/structs/connect\_four.cpp}{solution} for this task.
+If not, you can use our \file[examples/structs/connect_four.cpp]{solution} for this task.
 
 Now is a good moment to revisit it again and improve it with what we've learned so far.
 In addition to minor stylistic improvements (such as using \cppcode{for} loops instead of \cppcode{while}),
@@ -543,8 +537,7 @@ our \cppcode{Player} still wouldn't be fast enough to solve most games
 It might take a fair number of seconds for the first move on a small 5x4 field;
 you'd have to be really patient to use it on a 5x5 field. Don't even try it on anything bigger.
 \solution
-A working example can be found at \href{run:./examples/operators/ai1.cpp}
-{\texttt{examples/operators/ai1.cpp}}.
+A working example can be found at \file{examples/operators/ai1.cpp}.
 \end{exerciseblockcont}
 
 Our new invincible player is \stress{much} faster then the old one and we're going to improve it even
@@ -572,7 +565,7 @@ This means that it's possible to just store the \cppcode{Ratio}s in a \cppcode{s
 indexed by the index of the move that led to the position with this \cppcode{Ratio}.
 We don't need to use a \cppcode{std::map} or \cppcode{Board} comparison operator at all anymore.
 \solution
-You can find our solution at \href{run:./examples/operators/ai2.cpp}{\texttt{examples/operators/ai2.cpp}}.
+You can find our solution at \file{examples/operators/ai2.cpp}.
 It's already quite challenging, but we can do even better!
 \end{exerciseblockcont}
 
@@ -633,7 +626,7 @@ When you implement this, remember not to use integer division, and
 and \cppcode{std::log2}, both of which take an \cppcode{int} or \cppcode{double} and return a \cppcode{double}.
 \solution
 Try to implement this yourself. If you are stuck, you can have a look at our solution at
-\href{run:./examples/operators/ai3.cpp}{\texttt{examples/operators/ai3.cpp}}.
+\file{examples/operators/ai3.cpp}.
 \end{additionalexerciseblockcont}
 
 After the next short chapter, where you will learn about \stl/ algorithms,

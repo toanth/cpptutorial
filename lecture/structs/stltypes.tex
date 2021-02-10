@@ -111,7 +111,7 @@ by reversing the sorted \cppcode{std::vector}.
 Print both sorted \cppcode{std::vector}s.
 \solution
 As usual, we too have written a solution, called
-\href{run:./examples/structs/sorting.cpp}{\texttt{examples/structs/sorting.cpp}}.
+\file{examples/structs/sorting.cpp}.
 \end{exerciseblock}
 
 
@@ -147,8 +147,8 @@ is actually also true for \cppcode{std::string}!
 Additionally, we'll learn two new methods of \cppcode{std::string} and one important free function:
 
 \cppcode{find} is a method that takes another \cppcode{std::string s} and an optional starting index \cppcode{i}
-(which defaults to zero) and returns the index of the first occurrence of \cppcode{s} not before \cppcode{i}:
-\cppcode{"Hello world"s.find("world"s);}\footnote{be careful to write the \cppcode{s}} returns \cppcode{6}, and
+(which defaults to zero) and returns the index of the first occurrence of \cppcode{s} not before \cppcode{i}:\\
+\cppcode{"Hello world"s.find("world"s);}\footnote{be careful to write the \cppcode{s}} returns \cppcode{6}, and\\
 \cppcode{"Hello world"s.find("l"s, 4);} returns \cppcode{9}.
 If there's no such \cppcode{std::string} contained in the string,
 \ignoreLine{}\cppcode{-1}
@@ -260,7 +260,7 @@ But as soon as they run the program a second time, they are going to catch on to
 Clearly, \afz{seeming} random (i.e. not containing any (obvious) patterns) is necessary,
 but not enough.
 We usually\footnote{there are exceptions, because sometimes we want our results to be reproducible}
-also want the values to be \href{https://xkcd.com/221/}{different} each time we run the program.
+also want the values to be \link[https://xkcd.com/221/]{different} each time we run the program.
 Also, we want our random values in a certain range (such as 1 to 6 for dice rolls) and \stress{distributed} according to some
 mathematical probability distribution, usually the uniform distribution, where each value is equally likely.
 Let's see how we can accomplish this in \cpp/:
@@ -375,7 +375,7 @@ Print the board every round before the human player makes their move and print a
 
 Feel free to add more functions if they help you in your task.
 \solution
-Our solution is called \href{run:./examples/structs/simple\_tictactoe.cpp}{\texttt{examples/structs/simple\_tictactoe.cpp}}.
+Our solution is called \file{examples/structs/simple_tictactoe.cpp}.
 \end{exerciseblockcont}
 
 There are many possible improvements to our new game, some of which we have also implemented in our solution:
@@ -406,8 +406,7 @@ This recursion ends if a move actually means the game is lost, won, or a draw.
 Be careful though that this approach can be \stress{very} expensive to compute, so
 don't use it on larger boards.
 \solution
-Our improved solution can be found at \href{run:./examples/structs/better\_tictactoe.cpp}
-{\texttt{examples/structs/better\_tictactoe.cpp}}
+Our improved solution can be found at \file{examples/structs/better_tictactoe.cpp}
 \end{additionalexerciseblockcont}
 
 \begin{exerciseblockcont}{\stress{Connect Four}}
@@ -428,7 +427,7 @@ Even better, the additional improvements for \stress{Tic-Tac-Toe} should work fo
 \footnote{But don't try to use the hardest difficulty, it will run for \stress{ages}}!
 \solution
 Our solution, a modified version of the improved Tic-Tac-Toe solution, can be found at
-\href{run:./examples/structs/connect\_four.cpp}{\texttt{examples/structs/connect\_four.cpp}}.
+\file{examples/structs/connect_four.cpp}.
 \end{exerciseblockcont}
 
 In a few chapters we're going to write a really challenging AI based on these exercises,
