@@ -192,7 +192,7 @@ So correctly, our code needs to look like this:
 \begin{c++code}
 auto numbers {std::vector {1, 2, 3, 4, 5}};
 auto newval {6};
-for (auto &ref_to_number : numbers) number = 6;
+for (auto &ref_to_number : numbers) ref_to_number = 6;
 \end{c++code}
 
 As with normal \cppcode{for} loops, we can nest these loops,
