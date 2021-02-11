@@ -15,6 +15,7 @@
 *.pyg
 _minted-*/
 /*.pyg
+*.listing
 
 # C++ stuff
 *.o

@@ -1,5 +1,9 @@
 \ProvidesPackage{Settings}
 
+% Packages improving latex
+\usepackage{etoolbox}           % General macro usage
+\usepackage{xparse}             % Better macro definitions, should be unnecessary on modern systems
+\usepackage{microtype}          % Better typesetting
 
 
 %% General imports
@@ -8,19 +12,22 @@
 \usepackage{caption}			% Titel für Bilder
 \usepackage{subcaption}			% untertitel für bilder
 \usepackage{pdfpages}			% PDF einfügen (deckblatt)
-%\usepackage{afterpage}			% Leerseiten
-%\usepackage[parfill]{parskip}	%vspace anstatt indent nach paragraph
-%\usepackage{listings}			% Echte Programmzitate
 \PassOptionsToPackage{svgnames}{xcolor}
 \usepackage{tabu}               % better tables
 \usepackage{boldline}			% Breitere Linien in Tabellen
 \usepackage{colortbl}			% colorful tables
-\usepackage{tcolorbox}			% code highlighting Boxing
-\usepackage{etoolbox}			% code highlighting Boxing
+
+
+% code highlighting
+\usepackage[outputdir=\cpptutorialmintedoutputdirectory]{minted}
+% \usemintedstyle{emacs} %better than vim?
+% \usemintedstyle{xcode}
+\usemintedstyle{tango}
+
+
+\usepackage[skins,minted,listings,xparse]{tcolorbox}    % code highlighting Boxing
 \usepackage{gensymb}			% symbole
 \usepackage{enumitem}			% Enumerate customization
-%\usepackage[ic,digital]{includes/circdia}	% schaltpläne
-\usepackage{xspace}
 
 % Maths
 \usepackage{amssymb}
@@ -30,18 +37,12 @@
 %font
 \usepackage{lmodern}
 
-
-%Deutsch-Spezifische Einstellungen
-%\usepackage[ngerman]{babel}
-%\nonfrenchspacing %für besseres Aussehen wider dem Duden
-%\addto{\captionsngerman}{\renewcommand{\abstractname}{\large Kurzfassung \normalsize}}
+% Inline icons
+\usepackage{fontawesome}
 
 %nur bis subsubsection indizieren
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
-
-%mehr bilder
-%\setcounter{totalnumber}{2}
 
 %umlaute richtig ausgeben
 \usepackage[T1]{fontenc}
@@ -54,39 +55,100 @@
 
 
 % recht gute links
+\usepackage[obeyspaces]{url}
+\DeclareUrlCommand\cpptutorialbreakingurl{} % the \url macro is overwritten by hyperref
 \usepackage{hyperref}
-\hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=violet,
+\hypersetup{final, colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=violet,
     breaklinks=true, pdftitle={C++ Tutorial}}
 \urlstyle{same}
 
 
+\NewDocumentCommand{\file}{ +O{#2} +m }{\href{#1}{\path{#2}}}
+\NewDocumentCommand{\link}{ +O{#2} +m }{\href{#1}{\cpptutorialbreakingurl{#2}}}
+
+
 \definecolor{codeBackgroundColor}{gray}{0.95}
 \definecolor{CODEBACKGROUNDCOLOR}{gray}{0.95}
-% kinda not the way to go, but it works and is a very simple solution
-\fboxsep=1.2pt
-\newcommand{\inlineCodeBackground}[1]{\colorbox{codeBackgroundColor}{#1}}
-
-% \newtcbox{\inlineCodeBackground}{on line, frame hidden, colback=white, colframe=codeBackgroundColor, boxrule=0pt, left=1pt, right=1pt, top=2pt, bottom=2pt}
+\definecolor{hintBackgroundColor}{gray}{0.5}
+\definecolor{cppTwentyColor}{HTML}{c0c020}
 
 
-% fix all them % and # signs in minted
-\usepackage{xparse}
-% code highlighting
-\usepackage{minted}
-% \usemintedstyle{emacs} %better than vim?
-% \usemintedstyle{xcode}
-\usemintedstyle{tango}
-% Box um minted blocks
-%\BeforeBeginEnvironment{minted}{
-%    \begin{tcolorbox}
-%}
-%\AfterEndEnvironment{minted}{
-%    \end{tcolorbox}
-%}
-\newminted{java}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-\newminted{console}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-\newminted{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
-\newmintedfile[inputcpp]{c++}{linenos, numbersep=1pt,frame=single,fontsize=\footnotesize,breaklines}
+\tcbset{commonstyle/.style={enhanced jigsaw,size=fbox,boxrule=0pt,boxsep=1.5pt,
+    enlarge bottom by=-0.3pt,enlarge top by=-0.3pt,arc=1mm,on line,colback=codeBackgroundColor, opacityback=0.75}
+}
+\newtcbox{\inlineCodeBackground}[1][]{commonstyle,frame hidden, #1}
+
+% \newtcbox{hintBackground}[1][]{%
+%     on line,hbox,colback=hintBackgroundColor!20!white,colframe=hintBackgroundColor!50!white,size=fbox,boxsep=1.5pt,#1%
+% }
+
+
+%  See https://tex.stackexchange.com/questions/582406/automatically-adjust-tcolobox-to-size-of-minted-line-numbers
+\newcounter{verbatim@cnt}
+
+% \makeatletter % Not needed, since we are in a package definition
+\AtEndEnvironment{Verbatim}{%
+  \stepcounter{verbatim@cnt}%
+  \protected@write\@auxout{}{%
+    \global\protect\@namedef{verbatim@numwidth@\the\c@verbatim@cnt}{%
+      \ifnum\c@FancyVerbLine<10
+        3.7mm%
+      \else\ifnum\c@FancyVerbLine<100
+        5.4mm%
+      \else
+        6.9mm%
+      \fi\fi
+    }%
+  }%
+}
+
+\def\minted@auto@numwidth#1{%
+  \ifcsname verbatim@numwidth@\the\numexpr\c@verbatim@cnt#1\relax\endcsname
+    \csname verbatim@numwidth@\the\numexpr\c@verbatim@cnt#1\relax\endcsname
+  \else
+    4mm%
+  \fi
+}
+
+% \makeatother % Potentially dangerous, since we are in a package definition
+
+\renewcommand{\theFancyVerbLine}{\sffamily
+    \textcolor{codeBackgroundColor!30!black!70!}{\scriptsize
+    \oldstylenums{\arabic{FancyVerbLine}}}
+}
+
+%  The first optional argument is passed to tcolorbox, the second to minted
+\NewTCBListing[auto counter]{c++code}{ !O{} !O{} } {%
+    listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
+    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:,#2},%
+    size=small,opacityback=0.6,#1,%
+    overlay={\begin{tcbclipinterior}%
+        \fill[gray!25] (frame.south west) rectangle ([xshift=\dimexpr\minted@auto@numwidth{}\relax]frame.north west);%
+    \end{tcbclipinterior}%
+    },
+    % in "left", \c@verbatim@cnt is not stepped yet, hence the argument "+1"
+    left=\dimexpr\minted@auto@numwidth{+1}\relax%
+}
+
+%  The first optional argument is passed to minted, the second to tcolorbox
+\NewTCBInputListing[use counter from=c++code]{\inputcpp}{ O{} O{} m } {%
+    listing engine=minted,minted language=c++,listing only,breakable,enhanced jigsaw,%
+    minted options={linenos,numbersep=1.5mm,fontsize=\footnotesize,breaklines,breakbefore=.:,#1},%
+    size=small,opacityback=0.6,listing file={#3},#2,%
+    overlay={\begin{tcbclipinterior}%
+        \fill[gray!25] (frame.south west) rectangle ([xshift=\dimexpr\minted@auto@numwidth{}\relax]frame.north west);%
+    \end{tcbclipinterior}%
+    },
+    % in "left", \c@verbatim@cnt is not stepped yet, hence the argument "+1"
+    left=\dimexpr\minted@auto@numwidth{+1}\relax%
+}
+
+
+\newtcblisting{consolecode}{listing engine=minted,minted style=monokai,minted language=sh,%
+    minted options={numbersep=1.5mm,fontsize=\footnotesize,breaklines,frame=none},%
+    size=small,colback=black,colupper=white,colframe=yellow!50!black,boxrule=1.5pt,rounded corners,listing only
+}
+
 
 % https://tex.stackexchange.com/questions/331695/number-signs-in-mintinline-in-footnote
 \ExplSyntaxOn
@@ -115,25 +177,17 @@
 
 %pseudocode
 \usepackage{algpseudocode}		% pseudocode
-\algnewcommand\algorithmicon{\textbf{on}}
-\algdef{SE}[ON]{On}{Endon}[1]{\algorithmicon\ #1\ \algorithmicdo}{\algorithmicend}%
+
 
 % Seitenlayout
+
+\nonfrenchspacing
+
+\setlength{\emergencystretch}{10pt}
 
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-
-% Seitenränder
-\usepackage{geometry}
-\geometry{
-    a4paper,
-    width=150.5mm, %% lol - length fix :D
-    top=25mm,
-    bottom=25mm,
-    bindingoffset=12mm
-}
-
 
 % Kopf- und Fußzeilen
 % Header,Footer
@@ -150,7 +204,16 @@
 
 
 
-\usepackage{glossaries}
+\usepackage{glossaries-extra}
+
+% Seitenränder
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    width=165mm,
+    top=25mm,
+    bottom=25mm
+}
 
 
 %Fußnoten
@@ -173,57 +236,9 @@
 
 
 
-%leerseiten
-%\newcommand\blankpage{
-%    \null
-%    \thispagestyle{empty}
-%    \addtocounter{page}{-1}
-%    \newpage
-%}
-
-
-
-% Diagramme
-\usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows}
-\usetikzlibrary{shapes,snakes}
-%\usepackage{schemabloc}
-%\usetikzlibrary{circuits}
-%\usepackage[europeanresistors,americaninductors]{circuitikz}
-
-\tikzstyle{rect} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=black!10]
-\tikzstyle{textrect} = [rectangle, minimum width=3em, minimum height=2.6em, text centered, text width=5em, draw=black, fill=blue!10]
-\tikzstyle{square} = [rectangle, rounded corners, minimum width=3cm, minimum height=3cm,text centered, draw=black, fill=black!10]
-\tikzstyle{arrow} = [thick,->,>=stealth]
-
-%\tikzstyle{textellip} = [ellipse, minimum width=3em, minimum height=2.6em, text centered, text width=5em, draw=black, fill=blue!10]
-\tikzstyle{textellip} = [ellipse, text centered, draw=black, fill=blue!10]
-\tikzstyle{textrhomb} = [diamond, text centered, draw=black, fill=blue!10]
-
-%\tikzstyle{intellarrow} = [->, thick,out=0, in=180, >=stealth]
-
-%led an
-\newcommand{\ledon}{
-    \tikz\draw[black,fill={rgb:red,6;green,147;blue,128}] (0,0) circle (.5ex);
-}
-%led aus
-\newcommand{\ledoff}{
-    \tikz\draw[black] (0,0) circle (.5ex);
-}
-
-
-
 
 %%MAKROS%%
 
-%makro für \cdot zu \* @paul: siehe methode.tex
-\def\*{\cdot}
-
-%% Makro für das I2C-Zeichen für einen allgemein gültigen Satz
-\def\ItwoC{I$^2$C}
-%makro für \noindent zu \/
-%% Das brauchen wir doch nicht mehr oder? Auskommentiert von Peter
-%\def\/{\noindent}
 
 % Kommando für Anführungszeichen
 \newcommand{\afz}[1]{\enquote{#1}}
@@ -242,29 +257,43 @@
 \tcbuselibrary{skins,breakable}
 \usetikzlibrary{shadings,shadows}
 
-\newenvironment{gistblock}[1]{%
-    \tcolorbox[beamer,%
+\newtcolorbox{gistblock}[1]{%
+    beamer,%
     noparskip,breakable,
     colback=white,colframe=gray,%
     colbacklower=red!75!red,%
-    title=#1]}%
-    {\endtcolorbox}
+    title=#1%
+}
 
-\newenvironment{exerciseblock}[1]{%
-    \tcolorbox[beamer,%
-    noparskip,breakable,
-    colback=white,colframe=white!25!red,%
-    colbacklower=red!75!red,%
-    title=#1]}%
-    {\endtcolorbox}
+\newtcolorbox[auto counter,number within=chapter]{someexerciseblock}[4]{%
+    beamer,noparskip,breakable,colback=white,colframe=#2,colbacktitle=#2, after title={#4},%
+    title={#3 \thetcbcounter: #1}
+}
 
-\newenvironment{additionalexerciseblock}[1]{%
-    \tcolorbox[beamer,%
-    noparskip,breakable,
-    colback=white,colframe=white!25!blue,%
-    colbacklower=red!75!red,%
-    title=#1]}%
-    {\endtcolorbox}
+\newenvironment{exerciseblock}[1]{
+\begin{someexerciseblock}{#1}{white!25!red}{Exercise}{}
+}{
+\end{someexerciseblock}
+}
+
+\newenvironment{exerciseblockcont}[1]{
+\begin{someexerciseblock}{#1}{white!25!red}{Exercise}{\hfill\colorbox{hintBackgroundColor}{continuing}}
+}{
+\end{someexerciseblock}
+}
+
+
+\newenvironment{additionalexerciseblock}[1]{
+\begin{someexerciseblock}{#1}{white!25!blue}{Bonus Exercise}{}
+}{
+\end{someexerciseblock}
+}
+
+\newenvironment{additionalexerciseblockcont}[1]{
+\begin{someexerciseblock}{#1}{white!25!blue}{Bonus Exercise}{\hfill\colorbox{hintBackgroundColor}{continuing}}
+}{
+\end{someexerciseblock}
+}
 
 % mark as red to be reminded, with a comment as the second parameter
 \newcommand{\todo}[2]{\textcolor{red}{#1}}
@@ -279,24 +308,31 @@
 \newenvironment{suggestionblock}[1]{\color{blue}}{}
 
 %discuss c++20 changes
-\newenvironment{c++20block}[1]{%
-    \tcolorbox[beamer,%
-    noparskip,%
-    breakable,%
-    colback=white, colframe=white!25!blue,%
-    colbacklower=blue!50!red,%
-    title=#1]}%
-{\endtcolorbox}
-
-%Give hints in exercises
-\newcommand{\hint}[1]{
-    \todo{(Hint: #1)}{Implement a better solution}
+\tcbset{textmarker/.style={%
+        skin=enhancedmiddle jigsaw,breakable,rightrule=\baselineskip+2mm,boxsep=0mm,%
+        arc=0mm,outer arc=0mm,left=1mm,right=4.8mm,top=1mm,bottom=1mm,oversize}
 }
 
+\newtcolorbox{titledc++20block}[1]{%
+    textmarker,colback=cppTwentyColor!5!white,colframe=cppTwentyColor,title={\texttt{C++20}\enskip#1},%
+    attach boxed title to top right={xshift=\tcboxedtitlewidth-2mm-\baselineskip,yshift=-\tcboxedtitleheight},%
+    boxed title style={colback=cppTwentyColor,rotate=270},parbox=false
+}
+% Different from a titledc++20block because of different horizontal and vertical whitespace in the title
+\newtcolorbox{c++20block}{%
+    textmarker,colback=cppTwentyColor!5!white,colframe=cppTwentyColor,title={\texttt{C++20}},%
+    attach boxed title to top right={xshift=\tcboxedtitlewidth-1.5mm-\baselineskip,yshift=-\tcboxedtitleheight},%
+    boxed title style={colback=cppTwentyColor,rotate=270},parbox=false
+}
+
+%Give hints in exercises
+\newcommand{\hint}[1]{\faLightbulbO \ {#1}}
+
+\newcommand{\solution}[0]{\tcbline}
+
 %print the output of a program in a special style
-\newcommand{\cppoutput}[1]{\todo{\textbf{\texttt{#1}}}{Do something more sophisticated?}}
+\newcommand{\cppoutput}[1]{\inlineCodeBackground{\textbf{\texttt{#1}}}}
 
 
 \newcommand{\cppcode}[1]{\inlineCodeBackground{\mintinline{C++}{#1}}}
 \newcommand{\console}[1]{\inlineCodeBackground{\mintinline{console}{#1}}}
-

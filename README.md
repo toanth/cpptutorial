@@ -1,21 +1,29 @@
 # Cpp Course
-Aims to describe C++ in an easy way, with short,
-practical lessons and finished solutions to compare.
+We aim to describe C++ in an easily understandable way with short,
+practical lessons and complete solutions to compare.
 
-Main design goal is to present few big exercises,
-which are splitted into little parts that mostly describe one language feature.
+This course teaches C++20 features but requires only C++17.
+It is structured into several parts; however, completing the first two parts
+should be enough to acquire a reasonable understanding of the language
+sufficient in day-to-day use.
+One main design goal is to present some bigger exercises
+(such as a Board game playing AI and a photorealistic path tracer)
+which are split into smaller parts that mostly describe one language feature.
 
 
 ## Install:
 
 1. Clone the repository
 2. Install the packages listed below
-3. Build latex by using ./build
+3. Build a PDF from the latex sources by executing `make`
 
+Building the PDF for the first time can take a while because `minted` has to generate a lot of cached files.
+Building can be sped up (at the cost of an ugly result with unresolved references and without a glossary) by using `make draft`.
 
 
 ## Packages
-currently only [arch-linux](http://archlinux.org/) is linked here,
+Currently, only [arch-linux](https://archlinux.org/), [ubuntu](https://ubuntu.com/)
+and [fedora](https://getfedora.org) are listed here,
 but please add needed packages for other distributions or otherwise needed packages
 
 ### Known needed latex packages
@@ -36,12 +44,22 @@ but please add needed packages for other distributions or otherwise needed packa
 - texlive-science
 - pygmentize
 
+#### fedora
+
+- texlive-base
+- TODO: read docker image
+
 
 ### Known needed other packages
 Compiler: [gcc](https://gcc.gnu.org/) or [clang++](https://clang.llvm.org/) are recommended here
 #### arch
 - gcc
 - clang
+
+
+### Optional dependencies
+- The `gitdiff` option to `make` is intended for contributors. It requires [git-latexdiff](https://gitlab.com/git-latexdiff/git-latexdiff).
+- The `format` option to `make` is also intended for contributors and requires `clang-format`.
 
 
 ## TODO:

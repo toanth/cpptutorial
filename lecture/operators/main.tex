@@ -2,7 +2,7 @@
 \label{chap:Operators}
 
 \begin{gistblock}{Chapter Spotlight}
-In this chapter, we introduce most of the operators in \cpp,
+In this chapter, we introduce most of the operators in \cpp/,
 and show how to overload them.
 For each operator,
 you'll see how to use it,
@@ -20,10 +20,10 @@ We also discuss measuring and computing time so we can discuss \stress{performan
 
 \paragraph{arithmetic \& assignment}
 Mathematical symbols like \ignoreLine{}\cppcode{+}, \cppcode{<} and so forth are also known as \stress{operator}s.
-In \cpp, we can actually use even more operators, some of which we have already encountered so far.
+In \cpp/, we can actually use even more operators, some of which we have already encountered so far.
 
 \paragraph{An operator called \cppcode{?:}?}
-One operator we haven't used so far is the \cppcode{?:} operator, which is the only operator in \cpp that takes 3 arguments:
+One operator we haven't used so far is the \cppcode{?:} operator, which is the only operator in \cpp/ that takes 3 arguments:
 First, a condition (of type \cppcode{bool}), then 2 values of the same type.
 \stress{If} the condition is true, this operator returns the first value, \stress{else} the second.
 You can think of it like an \cppcode{if (...) {
@@ -67,7 +67,7 @@ On the other hand, whether the right hand side is a positive value \cppcode{n} o
 We'll keep calling it the modulo operator to avoid confusion, but remember that it may behave unexpectedly for negative values.
 
 Now, we get to the promised new operators:
-You already know that there are 5 binary arithmetic operators in \cpp:
+You already know that there are 5 binary arithmetic operators in \cpp/:
 \ignoreLine{}\cppcode{+}, \cppcode{-}, \cppcode{*}, \cppcode{/} and \mintedstring{moduloop}{%}\cppstring{moduloop}.
 Additionally, there is also the \stress{unary minus}:
 \ignoreLine{}\cppcode{-1} turns the positive number $1$ into the negative number $-1$.
@@ -76,13 +76,13 @@ It is rarely used because mathematically, \ignoreLine{}\cppcode{+i} is just the 
 
 Very often, especially in loops, we have seen code like the following:\\
 \cppcode{i = i + j}.
-This is such a common pattern that \cpp provides a shortcut:
+This is such a common pattern that \cpp/ provides a shortcut:
 From now on, we will simply write \cppcode{i += j} if we want to increase a variable \cppcode{i} by \cppcode{j};
 similar operators\footnote{known as \stress{compound assignment operators}} are defined for the other 4 arithmetic operators:
 \cppcode{x -= 4} decreases \cppcode{x} by 4, \cppcode{x *= 2} multiplies it by 2,
 \cppcode{/=} divides the left hand side and \mintedstring{modequal}{%=}\cppstring{modequal} assigns the remainder.
 
-Because incrementing or decrementing a value by 1 are especially common, \cpp defines another, even shorter operator:
+Because incrementing or decrementing a value by 1 are especially common, \cpp/ defines another, even shorter operator:
 \cppcode{++i} increases \cppcode{i} by one and \cppcode{--i} decreases \cppcode{i} by one.
 You can use them\footnote{and all other operators, even assignment like \cppcode{i = i + 2} or, shorter, \cppcode{i += 2}}
  more or less everywhere you can use use the variables themselves,

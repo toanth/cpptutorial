@@ -4,7 +4,7 @@
 
 
 In this introductory chapter,
-you will learn to set up your working environment and write your first \cpp-program, which \dots\\
+you will learn to set up your working environment and write your first \cpp/ program, which \dots\\
 prints\footnote{to the screen. No printer involved.} \cppoutput{Hello World!}.\\
 Even if you don't find that too exciting, just read on:
 At the end of the chapter you will have created your own simple calculator.
@@ -19,25 +19,26 @@ namely a compiler and a text editor.
 The compiler is a tool that takes your program code as input
 and turns it into something your computer can actually execute
 while the text editor allows you to write a program in the first place.
-One popular text editor is \href{http://www.vim.org/}{Vim}
-because it is better than \href{https://www.gnu.org/s/emacs}{Emacs}%
-\footnote{\url{http://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim}}%
-\dots
+One popular text editor is \link[https://www.vim.org]{Vim}
+because it is better than \link[https://www.gnu.org/s/emacs]{Emacs}%
+\footnote{\link[https://stackoverflow.com/questions/1430164/differences-between-emacs-and-vim]{just kidding},
+this is \link[https://en.wikipedia.org/wiki/Editor_war]{quite} controversial}%
+\dots\@
 Feel free to use any other text editor or
-IDE\footnote{Integrated Development Environment, a text editor and compiler in one} though,
+\introduce{IDE}\footnote{Integrated Development Environment, a text editor and compiler in one} though,
 especially if you are new to programming.
 In this case: Don't use \textit{Word}.
-If you are on Windows, consider switching to Linux\footnote{
-There are good tutorials online, but this is out of scope here. This tutorial is about \cpp after all.
-If needed we'll use \href{https://getfedora.org/}{Fedora Linux}\footnote{https://getfedora.org/} as an example, though.
-}, it's way cooler!
+If you are on \faWindows{} Windows, consider switching to \faLinux{} Linux\footnote{
+There are good tutorials online, but this is out of scope here. This tutorial is about \cpp/ after all.
+If needed we'll use \link[https://getfedora.org/]{Fedora Linux} as an example, though.
+}.
 Alternatively, you can download the Visual Studio IDE, which comes with its own compiler.
 If you, for whatever strange reason, don't want to install a compiler
-(maybe because you want to show someone else your new \cpp skills on their computer),
-you can also use an online \cpp IDE for shorter programs.
+(maybe because you want to show someone else your new \cpp/ skills on their computer),
+you can also use an online \cpp/ IDE for shorter programs.
 We will show you how to use the \href{https://clang.llvm.org/}{\texttt{clang}} compiler
 because it is easy to use on all major operating systems,
-but you can just as easily use \texttt{GCC}\footnote{\url{https://gcc.gnu.org/}} if you are using Linux
+but you can just as easily use \href{https://gcc.gnu.org/}{\texttt{GCC}} if you are using Linux
 by typing \console{g++} instead of \console{clang++} everywhere:\\
 On Fedora Linux, open a shell and type this to install \texttt{vim} and \texttt{clang} (don't type the \$):
 
@@ -45,11 +46,11 @@ On Fedora Linux, open a shell and type this to install \texttt{vim} and \texttt{
 $ sudo dnf install vim clang
 \end{consolecode}
 
-On Windows, you can download Visual Studio and create a new empty \cpp project.
+On Windows, you can download Visual Studio and create a new empty \cpp/ project.
 
 After this step is completed, and all editor wars are lost,
 we can now begin to do what you came for:
-Writing \cpp:
+Writing \cpp/:
 
 \begin{c++code}
 #include <iostream>
@@ -78,20 +79,20 @@ you too should see the message \cppoutput{"Hello World!"} on your screen.
 
 \paragraph{The Toolchain:}
 Great, you have successfully written your first \footnote{If not, then your $n\in\mathbb{N}_+$th}
-\cpp program!
+\cpp/ program!
 But we still have to figure out what the commands \console{$ clang++} and \console{$ ./a.out} do:\\
 The \console{clang++} command calls the compiler.
-Unlike the \console{java} compiler for example, \cpp compilers translate your code into an executable binary
-that can run directly on your machine, not just into an intermediate language\footnote{e.g.\@ the so-called java bytecode}.
+Unlike the \console{java} compiler for example, \cpp/ compilers translate your code into an executable binary
+that can run directly on your machine, not just into an intermediate language\footnote{\eg/ the so-called java bytecode}.
 Because we did not tell the compiler how to call our program,
 it tried to come up with a name itself, and chose \console{a.out}. Very creative.
 (It will use this name every time you don't specify it and also override your old \console{a.out} without asking.)
 
-To avoid this in the future, we will now specify some options that help us with compiling \cpp.
-For Visual Studio, open the project settings to set the \cpp standard to \console{latest}
+To avoid this in the future, we will now specify some options that help us with compiling \cpp/.
+For Visual Studio, open the project settings to set the \cpp/ standard to \console{latest}
 and the warning level to 4.
 For \console{clang++} and \console{g++}, the options are \console{-Wall -Wextra} (some warnings), \console{-std=c++17}
-(a somewhat modern \cpp version) and \console{-o PROGRAMNAME} (output name).
+(a somewhat modern \cpp/ version) and \console{-o PROGRAMNAME} (output name).
 This makes our compiler call \\
 \console{$ clang++ -Wall -Wextra -std=c++14 -o hello hello.cpp}.
 We now have three files in our folder:
@@ -119,21 +120,21 @@ The includes are necessary for the output, but for now, you shouldn't worry abou
 we will describe it in detail later.
 The \cppcode{using namespace std::literals} part is also not important for now.
 If you ever get an error saying \cppcode{std::literals} doesn't exist,
-this means that (unless you have simply made a typo) your compiler uses an ancient \cpp version.
-Make sure you have specified the \cpp standard as we have shown before.
+this means that (unless you have simply made a typo) your compiler uses an ancient \cpp/ version.
+Make sure you have specified the \cpp/ standard as we have shown before.
 Simply remember to write these lines at the start of any program.
 
 The most important part is the block starting with \cppcode{int main()}:
 This is called the \cppcode{main} function;
-the execution of every \cpp-program starts here.
+the execution of every \cpp/ program starts here.
 In this chapter, all our programs will consist of only this one \cppcode{main} function.
 We will also always write \cppcode{return 0;} in the last line of our \cppcode{main} function-block for now.
 If none if this makes sense, just wait. All will become clear in the end\dots
 
-The semicolon (\cppcode{;}) is necessary to let the compiler know that you have finished a \introduce{}{statement}.
+The semicolon (\cppcode{;}) is necessary to let the compiler know that you have finished a \introduce{statement}.
 Just remember to write at the end of every line inside your \cppcode{main}-block.
 
-As you might have guessed, the line starting with \cout is the one responsible
+As you might have guessed, the line starting with \cout/ is the one responsible
 for actually printing anything.
 In the next section, we will take a closer look at that line and also learn how to take input from the user
 so we can finally build the promised calculator!
@@ -154,18 +155,18 @@ do basic arithmetic and print them out again.
 \subsection{\cppcode{std::cout}}
 \label{subsec:intro:io:cout}
 
-If you don't remember the last chapter: We used \cout to output our greetings to the world like this:\\
+If you don't remember the last chapter: We used \cout/ to output our greetings to the world like this:\\
 \cppcode{std::cout << SOMETHING; // prints value of SOMETHING}
 
-\cppcode{//} starts a \introduce{}{comment}: Everything after it until the next line
+\cppcode{//} starts a \introduce{comment}: Everything after it until the next line
 is ignored by the compiler, but humans can still read it, of course.
 
-You can \stress{shift} basically everything into \cout:
+You can \stress{shift} basically everything into \cout/:
 numbers,
 strings\footnote{\cppcode{"this is a string"s}}
 and variables\footnote{simply names containing values like numbers and strings};
 we will discuss this later in chapter \ref{subsec:streams:outputShift}.
-You don't even need to write \cout in front of every single shift operator,
+You don't even need to write \cout/ in front of every single shift operator,
 instead you can cascade them like this: \\
 \cppcode{std::cout << 1 << " two "s << 3 << " four"s;}.
 Try it out yourself!
@@ -173,25 +174,25 @@ Try it out yourself!
 Usually, text is formatted in lines,
 and usually, at the end of the line there is something called a \stress{newline character}%
 \footnote{what your editor inserts when you hit the 'enter' key}.
-In \cpp, you can achieve this by shifting \cppcode{std::endl} into \cout as we did in the last chapter.
+In \cpp/, you can achieve this by shifting \cppcode{std::endl} into \cout/ as we did in the last chapter.
 Additionally, \cppcode{std::endl} will make sure your line is actually displayed%
 \footnote{everyhing else would be kind of unfortunate, really}.
 
 You have probaly noticed that a lot of names in our examples start with \enquote{\cppcode{std::}}.
-This is due to a \cpp feature called \introducepl{}{namespace}s
+This is due to a \cpp/ feature called \introducepl{namespace}
 which is described in depth in chapter \ref{subsec:structure:namespace}.
-For the moment we just remember that \cppcode{std::} marks something as coming from the \cpp
-\introduce{}{stl} (hence the name) and write it in front of all these names.\\
+For the moment we just remember that \cppcode{std::} marks something as coming from the \cpp/
+\introduce{stl} (hence the name) and write it in front of all these names.\\
 
 Now for your exercise in this section:
 \begin{exerciseblock}{printer}
 Create a program that prints \cppoutput{4 times 10 plus 2 is 42!}
 Remember to write the \cppcode{main} function and the include block as shown in the previous chapter.
 
-If you want to use variables, but are unsure how you do this in \cpp,
-you can look into \ref{sec:mem:vars},
+If you want to use variables, but are unsure how you do this in \cpp/,
+you can look into chapter \ref{chap:typefunc},
 but here's a sneak peek:\\
-You can create a new \introduce{}{variable} called \cppcode{foo} like this:
+You can create a new \introduce{variable} called \cppcode{foo} like this:
 \begin{c++code}
 auto foo {0};
 \end{c++code}
@@ -204,9 +205,9 @@ std::cout << bar << equals << foo + 1 << " = "s << 1 << std::endl;
 
 You are very much encouraged to try and play around a little bit until you feel comfortable
 with the syntax.
-It's not that different from other languages like \cLang{} or \texttt{Java}!
-
-A sample implementation is given in \href{run:./examples/introduction/output.cpp}{\texttt{examples/introduction/output.cpp}}.
+It's not that different from other languages like \cLang/ or \texttt{Java}!
+\solution
+A sample implementation is given in \file{examples/introduction/output.cpp}.
 With the right PDF viewer, clicking this link should open the solution in your standard text editor.
 \end{exerciseblock}
 
@@ -214,7 +215,7 @@ With the right PDF viewer, clicking this link should open the solution in your s
 \subsection{\cppcode{std::cin}}
 \label{subsec:intro:io:cin}
 
-Loading variables into a \cpp program is as easy and extensible as printing them out.
+Loading variables into a \cpp/ program is as easy and extensible as printing them out.
 To load variables, we can use the \cppcode{std::cin} object:
 We can create new variables,
 and then shift the values from \cppcode{cin} into the variables.
@@ -222,17 +223,17 @@ This might seem irritating at first
 but can improve code readability while providing a great deal of extensibility.
 
 There's one important point to note here:\\
-We always \introduce{}{initialize} our variables when we create them,
+We always \introduce{initialize} our variables when we create them,
 even if we change their values immediately afterwards.
 There are two reasons for this:
 First, we always know the value of a variable at any given time.
-Second, this initialization is also needed to let the compiler figure out the variable's \introduce{}{type}.
+Second, this initialization is also needed to let the compiler figure out the variable's \introduce{type}.
 So when you want a variable to represent fractional numbers,
 initialize it with something like \cppcode{0.0} to let the compiler know.
 More about this in the next chapter.
 
 Right now, it is important to know that \cppcode{std::cin} reads user input until it
-encounters a \introduce{}{whitespace} character (i.e.\@ until the user presses the \afz{enter}, \afz{space} or \afz{tab} key).
+encounters a \introduce{whitespace} character (\ie/ until the user presses the \afz{enter}, \afz{space} or \afz{tab} key).
 An example is given here:
 
 \begin{c++code}
@@ -269,9 +270,8 @@ Enter a fractional and an integer number.
 3.5 times 3 is 10.5!
 $
 \end{consolecode}
-
-As before, a demonstration can be found in our solution called \href{run:./examples/introduction/input.cpp}
-{\texttt{examples/introduction/input.cpp}},
+\solution
+As before, a demonstration can be found in our solution called \file{examples/introduction/input.cpp},
 but you should also take your time to play around with what you've learned.
 \end{exerciseblock}
 
@@ -279,12 +279,12 @@ but you should also take your time to play around with what you've learned.
 \section{Arithmetic}
 \label{sec:intro:arithmetics}
 
-To enable you to write simple but complete \cpp-programs,
+To enable you to write simple but complete \cpp/ programs,
 we will close this chapter by talking a little bit about control structures and arithmetic.
-You should already know four of the five \introducepl{}{arithmetic_operator},
+You should already know four of the five \introducepl{arithmetic_operator},
 \ignoreLine{}\cppcode{+}, \cppcode{-}, \cppcode{*} and \cppcode{/}.
 The remaining one is sometimes called the remainder operator,
-but it is better known as \introduce{}{modulo} operator%
+but it is better known as \introduce{modulo} operator%
 \footnote{even though this is strictly speaking incorrect. Don't ever get a mathematician started on this\dots}.
 It is writen as a \cppstring{modulo} and it gives you the remainder of an integer division.
 
@@ -304,12 +304,12 @@ The effect of this is that for all integers $a$ and $b$ (with $b \neq 0$),
 will be equal to $a$.
 
 Sometimes we also want to compare numbers. For this, we need
-\introducepl{}{comparison_operator}:
+\introducepl{comparison_operator}:
 C++ offers comparison for equality (\cppcode{==}) and inequality (\cppcode{!=})
 as well as for ordering: \cppcode{<} (less), \cppcode{<=} (less or equal), \cppcode{>=} (greater or equal) and \cppcode{>} (greater).\\
 They take numbers and give back a \stress{truth} value: Either \cppcode{true} or \cppcode{false}.
 
-If we want to express more complicated relationships between numbers, we need \introducepl{}{logical_operator} that operate on truth values:
+If we want to express more complicated relationships between numbers, we need \introducepl{logical_operator} that operate on truth values:
 The \afz{not} operator (written \cppcode{!}) \stress{negates} its argument:
 \cppcode{true} becomes \cppcode{false} and \cppcode{false} becomes \cppcode{true}\footnote{this is \cppcode{!funny}}.
 We will now also need the logical \afz{and} (\cppcode{&&}) and \afz{or} (\cppcode{||}) operators.
@@ -337,7 +337,7 @@ To understand them, let's look at their \stress{truth table}s:
 \end{table}
 \end{center}
 
-Quite ofte, we want to \introduce{}{assign} a new value to a variable (and override the existing one).
+Quite ofte, we want to \introduce{assign} a new value to a variable (and override the existing one).
 This is pretty easy to do by using a single equals sign: \cppcode{variable = new_value;}
 Just don't confuse it with equality: \cppcode{==} tests if two values are equal,
 but \cppcode{=} \stress{assigns} a value to the variable on the left side.
@@ -362,7 +362,7 @@ int main() {
 }
 \end{c++code}
 What does this program do?
-Could we have written the program without an assignment (i.e.\@ without the single equals sign)? How?
+Could we have written the program without an assignment (\ie/ without the single equals sign)? How?
 If you are unsure, try running it multiple times with different input and rereading the previous sub-chapters.
 
 
@@ -373,13 +373,13 @@ The more important things for now are \stress{control structures}.
 
 \section{Control Structures}
 \label{sec:intro:control}
-A \introduce{}{control_structure} allows us to decide which part of our code we want to execute.
-\cpp offers surprisingly many different control structures,
+A \introduce{control_structure} allows us to decide which part of our code we want to execute.
+\cpp/ offers surprisingly many different control structures,
 but advanced constructs like \href{subsubsec:op_control:foreach}{\cppcode{for}(\texttt{-each})-loops} and
 \cppcode{goto}s\footnote{yes, they will be featured \href{subsubsec:op_control:goto}{here}, because sometimes you might find they could come in handy}
 will be discussed later.
 
-The basic two we will discuss here are \cppcode{if} clauses and \cppcode{while} \introducepl{}{loop}.
+The basic two we will discuss here are \cppcode{if} clauses and \cppcode{while} \introducepl{loop}.
 They largely work as in other C-like languages such as C or Java,
 and if you already have some experience in one of these languages,
 there shouldn't be anything surprising in this sub-chapter%
@@ -388,7 +388,7 @@ there shouldn't be anything surprising in this sub-chapter%
 
 \paragraph{\cppcode{if} clauses}
 
-In \cpp, \cppcode{if}s have the following syntax:
+In \cpp/, \cppcode{if}s have the following syntax:
 \begin{c++code}
 if (condition) {
     // what happens if condition is true
@@ -402,8 +402,8 @@ if you don't need to handle that seperately.
 Notice, however, that we did not write a semicolon(\cppcode{;}) anywhere:
 Whenever we use a pair of curly braces to seperate a piece of code, we don't need to write a semicolon.
 This is also the reason why we have never written a semicolon after the \cppcode{main} block.
-It is common practice to \introduce{}{indent} code between these curly braces, just as we have done with the \introduce{}{main} block.
-One common \introduce{}{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
+It is common practice to \introduce{indent} code between these curly braces, just as we have done with the \introduce{main} block.
+One common \introduce{idiom} is to use an \cppcode{if} directly after an \cppcode{else}.
 In this case%
 \footnote{and everywhere else you only write one statement inside the if block. But this is sometimes considered bad practice.},
 you can leave out the curly braces.
@@ -448,11 +448,11 @@ while (condition) {
 \end{c++code}
 It should be pretty self-explanatory how this loop works:
 If \cppcode{condition} is \cppcode{true},
-we execute the code between the curly braces (this is called the \introduce{}{body}).
+we execute the code between the curly braces (this is called the \introduce{body}).
 Then, we check \cppcode{condition} again, and if it is still \cppcode{true},
 we execute the body again and again, until \cppcode{condition} finally becomes \cppcode{false}.
 
-If \cppcode{condition} will never become \cppcode{false}, we have written an \introduce{}{infinite_loop}.
+If \cppcode{condition} will never become \cppcode{false}, we have written an \introduce{infinite_loop}.
 If you should ever be stuck in such a loop,
 you can terminate your program using the \console{Ctrl+c} key combination.
 
@@ -488,7 +488,7 @@ This is one example where \console{Ctrl+c} comes in handy.
 In this chapter, we first learned how to compile and execute our program.
 After that, we learned how to print variables (using \cppcode{std::cout})
 and load variables into our program (using \cppcode{std::cin}).
-The last part was a quick introduction into \cpp control structures,
+The last part was a quick introduction into \cpp/ control structures,
 namely \cppcode{while} loops as well as \cppcode{if} clauses.
 
 \begin{exerciseblock}{fizzbuzz}
@@ -497,14 +497,13 @@ Write a program that outputs all the integers from one to one hundred on a new l
 except if the number is divisible by 3, in which case you output \cppoutput{fizz},\\
 or if the number is divisible by 5, in which case you output \cppoutput{buzz},\\
 but if the number is divisible by 15 you output \cppoutput{fizzbuzz} instead.
-
+\solution
 Try coming up with a solution to this task yourself.
 If you feel lost, don't give up!
 We always recommend trial and error for learning any task,
 and this is especially true for programming languages.
-You can also reread this chapter (hint: The modulo operator might come in handy)
-or, as a last resort, consult our \href{examples/introduction/fizzbuzz.cpp}{solution} to this task,
-at \texttt{examples/introduction/fizzbuzz.cpp}.
+You can also reread this chapter (\hint{The modulo operator might come in handy})
+or, as a last resort, consult our \file[examples/introduction/fizzbuzz.cpp]{solution} to this task.
 \end{exerciseblock}
 
 
@@ -519,16 +518,16 @@ The string should either be \cppcode{"+"s}, \cppcode{"-"s}, \cppcode{"*"s}, \cpp
 or \cppcode{"q"s} to quit the program.
 The program will then calculate and output $op1\otimes{}op2$, with $\otimes\in\{+,-,\cdot,/\}$.
 It will do this forever until the operation is \cppcode{"q"s}.
-
-As usual, a demo implementation can be found at \href{examples/introduction/calculator.cpp}{\texttt{examples/introduction/calculator.cpp}}.
+\solution
+As usual, a demo implementation can be found at \file{examples/introduction/calculator.cpp}.
 \end{exerciseblock}
 
 \begin{additionalexerciseblock}{Possible extensions}
 \begin{itemize}
-    \item Improve output formatting, e.g.\@ as in the exercise from section \ref{subsec:intro:io:cin}.
+    \item Improve output formatting, \eg/ as in the exercise from section \ref{subsec:intro:io:cin}.
     \item Notify if the input was not recognized%
-    \footnote{Hint: What happens in the last \cppcode{else}?}.
+    \footnote{\hint{What happens in the last \cppcode{else}?}}.
     \item Give the program a memory so that you can access the result of the last calculation by a special command%
-    \footnote{Hint: What type of number do you need to memorize?}.
+    \footnote{\hint{What type of number do you need to memorize?}}.
 \end{itemize}
 \end{additionalexerciseblock}

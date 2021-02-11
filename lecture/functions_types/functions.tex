@@ -1,12 +1,12 @@
 \section{Functions}
 \label{sec:typefunc:func}
 
-A \introduce{}{function} is a named piece of code that can be \introduce{}{call} (executed) repeatedly.
-You already know one function: The \introduce{}{main} function.
-Every \cpp program needs exactly one \cppcode{main} function,
+A \introduce{function} is a named piece of code that can be \introduce{call} (executed) repeatedly.
+You already know one function: The \introduce{main} function.
+Every \cpp/ program needs exactly one \cppcode{main} function,
 but you can write as many additional functions as you like.
 
-A function can take \introducepl{}{parameter}.
+A function can take \introducepl{parameter}.
 They are variables that are provided by the caller of the function.
 This way, if you call a function multiple times
 but with different values stored in the parameters,
@@ -14,7 +14,7 @@ it can do different things each time.
 
 It is often a good idea to think about functions like mathematical functions:
 Just as the function $f(x) \coloneqq x * x$ takes one parameter \cppcode{x} and computes a result \cppcode{f(x)},
-so can \cpp functions:
+so can \cpp/ functions:
 
 \begin{c++code}
 #include <iostream>
@@ -37,11 +37,11 @@ and the result of the function (here, the \cppcode{int} before the function name
 We \stress{don't} use \cppcode{auto} for function parameters for now.
 There are three main reasons for this:
 \begin{itemize}
-    \item Our \cppcode{square} doesn't work with all types - you can't square a \cppcode{std::string}, for instance.
+    \item Our \cppcode{square} doesn't work with all types -- you can't square a \cppcode{std::string}, for instance.
     To make this immediately clear to everyone reading the function, we explicitly state the type we expect.
     \item Before \cppver{20}, we can't simply write \cppcode{auto} but need need to use a different syntax that we will learn about later.
-    \item You need to learn more about \cpp before you can understand what \stress{actually} happens
-    when you use \cppcode{auto} as a function's parameter type - basically, the compiler creates a different function
+    \item You need to learn more about \cpp/ before you can understand what \stress{actually} happens
+    when you use \cppcode{auto} as a function's parameter type -- basically, the compiler creates a different function
     for every different type this function is called with.
 \end{itemize}
 Stay tuned for the second part of this tutorial to learn more about \cppcode{auto} as function parameter.
@@ -54,7 +54,7 @@ Inside the function, the \cppcode{x} parameter can be used as if we had declared
 \ignoreLine{}\cppcode{auto x {???};}.
 The difference is that its value is given by the \stress{caller},
 and it's possible to call the function multiple times with different values, just like in math.
-At any point inside the function's \introduce{}{body},
+At any point inside the function's \introduce{body},
 we can use the \cppcode{return} keyword to end the execution of our function
 and \cppcode{return} the computed value back to the caller.
 In this case, the caller is the \cppcode{main} function, which prints the result.
@@ -85,7 +85,7 @@ int main() {
 }
 \end{c++code}
 
-We call \cppcode{get_name} and use its result as \introduce{}{argument} for \cppcode{greeting}.
+We call \cppcode{get_name} and use its result as \introduce{argument} for \cppcode{greeting}.
 Because \cppcode{greeting} does not return anything,
 we use the keyword \cppcode{void} as its return type.
 \cppcode{get_name} does not need any parameters,
@@ -94,13 +94,13 @@ so we simply don't write anything inside the parentheses.
 \paragraph{forward declaration}
 \label{par:function:forward_declaration}
 
-In \cpp, you can only call functions that have already been declared.
+In \cpp/, you can only call functions that have already been declared.
 If we had written \cppcode{greeting} below \cppcode{main},
 we would have gotten an error from our compiler when we tried to call it.
 There are two workarounds for this situation:
 \begin{itemize}
     \item Write \emph{every} function that you call before you write the function calling it.
-    \item Simply \introduce{}{declaration} the function up front and \introduce{}{definition} it afterwards.
+    \item Simply \introduce{declaration} the function up front and \introduce{definition} it afterwards.
 \end{itemize}
 You can declare a function by writing a semicolon (\cppcode{;}) instead of the function body:
 
@@ -133,18 +133,18 @@ int minimum(int a, int b) {
 Here's a challenging task:
 
 An integer greater than one is known as a \stress{prime number} if it only divisible by 1 and itself.
-In \cpp, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that
+In \cpp/, we can express the fact that \cppcode{a} divides \cppcode{b} by requiring that
 \mintedstring{BmodAeq0}{b % a == 0}\cppstring{BmodAeq0}\footnote{You might remember this from a previous exercise}.
 Write a function \cppcode{is_prime} that takes an \cppcode{int} and returns (as a \cppcode{bool}) whether
 its parameter is a prime number.
 Use this function to print out all the primes below 100.
-
-The solution can be found at \href{run:./examples/functions/primes.cpp}{\texttt{examples/functions/primes.cpp}}.
+\solution
+The solution can be found at \file{examples/functions/primes.cpp}.
 \end{exerciseblock}
 
 \subsection{Recursion}
 \label{subsec:typefunc:func:recursion}
-A function that calls itself is known as a \introduce{}{recursion} function.
+A function that calls itself is known as a \introduce{recursion} function.
 Here's an example:
 
 \begin{c++code}
@@ -181,13 +181,16 @@ It takes a non-negative integer \cppcode{n}, and
     \item if \cppcode{n} is either 0 or 1, it returns \cppcode{n};
     \item else, it returns the sum of \cppcode{fibonacci(n - 1)} and \cppcode{fibonacci(n - 2)}.
 \end{itemize}
-Try to implement this in \cpp!
+Try to implement this in \cpp/!
 In the \cppcode{main} function, ask the user to input a non-negative integer \cppcode{n}.
 Then, print \cppcode{fibonacci(n)}.
-Our solution is called \href{run:./examples/functions/fibonacci.cpp}{\texttt{examples/functions/fibonacci.cpp}}.
+\solution
+Our solution is called \file{examples/functions/fibonacci.cpp}.
 \end{exerciseblock}
 Call this function first with values between 0 and 20, and then with 45.
-If you are really patient, you can try calling it with \todo{50}{overflows}.
+If you are really patient, you can try calling it with 50%
+\footnote{The returned value will probably be incorrect due too a problem called \afz{overflow}.
+We'll discuss that in a later chapter.}
 But why does it take such a long time to compute?
 
 If we call \cppcode{fibonacci(4)}, we need to compute \cppcode{fibonacci(3)} and \cppcode{fibonacci(2)}.
@@ -204,10 +207,11 @@ a total of \cppcode{fibonacci(n)} times.
 There has to be a better way.
 \begin{exerciseblock}{better fibonacci}
 Can you find it?
-\href{run:./examples/functions/fibonacci2.cpp}{\texttt{examples/functions/fibonacci2.cpp}} contains two solutions,
-one recursive and one without any kind of recursion at all.
 
-Hint: Try to calculate each fibonacci number only once and store it so you can calculate the next two.
+\hint{Try to calculate each fibonacci number only once and store it so you can calculate the next two.}
+\solution
+\file{examples/functions/fibonacci2.cpp} contains two solutions,
+one recursive and one without any kind of recursion at all.
 \end{exerciseblock}
 
 \subsection{Function Types \& Overloading}
@@ -270,7 +274,7 @@ int num_digits(int n, int base = 10) {
 \end{c++code}
 
 Because we expect the caller of our function to only care about the base 10 case,
-we used 10 as \introduce{}{default_argument} for our base.
+we used 10 as \introduce{default_argument} for our base.
 It's now possible to omit the \cppcode{base} and call \cppcode{num_digits} with only one argument,
 in which case the \cppcode{base} parameter will default to 10.
 It's effectively the same as writing a function \cppcode{int num_digits(int n, int base)} as before
@@ -296,7 +300,7 @@ Beefing up the calculator from the introduction!
 You are going to need a few helpful tips:
 \begin{itemize}
     \item We need to be able to detect the end of an expression to compute.
-    A good idea might be to reserve some special operator names, e.g.\@
+    A good idea might be to reserve some special operator names, \eg/
     \begin{itemize}
         \item \texttt{q} for \stress{quit}. Print the last result and terminates the program
         \item \texttt{n} for \stress{next}. Print the last result and start over freshly
@@ -319,8 +323,8 @@ $
     \item It's okay if your calculator crashes or produces incorrect results if the user enters invalid equations
     such as \texttt{2 - *}.
 \end{itemize}
-
-You can find our solution at \href{run:./examples/functions/calculator.cpp}{\texttt{examples/functions/calculator.cpp}}.
+\solution
+You can find our solution at \file{examples/functions/calculator.cpp}.
 \end{exerciseblock}
 
 \begin{additionalexerciseblock}{Even Fancier Calculator}
