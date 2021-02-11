@@ -13,7 +13,7 @@ Subtracting two time points gives us a \cppcode{std::chrono::duration}, which is
 
 Just like \cppcode{std::vector}, \cppcode{std::chrono::duration} and \cppcode{std::chrono::time_point} take types in angle brackets; but we don't care about this now:
 We'll use \cppcode{auto} to let the compiler figure out the exact \cppcode{time_point} type,
-and for durations, we'll simply use \cppcode{std::chrono::milliseconds}, \cppcode{std::chrono::microseconds}, etc.
+and for durations, we'll simply use \cppcode{std::chrono::milliseconds}, \cppcode{std::chrono::microseconds}, \etc/
 based on the resolution we want our results to be in.
 We can convert a duration to this format using \cppcode{std::chrono::duration_cast}:
 
@@ -314,7 +314,7 @@ the first \cppcode{Point} we tried to insert for each \cppcode{x} coordinate.
 Imagine we are writing a program that allows students to enroll in university courses.
 Each student has a \stress{name} and a unique \stress{matriculation number},
 which we can use to identify individual students.
-For each course, we want to know which students are taking part in it (i.e. print all students),
+For each course, we want to know which students are taking part in it (\ie/ print all students),
 whether a particular student is enrolled in it,
 and we also want to add%
 \footnote{using the \cppcode{insert(ELEMENT)} member function} or remove%

@@ -4,7 +4,7 @@
 
 \subsection{Size}
 
-All built-in types have implementation-defined size, meaning that you can not be sure how big they actually are. Because the size of a type (i.e. the number of bits) governs how many values this type can represent (in general 2 to the power of the types' size), this also means that you cannot by itself know how what values you can store in the type. If the value is too big (or too small, if it is negative), the required number of bits to express it are greater than the number of bits in that type, and it is impossible to store it in the type. What will actually happen if you try to store it anyways depends on the type; we will discuss this later.
+All built-in types have implementation-defined size, meaning that you can not be sure how big they actually are. Because the size of a type (\ie/ the number of bits) governs how many values this type can represent (in general 2 to the power of the types' size), this also means that you cannot by itself know how what values you can store in the type. If the value is too big (or too small, if it is negative), the required number of bits to express it are greater than the number of bits in that type, and it is impossible to store it in the type. What will actually happen if you try to store it anyways depends on the type; we will discuss this later.
 
 \subsection{sizeof}
 To help fix this problem, there is one important keyword that you should know about\footnote{even though its use in idiomatic \cpp/ is fairly rare}: \cppcode{sizeof}.
@@ -26,7 +26,7 @@ As you can see in the example code, you can (in theory) not know sizeof (int), a
 \paragraph{Signed vs Unsigned}
 
 Integer types represent either natural or integer numbers. To distinguish between them, there is a special keyword: \cppcode{unsigned}.
-Writing \cppcode {unsigned} in front of an integer type means that it can now only represent numbers that are non-negative, i.e. 0 or greater.
+Writing \cppcode {unsigned} in front of an integer type means that it can now only represent numbers that are non-negative, \ie/ 0 or greater.
 Writing \cppcode{signed} in front of an integer type means that it can represent negative and non-negative numbers.
 Writing both \cppcode{signed} and \cppcode{unsigned} is an error; not writing anything implies \cppcode{signed} for all integer types except char\footnote{which is why signed very rarely occurs in real code}. In the case of char, there is some strange quirk in the language: \cppcode{char} itself may either be signed or unsigned (it is not specified, which one), but in both cases, it is a different type than both \cppcode{unsigned char} and \cppcode{signed char}\footnote{To prevent misunderstandings: \cppcode{signed int} and \cppcode{int} are exactly the same type; only \cppcode{char} behaves so weirdly}.
 Both \cppcode{signed} and \cppcode{unsigned} do not change the size of the type they are referring to, only the range of numbers it can represent.
@@ -53,7 +53,7 @@ $1 =$ \cppcode{sizeof(char)} $\leq$
 \cppcode{sizeof(long)} $\leq$
 \cppcode{sizeof(long long)}.
 
-Note that is usually considered unnecessary to write the longer forms; there is not really a reason to write \cppcode{signed long long int} instead of the shorter \cppcode{long long}; also note that this order of keywords is not actually required, it is possible (but very unusual) to write e.g. \cppcode{long int long signed} instead.
+Note that is usually considered unnecessary to write the longer forms; there is not really a reason to write \cppcode{signed long long int} instead of the shorter \cppcode{long long}; also note that this order of keywords is not actually required, it is possible (but very unusual) to write \eg/ \cppcode{long int long signed} instead.
 Regarding usage of this types, it usually recommended not to use short, but to stick with int unless this is likely to not offer enough space.
 Also, it is usually a good idea not to mix signed and unsigned types, and to prefer signed if in doubt\footnote{In fact, most experts agree that unsigned types should only be used for bitwise operations, and signed for all arithmetic use cases.}.
 If you assign a number to a variable of unsigned type that is out of the range of the values representable by the type of the variable, it will be made to fit by cutting off the bits that are too high; negative values in binary complement are just reinterpreted as if their bitpattern would belong to a unsigned variable, so negative values usually get translated to huge positive values.
@@ -88,7 +88,7 @@ if (b) {
 }
 \end{c++code}
 You will learn more about conditions later in chapter \ref{retake on ifs}.
-Note that although one single bit would be sufficient to represent a \cppcode{bool}, they use as least as much space as a char, i.e. 8 bits.
+Note that although one single bit would be sufficient to represent a \cppcode{bool}, they use as least as much space as a char, \ie/ 8 bits.
 
 \subsection{Literals}
 A literal is a constant (usually a number) that you write in your program, such as \cppcode{int i = 42;}; here 42 is a literal.
@@ -104,7 +104,7 @@ Since \cpp17, you can start the literal with \enquote{0x} so the compiler treats
 In that case, you have to write the exponent, but you must use a \enquote{p} instead of an \enquote{e}\footnote{obviously, \enquote{e} can not mark the start of the exponent since it is a valid hexadecimal digit} to start the exponent.
 
 You can always insert a single quote (') in a number literal to help group digits, this has no effect on the resulting number.
-\cpp/ is case insensitive with number literals, meaning that e.g. \cppcode{0x42UL} and \cppcode{0X42uL} are exactly the same.
+\cpp/ is case insensitive with number literals, meaning that \eg/ \cppcode{0x42UL} and \cppcode{0X42uL} are exactly the same.
 
 Obviously, there are only two boolean literals, \cppcode{true} and \cppcode{false}.
 
@@ -182,14 +182,14 @@ if the value cannot be represented exactly, or in undefined behaviour if the val
 
 Converting an integer type to a floating point type is fine as long as the value is not too big, but due to floating point precision issues, the value stored in the floating point type might not be the same as the integer value.
 
-Converting a floating point type to an integer type cuts off the fractional part, i.e. the value a gets converted to the greatest integer that is smaller or equals to a. If this cannot be represented by the integer type U because it is too big or too small (if negative), this is again undefined behaviour.
+Converting a floating point type to an integer type cuts off the fractional part, \ie/ the value a gets converted to the greatest integer that is smaller or equals to a. If this cannot be represented by the integer type U because it is too big or too small (if negative), this is again undefined behaviour.
 
 Converting \cppcode{bool} to any other other type treats \cppcode{false} like the integer value zero, and \cppcode{true} like the integer value 1.
 
 If you convert any built-in numeric type to \cppcode{bool}, zero gets converted to \cppcode{false}, and every other value gets converted to \cppcode{true}.
 
 So far, we have only seen conversion when assigning variables, but it happens in other cases:
-If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{a == b}, etc., where a is e.g. a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result of an arithmetic operation is of this type, too.
+If you use use two different types in the same expressions (such as \cppcode{a + b}, \cppcode{a == b}, etc., where a is \eg/ a \cppcode{long} and b a \cppcode{char}), the smaller type will in general get implicitly converted to the greater of both types, so the result of an arithmetic operation is of this type, too.
 \begin{c++code}
 int an_int      = 42 / 9;
 double a_double = 42.0 / 9; // 42 gets implicitly converted to double
@@ -214,17 +214,17 @@ if (i == true) {
 Not knowing how many bits there are in a \cppcode{char} can make programming a lot harder or even impossible.
 Luckily, you can easily get the number of bits in a char that your target architecture has:
 Write \mintinline{c++}{#include<climits>} at the start of your program.
-We will discuss the meaning of the \mintinline{c++}{#include} statement later in greater detail; for now you only need to know that it allows you to import libraries, i.e. code that other people wrote.
-Now, you can use \cppcode{CHAR_BIT} to get the number of bits in a char, e.g. \cppcode{cout << CHAR_BIT;}, which will most likely print 8.
+We will discuss the meaning of the \mintinline{c++}{#include} statement later in greater detail; for now you only need to know that it allows you to import libraries, \ie/ code that other people wrote.
+Now, you can use \cppcode{CHAR_BIT} to get the number of bits in a char, \eg/ \cppcode{cout << CHAR_BIT;}, which will most likely print 8.
 Working with types such as \cppcode{int}, where you don't easily know the number of bits can be quite frustrating, too.
 To fix it, \mintinline{c++}{#include<cstdint>} at the start of your program.
-Now, you can use \cppcode{int8_t}, \cppcode{int16_t}, \cppcode{int32_t}, and \cppcode{int64_t} for signed integer types of the specified width, as well as \cppcode{uint8_t} etc. for their unsigned versions.
+Now, you can use \cppcode{int8_t}, \cppcode{int16_t}, \cppcode{int32_t}, and \cppcode{int64_t} for signed integer types of the specified width, as well as \cppcode{uint8_t} \etc/ for their unsigned versions.
 You should note that these types only exist if the architecture supports them, otherwise your code will not compile.
 However, since almost all architectures use 8 bit bytes, it is fairly reasonable to assume that these types exist.
 
 It is important to understand that these are not actually new types, but just new names for existing ones such as \cppcode{int}.
 The only difference is that their size is guaranteed, so \cppcode{uint64_t} may be the same as \cppcode{unsigned int} on one platform and the same as \cppcode{unsigned long} on another.
-Because e.g. \cppcode{uint8_t} is just another name for \cppcode{unsigned char}\footnote{this is always the case because a char cannot be smaller than 8 bits, and if it larger, \cppcode{uint8_t} does not exist}, code like
+Because \eg/ \cppcode{uint8_t} is just another name for \cppcode{unsigned char}\footnote{this is always the case because a char cannot be smaller than 8 bits, and if it larger, \cppcode{uint8_t} does not exist}, code like
 \begin{c++code}
 unsigned char c = 42;
 uint8_t u8      = c;
@@ -256,7 +256,7 @@ These types are:
     Used everywhere, it is very important to know about its size.
     Will be 32 bit/4 bytes in size on a \afz{normal} modern computer.
     But there is a pitfall:
-    on old CPUs as they are still used in e.g. microcontrollers,
+    on old CPUs as they are still used in \eg/ microcontrollers,
     it might only consist of 16 bits/2 byte.
     \item \cppcode{long}:\\
     Is also used very often, but has a common pitfall:
