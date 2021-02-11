@@ -80,7 +80,7 @@ the index is usually abbreviated to the simple letter \cppcode{i}.
 
 \paragraph{The Condition}
 As in the \cppcode{while} loop,
-the \cppcode{for} loop's condition is an \introduce{}{expression}%
+the \cppcode{for} loop's condition is an \introduce{expression}%
 \footnote{something that gives you a value, e.g. a variable or a computation}
 that has to be \cppcode{true} for the loop to continue with another iteration.
 There will be no example here, as every condition you can think of (and express in \cpp/\dots)
@@ -422,8 +422,8 @@ It is hated enough that we decided to hide this whole section from the table of 
 But what exactly does it do, why is it so controversial, and if it is controversial, where would we still use it?
 
 \cppcode{goto} is actually pretty easily explained:
-You can leave special markers in your code, called \introducepl{}{label},
-and use \introduce{}{goto} to continue to execute at exactly that marker,
+You can leave special markers in your code, called \introducepl{label},
+and use \introduce{goto} to continue to execute at exactly that marker,
 or, more precisely, the statement following that marker.%
 \footnote{This means that you need an (empty) statement following the label,
 you can't just go to the end of a block.}

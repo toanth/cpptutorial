@@ -200,7 +200,7 @@ The code you have just written is basically the same for every \cppcode{class} w
 There should really be a better way than to write this every time we want to implement comparison operators:
 
 \begin{titledc++20block}{Spaceship Operator}
-\cppver{20} introduced a new comparison operator, often called the \introduce{}{spaceship}:
+\cppver{20} introduced a new comparison operator, often called the \introduce{spaceship}:
 Fortunately, we now only need to write this \stress{one} comparison operator to rule them all:
 
 \inputcpp[firstline=15, lastline=16]{examples/operators/fraction_compare_cpp20.cpp}
@@ -260,7 +260,7 @@ We don't just want to input \cppcode{Fraction}s from \cppcode{std::cin}, we also
 initialize them with some constant numbers in our code.
 We could just write \ignoreLine{}\cppcode{Fraction {1}}
 every time we want to create a \cppcode{Fraction} of value 1,
-but \cpp/ offers us another option: \Introducepl{}{user-def-literal}!
+but \cpp/ offers us another option: \Introducepl{user-def-literal}!
 Literals are \afz{hard-coded} values in the source code, such as \cppcode{1}, \cppcode{0.0}, \cppcode{'x'}
 and \cppcode{"Hi"}.
 

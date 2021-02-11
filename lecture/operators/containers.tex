@@ -66,7 +66,7 @@ let's move on to containers!
 \label{sec:operators:containers:vector}
 
 Now that we know how to overload the \cppcode{<} operator, we are also ready to use five new
-\introducepl{}{container} from the standard library.
+\introducepl{container} from the standard library.
 But first, we should understand why we can't simply use \cppcode{std::vector} everywhere.
 
 \cppcode{std::vector} can be \stress{slow}.
@@ -344,7 +344,7 @@ Let's say we wanted to find the name of the \cppcode{Student} with
 \cppcode{get_matriculation_number() == 5}%
 \footnote{Harry Potter!} from our last solution.
 
-For this, we are going to use an important concept called \introducepl{}{iterator}.
+For this, we are going to use an important concept called \introducepl{iterator}.
 We will discuss them in detail in the next chapter, but the basic concept is quite simple:
 Iterators are handles to elements in a container; like a reference,
 they allow you to access an element in a container from the outside.
@@ -357,7 +357,7 @@ you will find a \cppcode{find}-method,
 which, according to \link{cppreference.com} returns either an \cppcode{iterator} or a \cppcode{const_iterator}.}{Would introduce cppreference no sooner than in the next chapter, it contains too much that the reader can't understand at this point.}
 For now, there are two things you need to know about iterators:
 \begin{enumerate}
-    \item to get the value an iterator has stored (or to use \cpp/-speak: to \introduce{}{dereference} an iterator)
+    \item to get the value an iterator has stored (or to use \cpp/-speak: to \introduce{dereference} an iterator)
     use the \ignoreLine{}\cppcode{*}-operator.
     You will mostly need to use parenthesis around this statement. Here's an example
 \begin{c++code}

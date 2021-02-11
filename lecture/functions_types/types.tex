@@ -5,7 +5,7 @@ You may have heard that \cpp/ is a so-called \afz{hard-typed} or \afz{type-safe}
 But what is a type, anyway?
 
 As a pretty theoretical, hand-wavy definition,
-a \introduce{}{type} describes the operations you can do with something.
+a \introduce{type} describes the operations you can do with something.
 To use cars as an example, look at a \stress{Volkswagen} or a \stress{BMW}.
 Even though there definitely are differences between them,
 both can be described as a \stress{car} (in this analogy that's their type),
@@ -19,7 +19,7 @@ Therefore, mathematical integers are a type given our definition.
 In our type analogy, we established \afz{car} to be the type of the Volkswagen and the BMW,
 and \afz{integer number} to be the type of $21$ and $42$.
 But what is the role of \stress{Volkswagen}, \stress{BMW}, $21$ and $42$?
-Those are legal \introducepl{}{value} of a type:
+Those are legal \introducepl{value} of a type:
 A value is one special representation of what a type can be,
 and therefore an actual thing%
 \footnote{the term object would usually fit better here,
@@ -38,7 +38,7 @@ Types describe what can be done with a value, and a value is one fixed special r
 So we now know that when computers compute, they transform values into new, derived values.
 Because you usually want to do something with these new values,
 they need to be stored somewhere and you want to refer to it by some special name.
-This storage is called a \introduce{}{variable}\footnote{Technically, there are other ways to store values as well\dots}.
+This storage is called a \introduce{variable}\footnote{Technically, there are other ways to store values as well\dots}.
 The term is pretty self-explanatory:
 A variable can change the value stored in itself,
 thus being variable.
@@ -77,7 +77,7 @@ But as stated in the last chapter, you should still \stress{initialize} every va
 \label{sec:typefunc:type:double}
 The next type we've been using are fractional numbers.
 But, wait, you might think, this chapter is not about fractional numbers.
-The title clearly says \introducepl{}{floating_point}.
+The title clearly says \introducepl{floating_point}.
 And you will be totally correct.
 Those floating point numbers are just a common approximation which is good enough for many
 (but, sadly, not all) use cases of fractional numbers%
@@ -117,7 +117,7 @@ You will have noticed that we know two different ways to specify variables of a 
 by using \cppcode{auto} or by writing the actual type.
 So what is the better way?%
 \footnote{Warning: this again is a pretty controversial topic}
-In this book, we adopt a policy called \introduce{}{aaa}.
+In this book, we adopt a policy called \introduce{aaa}.
 As the name says, try to use auto as often as possible.
 There are actually quite a few reasons for doing that:
 \begin{itemize}

@@ -91,7 +91,7 @@ especially with integer numbers.
 
 Even though integer numbers are the most common case,
 it still is quite sad that the \cpp/ solution only works with those.
-So before we get to the new \introduce{}{syntax},
+So before we get to the new \introduce{syntax},
 we need to transform our code first.
 A \cppcode{std::string} is not a number%
 \footnote{if it is not completely obvious why,
@@ -182,7 +182,7 @@ So what does this behavior mean for us, the programmers?
 Basically, there is one simple rule:
 Don't write a \cppcode{case } statement followed by code without a \cppcode{break}%
 \footnote{or \cppcode{return}. Or, if you're in a loop, \cppcode{continue}.} statement at the end.
-Very often, these \introducepl{}{implicit-fallthrough} are caused by programmers forgetting to write the \cppcode{break;}
+Very often, these \introducepl{implicit-fallthrough} are caused by programmers forgetting to write the \cppcode{break;}
 at the end.
 Luckily, as in many cases, our compiler can help us here.
 If you use our recommended compiler flags \console{-Wall} and \console{-Wextra} with \console{g++},

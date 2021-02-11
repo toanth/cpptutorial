@@ -1,7 +1,7 @@
 \ignoreLine{}\section{Simple \cppcode{struct}s}
 \label{sec:struct:pod}
 
-The most basic user-defined type is commonly\footnote{but not officially} known as \introduce{}{POD}.
+The most basic user-defined type is commonly\footnote{but not officially} known as \introduce{POD}.
 It stands for \stress{Plain Old Data (Type)}, because this was essentially introduced with \cLang/ \cppcode{struct}s in the 1970's.
 Let's look at an example to understand how this works:
 
@@ -25,7 +25,7 @@ int main() {
 \end{c++code}
 
 The \cppcode{struct} keyword introduces a new type called \cppcode{Point}.
-This type has two \introducepl{}{member-variable}, that is, it \stress{consists} of two \cppcode{int}s called \cppcode{x} and \cppcode{y}.
+This type has two \introducepl{member-variable}, that is, it \stress{consists} of two \cppcode{int}s called \cppcode{x} and \cppcode{y}.
 We can't use \cppcode{auto} here because the compiler cannot possibly know what the actual types of \cppcode{x} and \cppcode{y} are:
 We are only creating a \afz{blueprint} for variables of the new \cppcode{Point} type,
 not an actual variable that we could initialize with a value (which would allow the compiler to figure out the type).
@@ -87,7 +87,7 @@ it's not even clear to which of these enumerations it belongs\dots
 You already know a better way: By defining one \cppcode{struct} for each of the above points,
 we can at least know if something is supposed to be a continent, but we still don't know which one.
 
-Luckily, \cpp/ offers a solution: \introducepl{}{Enum_class}:
+Luckily, \cpp/ offers a solution: \introducepl{Enum_class}:
 Just as we can define a new type with the \cppcode{struct} keyword,
 we can also use the \cppcode{enum class} keyword to define a new type.
 The difference is that instead of listing members,

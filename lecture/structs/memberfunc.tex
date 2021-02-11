@@ -34,7 +34,7 @@ struct Circle {
 };
 \end{c++code}
 
-Our \cppcode{struct} \cppcode{Circle} now has two \introducepl{}{memfunc}, also called \introducepl{}{method}:
+Our \cppcode{struct} \cppcode{Circle} now has two \introducepl{memfunc}, also called \introducepl{method}:
 The \cppcode{area} and \cppcode{set_radius} functions are a \stress{part} of the \cppcode{Circle}.
 The effect is that we can now call them on a \cppcode{circle} object using the dot (\cppcode{.})
 the same way we accessed \stress{member variables} in the last sub-chapter:
@@ -119,7 +119,7 @@ But if we try to change a value, such as the circle's radius in the \cppcode{set
 and the original variable \cppcode{bigger_circle} remains unaffected.
 
 Clearly, if we want to change an argument to a function from within the function, we need a different construct:
-A \introduce{}{reference}!
+A \introduce{reference}!
 
 It's really straightforward to declare a reference:
 After the type, but before the variable's name, we write a single ampersand (\cppcode{&}):
@@ -173,7 +173,7 @@ void caller() {
 This code returns a reference to \cppcode{i}, a local variable of the function \cppcode{callee}.
 But when we use this reference to initialize the variable \cppcode{problem},
 \cppcode{i} no longer exists (because the function has already finished executing)!
-This creates \introduce{}{UB}, and you have no way of knowing what value will end up being stored in \cppcode{problem}.
+This creates \introduce{UB}, and you have no way of knowing what value will end up being stored in \cppcode{problem}.
 Fortunately, your compiler will usually warn you if you try something like this, but it's best to keep this in mind nonetheless.
 We'll talk more about the whole concept of a variable's \stress{lifetime} later.
 
@@ -187,7 +187,7 @@ Imagine that the \cppcode{area} method from above, aside from returning the curr
 also changed the radius to some other value like -2.
 Likely, your code using the \cppcode{Cirlce} would start to behave in mysterious and seemingly unpredictable ways.
 
-When tracking down the source of these problems (this is knows as \introduce{}{debugging}),
+When tracking down the source of these problems (this is knows as \introduce{debugging}),
 it might take you a while to find the culprit.
 This problem is very much amplified for larger pieces of code, where \cppcode{struct}s can have many different methods
 that might get called from many different places in your code.
