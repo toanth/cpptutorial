@@ -1,11 +1,10 @@
 
 FILE ?=cpptutorial.tex
-BUILDDIR ?=build
-PDFNAME ?=cpptutorial.pdf
+BUILDDIR ?= build
 OLDGITVER ?= "HEAD"
 NEWGITVER ?= "--"
 
-TEMP_PDFFILE = ${BUILDDIR}/${PDFNAME}
+TEMP_PDFFILE = ${BUILDDIR}/cpptutorial.pdf
 SET_MINTED_DIR = \\\def\\\cpptutorialmintedoutputdirectory{${BUILDDIR}}
 SET_DRAFT = \\def\\cpptutorialusedraft{draft}
 LATEXARGS = "pdflatex -shell-escape -file-line-error -jobname=cpptutorial -output-directory=${BUILDDIR} ${SET_MINTED_DIR} \\\input{${FILE}}"
@@ -44,7 +43,7 @@ pdf: before_build
 # because draft mode also changes typesetting (most notably by disabling microtype)
 draft: before_build
 	# The aux file from a regular pdf build can cause pdflatex to hang, so this fixes the problem in a simple way
-	[ ! -e ${BUILDDIR}/cpptutorial.aux ] || rm build/cpptutorial.aux
+	[ ! -e ${BUILDDIR}/cpptutorial.aux ] || rm "${BUILDDIR}/cpptutorial.aux"
 	time -f "Compilation took %e seconds" \
 	pdflatex -jobname="cpptutorial" -output-directory="${BUILDDIR}" ${LATEXDRAFTARGS} ${SET_MINTED_DIR} \\pdfcompresslevel=0 \\pdfobjcompresslevel=0 \\input{${FILE}}
 	@cp "${TEMP_PDFFILE}" .
@@ -63,7 +62,8 @@ format:
 
 
 clean:
-	find ${BUILDDIR}/* -type f ! -path '${BUILDDIR}/_minted-cpptutorial*' -exec rm -rf {} \;
+	mkdir -p "${BUILDDIR}"
+	find ${BUILDDIR}/ -type f ! -path '${BUILDDIR}/_minted-cpptutorial*' -exec rm -rf {} \;
 
 
 clean_all:
