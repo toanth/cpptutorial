@@ -1,12 +1,12 @@
 image: tarirah/fedora-latex:latest
 before_script:
-    - ./fast_cleanup
+    - ./make clean
 
 
 build_job:
     stage: build
-    script: 
-        - ./build
+    script:
+        - make
         - mkdir reports
         - cp -fp cpptutorial.pdf reports/.
         - cp -RPp examples reports/.
@@ -21,7 +21,8 @@ build_job:
         expire_in: 1 week
     cache:
         paths:
-            - _minted-*
+            - build/
+            - build/_minted-*
 
 stages:
     - build
