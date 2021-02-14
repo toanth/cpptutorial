@@ -1,6 +1,6 @@
 image: tarirah/fedora-latex:latest
 before_script:
-    - ./make clean
+    - make clean
 
 
 build_job:
