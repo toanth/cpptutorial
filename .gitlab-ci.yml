@@ -1,4 +1,4 @@
-image: tarirah/fedora-latex:latest
+image: irgendwhy/fedora-latex:latest
 before_script:
     - make clean
 
